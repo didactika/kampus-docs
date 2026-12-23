@@ -1,0 +1,137 @@
+---
+title: Database and upgrades
+description: Declaring tables, upgrade steps and data migrations, querying safely, and holding connections well.
+sidebar:
+  order: 3
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+Each component owns one PostgreSQL schema, named after it, with the prefix of the installation: `kmp_widget_bookmarks`. It writes only there. You declare the tables in a neutral form, and Kampus writes the SQL, quotes the names and applies each change once, in every installation, from any version.
+
+## Declaring tables
+
+<Sample file="crates/widget/plugins/bookmarks/src/db/steps.rs" from="/// The upgrade steps of this plugin." />
+
+| Part | What you can say |
+| --- | --- |
+| Types | `Uuid`, `Text`, `Varchar(n)`, `Integer`, `BigInt`, `Numeric(p, s)`, `Boolean`, `Date`, `Timestamptz`, `Interval`, `Bytes`, `Json("schema name")`, `TextArray` |
+| Columns | Required unless you say `.nullable()`; `.default(ColumnDefault::Now)`, `Bool`, `Int` or `Text` |
+| `primary_key`, `unique` | The key, and the **natural keys**: what makes two rows the same thing. Without one, say why in `without_natural_key` |
+| `foreign_keys` | To a table of yours (`module: None`) or of a component before you. `Restrict`, `Cascade` or `SetNull`. Each gets its index |
+| `checks` | `OneOf`, `After`, `Positive`, `NonNegative`, `ExactlyOne` |
+| `indexes` | One for each query you really run |
+
+To point to the core, use the tables that identify things: `identity.account`, `access.scope`, `courses.course`, `courses.section`, `courses.group`, `activities.course_module`, `files.file`. With `Cascade`, your data goes when its owner goes, and there is nothing to clean.
+
+## Changing the schema later
+
+A step that has been released is **never edited**: every installation keeps the checksum of what it applied, and refuses to go on when it differs. A change is another step, at the end of the list:
+
+```rust
+Step {
+    sequence: 2,
+    name: "notes on bookmarks",
+    revert: &[Change::DropColumn { table: "bookmark", column: "note", unused_since: "0.1.0" }],
+    action: None,
+    changes: &[Change::AddColumn {
+        table: "bookmark",
+        column: Column::new("note", Type::Text).nullable(),
+    }],
+}
+```
+
+| Change | Notes |
+| --- | --- |
+| `CreateTable`, `AddForeignKey`, `AddCheck`, `AddIndex` | |
+| `AddColumn` | A required column needs a default, for the rows that exist |
+| `DropColumn { unused_since }` | `unused_since` is the **release of Kampus** since which nothing reads it, and the linter accepts it only when that release is no longer supported. Leaving an unused column costs almost nothing |
+| `Postgres { sql, reason }` | For what the neutral form cannot say, such as a partial index. Write the reason; `{schema}` becomes your schema |
+
+While a new version is deployed, processes of the old and the new one may run at the same time. So add first, and remove in a later version.
+
+### Going back
+
+`revert` holds the changes that undo the step. Kampus keeps them in the installation, so an older build can undo steps it has never seen. Leave it empty when undoing would lose data: going back is then refused instead of losing it.
+
+### Moving data
+
+A step may carry an **action**, Rust code that runs after its changes in the same transaction:
+
+```rust
+action: Some(Action { name: "titles from addresses", run: fill_titles }),
+```
+
+```rust
+fn fill_titles<'c>(conn: &'c mut PgConnection, context: &'c ActionContext) -> ActionFuture<'c> {
+    Box::pin(async move {
+        sqlx::query(sqlx::AssertSqlSafe(format!(
+            "update {} set title = url where title = ''",
+            context.table("bookmark")
+        )))
+        .execute(conn)
+        .await
+        .map(drop)
+        .map_err(kampus_db::classify)
+    })
+}
+```
+
+If it fails, the whole step is undone and the upgrade stops with its name. The action of step 1 runs when the plugin is installed: it is the place for initial data. An action holds the transaction open, so move millions of rows in a [job](/plugin-developers/apis/jobs/) instead.
+
+## Querying
+
+Kampus uses [sqlx](https://docs.rs/sqlx) and plain SQL, in the service, next to what needs it:
+
+```rust
+let removed = sqlx::query(sql(format!(
+    "delete from {} where id = $1 and owner_id = $2",
+    self.table("bookmark")
+)))
+.bind(id.as_uuid())
+.bind(owner.as_uuid())
+.execute(self.db.pool())
+.await
+.map_err(kampus_db::classify)?
+.rows_affected();
+```
+
+- **Only names of tables go into the text**, and they come from `self.table(…)`, which quotes and prefixes them. Every value is bound with `$1`, `$2`… This one rule makes SQL injection impossible.
+- `kampus_db::classify` turns a failure of the database into an [error](/plugin-developers/apis/errors/): a repeated key is a `conflict`, a missing reference too, and a deadlock is `unavailable`, to be tried again.
+- You may *read* the tables of nobody else. If a service lacks what you need, [ask for it](/plugin-developers/contributing/kampus/).
+
+### Transactions
+
+```rust
+let mut tx = self.db.begin().await?;
+// … changes with &mut *tx, events with publish_in(&mut tx, …), jobs with enqueue_in(&mut tx, …)
+tx.commit().await.map_err(kampus_db::classify)?;
+```
+
+Without `commit`, everything is undone, also when a `?` leaves in the middle.
+
+Reading a value and then writing from it is a race: two requests read the same. Lock the row (`select … for update`), use a natural key with `on conflict`, or compare a version in the `update`.
+
+### Connections
+
+A service never holds a connection while it asks another service. The other one takes a connection of its own, and under load every connection ends up held by a request that waits for a second one.
+
+| Instead of | Write |
+| --- | --- |
+| `self.access.require(…)` inside a transaction | `self.access.require_in(&mut tx, …)`, or check before you begin |
+| `self.courses.course(id)` inside a transaction | `self.courses.course_in(&mut tx, id)` |
+| Reading a setting inside a transaction | Read it before `begin` |
+
+The repository check looks for this in the core and in your plugin.
+
+## Identifiers of other systems
+
+When another system has its own identifier for your records, do not add a column. Declare a table of references with `kampus_db::reference_table!`, and use `kampus_db::references::References` to set, find and remove them. Every record of the core that integrations touch works like that.
+
+## The linter
+
+`cargo test -p kampus-server the_schema_of_every_module_passes_the_linter` replays the steps of every component. It refuses a column that looks like a reference and has no foreign key, a table without a natural key or a reason, an instant that is not `Timestamptz`, a flag that is not `Boolean`, JSON without the name of its schema, names that are not snake case, and a reference to a component that comes later.
+
+## See also
+
+[A plugin with data](/plugin-developers/tutorials/plugin-with-data/) · [Upgrades and data](/plugin-developers/life/upgrades/) · [Performance checklist](/plugin-developers/quality/performance/)

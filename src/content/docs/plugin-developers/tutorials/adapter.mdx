@@ -1,0 +1,94 @@
+---
+title: An adapter
+description: Build a mail adapter that writes messages to a folder, and prove it with the conformance suite of its port.
+sidebar:
+  order: 4
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+Kampus sends mail, stores files and keeps its cache through **ports**: Rust traits that say what it needs, not who does it. An **adapter** implements one. This tutorial builds **Folder**, a mail adapter that writes each message as a file: useful while you develop, or when another program sends the mail of the institution.
+
+The complete adapter is in [`samples/`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/crates/mail/adapters/folder).
+
+## 1. The crate
+
+An adapter lives in the folder of its port: `crates/mail/adapters/folder` is the package `kampus-mail-folder`.
+
+<Sample file="crates/mail/adapters/folder/Cargo.toml" />
+
+`kind` is `adapter`, and the port appears twice: as a dependency, and in the tests with its `conformance` feature.
+
+It has a `version.toml` like any component. The layout asks for a `store/` folder with the implementation:
+
+```text
+crates/mail/adapters/folder/
+  Cargo.toml
+  version.toml
+  src/
+    lib.rs          the registration
+    store/mod.rs    the implementation
+  tests/conformance/
+    main.rs
+    suite.rs
+```
+
+## 2. The registration
+
+<Sample file="crates/mail/adapters/folder/src/lib.rs" />
+
+`schemes` is what chooses it: the operator writes `folder:///var/spool/kampus` as the address of the mail server, and Kampus opens the adapter that serves `folder`. A scheme belongs to one adapter of a build.
+
+## 3. The implementation
+
+<Sample file="crates/mail/adapters/folder/src/store/mod.rs" />
+
+The contract is in the errors as much as in the methods:
+
+| Kind | Code | What Kampus does |
+| --- | --- | --- |
+| `validation` | `mail.settings_invalid` | Refuses to start, and says which setting is wrong |
+| `validation` | `mail.rejected` | Gives the message up: trying again would fail the same |
+| `unavailable` | `mail.failed` | Tries again later, waiting longer each time |
+
+So the difference between *never* and *not now* is yours to tell. `check` is called when the adapter should say whether it works, without sending anything.
+
+`Mail` arrives already checked: plain addresses, and a subject on one line. That is why the adapter cannot be tricked into adding a header.
+
+## 4. The proof
+
+Each port has a **conformance suite**: the behaviour that every adapter must have, run against the real thing. An adapter is supported when it passes it, and not before.
+
+<Sample file="crates/mail/adapters/folder/tests/conformance/suite.rs" />
+
+The suite sends the messages; your test only tells it how to read what arrived. Add tests of your own for what only your adapter has, such as its settings.
+
+## 5. Use it
+
+```bash
+docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>"
+docker compose run --rm rust cargo test -p kampus-mail-folder
+```
+
+The first command registers the adapter in the server. Then the operator chooses it, in the configuration file or in the environment:
+
+```toml
+[mail]
+url = "folder:///var/spool/kampus"
+from = "Campus <no-reply@example.org>"
+```
+
+```bash
+KAMPUS_MAIL_URL=folder:///var/spool/kampus
+KAMPUS_MAIL_FROM="Campus <no-reply@example.org>"
+```
+
+Nothing else in Kampus knows that mail now goes to a folder.
+
+:::note[Status]
+The configuration passes each port a fixed list of options (for mail: `from`, `username` and `password`). An adapter that needs another one has to take it from its URL, for example `folder:///var/spool/kampus?mode=0640`.
+:::
+
+## Next
+
+The contract of each port: [storage](/plugin-developers/types/storage/), [cache](/plugin-developers/types/cache/), [mail](/plugin-developers/types/mail/), [push](/plugin-developers/types/push/), [malware scanning](/plugin-developers/types/scan/).

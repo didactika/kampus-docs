@@ -1,0 +1,122 @@
+---
+title: A widget with data
+description: Build an agenda that reads the API of Kampus, reacts to the person, speaks every language and has tests.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import Sample from '../../../../components/Sample.astro';
+import home from '../../../../assets/guides/plugins-on-the-home.png';
+
+This tutorial builds **Agenda**: the next dates of a person, from every calendar they follow, with a switch between every date and only those of activities. It covers what [your first plugin](/plugin-developers/start/first-plugin/) left out:
+
+- reading data from the API, as the person who looks;
+- a client component that answers to clicks;
+- plurals and dates in the language of the reader;
+- loading nothing twice, and showing what is empty;
+- unit tests of both halves.
+
+<Image src={home} alt="The home of a campus with the widgets of these tutorials: a motto, an agenda and bookmarks" />
+
+The complete plugin is in [`samples/`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/crates/widget/plugins/agenda).
+
+## 1. The declaration
+
+Create `crates/widget/plugins/agenda` with the same files as Motto, changing its names, and declare the widget:
+
+<Sample file="crates/widget/plugins/agenda/src/settings/customise.rs" from="/// The widget of this plugin." />
+
+Compared with Motto:
+
+- It goes only on the home, since it shows what one person follows everywhere.
+- It is **single**: a second agenda on the same page would say the same.
+- `days` is a whole number with its limits. The settings dialog draws the right field, and the server refuses a value outside them.
+
+It reads the calendar, so `version.toml` requires that module:
+
+<Sample file="crates/widget/plugins/agenda/version.toml" from="[requires]" />
+
+## 2. Find the data
+
+Search the [HTTP API reference](/reference/http-api/#calendar) for what you need. `GET /calendar/agenda` answers *what the caller sees in a window across their own entries and the calendars they follow*, which is exactly this. Its answer is the type `Agenda`, and `@kampus/sdk` has its TypeScript:
+
+```ts
+import type { Schema } from "@kampus/sdk";
+
+type Agenda = Schema<"Agenda">;
+type Item = Schema<"Item">;
+```
+
+The API decides what the person may see. A widget never filters by permission: if the API returned it, the person may see it.
+
+## 3. Logic in plain functions
+
+Keep what can be a plain function out of the components. It is easier to read, and it can be tested without a browser.
+
+<Sample file="crates/widget/plugins/agenda/web/src/window.ts" />
+
+## 4. The server component
+
+<Sample file="crates/widget/plugins/agenda/web/src/AgendaWidget.tsx" />
+
+<Steps>
+
+1. `number(settings, "days", 14)` reads a setting. The server already filled the defaults; the last argument only covers a value that is not a number.
+2. `optional(path, fallback)` asks the API with the session of the person. When the person may not see the resource, or the module is not in the installation, it returns the fallback instead of failing.
+3. Without data the widget returns `null` and leaves its place empty: a widget must never break the page around it.
+4. What reacts to the person goes to a client component, with plain data as props.
+
+</Steps>
+
+<Aside type="caution" title="Keep the two sides apart">
+`@kampus/web/host` works only on the server, and `@kampus/web/host/client` in components that start with `"use client"`. Importing the first in a client component, except for types, breaks the build, and the repository check says so before.
+</Aside>
+
+## 5. The client component
+
+<Sample file="crates/widget/plugins/agenda/web/src/AgendaList.tsx" />
+
+What to notice:
+
+- **The design system does the work.** `Card`, `List` and the rest of MUI already have the look of the campus; `ViewToggle` and `Button` come from `@kampus/ui`. There is no colour, font or radius in the file.
+- **It never spills.** The heading and the foot are `flex: "none"`, and the list has `minBlockSize: 0` and `overflowY: "auto"`: when the widget is short, only the list scrolls.
+- **It is accessible.** The card is a `section` named by its heading, the toggle has a label, and `aria-live="polite"` reads the new count when the switch changes it.
+- **Dates follow the reader.** `date` writes a moment and `day` a whole day, in their language.
+
+## 6. The texts
+
+<Sample file="crates/widget/plugins/agenda/web/strings/en.json" />
+<Sample file="crates/widget/plugins/agenda/web/strings/es.json" />
+
+`t("widget_agenda.count", { n, days })` picks `.one` or `.other` by the rules of the language, because it receives a number called `n`. Never build a plural with an `if`: some languages have four forms.
+
+## 7. The tests
+
+The conformance test of the server half is the same as in Motto. For the client half, add a `test` script to `web/package.json` and a test of the plain functions:
+
+```json
+"scripts": {
+  "test": "vitest run"
+}
+```
+
+<Sample file="crates/widget/plugins/agenda/web/tests/window.test.ts" />
+
+## 8. Register, check and see it
+
+```bash
+docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>"
+docker compose run --rm rust cargo test -p kampus-widget-agenda
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm install && npm run check -w @kampus/web && npm test -w @kampus/widget-agenda"
+docker compose up -d --build server web
+```
+
+Look at it at its smallest and at its largest size, with no dates and with many, in light and in dark, on a narrow window, and in Spanish. That is the [checklist of the type](/plugin-developers/types/widget/#checklist), and most defects of widgets are found there.
+
+## Next
+
+- [A plugin with data of its own](/plugin-developers/tutorials/plugin-with-data/)
+- [Reading and changing data](/plugin-developers/client/data/)
+- [The design system](/plugin-developers/client/design-system/)

@@ -1,0 +1,121 @@
+---
+title: Distributing and installing
+description: How to publish a plugin so that others can build Kampus with it, and what they do to install it.
+sidebar:
+  order: 3
+---
+
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+:::caution[Status]
+There is no catalogue of plugins and no installation from the administration. A plugin is distributed as **source code**, and is installed by whoever builds Kampus. This page describes the way that works today, for plugins with and without a client half.
+:::
+
+## Prepare a release
+
+1. Go through the [tests](/plugin-developers/quality/testing/#before-publishing) and the checklists of [security](/plugin-developers/quality/security/), [performance](/plugin-developers/quality/performance/) and [accessibility](/plugin-developers/quality/accessibility/).
+2. Raise the [version](/plugin-developers/life/versions/) in its three places, and check the range of `component.kampus`.
+3. Write the changelog, for whoever decides whether to install it: what is new, what changes, and what must be done.
+
+## Your repository
+
+Keep the plugin in a folder with its name, and everything else beside it:
+
+<FileTree>
+- kampus-widget-agenda/ your repository
+  - README.md
+  - CHANGELOG.md
+  - LICENSE
+  - agenda/ **the plugin**, exactly as it goes in Kampus
+    - Cargo.toml
+    - version.toml
+    - src/
+    - tests/
+    - web/
+</FileTree>
+
+The folder of the plugin admits only what is in [the layout](/plugin-developers/start/anatomy/#the-folders), and a `README.md`. A `.git`, a `LICENSE` or a `CHANGELOG.md` inside it are refused by the repository check, so they go one level above.
+
+In each release, publish a file with that folder only: `agenda-1.2.0.tar.gz`, which when unpacked gives `agenda/`. And its SHA-256, so that whoever downloads it can check it.
+
+### The README
+
+Whoever finds your plugin wants to know, in this order:
+
+- What it does, with a picture.
+- Which releases of Kampus it works with.
+- How it is installed, and if something of Kampus has to be changed.
+- Its permissions and settings, with who gets them at the start.
+- What personal data it keeps, and why.
+- How to report a problem, and a security hole [in private](/plugin-developers/quality/security/#if-somebody-finds-a-hole).
+
+### The licence
+
+Kampus is free software under the AGPL, version 3 or later. A plugin is compiled with it and forms one program, so it has to be distributed under a compatible licence, and the whole, under the AGPL. Choose `AGPL-3.0-or-later` unless you have a reason. Check also that of your dependencies with `cargo deny check`.
+
+## Installing it
+
+What the operator does, in their copy of Kampus, at the release they use:
+
+<Steps>
+
+1. Unpack the plugin in the folder of its type.
+
+   ```bash
+   tar -xzf agenda-1.2.0.tar.gz -C crates/widget/plugins/
+   ```
+
+2. Register it.
+
+   ```bash
+   docker compose -f tools/docs-check/compose.yaml run --rm repo --fix
+   ```
+
+3. Write it in the lock files, so that the images can be built.
+
+   ```bash
+   docker compose run --rm rust cargo test -p kampus-widget-agenda
+   docker run --rm -v "$PWD:/repo" -w /repo node:24-slim npm install
+   ```
+
+4. If the plugin says that it needs its service in the server, [make that change](/plugin-developers/tutorials/plugin-with-data/#10-give-the-service-to-the-server).
+
+5. Build the two images, and deploy them as any [upgrade](/operators/upgrades/).
+
+   ```bash
+   docker build -t example.org/kampus:0.1.0-1 .
+   docker build -t example.org/kampus-web:0.1.0-1 -f web/Dockerfile .
+   ```
+
+6. Check that it is there.
+
+   ```bash
+   kampus-server components
+   ```
+
+</Steps>
+
+It is best to keep all this in a branch of their own. When a new release of Kampus arrives, they merge it, run step 2 again and build.
+
+## Plugins declared by address
+
+`crates/server/modules.toml` and `crates/server/adapters.toml` accept a component with a source of Cargo, without copying its folder:
+
+```toml
+[[adapter]]
+port = "mail"
+crate = "kampus-mail-example"
+source = 'git = "https://example.org/kampus-mail-example.git", tag = "v1.0.0"'
+```
+
+:::note[Status]
+This way is incomplete, so do not count on it for what you publish. Cargo sees the crates of Kampus that an external crate asks for by address as **others** than those of the build, and their types do not match unless the operator also adds a `[patch]` to the root `Cargo.toml`. For a widget or an outline, moreover, the client only looks in the folders, so its client half would not be built.
+:::
+
+## Installing a new version
+
+Replace the folder with the new one, and go through the same steps. Read the changelog of the plugin before.
+
+## See also
+
+[Uninstalling](/plugin-developers/life/uninstalling/) · [Installation with Docker Compose](/operators/installation-compose/)

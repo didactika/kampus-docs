@@ -1,0 +1,136 @@
+---
+title: HTTP routes
+description: Adding routes to the API, reading the caller, versions with ETag, pages, and describing every operation.
+sidebar:
+  order: 5
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+A plugin adds routes to the API of Kampus with an [axum](https://docs.rs/axum) router. The server mounts it under the name of the component, so the routes of `widget_bookmarks` live at `/api/v1/widget_bookmarks/…` and never collide with others. Your own client half is their first user, and any integration can be the second.
+
+## The router
+
+```rust
+pub fn routes(context: &ServiceContext) -> Router {
+    let shared = Shared {
+        bookmarks: context.service::<Bookmarks>().ok(),
+        identity: context.service::<Identity>().ok(),
+    };
+    Router::new()
+        .route("/bookmarks", get(list).post(add))
+        .route("/bookmarks/{id}", delete(remove))
+        .with_state(shared)
+}
+```
+
+In the descriptor: `routes: Some(crate::http::routes)`. The services are looked up once, when the router is built. They are kept as an `Option` because the router is also built to describe the API, without services.
+
+Write paths with plural nouns and without the name of the plugin. Say an action with the method; when no method fits, add a noun or a verb at the end (`/bookmarks/{id}/archive`).
+
+## A handler
+
+```rust
+async fn add(
+    State(shared): State<Shared>,
+    Extension(caller): Extension<Caller>,
+    Body(fields): Body<BookmarkFields>,
+) -> ApiResult<(StatusCode, Json<Bookmark>)> {
+    let actor = caller.acting(shared.identity()?, KEEP_OWN, caller.campus).await?;
+    let added = shared.bookmarks()?.add(actor, caller.campus, fields).await?;
+    Ok((StatusCode::CREATED, Json(added)))
+}
+```
+
+A handler reads the request, calls **one** method of the service and answers. If it contains a rule, that rule belongs in the service.
+
+### Who calls
+
+`Caller` is there in every request:
+
+| Use | Gives |
+| --- | --- |
+| `caller.actor` | The actor, a visitor when nobody signed in |
+| `caller.campus` | The campus of the request |
+| `caller.account()?` | The account, or `unauthenticated` |
+| `caller.signed_in()?` | The actor, if a session or a token proved it |
+| `caller.acting(identity, permission, scope).await?` | The actor, if the API token of the request also carries that permission. Use it in every route that needs one |
+| `caller.session()?` | The session; a token has none. For what only a person in a browser may do |
+
+The server already checked the session or the token, and that a change made with a cookie carries the header `X-Kampus`. You do not handle cookies.
+
+### Reading the request
+
+From `kampus_module::http`:
+
+| Item | Use |
+| --- | --- |
+| `Body<T>` | The JSON body. One that does not parse is a `validation` error, `module.body_invalid` |
+| `id::<T>(&segment)?` | An identifier of the path. One that does not parse is `not_found`, like one that does not exist |
+| `axum::extract::Query<T>` | The query |
+| `if_match(&headers)?` | The version that the client read |
+
+Never take an owner or a role from the body: the caller says who they are, not the content.
+
+## Versions
+
+When two people may edit the same thing, keep a `version` in the row. Answer with it, and ask for it in each update:
+
+```rust
+let expected = Some(if_match(&headers)?);
+let updated = shared.calendar()?.update_entry(&caller.actor, entry, fields, expected).await?;
+let version = updated.version;
+Ok(with_etag(Json(updated), version))
+```
+
+`with_etag` sends `ETag: "3"`, and the client returns it in `If-Match`. Without the header the answer is 412 `module.if_match_required`. With an old version, your service answers `precondition_failed`, and nobody overwrites the work of somebody else.
+
+## Pages
+
+Every list that can grow has pages:
+
+```rust
+let page = PageRequest::new(listing.limit, listing.after.as_deref())?;
+Ok(Json(shared.bookmarks()?.list(&caller.actor, &page).await?))
+```
+
+`Page<T>` is `{ "items": […], "next": "…" }`. `next` is an opaque cursor that you build from the last row with `Cursor::from_bytes`, and it is `null` on the last page. A cursor does not skip or repeat rows when somebody adds one meanwhile, which an offset does. The tutorial has [a complete list](/plugin-developers/tutorials/plugin-with-data/#6-the-service).
+
+## Describing the operations
+
+<Sample file="crates/widget/plugins/bookmarks/src/http/mod.rs" from="/// The operations of the routes" to="]];" />
+
+| Builder | Says |
+| --- | --- |
+| `get`, `post`, `put`, `patch`, `delete` | The method, the path and what it does, in one line |
+| `.body::<T>()`, `.body_media("…")` | What the request carries |
+| `.returns::<T>()`, `.creates::<T>()`, `.answers::<T>(status)` | 200, 201 or another status, with JSON |
+| `.returns_media("text/csv")` | Bytes |
+| `.no_content()`, `.accepted()`, `.redirects(303)` | 204, 202 or a redirect |
+
+From this and the doc comments of your types the server writes `/api/v1/openapi.json`, and the client gets its TypeScript types. A test fails when a route has no operation or an operation no route.
+
+After a change of the API, write the snapshots again:
+
+```bash
+docker compose run --rm -e KAMPUS_UPDATE_OPENAPI=1 -e KAMPUS_UPDATE_REFERENCE=1 rust \
+  sh -c "cargo test -p kampus-server the_web_client_knows && cargo test -p kampus-server reference"
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim npm run generate -w @kampus/sdk
+```
+
+:::caution[Names of types]
+The names of the schemas of the whole build share one space. Give your types names of their own (`Bookmark`, not `Item`), since two types with one name become `Item` and `Item2`. A generic type such as `Page<Bookmark>` gets a number that depends on the other modules (`Page4`), so in the client write its shape yourself, as [the tutorial does](/plugin-developers/tutorials/plugin-with-data/#11-the-screen).
+:::
+
+## Files and long work
+
+- To receive a file, use a [file area](/plugin-developers/apis/files/) and its uploads instead of a route of your own.
+- If the work takes more than a second or two, enqueue a [job](/plugin-developers/apis/jobs/) and answer 202, or 201 with something whose state can be read.
+
+## Compatibility
+
+Routes are a promise. Adding a field to an answer or an optional one to a request is safe. Removing, renaming or changing the meaning of one breaks whoever uses it: see [deprecations](/plugin-developers/life/deprecations/).
+
+## See also
+
+[Errors](/plugin-developers/apis/errors/) · [Calling the API](/integrators/calling-the-api/) · [Every operation](/reference/http-api/)

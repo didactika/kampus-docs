@@ -1,30 +1,43 @@
 ---
 title: Plugin developers
-description: Plugins as WebAssembly components with a declared manifest and granted capabilities.
+description: Build, test, translate, publish and maintain plugins for Kampus.
 sidebar:
+  label: Overview
   order: 0
 ---
 
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import UseCaseList from '../../../components/UseCaseList.astro';
 
-A Kampus plugin is a **WebAssembly component** that implements the world of its plugin type and calls Kampus only through the host interfaces it declares and an administrator grants. It runs sandboxed, with limits on CPU, memory and time per call, so a faulty plugin fails alone.
+A plugin adds something to Kampus without changing it: a widget for the home of every person, another way of presenting the content of a course, a different mail server or cache. This guide takes you from an empty folder to a plugin that others install, and stays useful after that as the reference of what a plugin can use.
 
-## Plugin types
+You need to read some Rust and some TypeScript with React. You need no knowledge of Kampus.
 
-Activity, widget, authentication, enrolment, report, question type, course format, theme and local plugins. Each type has its own world of exports (what the plugin implements) and extension points (where it plugs in).
+## Where to go
 
-## What a plugin declares
+<CardGrid>
+  <LinkCard title="Your first plugin" description="A widget of your own on the home of a campus, in about half an hour." href="/plugin-developers/start/first-plugin/" />
+  <LinkCard title="Tutorials" description="A widget with settings, translations and tests; a plugin with tables, routes and jobs; an adapter; an outline." href="/plugin-developers/tutorials/widget/" />
+  <LinkCard title="Plugin types" description="What each type is for, its contract, its limits and its checklist." href="/plugin-developers/types/" />
+  <LinkCard title="Server APIs" description="Permissions, settings, database, events, jobs, notifications, files, courses, grades and the rest." href="/plugin-developers/apis/" />
+  <LinkCard title="Client side" description="What a plugin may use in the browser: the host package, the design system, themes, icons, texts." href="/plugin-developers/client/" />
+  <LinkCard title="Quality" description="Tests, style, and the checklists of security, performance and accessibility." href="/plugin-developers/quality/testing/" />
+  <LinkCard title="Life of a plugin" description="Versions, upgrades, distribution, deprecations and removal." href="/plugin-developers/life/versions/" />
+  <LinkCard title="Reference" description="Every permission, setting, event, job, route, component and icon of this version, generated from the code." href="/reference/" />
+</CardGrid>
 
-A `kampus-plugin.toml` manifest with its identity and SDK range, the capabilities it needs (with a reason shown to administrators), its contributions (permissions, settings, events, jobs, routes, UI modules, help topics, messages), the schema of its own tables, and its privacy handler.
+## What works today
 
-A plugin declares the same kinds of contribution as a module of the core, organised the same way: see the [module layout](/platform-developers/module-layout/). Extensions compiled into the server as Rust crates follow that layout and are registered from `crates/server/modules.toml`.
+This guide describes version 0.1.0, which is an **alpha**: the interfaces plugins use can still change before 1.0. The guide documents only what exists; where the design goes further, a note called **Status** says so.
 
-## Lifecycle
+| | Today |
+| --- | --- |
+| Plugin types you can build | [Widgets](/plugin-developers/types/widget/), [outlines](/plugin-developers/types/outline/) and the adapters of [storage](/plugin-developers/types/storage/), [cache](/plugin-developers/types/cache/), [mail](/plugin-developers/types/mail/), [push](/plugin-developers/types/push/) and [malware scanning](/plugin-developers/types/scan/) |
+| How a plugin is made | Rust for the server and TypeScript for the client, compiled **with** Kampus |
+| How a plugin is installed | Its folder goes into the source of Kampus, and the server and the client are built again |
 
-Upload a signed package, grant its capabilities, let the host apply its migrations, enable it. Upgrades that ask for more capabilities wait for a new grant while the old version keeps running; disabling keeps its data; removal runs its privacy handler first.
-
-## Tooling
-
-`kampus plugin new <type>` scaffolds a plugin, `kampus plugin test` runs it against a host test harness, and `kampus plugin pack` builds, signs and packages it. The SDK follows semantic versioning: a plugin built for 1.x runs on every 1.y host.
+:::note[Status]
+Plugins that install into a running site as signed WebAssembly packages, with capabilities an administrator grants, are designed and not built. So are the `kampus plugin` commands that would scaffold and pack them. Until then a plugin is source code that an operator builds with Kampus; [distributing a plugin](/plugin-developers/life/distributing/) explains how.
+:::
 
 <UseCaseList actors={['Plugin developer']} />

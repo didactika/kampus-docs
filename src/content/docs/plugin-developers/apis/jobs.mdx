@@ -1,0 +1,77 @@
+---
+title: Jobs and schedules
+description: Work in the background, on demand or on a schedule, with retries, progress and cancellation.
+sidebar:
+  order: 7
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+A **job** is work that happens outside a request: long, repeated, or that has to survive a restart. The queue is in the database, so a job is never lost, and several workers share it.
+
+| Use | For |
+| --- | --- |
+| The request itself | What takes less than a second, with an answer the person waits for |
+| A [listener](/plugin-developers/apis/events/) | Reacting to something that happened |
+| A **job** | Everything else: exports, imports, calls to other systems, cleaning, reminders |
+
+## Declaring
+
+<Sample file="crates/widget/plugins/bookmarks/src/jobs/mod.rs" />
+
+| Field | How to choose it |
+| --- | --- |
+| `code` | `<component>.<name>` |
+| `max_attempts` | How many times it runs before it is failed. 1 for what must not be repeated |
+| `backoff_seconds` | The wait before the first retry; it doubles each time |
+| `timeout_seconds` | The longest a run may take. Past it, the run stops and counts as failed |
+| `concurrency` | The name of a field of the payload. Jobs with the same value run one at a time: `Some("course")` for one per course. A field that is not in the payload, such as `"all"`, keeps the whole type one at a time |
+
+A **schedule** enqueues the job by itself, with a rule of cron and its time zone. It fires once for the whole installation, however many servers run, and the operator can change it: yours is only the default. Do not choose the exact hour (`0 * * * *`), when everybody else runs.
+
+## Enqueueing
+
+```rust
+let job = self
+    .tasks
+    .enqueue_in(&mut tx, "widget_bookmarks.import", &json!({ "account": owner }), None)
+    .await?;
+```
+
+`enqueue_in` puts the job in **your transaction**: it exists only if the change is saved. The last argument is the moment from which it may run. Outside a transaction, use `enqueue`.
+
+The payload holds identifiers, never copies of personal data: jobs are kept for a while after they end.
+
+## Writing the job
+
+A job may stop at any point and run again. So:
+
+- **Do nothing twice.** Mark what is done as you go, or make each part harmless when repeated. The [reminders of the tutorial](/plugin-developers/tutorials/plugin-with-data/#8-the-event-the-job-and-the-reminders) do both.
+- **Work in batches.** Read a hundred, do them, read the next hundred. Do not load a table in memory, and do not keep one transaction open for the whole job.
+- **Say how it goes.** In a long job, `tasks.report_progress(JobId::from_uuid(run.job), percent)`, and between batches stop if `tasks.cancelled(…)` says so.
+- **Act for somebody.** There is no person in a job. When what they may see matters, use `Actor::Principal(account)`.
+
+If it fails, the last error is kept with it: make it useful for the operator who will read it.
+
+## Trying it
+
+```bash
+docker compose exec server kampus-server tasks --help
+```
+
+lists the commands to see the jobs and their attempts, run a scheduled one now, retry a failed one and change a schedule.
+
+In a test, call the service that does the work. That is why the job only calls the service in a loop: `remind_due` is tested without any queue.
+
+## Common mistakes
+
+| Mistake | Consequence |
+| --- | --- |
+| Calling another system inside a transaction | The transaction stays open as long as the other system wants |
+| No limit of time on a call outside | One slow server occupies a worker |
+| Everything in one run | It never fits in its time, and each retry starts again from zero |
+| A payload with the name and email of a person | Personal data in a place where nobody looks for it |
+
+## See also
+
+[Every job](/reference/jobs/) · [Background jobs, for operators](/operators/#background-jobs)
