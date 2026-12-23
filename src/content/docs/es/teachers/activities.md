@@ -16,7 +16,7 @@ En la página de tu curso, **Editar el contenido** abre **Contenido del curso**,
 - **Añadir una sección**, o una dentro de otra. **Añadir una actividad o un material** muestra lo que ofrece tu campus, en actividades y materiales.
 - **Arrastra** para cambiar el orden o llevar algo a otra sección. Los botones de cada elemento lo suben y lo bajan desde el teclado, lo muestran u ocultan, lo copian y lo mueven a la papelera.
 - **Editar** abre lo que es: su título, si los participantes lo ven, su contenido o su archivo, y qué debe hacer una persona para que cuente como hecho.
-- Sus condiciones de acceso también se ponen ahí: consulta [más abajo](#restringir-el-acceso).
+- Las condiciones de acceso también se ponen ahí, las de una actividad y las de una sección entera: consulta [más abajo](#restringir-el-acceso).
 
 Lo que cambias se guarda al momento, y la página del curso lo muestra.
 
@@ -26,7 +26,7 @@ Cada sección de tu curso contiene **módulos de curso**: las actividades que la
 
 | Tipo | Qué es |
 | --- | --- |
-| Página | Una página de texto |
+| Página | Una página de texto, con negrita y cursiva, listas, citas y enlaces |
 | Fichero | Un fichero para descargar, como un programa o unas diapositivas |
 
 Otras partes de Kampus añaden más tipos, como cuestionarios o tareas, y aparecen en la misma lista.

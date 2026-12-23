@@ -7,6 +7,7 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 ### Changed
 
 - The guides tell what the client does now: a second factor set up while signing in, what happens when an enrolment ends, chosen in each way into a course, and a category of grades deleted once its records have moved to the one above. They no longer say that "view as" is offered through the API, which has no way to start it yet, in English and Spanish.
+- The guide of courses tells how an activity is opened, what its padlock means and how to go to the next one, and the guide of activities that a whole section takes access conditions, in English and Spanish.
 - The guides for learners, teachers and administrators follow the screens of today, in English and Spanish, with the names of the buttons as each language shows them: the account (email, linked accounts, tokens, privacy), signing up and signing in with a provider, the policies accepted when coming in, joining a course from its page, participants and their keys, grades with words and letters, privacy and access methods in the administration.
 - The guides of the calendar, messages, notifications, the courses of a teacher and the administration describe the web client as it is: where each thing is, what its buttons do, page templates, the catalogue and the settings pages, in English and Spanish.
 - The platform developer guides follow the core of today: the descriptor, plugin types, ports, page grids and the web client. What the core shares with plugins is explained once, in the plugin developer guide.
