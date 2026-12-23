@@ -67,8 +67,8 @@ Un rol solo puede dar, anular o "ver como" los roles que tiene **permitidos**. P
 
 ## Exigir un segundo factor
 
-Con `access.role.manage` puedes hacer que un rol exija un segundo factor. Quien tenga ese rol debe darlo en cada inicio de sesión, y quien no tenga ningún factor configura una aplicación de autenticación en su siguiente inicio de sesión. No puede quitar su último factor mientras tenga el rol. El campus también puede exigir un segundo factor a todo el mundo.
+Con `access.role.manage` puedes hacer que un rol exija un segundo factor. Quien tenga ese rol debe darlo en cada inicio de sesión, y quien no tenga ningún factor no puede entrar desde la página hasta que lo tenga: avisa para que lo añadan en **Mi cuenta › Seguridad** antes de exigirlo. No puede quitar su último factor mientras tenga el rol. El campus también puede exigir un segundo factor a todo el mundo.
 
 ## Ver como
 
-Con `access.view_as` puedes ver un curso, una sección o una actividad tal y como lo ve otro rol, por ejemplo como estudiante. Mientras ves como otro rol solo puedes leer, y solo dentro de ese ámbito. El inicio y el fin de cada sesión de "ver como" quedan registrados.
+Con `access.view_as` puedes ver un curso, una sección o una actividad tal y como lo ve otro rol, por ejemplo como estudiante. Mientras ves como otro rol solo puedes leer, y solo dentro de ese ámbito. El inicio y el fin de cada sesión de "ver como" quedan registrados. Aún no tiene un botón en Kampus: se ofrece mediante la API.

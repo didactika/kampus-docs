@@ -13,12 +13,24 @@ A policy is a text your campus asks people to accept: the terms of use, the priv
 
 ## Publishing a version
 
-Whoever holds `privacy.policy.manage` in the campus publishes policies. Administrators of a campus and of the platform have it from the start. The first time you use a code you create the policy; every time after that you publish a new version of it, numbered 1, 2, 3 and so on. Nothing is edited in place: an old version stays as it was, so you can always show what a person accepted.
+![The dialog of a new policy, with its title and its text](../../../assets/guides/en/policy.png)
+
+**Administration › Privacy › Policies** lists the policies in the version people accept now, and the day it was published.
+
+- **New policy** asks for a title and a text. Kampus makes its code from the title.
+- **New version**, beside a policy, starts from the text people accept now, for you to change it.
+- **Read** shows the version in force.
+
+**Publish** makes it count at once: everyone is asked to accept it the next time they come in. It cannot be taken back, so read it through first; to correct something, publish another version.
+
+Whoever holds `privacy.policy.manage` in the campus publishes policies. Administrators of a campus and of the platform have it from the start. Versions are numbered 1, 2, 3 and so on. Nothing is edited in place: an old version stays as it was, so you can always show what a person accepted.
 
 You cannot publish a policy without a code, a title and a text.
 
 ## What people see
 
-Everyone in the campus sees the latest version of each policy, and which ones they have not accepted yet. When you publish a new version, everyone has to accept it again, even if they accepted the one before. Someone who tries to accept an old version is told it is no longer the latest.
+Whoever signs in with a policy still to accept sees it before anything else, and either accepts it or signs out. When you publish a new version, everyone has to accept it again, even if they accepted the one before. Visitors who create an account accept the policies there.
+
+Each person finds the policies they accepted, with the version and the day, in **My account › Privacy**.
 
 Kampus keeps, for every person, which version they accepted and when. It is part of the data they can ask to export, and it is recorded in the audit log together with each new version you publish.

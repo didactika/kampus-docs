@@ -17,13 +17,19 @@ Cada tipo de notificación puede llegar a la bandeja de las personas, por correo
 
 **Qué reciben las personas** es una tabla con una fila por tipo y una columna por canal, donde se activa o se desactiva cada uno; el candado de al lado impide que las personas lo cambien.
 
-Con `notify.defaults.manage` fijas lo que da el campus para un tipo en un canal, por ejemplo las notas por correo. Quien no eligió otra cosa recibe tu valor. Cuando **bloqueas** un valor, se aplica a todo el mundo y nadie puede cambiarlo: así haces obligatorio un canal o lo prohíbes.
+Con `notify.defaults.manage` fijas lo que da el campus para un tipo en un canal, por ejemplo las notas por correo. Quien no eligió otra cosa recibe tu valor. Cuando bloqueas un valor, se aplica a todo el mundo y nadie puede cambiarlo: así haces obligatorio un canal o lo prohíbes.
 
 ## Textos
 
-En **Textos de las notificaciones** eliges un tipo, un canal y un idioma, y escribes el asunto y el texto. La página dice si lo que se envía es tuyo o **De serie**, y permite volver a ese.
+En **Textos de las notificaciones** eliges un tipo, un canal y un idioma, y escribes el asunto y el texto. La página dice si lo que se envía es **Escrito por el campus** o **Predeterminado**. **Guardar el texto** envía el tuyo desde entonces, y **Volver al texto predeterminado** lo elimina.
 
 Con `notify.template.manage` escribes el asunto y el texto del correo y del push de cada tipo e idioma. Escribe `{{summary}}` para la descripción del tipo y el nombre de un campo de la notificación, como `{{course}}`, para su valor. Cada persona recibe el texto en su idioma, o en inglés si no hay en el suyo, y la descripción del tipo si no hay ningún texto.
+
+## Cómo se ve un correo
+
+![La vista previa de un correo, con el color y el nombre del campus en la cabecera y un botón para abrir el campus](../../../../assets/guides/es/mail-preview.png)
+
+**Vista previa** muestra el correo como lo reciben las personas, con lo que has escrito, incluso antes de guardarlo. Todos los correos del campus llevan su marca: los colores de su tema, y su logotipo o su nombre en la cabecera. Los cambias en **Apariencia › Tema**; mira [el tema](/es/administrators/customisation/#tema).
 
 ## Mensajes
 
