@@ -50,4 +50,14 @@ Tu campus también puede dar a los cursos campos personalizados, como créditos 
 
 ## La página de tu curso
 
-Puedes disponer la página de tu curso: qué widgets van arriba, en la columna principal y en el lateral, como el índice de sus secciones, su resumen y fechas, o un texto tuyo como tu horario de tutorías. Si tu campus o tu categoría bloquearon la disposición, se queda como la fijaron. Los colores y las fuentes vienen del tema de tu campus.
+La página de tu curso está hecha de widgets sobre una cuadrícula: su contenido, su resumen, el progreso y las calificaciones de quien la mira, las próximas fechas, o un texto tuyo, como tu horario de tutorías. Para organizarla, activa el **Modo de edición** en la barra:
+
+- **Añadir widget** ofrece los que puede tener un curso. Arrástralos para moverlos, y arrastra sus bordes para cambiar su tamaño.
+- Los textos se escriben sobre el propio widget, en cada idioma del campus.
+- **Fijar posición** deja un widget donde está. Si no, sube hasta los que tiene encima.
+- El contenido y el resumen están siempre. Se pueden mover, pero no quitar.
+- Un widget con un candado lo colocó tu campus o tu categoría, y se queda como lo dejaron.
+
+Todas las personas del curso ven la página como tú la organizas. **Restablecer** vuelve a la de tu campus.
+
+**Cómo se presenta el contenido** (sus secciones una debajo de otra, u otra forma que haya instalado tu campus) es un ajuste del curso. Los colores vienen del tema de tu campus.

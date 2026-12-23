@@ -22,10 +22,11 @@ Pages reload when you edit them; the server polls for changes (`KAMPUS_DOCS_POLL
 | --- | --- |
 | `src/content/docs/<audience>/` | The guides of each audience, in English |
 | `src/content/docs/es/<audience>/` | The same guides in Spanish; a missing page falls back to English |
-| `src/components/` | The site title and the use-case list |
+| `samples/` | The complete plugins of the tutorials, compiled and tested with Kampus, at the paths they have in its repository |
+| `src/components/` | The site title, the use-case list and `Sample`, which shows a file of `samples/` in a page |
 | `src/styles/kampus-docs.css` | The look of Didactika's documentation: palette, typography, components |
-| `tools/sync-spec.mjs` | Synchronisation with the Kampus repository: use cases, changelog and the reference pages (`tools/reference-pages.mjs`, from `docs/03-design/reference.json`) |
-| `src/content/docs/reference/` | Permissions, settings, features and terms, events, notifications and jobs, generated; do not edit them |
+| `tools/sync-spec.mjs` | Synchronisation with the Kampus repository: use cases, changelog and the reference pages (`tools/reference-pages.mjs`, from the declarations, the description of the API and the design system of Kampus) |
+| `src/content/docs/reference/` | Permissions, settings, features and terms, events, notifications, jobs, the HTTP API, components and icons, generated; do not edit them |
 | `tools/check-coverage.mjs` | Every available use case is documented for its roles: a guide of each role declares it with `<!-- covers: name -->` |
 | `tools/check-links.mjs` | Every internal link of the built site leads to a page and an anchor that exist |
 

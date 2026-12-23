@@ -1,0 +1,11 @@
+{
+  "widget_agenda.about": "The next dates of the user, from every calendar they follow",
+  "widget_agenda.count.one": "{n} date in the next {days} days",
+  "widget_agenda.count.other": "{n} dates in the next {days} days",
+  "widget_agenda.empty": "There are no dates to show.",
+  "widget_agenda.name": "Agenda",
+  "widget_agenda.open": "Open the calendar",
+  "widget_agenda.show": "Dates shown",
+  "widget_agenda.show.activities": "Dates of activities",
+  "widget_agenda.show.all": "Every date"
+}

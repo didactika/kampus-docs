@@ -49,15 +49,54 @@ Un campo es **público**, lo ve quien ve el curso, o **privado**, solo con `cust
 
 ## Disposición de las páginas
 
-Cada tipo de página tiene regiones, y con `customise.layout.manage` eliges qué widgets van en cada una y en qué orden. La página de un curso tiene las regiones superior (top), principal (main) y lateral (side):
+El inicio y la página de un curso están hechos de **widgets** sobre una cuadrícula de doce columnas. Con `customise.layout.manage` los organizas, con el **Modo de edición** en la barra de la propia página: añadir, arrastrar, cambiar el tamaño, escribir los textos y abrir la configuración de cada uno. Se guarda a medida que lo haces.
 
-| Widget | Muestra | Ajustes |
+| Widget | Muestra | Dónde |
 | --- | --- | --- |
-| `courses.outline` | Las secciones del curso que ve el lector | Plegado o no |
-| `courses.summary` | El resumen y las fechas del curso | Ninguno |
-| `customise.text` | Un título y un texto, en cualquier página | Título, texto |
+| Bienvenida | Un saludo con el aspecto del campus y, si tiene altura suficiente, algunas cifras de quien mira | Inicio |
+| Catálogo de cursos | Los cursos, con búsqueda y filtros | Inicio |
+| Notificaciones recientes | Las últimas de quien mira | Inicio |
+| Texto | Un título y un texto tuyos, en cada idioma | Ambas |
+| Contenido del curso | Las secciones y actividades. Siempre está | Curso |
+| Resumen del curso | El resumen, las fechas y los propietarios. Siempre está | Curso |
+| Progreso, Calificaciones, Próximas fechas | Los de quien mira en el curso | Curso |
 
-Un widget puede mostrarse solo a quien tenga un permiso. Se aplica entera la disposición del ámbito más cercano: dispón la página de curso para toda una categoría, y los profesores, que tienen `customise.layout.manage` en sus cursos, pueden reorganizar la suya salvo que la bloquees. Si se quita una parte de Kampus que ofrecía un widget, el widget deja de mostrarse sin más; la página sigue abriéndose.
+Los plugins instalados añaden más.
+
+Una página sigue la disposición más cercana: la del curso, la de su categoría, la del campus. **Bloquear para los niveles inferiores**, en la barra de un widget, lo coloca en todas las páginas de debajo, donde no se puede mover ni quitar. Cada persona organiza **su propio inicio**, a partir del que se le da.
+
+Un widget también puede mostrarse solo a quien tenga un permiso. Si un widget deja de estar instalado, la página se muestra sin él.
+
+## Plantillas de página
+
+En **Administración › Apariencia › Plantillas de página** preparas páginas distintas para personas o cursos distintos: un inicio para el profesorado y otro para quienes acaban de llegar, o una página para todos los cursos de una facultad.
+
+1. **Añadir una plantilla** para el inicio o para la página de un curso. Parte de una página vacía o de la del campus.
+2. En **Disposición**, activa el modo de edición y coloca sus widgets. Muestran sus nombres, porque el contenido depende de quien mira.
+3. En **Audiencia**, di para quién es. Un inicio: personas por su rol, por la categoría o el curso en que están, por sus grupos, o una a una. Un curso: los de algunas categorías, o elegidos uno a uno.
+4. En **Aplicación**, mira a cuántos alcanza y abre la vista previa del inicio de una persona.
+
+Las plantillas se **aplican por orden**, y la primera que alcanza a una persona o a un curso le da la página. Cambia el orden con **Subir** y **Bajar**: pon primero la más particular.
+
+Quien ha organizado su página la conserva. Para cambiar eso:
+
+| | |
+| --- | --- |
+| **Imponer la plantilla** | Se muestra a todas las personas que alcanza, tuvieran lo que tuvieran. Si dejas de imponerla, cada una recupera la suya |
+| **Aplicar sobre las disposiciones** | Descarta una vez las disposiciones que hizo cada una. No se puede deshacer, aunque pueden volver a organizar su página |
+
+## El catálogo de cursos
+
+En **Administración › Apariencia › Catálogo** decides, por orden:
+
+| | |
+| --- | --- |
+| **Filtros** | Por qué se acota: categoría, idioma, estado o un campo personalizado |
+| **Campos de una tarjeta** | Lo que muestra un curso además de su nombre, categoría y resumen |
+| **Órdenes** | Los que se pueden elegir. El primero es con el que se abre |
+| **Búsquedas guardadas** | Búsquedas con nombre desde las que empezar, como «Cursos en inglés» |
+
+Una lista que se deja vacía toma lo que se aplica por encima del campus. Una categoría puede tener la suya.
 
 ## Menús
 

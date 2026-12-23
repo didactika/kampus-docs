@@ -7,6 +7,12 @@ sidebar:
 
 Disponible desde 0.1.0.
 
+## Dónde está
+
+**Administración › Cursos › Categorías y cursos** tiene el árbol de categorías junto a los cursos de la que elijas. **Crear** hace ahí una categoría o un curso. Arrastra un curso o una categoría sobre otra categoría para moverlo, o usa **Mover**. Con varios cursos elegidos, los publicas, archivas o mueves a la vez.
+
+Una categoría y un curso tienen cada uno su página, con pestañas: sus datos, los roles que se dan ahí, los permisos que cambian ahí y sus ajustes.
+
 ## Categorías
 
 Los cursos viven en un árbol de categorías bajo el campus. Una categoría puede contener cursos y otras categorías, con la profundidad que necesites. Con `courses.category.manage` creas, renombras, describes, mueves y borras categorías; tenerlo en una categoría te permite gestionar todo lo que hay debajo.

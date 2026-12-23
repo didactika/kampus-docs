@@ -1,0 +1,152 @@
+---
+title: Widgets
+description: The complete reference of widget plugins, their declaration, sizes, settings, rendering, limits and checklist.
+sidebar:
+  order: 1
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+A **widget** shows something on a page arranged as a grid. People arrange their own home, and teachers the page of their course; a campus prepares both with [page templates](/administrators/customisation/#page-templates).
+
+**Use it** to show something at a glance and lead to where the person can do more. **Do not use it** for a task of many steps, or to change how the content of a course is presented: that is an [outline](/plugin-developers/types/outline/).
+
+| | |
+| --- | --- |
+| Folder | `crates/widget/plugins/<name>` |
+| Crate, component | `kampus-widget-<name>`, `widget_<name>` |
+| Depends on | `kampus-widget`, `kampus-module`, `kampus-db`, `kampus-common`, and the core modules it uses |
+| Declares | Exactly one `WidgetDeclaration`, in `src/settings/customise.rs` |
+| Client half | Exports `widget: WidgetPlugin` |
+| Tutorials | [Your first plugin](/plugin-developers/start/first-plugin/), [with data of the API](/plugin-developers/tutorials/widget/), [with data of its own](/plugin-developers/tutorials/plugin-with-data/) |
+
+## The declaration
+
+| Field | Meaning |
+| --- | --- |
+| `code` | The name of the plugin, `crate::module::NAME` |
+| `summary` | What it shows, in English, for developers and logs. People read `widget_<name>.about` of the texts |
+| `icon` | The name of an [icon](/reference/icons/) |
+| `single` | A page holds it once at most |
+| `required` | Every page of its kinds holds it; it can move, but not be removed or resized. A required widget is `single` and has one size. For the essential parts of a page of the core: a plugin rarely needs it |
+| `sizes` | One `WidgetSize` for each kind of page where it may be placed. It is offered nowhere else |
+| `settings` | What the person who places it configures |
+
+### Sizes
+
+The grid has 12 columns. A row is 72 pixels high, with 24 between rows. A widget takes the width of its rectangle and the height of its content, up to that of its rows; beyond that it scrolls inside. On a narrow screen the grid is one column, in reading order.
+
+| Field | Meaning |
+| --- | --- |
+| `page_kind` | `customise.dashboard`, the home, or `courses.course`, the page of a course |
+| `min`, `default`, `max` | `Cells::new(columns, rows)`: the smallest size, the one it takes when it is placed, and the largest |
+| `resize` | `None`, `Horizontal`, `Vertical` or `Both`; it must agree with what changes between `min` and `max` |
+| `bands` | The heights allowed at some widths, when a wider widget needs fewer rows |
+| `grows` | Its height is that of its content, however long. Only its width is chosen |
+
+`WidgetSize::fixed(page_kind, cells)` declares one size.
+
+Bands exist because a widget that reads well at 6×6 may be mostly empty at 12×6. The welcome of Kampus says:
+
+```rust
+min: Cells::new(6, 3),
+default: Cells::new(8, 5),
+max: Cells::new(12, 6),
+resize: Resize::Both,
+bands: &[Band::new((6, 8), (3, 6)), Band::new((9, 12), (3, 4))],
+```
+
+Between 6 and 8 columns it takes from 3 to 6 rows; from 9 to 12 columns, at most 4.
+
+### Settings
+
+Each `WidgetSetting` has a `key`, a `kind`, and two switches.
+
+| Kind | The person sees | Notes |
+| --- | --- | --- |
+| `Boolean { default }` | A switch | |
+| `Choice { options, default }` | A list | |
+| `Integer { min, max, default }` | A number, checked as it is written | |
+| `Text { max, default }` | A field | `max` in characters |
+| `RichText { max }` | The rich editor | Kept as sanitised HTML. Show it with `EditableRichText` or `RichText`, never by hand |
+| `Plugin { of, default }` | The plugins of a type | |
+
+- `required`: a text may not be left empty.
+- `translatable`: a text has one value per language, and the reader gets theirs.
+
+:::note[Status]
+The label of a setting comes from the texts of the client (`setting.<key>`), which a plugin cannot extend yet. The keys `heading`, `text`, `days`, `limit`, `size`, `sizes`, `view` and `collapsed` have one, and the options `grid` and `list`. Any other shows its key. Prefer those names, or edit the setting in place with `EditableText`.
+:::
+
+## Rendering
+
+`render` receives these props, on the server:
+
+| Prop | What it is |
+| --- | --- |
+| `settings` | The values, with the defaults filled in. Read them with `text(settings, key)` and `number(settings, key, fallback)` |
+| `context.campus` | The campus of the page |
+| `context.course` | On the page of a course, everything the page read: `course`, `categoryPath`, `sections`, `modules`, `progress`, `marks`, `grades`, `recordTitles`, `items` (its dates) |
+| `size` | `{ w, h }` in cells |
+| `language` | The language of the reader |
+
+On the page of a course, use `context.course` instead of asking the API: the data is already there, read once for every widget of the page. The grades widget of Kampus is only this:
+
+```tsx
+import { GradesCard, type WidgetProps } from "@kampus/web/host";
+
+/** The grades of the reader in the course. */
+export function GradesWidget({ settings, context }: WidgetProps) {
+  const course = context.course;
+  return course ? <GradesCard heading={settings["heading"]} grades={course.grades} titles={course.recordTitles} /> : null;
+}
+```
+
+### Fit your size
+
+A widget looks right at every size it declares. `heightOf(size)` gives its height in pixels, and `fitting(size, chrome, each)` how many rows of a list fit once the heading and the foot are taken out. Choose what to show from the size, keep the heading and the foot in place, and let only the list scroll:
+
+```tsx
+<Card sx={{ display: "flex", flexDirection: "column", minBlockSize: 0 }}>
+  {/* heading, flex: "none" */}
+  <List sx={{ flex: 1, minBlockSize: 0, overflowY: "auto" }}>…</List>
+</Card>
+```
+
+### When there is nothing to show
+
+- The person **may not** see the data: return `null`.
+- There is **nothing yet**: show `EmptyState`, which says so and, if it helps, what to do.
+
+## What the server checks
+
+When it starts, that each size fits the grid of its page. When somebody saves a page, that every rectangle is within the sizes and overlaps no other, that a `single` widget is there once, and that each setting is of its kind. What it refuses, no client can force.
+
+`tests/unit/conformance.rs` runs the same rules on your declaration:
+
+<Sample file="crates/widget/plugins/motto/tests/unit/conformance.rs" />
+
+## Limits
+
+- One widget per plugin.
+- A widget goes on the two kinds of page above. A plugin cannot add a page to the client yet.
+- The client half may import only what the [host package](/plugin-developers/client/) offers.
+
+## Common mistakes
+
+| Mistake | What happens |
+| --- | --- |
+| Asking the API in a widget of a course for what `context.course` has | The page gets slower with each widget |
+| A fixed height or width in pixels | It spills, or leaves a gap, at other sizes |
+| A failure of the API that is not caught | `optional` covers what the person may not see; a server error shows the error page, so do not turn it into an empty widget that hides the problem |
+| Writing a heading in code | Nobody can translate it. Use a key, or a `heading` setting with that key as `fallback` |
+
+## Checklist
+
+1. The conformance test passes.
+2. It is right at its smallest and its largest size on each page, in light and dark, and on a narrow screen.
+3. It is right with nothing to show, with one thing and with many, and with very long words.
+4. `single` says what the widget is, not what one page happens to need.
+5. Every text is in `strings/`, in English and in the other languages you support.
+6. It can be used with the keyboard alone (see [accessibility](/plugin-developers/quality/accessibility/)).
+7. The repository check passes.

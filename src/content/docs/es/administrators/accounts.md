@@ -7,6 +7,8 @@ sidebar:
 
 Disponible desde 0.1.0.
 
+**Administración › Personas › Cuentas** enumera a las personas del campus. Encuéntralas por su nombre o correo, o por su estado, y abre una para ver su perfil, sus roles, sus sesiones y los identificadores que le dan otros sistemas. Con varias elegidas, cambias su estado, les das un rol o las añades a un grupo a la vez. **Invitar** envía un correo con un enlace; desde el mismo menú creas una cuenta con contraseña, invitas a muchas personas desde una lista o un archivo, o creas una cuenta de servicio.
+
 Una cuenta pertenece a un campus. Su nombre de usuario y su correo son únicos en el campus, y las mayúsculas no cuentan: `Ana@Example.org` y `ana@example.org` son la misma cuenta.
 
 ## Estados

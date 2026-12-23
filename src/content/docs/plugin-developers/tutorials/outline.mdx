@@ -1,0 +1,58 @@
+---
+title: An outline
+description: Build another way of presenting the content of a course, as one compact table.
+sidebar:
+  order: 3
+---
+
+import { Image } from 'astro:assets';
+import Sample from '../../../../components/Sample.astro';
+import table from '../../../../assets/guides/compact-outline.png';
+
+An outline decides how the content of a course presents its sections and activities. This tutorial builds **Compact**: every activity in one table, with its section and how far the reader is.
+
+<Image src={table} alt="The content of a course as a table with the section, the activity and its state" />
+
+The complete plugin is in [`samples/`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/crates/outline/plugins/compact).
+
+## 1. The crate
+
+Copy `crates/outline/plugins/sections` to `crates/outline/plugins/compact` and change its names: the crate is `kampus-outline-compact`, the component `outline_compact` and the package `@kampus/outline-compact`. The crate depends on `kampus-outline` instead of `kampus-widget`.
+
+## 2. The declaration
+
+It lives in `src/settings/courses.rs` and has three fields:
+
+<Sample file="crates/outline/plugins/compact/src/settings/courses.rs" />
+
+In `src/module.rs`, `outlines` holds it and `widgets` stays empty: the conformance rules refuse an outline that also offers a widget.
+
+<Sample file="crates/outline/plugins/compact/tests/unit/conformance.rs" />
+
+## 3. How it renders
+
+<Sample file="crates/outline/plugins/compact/web/src/index.ts" />
+<Sample file="crates/outline/plugins/compact/web/src/CompactOutline.tsx" />
+
+The page of the course already read everything (sections, activities, progress, grades and dates) as the reader may see it, and gives it in `course`. So an outline asks the API for nothing.
+
+- `course.modules[at]` holds the activities of `course.sections[at]`: the two lists go together by position.
+- A section may have no title; give it one in your texts.
+- `isDone` says whether a state counts as done.
+
+## 4. Try it
+
+```bash
+docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>"
+docker compose run --rm rust cargo test -p kampus-outline-compact
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm install && npm run check -w @kampus/web"
+docker compose up -d --build server web
+```
+
+Open a course in **Administration › Categories and courses**, go to its settings and choose your outline. A campus or a category can choose it for every course below.
+
+If the plugin is removed later, the courses that chose it show the standard outline.
+
+## Next
+
+[Outlines](/plugin-developers/types/outline/), the reference of the type.

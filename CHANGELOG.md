@@ -6,10 +6,17 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- The guides of the calendar, messages, notifications, the courses of a teacher and the administration describe the web client as it is: where each thing is, what its buttons do, page templates, the catalogue and the settings pages, in English and Spanish.
+- The platform developer guides follow the core of today: the descriptor, plugin types, ports, page grids and the web client. What the core shares with plugins is explained once, in the plugin developer guide.
+- The check of links takes seconds instead of minutes, and the coverage reads the guides of subfolders.
 - The documentation is free software under the GNU Affero General Public License, version 3 or later, like Kampus, and every source file carries the standard Kampus header.
 
 ### Added
 
+- The guide of plugin developers, in chapters: a first plugin in half an hour; tutorials of a widget, a plugin with its own data, an outline and an adapter; a page for each plugin type and port; the server APIs; the client half; quality checklists; versions, upgrades, distribution, deprecations and removal; contributing; and a glossary.
+- The complete plugins of the tutorials in `samples/`, compiled and tested with this version of Kampus. The guides show their files instead of copies.
+- Reference pages generated from Kampus: every operation of the HTTP API, the components of the design system with their props, and the icons.
+- Guides of the home and the catalogue for learners, and of the administration for administrators; and in Spanish, files, grades and progress, the people and rules of a course, and settings and activity.
 - The operator guide: installing with Docker Compose (one server, HTTPS with Caddy) and on Kubernetes with the Helm chart, backup and restore, and monitoring (health, metrics, logs and alerts); the proxies whose address Kampus believes, and the variables of the web client.
 - Connections for platform developers: never hold one while calling another service, and the `_in` variants that pass it on.
 - A reference section generated from the declarations of every module: permissions with the roles that grant them, settings, features and terms, events, notifications and jobs.

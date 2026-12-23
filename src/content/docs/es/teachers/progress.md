@@ -5,7 +5,16 @@ sidebar:
   order: 5
 ---
 
-Disponible desde la 0.1.0. La finalización del curso y los requisitos previos llegan en una versión posterior.
+Disponible desde 0.1.0.
+
+## Dónde está
+
+Lo que pide cada actividad se pone en la propia actividad, en el [editor del contenido](/es/teachers/activities/#el-editor-del-contenido). En la página de tu curso, **Progreso** tiene lo demás:
+
+| Pestaña | Qué haces ahí |
+| --- | --- |
+| **Informe** | Una tabla con cada persona y su estado en cada actividad y en el curso. Abre un estado para decidirlo tú, o para volver a lo que dicen las reglas |
+| **Finalización del curso** | Los criterios que completan el curso, y los cursos que hay que completar antes |
 
 ## Qué pide una actividad
 

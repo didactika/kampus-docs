@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Every module crate has the same structure, whether it lives in the Kampus repository or is published outside it. The server never guesses from file names: it reads one **descriptor** per module. The layout tells you, reviewers and the repository checks where each part of a module lives.
+Every module crate has the same structure, and so do the [plugins](/plugin-developers/start/anatomy/). The server never guesses from file names: it reads one **descriptor** per module. The layout tells you, reviewers and the repository checks where each part of a module lives.
 
 ## The descriptor
 
@@ -32,19 +32,27 @@ pub const MODULE: Module = Module {
     field_kinds: &[],
     page_kinds: &[],
     widgets: &[],
+    outlines: &[],
     menu_kinds: &[],
     rule_actions: &[],
     file_areas: &[],
     activity_types: &[],
+    notification_types: &[],
+    privacy_handlers: &[],
+    condition_kinds: &[],
+    progress_rules: &[],
     events: crate::events::EVENTS,
     listeners: crate::observers::LISTENERS,
     jobs: crate::jobs::JOBS,
     schedules: crate::jobs::SCHEDULES,
     routes: Some(crate::http::routes),
+    operations: crate::http::OPERATIONS,
 };
 ```
 
-At start-up the server applies the pending upgrade steps of every module, synchronises their permissions, and merges the values each module gives to every role template. The server serves its [routes](#routes) too. Events, observers, jobs, settings, privacy handlers, web modules and help topics join the descriptor as the core modules that run them arrive.
+At start-up the server applies the pending upgrade steps of every module, synchronises their permissions, and merges the values each module gives to every role template. It also synchronises settings, events, jobs, widgets, file areas and the rest of what they declare, retiring what no module declares any more, and serves their [routes](#routes).
+
+What a plugin can use of each piece, with examples and common mistakes, is in the [server APIs](/plugin-developers/apis/); this page is the reference of the layout, for whoever works on the core.
 
 ## The folders
 
@@ -75,7 +83,7 @@ crates/<module>/
 
 `src/lib.rs` and `src/module.rs` are the only files at the top of `src/`. A folder exists only when the module has something for it. The repository check fails when anything else appears, when the descriptor or a required declaration is missing, or when the server's registry is out of date.
 
-Every crate also states what it is in `[package.metadata.kampus] kind`: `foundation`, `port`, `adapter`, `module` or `server`.
+Every crate also states what it is in `[package.metadata.kampus] kind`: `foundation`, `port`, `adapter`, `type`, `module` or `server`.
 
 ## Routes
 
@@ -190,6 +198,7 @@ What a campus, a category, a course or a section may configure is a **setting** 
 pub const SETTINGS: &[SettingDeclaration] = &[SettingDeclaration {
     key: "courses.group_mode",
     summary: "Whether people work in groups: none, separate or visible",
+    group: "courses",
     kind: ValueKind::Choice { options: &["none", "separate", "visible"], default: "none" },
     levels: &[ScopeKind::Course, ScopeKind::Section, ScopeKind::Activity],
     permission: GROUPS_MANAGE,
@@ -200,7 +209,8 @@ pub const SETTINGS: &[SettingDeclaration] = &[SettingDeclaration {
 | Field | Meaning |
 | --- | --- |
 | `key` | `<module>.<name>`, unique in the build |
-| `kind` | `Boolean`, `Integer` with its bounds, `Text` with its length or `Choice` with its options, and the default; a value of another kind is refused |
+| `group` | The section of the administration it shows in. A group named `method.<name>` shows with the ways of signing in |
+| `kind` | `Boolean`, `Integer` with its bounds, `Text` or `RichText` with its length, `Choice` with its options or `Plugin` with its type, and the default; a value of another kind is refused |
 | `levels` | The kinds of scope where a value may be set; anywhere else it is refused |
 | `permission` | The permission, declared by the module, that sets it in a scope |
 | `restart_required` | The roles that read it apply a change only at their next start |
@@ -237,8 +247,8 @@ pub const FIELD_KINDS: &[FieldKindDeclaration] = &[FieldKindDeclaration {
 | A **term**, with its singular and plural per language | Renames it per language (`customise.term.manage`); a language the module does not declare falls back to its first | Shows `Customise::term(code, scope, language)` instead of a fixed word |
 | A **flag**, with its default | Turns the feature on or off (`customise.flag.manage`); its data stays | Guards what the feature offers with `Customise::require_flag(code, scope)`, which answers `conflict` (`customise.feature_off`) |
 | A **kind of entity** | Defines typed custom fields for it (`customise.field.manage`): text, integer, date, boolean, choice, choices or account, public or private (`customise.field.view`) | Keeps a link table `<entity>_field` (entity, field, value, all `CASCADE`), writes values with `Customise::write_value_in` inside its own transaction and reads them with `Customise::values` |
-| A **page kind**, with its regions | Arranges widgets in its regions (`customise.layout.manage`, which teachers hold in their courses), each with its settings and, optionally, the permission that shows it; the layout of the nearest scope applies whole | Shows the placements of `Customise::layout(actor, page_kind, scope)`, or its own arrangement when the origin is declared; a widget no module declares any more is left out, never breaks the page |
-| A **widget**, with the page kinds it fits and its typed settings (`WidgetSetting` with a `ValueKind`) | Places it; a setting it does not declare, or of another kind, is refused, and the defaults fill what is left out | Renders it from its settings |
+| A **page kind**, with its grid | Arranges widgets on the grid (`customise.layout.manage`, which teachers hold in their courses), each with its size, its settings and, optionally, the permission that shows it; the layout of the nearest scope applies whole, with the widgets locked above. A `personal` page is arranged by each person | Shows the placements of `Customise::layout(actor, page_kind, scope)`, or its own arrangement when the origin is declared; a widget no module declares any more is left out, never breaks the page |
+| A **widget**, with its sizes on each page kind and its typed settings | Places it; a size or a setting it does not declare is refused, and the defaults fill what is left out | Only [widget plugins](/plugin-developers/types/widget/) declare widgets, one each |
 | A **kind of menu** | Sets its items (`customise.menu.manage`): a label, a path or web address, a permission, at most 3 levels | Shows `Customise::menu(actor, kind, scope)`: only the items the reader may see |
 | A **rule action**, with typed parameters (`RuleParameter`), the payload fields it reads (`needs`), the permission its rule owner needs and the events it may publish | Writes rules (`customise.rule.manage`): when an event of a declared type happens in the scope or below and the conditions on its declared fields hold, the actions run in order | Runs the action from `RuleActionRun` (event, parameters with defaults, owner, services), does nothing twice, and publishes with the event as `cause` |
 
@@ -420,18 +430,20 @@ Foundation, port, adapter and server crates follow the same principle: `src/` ho
 | --- | --- | --- | --- |
 | `foundation` | `lib.rs` | — | — |
 | `port` | `lib.rs` | `port/` (the trait and its types), `registry/` (`Adapter` and `open`), `conformance/` (the suite every adapter passes) | `adapters/` |
-| `adapter` | `lib.rs` with `ADAPTER` | `store/` (the implementation) | — |
+| `adapter` | `lib.rs` with `ADAPTER` | `store/` (the implementation) | `assets/`, `version.toml` |
+| `type` | `lib.rs` with `TYPE`, the prefix of its plugins | `declaration/` (the vocabulary of its plugins), `conformance/` (the rules they keep) | `plugins/`, `web/`, `assets/`, `version.toml` |
 | `server` | `lib.rs`, `main.rs` | `commands/`, `config/`, `http/`, `wiring/` (the generated registries and the composition) | `adapters.toml`, `modules.toml` |
-| `module` | `lib.rs`, `module.rs` | `db/`, `permissions/`, and the folders above | `web/`, `lang/`, `assets/` |
+| `module` | `lib.rs`, `module.rs` | `db/`, `permissions/`, and the folders above | `web/`, `lang/`, `assets/`, `version.toml` |
 
 The crates of the repository today:
 
 | Crate | Folders of `src/` |
 | --- | --- |
-| `kampus-common` | `adapter/` (settings of adapters), `clock/` (instants and clocks), `error/` (the error model), `id/` (typed identifiers), `page/` (pagination), `request/` (request context) |
-| `kampus-db` | `connection/` (pool, prefix, error classes), `schema/` (the neutral schema), `upgrade/` (steps and the runner), `lint/` (the schema linter) |
-| `kampus-module` | `descriptor/` (`Module`), `permission/` (the vocabulary of declarations) |
-| `kampus-storage`, `kampus-cache` | `port/`, `registry/`, `conformance/`; the cache adds `layered/` |
+| `kampus-common` | `adapter/` (settings of adapters), `clock/` (instants and clocks), `error/` (the error model), `id/` (typed identifiers), `page/` (pagination), `request/` (request context), `text/` (the format of rich text), `component/` (manifests and their checks), `platform/` (the release) |
+| `kampus-db` | `connection/` (pool, prefix, error classes), `schema/` (the neutral schema), `upgrade/` (steps and the runner), `lint/` (the schema linter), `references/` (identifiers of other systems) |
+| `kampus-module` | `descriptor/` (`Module` and every declaration), `permission/`, `context/` (`ServiceContext`), `http/` (what routes share) |
+| `kampus-widget`, `kampus-outline` | `declaration/`, `conformance/`; their plugins in `plugins/` |
+| `kampus-storage`, `kampus-cache`, `kampus-mail`, `kampus-push`, `kampus-scan` | `port/`, `registry/`, `conformance/`; the cache adds `layered/` |
 | `kampus-server` | `commands/` (serve, upgrade, check), `config/`, `http/`, `wiring/` |
 
 `tools/repo-check` rejects a file at the top of `src/` that is not an entry file, a folder without `mod.rs`, a missing required folder, and a crate without its kind.
@@ -444,9 +456,9 @@ The name of a component comes from its package, and its folder follows from its 
 | --- | --- | --- | --- |
 | Core module | `kampus-identity` | `identity` | `crates/identity` |
 | Adapter of the `cache` port | `kampus-cache-redis` | `cache_redis` | `crates/cache/adapters/redis` |
-| Plugin of a type that a module defines | `kampus-<type>-<name>` | `<type>_<name>` | `crates/<owner>/<type>/<name>` |
+| Plugin | `kampus-<type>-<name>` | `<type>_<name>` | `crates/<type>/plugins/<name>` |
 
-Plugins and adapters carry their type as prefix, so their names never collide with the core. Only plugins and adapters may come from outside the repository; they are declared in `crates/server/modules.toml` or `crates/server/adapters.toml`. A module that defines a plugin type lists it in `plugin_types` of its descriptor.
+Plugins and adapters carry their type as prefix, so their names never collide with the core. Only plugins and adapters may come from outside the repository: the server refuses to start with an external component whose name has no type. How they are distributed is in [distributing and installing](/plugin-developers/life/distributing/). A plugin type has a crate of its own, of the kind `type`, as `kampus-widget` and `kampus-outline`.
 
 `tools/repo-check` checks that every package matches its folder. The server checks names, versions, supported releases and requirements before it installs, upgrades or starts, and refuses with the list of problems.
 
@@ -556,13 +568,18 @@ Step {
 2. Create the crate with the layout above and its descriptor.
 3. Run the repository check with `--fix`: it registers the module in `kampus-server`, in dependency order.
 
-A module published outside the repository is declared in `crates/server/modules.toml`, and is registered after the modules of the repository:
+A module is always part of the repository. What lives outside is a [plugin](/plugin-developers/) or an adapter.
 
-```toml
-[[module]]
-crate = "kampus-attendance"
-source = 'git = "https://example.org/kampus-attendance", tag = "v1.0.0"'
-```
+## Adding a plugin type
+
+A type starts with its first plugin, in the same pull request:
+
+1. The crate `crates/<type>` of the kind `type`, with its declaration, its conformance rules and `TYPE`.
+2. A field in `kampus_module::Module` for what its plugins declare.
+3. The core module that owns the extension point reads the declarations, checks them and serves them.
+4. `tools/repo-check/plugins.mjs` learns where its plugins declare and what their client half exports, and `web/scripts/collect-plugins.ts` writes its registry.
+5. The contract of the client half, in `web/src/host/widget.ts`, exported by the host.
+6. Its page in the [plugin types](/plugin-developers/types/).
 
 ## Adding a kind of contribution
 

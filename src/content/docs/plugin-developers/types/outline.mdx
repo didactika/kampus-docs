@@ -1,0 +1,83 @@
+---
+title: Outlines
+description: The reference of outline plugins, which present the sections and activities of a course.
+sidebar:
+  order: 2
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+An **outline** presents the content of a course: its sections and what they hold. The standard one, `outline_sections`, shows each section as a panel that folds. Another could show weeks, a table, or one section at a time.
+
+**Use it** when a course needs another way of moving through the same content. **Do not use it** to add information beside the content: that is a [widget](/plugin-developers/types/widget/).
+
+| | |
+| --- | --- |
+| Folder | `crates/outline/plugins/<name>` |
+| Crate, component | `kampus-outline-<name>`, `outline_<name>` |
+| Depends on | `kampus-outline`, `kampus-module`, `kampus-db`, `kampus-common` |
+| Declares | Exactly one `OutlineDeclaration`, in `src/settings/courses.rs` |
+| Client half | Exports `outline: OutlinePlugin` |
+| Tutorial | [An outline](/plugin-developers/tutorials/outline/) |
+
+## The declaration
+
+<Sample file="crates/outline/plugins/compact/src/settings/courses.rs" from="/// The outline of this plugin." />
+
+`code` is the name of the plugin. People read its name and description from `outline_<name>.name` and `outline_<name>.about` when they choose it.
+
+## How a course gets its outline
+
+The setting [`courses.outline`](/reference/settings/#courses) holds the code of an outline. A platform, a campus, a category or a course sets it, and the nearest one wins. The page of the course looks the code up among the installed outlines and gives the result to the widget of the content. If the outline is no longer installed, the course is shown with the standard one.
+
+## What it receives
+
+| Prop | What it is |
+| --- | --- |
+| `course` | What the page read, as the reader may see it (see [below](#the-data-of-the-course)) |
+| `collapsed` | Whether the person who arranged the page asked for the sections to start folded |
+| `language` | The language of the reader |
+
+### The data of the course
+
+| Field | Holds |
+| --- | --- |
+| `course` | The course, with its owners |
+| `sections` | The sections, in the order of the course. A nested section follows its parent and names it in `parent` |
+| `modules` | For each section, at the same position, its activities and materials |
+| `progress` | The state of the reader on each activity: `course_module` and `state` |
+| `marks` | The activities the reader marks done themselves, each with whether they did |
+| `grades`, `recordTitles` | Their grades, and the title of each grade record |
+| `items` | The dates of the course in the days ahead |
+
+An activity the reader may see but not open has `available: false`. Show it, and do not pretend it can be opened.
+
+## Building on the standard one
+
+`CourseOutline`, from the host package, is the list of folding sections with the state of each activity and the button to mark it done. Use it when you only change what goes in it or its order:
+
+```tsx
+import { CourseOutline, type OutlineProps } from "@kampus/web/host";
+
+/** The sections of the course in their order, each with its activities, open or folded as the content sets. */
+export function SectionsOutline({ course, collapsed }: OutlineProps) {
+  return <CourseOutline sections={course.sections} modules={course.modules} progress={course.progress} marks={course.marks} collapsed={collapsed} />;
+}
+```
+
+If you change the order, change `sections` and `modules` together, since they go by position.
+
+## Limits
+
+- One outline per plugin, and no widget.
+- An outline replaces the presentation, not the content. What is hidden from the reader never reaches it.
+- Arranging the content (adding, moving, hiding) belongs to the course editor, not to the outline.
+
+## Checklist
+
+1. The conformance test passes.
+2. It reads well with no section, with one without a title, with many, with nested ones and with hidden ones (as a teacher).
+3. The state of each activity is told in words or with a label, not only with a colour.
+4. A long course can be walked with the keyboard, and its sections are headings or groups with a name.
+5. Every text is in `strings/`.
+6. The repository check passes.

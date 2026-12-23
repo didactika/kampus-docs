@@ -1,20 +1,36 @@
 ---
 title: Notifications
-description: Reading your inbox and choosing what Kampus tells you.
+description: Reading what Kampus tells you, choosing how it reaches you, and receiving it on your phone or browser.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 <!-- covers: setNotificationPreferences -->
 
 Available since 0.1.0.
 
-## Your inbox
+Kampus tells you about what concerns you: a new grade, a message, a decision of your teacher about your progress, a course you completed. The bell of the bar says how many you have not read.
 
-Kampus tells you about what concerns you, such as a new grade, a decision your teacher took about your progress on an activity, or a course you completed. Everything arrives in your inbox, newest first, with a count of what you have not read. Mark one notification read, or all of them together.
+## Reading them
 
-A grade that is hidden from you is not announced; you are told when you may see it, through the normal grade views.
+**Notifications** lists them from the most recent, by days, under **All** or **Unread**. Open one to go to its course, and it counts as read. You can also **Mark as read** one, or **Mark all as read**.
 
-## Choosing what you receive
+A grade that is hidden from you is not announced.
 
-Each kind of notification can reach you in your inbox, by email and as a push notification on the browsers and phones you allow; choose it channel by channel. Some kinds are required and always reach your inbox, and your campus may fix a channel for a kind, which you then cannot change. Email goes to the address of your account; a browser or phone you allow receives push notifications until you remove it.
+## Choosing how they reach you
+
+In **Notifications › Preferences**, each kind has three channels:
+
+| Channel | |
+| --- | --- |
+| **Platform** | The list you have just seen |
+| **Email** | The address of your account |
+| **Device notifications** | The browsers and phones where you turn them on |
+
+A kind marked **Mandatory** always reaches the platform. One **Defined by the institution** cannot be changed by you. What you change is saved at once.
+
+## In this browser
+
+At the same page, **Notifications in this browser** turns on the device notifications for the browser or phone you are using now, even when Kampus is not open. The browser asks for your permission the first time. Do it in each device where you want them, and turn it off in the same place.
+
+If it says **Refused**, you said no to the browser at some time: allow notifications for this site in its settings.

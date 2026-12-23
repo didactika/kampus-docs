@@ -1,0 +1,20 @@
+{
+  "widget_bookmarks.about": "Enlaces que el usuario guarda para más tarde",
+  "widget_bookmarks.bookmark.keep_own.permission": "Guardar marcadores",
+  "widget_bookmarks.empty": "Todavía no hay enlaces.",
+  "widget_bookmarks.error": "No se ha podido guardar el cambio. Inténtelo de nuevo.",
+  "widget_bookmarks.error.db.unique_violation": "Este enlace ya está guardado.",
+  "widget_bookmarks.error.widget_bookmarks.limit_reached": "Se ha alcanzado el límite de enlaces. Quite uno para guardar otro.",
+  "widget_bookmarks.keep": "Guardar",
+  "widget_bookmarks.limit": "Enlaces por persona",
+  "widget_bookmarks.limit.hint": "Los enlaces guardados antes de bajar el límite se conservan.",
+  "widget_bookmarks.name": "Marcadores",
+  "widget_bookmarks.remove": "Quitar",
+  "widget_bookmarks.remove.of": "Quitar {title}",
+  "widget_bookmarks.removed": "Enlace quitado",
+  "widget_bookmarks.setting.manage.permission": "Configurar los marcadores",
+  "widget_bookmarks.title": "Título",
+  "widget_bookmarks.title.invalid": "Escriba un título de hasta 200 caracteres.",
+  "widget_bookmarks.url": "Dirección",
+  "widget_bookmarks.url.invalid": "Escriba una dirección que empiece por https:// o http://."
+}

@@ -9,6 +9,17 @@ sidebar:
 
 Available since 0.1.0.
 
+## The editor of the content
+
+On the page of your course, **Edit the content** opens **Content of the course**, with every section and what it holds.
+
+- **Add a section**, or one inside another. **Add an activity or material** shows what your campus offers, in activities and materials.
+- **Drag** to change the order, or to take something to another section. The buttons of each one move it up and down from the keyboard, show or hide it, copy it, and move it to the recycle bin.
+- **Edit** opens what it is: its title, whether participants see it, its content or its file, and what a person has to do for it to count as done.
+- Its access conditions are set there too: see [below](#restricting-access).
+
+What you change is saved at once, and the page of the course shows it.
+
 ## Adding content
 
 Each section of your course holds **course modules**: the activities people do and the materials they read. You add one by choosing its type, giving it a title and placing it in a section, first, last or next to another. Kampus provides two materials today:

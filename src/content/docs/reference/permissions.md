@@ -59,8 +59,10 @@ Terminology, feature flags, custom fields, layouts, menus and themes resolved th
 | `customise.field.view` | read | `personal_data` | activity | `campus_administrator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
 | `customise.field.edit` | write | — | activity | `campus_administrator`, `manager`, `platform_administrator`, `teacher` |
 | `customise.layout.manage` | write | `configuration` | course | `campus_administrator`, `manager`, `platform_administrator`, `teacher` |
+| `customise.layout.own` | write | — | user | `authenticated_user`, `campus_administrator`, `manager`, `platform_administrator` |
 | `customise.menu.manage` | write | `configuration` | course | `campus_administrator`, `manager`, `platform_administrator` |
 | `customise.theme.manage` | write | `configuration` | course | `campus_administrator`, `manager`, `platform_administrator` |
+| `customise.language.manage` | write | `configuration` | campus | `campus_administrator`, `manager`, `platform_administrator` |
 | `customise.rule.manage` | write | `configuration` | course | `campus_administrator`, `manager`, `platform_administrator` |
 | `customise.package.manage` | write | `configuration` | course | `campus_administrator`, `manager`, `platform_administrator` |
 

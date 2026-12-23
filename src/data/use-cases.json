@@ -549,7 +549,7 @@
       "id": "UC-054",
       "name": "arrangeLayout",
       "title": "Arrange a page and its menus",
-      "goal": "Place widgets in the regions of a page and edit its menus",
+      "goal": "Place widgets on the grid of a page and edit its menus",
       "actors": [
         "Campus administrator",
         "Teacher"

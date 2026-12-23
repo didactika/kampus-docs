@@ -7,7 +7,16 @@ sidebar:
 
 <!-- covers: configureCourseProgress, setProgressException -->
 
-Available since 0.1.0. Course completion and prerequisites arrive in a later release.
+Available since 0.1.0.
+
+## Where it is
+
+What each activity asks is set in the activity, in the [editor of the content](/teachers/activities/#the-editor-of-the-content). On the page of your course, **Progress** has the rest:
+
+| Tab | What you do there |
+| --- | --- |
+| **Report** | A table with each person and their state in every activity and in the course. Open a state to decide it yourself, or to go back to what the rules say |
+| **Course completion** | The criteria that complete the course, and the courses to complete first |
 
 ## What an activity asks
 

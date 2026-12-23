@@ -1,0 +1,74 @@
+---
+title: Privacy
+description: Declaring the personal data a plugin keeps, giving a copy of it, and erasing it.
+sidebar:
+  order: 18
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+Any person can ask for a copy of what a campus knows about them, and for its erasure. Kampus gathers the answer from every component, so **a plugin that keeps personal data must declare a handler**. Without one, the copy is incomplete and the erasure is a lie, and the campus answers for both.
+
+## What counts as personal data
+
+What identifies a person or says something about one: a name, a note, a preference, what they did and when, a file they uploaded. A row with `account_id` nearly always is.
+
+What does not: settings, content made by the campus, counts without people.
+
+## The handler
+
+<Sample file="crates/widget/plugins/bookmarks/src/privacy/mod.rs" from="/// The handlers of this plugin." />
+
+| Field | Meaning |
+| --- | --- |
+| `code` | The category of data, `<component>.<what>`. The campus sets how long it keeps each one |
+| `purpose` | Why it is kept. **The person reads it**: write it for them |
+| `export` | A copy, as JSON by table |
+| `erase` | Deletes it, or says what is kept and why. Returns a report |
+
+Several categories, several handlers: what is kept for different reasons may last a different time.
+
+### The copy
+
+It has everything about **that** person, and nothing about others. In a conversation, what they wrote and not what others did. If your table has several people in a row, choose the columns.
+
+### The erasure
+
+Delete what only concerns the person. If something must stay, because it is part of an academic record or belongs to others too, say it:
+
+```rust
+fn erase(run: PrivacyRun<'_>) -> PrivacyFuture<'_> {
+    Box::pin(async move {
+        if run.purge {
+            run.services.service::<Records>()?.purge_personal_data(PrincipalId::from_uuid(run.account)).await
+        } else {
+            Ok(json!({ "kept": "academic record" }))
+        }
+    })
+}
+```
+
+This is how grades do it. After the erasure the account is only a pseudonym, so what is kept no longer names anybody. When the time that the campus keeps that category ends, Kampus calls `erase` again with `purge: true`. Then everything goes, without exceptions.
+
+A handler can run again after a failure, so erasing what is already erased must work.
+
+## Keep less
+
+The easiest data to protect is the data you do not have:
+
+- Keep the identifier of the account, never a copy of the name or the email.
+- Do not put personal data in the payload of an event or a job, in a log or in the text of an error.
+- Delete what is no longer needed with a [job](/plugin-developers/apis/jobs/), without waiting to be asked.
+- List the identifying fields of your events in `personal_fields`.
+
+## If the plugin is removed
+
+`kampus-server uninstall` deletes the tables of the plugin with everything in them. See [uninstalling](/plugin-developers/life/uninstalling/).
+
+## Trying it
+
+Test the service, as in the tutorial: that the copy has what was kept, that nothing is left after erasing, and that the data of another person is still there.
+
+## See also
+
+[Your data, for people](/learners/your-data/) · [Deletion and holds](/administrators/deletion-and-holds/)

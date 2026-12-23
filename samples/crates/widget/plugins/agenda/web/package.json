@@ -1,0 +1,25 @@
+{
+  "name": "@kampus/widget-agenda",
+  "version": "0.1.0",
+  "description": "The next dates of a person, from every calendar they follow",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "strings"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@kampus/sdk": "*",
+    "@kampus/ui": "*",
+    "@kampus/web": "*",
+    "@mui/material": "*",
+    "react": "*"
+  }
+}

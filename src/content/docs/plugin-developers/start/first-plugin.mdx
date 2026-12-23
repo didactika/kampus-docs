@@ -1,0 +1,152 @@
+---
+title: Your first plugin
+description: Build a widget that shows a motto on the home of a campus, from an empty folder to the page.
+sidebar:
+  order: 3
+---
+
+import { FileTree, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import Sample from '../../../../components/Sample.astro';
+import added from '../../../../assets/guides/add-a-widget.png';
+
+In this guide you build **Motto**: a widget that shows a sentence in large type, written on the page itself, in every language of the campus. It takes about half an hour, most of it the first build.
+
+You need [Kampus running from its source](/plugin-developers/start/environment/). Every file shown here was compiled and tested with this version of Kampus. The complete plugin is in [`samples/` of the documentation repository](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/crates/widget/plugins/motto).
+
+## What you will write
+
+<FileTree>
+- crates/widget/plugins/motto/
+  - Cargo.toml the crate
+  - version.toml its version and what it needs
+  - src/
+    - lib.rs
+    - module.rs the descriptor the server reads
+    - db/ no tables this time
+      - mod.rs
+      - steps.rs
+    - permissions/ no permissions this time
+      - mod.rs
+      - templates.rs
+    - settings/
+      - mod.rs
+      - customise.rs the declaration of the widget
+  - tests/unit/
+    - main.rs
+    - conformance.rs the rules of the type
+  - web/
+    - package.json the npm package
+    - src/
+      - index.ts
+      - MottoWidget.tsx how it renders
+    - strings/
+      - en.json
+      - es.json
+</FileTree>
+
+Some of these files are almost empty. They exist because every module and plugin has the same layout, so anyone who opens yours knows where everything is, and so do the checks.
+
+:::tip[Every file starts with a header]
+Kampus files start with a comment that says their licence and author. You do not write it: the last step adds it to every file that lacks one. The samples in this guide leave it out.
+:::
+
+## The server half
+
+<Steps>
+
+1. **The crate.** `kind = "module"` tells the checks which layout to expect: to the server, a plugin is a module that lives in the folder of its type.
+
+    <Sample file="crates/widget/plugins/motto/Cargo.toml" />
+
+    The name is not free. The plugin in `crates/widget/plugins/motto` is the package `kampus-widget-motto`, and Kampus derives its code from it: `widget_motto`.
+
+2. **The version file.** It says which releases of Kampus the plugin works with, and which components it needs. The server refuses to start when either is not met.
+
+    <Sample file="crates/widget/plugins/motto/version.toml" />
+
+3. **The declaration of the widget.** This is the heart of the plugin: where it can be placed, in which sizes, and what a person can configure.
+
+    <Sample file="crates/widget/plugins/motto/src/settings/customise.rs" />
+
+    Pages are grids of 12 columns with rows of 72 pixels. This widget goes on the home (`customise.dashboard`) and on the page of a course (`courses.course`), between 3×2 and 12×4 cells. Both settings are **translatable**: each holds one text per language. `text` is **required**, so the widget is never left empty.
+
+4. **The descriptor.** It gathers what the plugin adds. Motto adds only a widget, so nearly every list is empty.
+
+    <Sample file="crates/widget/plugins/motto/src/module.rs" />
+
+5. **The remaining files.** `lib.rs` names the parts, and the parts Motto does not use are declared empty.
+
+    <Sample file="crates/widget/plugins/motto/src/lib.rs" />
+    <Sample file="crates/widget/plugins/motto/src/settings/mod.rs" />
+    <Sample file="crates/widget/plugins/motto/src/db/mod.rs" />
+    <Sample file="crates/widget/plugins/motto/src/db/steps.rs" />
+    <Sample file="crates/widget/plugins/motto/src/permissions/mod.rs" />
+    <Sample file="crates/widget/plugins/motto/src/permissions/templates.rs" />
+
+6. **The test.** Each plugin type has a **conformance suite**: the rules a plugin of that type keeps. Running it is one line.
+
+    <Sample file="crates/widget/plugins/motto/tests/unit/main.rs" />
+    <Sample file="crates/widget/plugins/motto/tests/unit/conformance.rs" />
+
+</Steps>
+
+## The client half
+
+<Steps>
+
+1. **The package.** Its name also follows from the folder.
+
+    <Sample file="crates/widget/plugins/motto/web/package.json" />
+
+2. **What it gives the client.** The `code` ties this component to the declaration of the server.
+
+    <Sample file="crates/widget/plugins/motto/web/src/index.ts" />
+
+3. **The component.** It runs on the server of the web client, so it can be `async`, and what it renders reaches the browser already drawn.
+
+    <Sample file="crates/widget/plugins/motto/web/src/MottoWidget.tsx" />
+
+    `EditableText` shows the setting in the language of the reader. While somebody arranges the page, the same element becomes the field where they write it: you get editing in place, with a selector of languages, without writing any of it.
+
+4. **The texts.** No text is ever written in code. Every key starts with the name of the plugin; `.name` and `.about` are what people read when they choose a widget.
+
+    <Sample file="crates/widget/plugins/motto/web/strings/en.json" />
+    <Sample file="crates/widget/plugins/motto/web/strings/es.json" />
+
+</Steps>
+
+## Register, check and test
+
+```bash
+docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>"
+docker compose run --rm rust cargo test -p kampus-widget-motto
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm install && npm run check -w @kampus/web"
+```
+
+The first command adds the missing headers and writes your plugin into the registry of the server. The second runs the conformance rules and records the crate in `Cargo.lock`. The third records the package in `package-lock.json` and checks the types of the whole client, your component included.
+
+## See it
+
+```bash
+docker compose up -d --build server web
+```
+
+Sign in at `http://localhost:8101`, turn **Edit mode** on in the bar, and choose **Add widget**.
+
+<Image src={added} alt="The dialog to add a widget, with Motto among the widgets of the campus" />
+
+Add Motto and write on it. Change your language in the menu of your account, and the widget follows.
+
+## What happened
+
+- `repo --fix` wrote `&kampus_widget_motto::MODULE` in the registry of the server, so the server knows the plugin.
+- At its start, the server checked the version and requirements of the plugin and synchronised its declaration.
+- The build of the client found the folder, imported the package and gathered its texts.
+- When you placed the widget, the server checked its rectangle against the sizes you declared, and its settings against their kinds. A request that breaks them is refused, whoever sends it.
+
+## Next
+
+- [Anatomy of a plugin](/plugin-developers/start/anatomy/): what each file is for, and why.
+- [A widget with data](/plugin-developers/tutorials/widget/): reading the API, answering to clicks, plurals and tests.
+- [Widgets](/plugin-developers/types/widget/): the complete reference of the type.

@@ -7,15 +7,21 @@ sidebar:
 
 Disponible desde la 0.1.0.
 
+Todo lo de esta página está en **Administración › Comunicación › Notificaciones**, salvo quién puede escribir a quién, que está en **Ajustes › Notificaciones y mensajes**.
+
 ## Canales
 
 Cada tipo de notificación puede llegar a la bandeja de las personas, por correo y como notificación push en los navegadores y móviles que permitan. Cada tipo viene con los canales que eligió su módulo, y cada persona los cambia canal por canal. Los tipos obligatorios siempre llegan a la bandeja.
 
 ## Valores por defecto del campus
 
+**Qué reciben las personas** es una tabla con una fila por tipo y una columna por canal, donde se activa o se desactiva cada uno; el candado de al lado impide que las personas lo cambien.
+
 Con `notify.defaults.manage` fijas lo que da el campus para un tipo en un canal, por ejemplo las notas por correo. Quien no eligió otra cosa recibe tu valor. Cuando **bloqueas** un valor, se aplica a todo el mundo y nadie puede cambiarlo: así haces obligatorio un canal o lo prohíbes.
 
 ## Textos
+
+En **Textos de las notificaciones** eliges un tipo, un canal y un idioma, y escribes el asunto y el texto. La página dice si lo que se envía es tuyo o **De serie**, y permite volver a ese.
 
 Con `notify.template.manage` escribes el asunto y el texto del correo y del push de cada tipo e idioma. Escribe `{{summary}}` para la descripción del tipo y el nombre de un campo de la notificación, como `{{course}}`, para su valor. Cada persona recibe el texto en su idioma, o en inglés si no hay en el suyo, y la descripción del tipo si no hay ningún texto.
 

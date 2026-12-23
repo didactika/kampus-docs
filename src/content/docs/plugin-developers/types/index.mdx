@@ -1,0 +1,40 @@
+---
+title: Plugin types
+description: Every kind of plugin and adapter, what each is for, and which ones can be built today.
+sidebar:
+  label: All types
+  order: 0
+---
+
+A **type** is an extension point of Kampus with a contract: what a plugin declares, what it receives, and the rules it keeps, written as tests. A **port** is the same for infrastructure.
+
+## Plugins
+
+| Type | Adds | Status |
+| --- | --- | --- |
+| [Widget](/plugin-developers/types/widget/) | Something on the pages arranged as grids: the home and the page of a course. It may bring tables, routes and jobs | **Available** |
+| [Outline](/plugin-developers/types/outline/) | A way of presenting the content of a course | **Available** |
+| [Activity](/plugin-developers/types/activity/) | Something people do or read in a course | Server contract only |
+| [Enrolment method](/plugin-developers/types/enrolment/) | A way into a course | Designed |
+| [Others](/plugin-developers/types/planned/) | Authentication, reports, questions, themes, local plugins | Designed |
+
+## Adapters
+
+| Port | Does | Adapters of Kampus | Status |
+| --- | --- | --- | --- |
+| [Storage](/plugin-developers/types/storage/) | Keeps the content of files | `opendal`: disk and S3 | **Available** |
+| [Cache](/plugin-developers/types/cache/) | Keeps what is cheap to lose, counts and locks | `moka` in process, `redis` for Redis and Valkey | **Available** |
+| [Mail](/plugin-developers/types/mail/) | Sends mail | `smtp` | **Available** |
+| [Push](/plugin-developers/types/push/) | Sends messages to browsers and phones | `webpush` | **Available** |
+| [Malware scanning](/plugin-developers/types/scan/) | Looks at uploads before they are kept | `clamd` | **Available** |
+
+The database is also reached through a port, `kampus-db`, with PostgreSQL. It has no registry of adapters: supporting another database is work on the core.
+
+## Plugins or adapters
+
+| | Plugins | Adapters |
+| --- | --- | --- |
+| How many work at once | All of them | One per port, chosen by the URL of the configuration |
+| Who chooses | Administrators, teachers and people, in the interface | The operator |
+| May have | Tables, permissions, routes, texts, a client half | Only the code that talks to a service |
+| Folder | `crates/<type>/plugins/<name>` | `crates/<port>/adapters/<name>` |

@@ -2,7 +2,7 @@
 title: Your account
 description: Signing up, choosing a password, signing in, second factors, sessions, recovering access and changing your password.
 sidebar:
-  order: 1
+  order: 7
 ---
 
 <!-- covers: signUp, signIn, setUpSecondFactor, editProfile, chooseLanguage, openHelp -->

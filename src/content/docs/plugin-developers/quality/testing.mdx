@@ -1,0 +1,127 @@
+---
+title: Testing
+description: The kinds of test of a plugin, a site for each test, the client half, and trying it in a real browser.
+sidebar:
+  order: 1
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+A test says what the plugin promises. Test what somebody would notice if it broke: that nobody sees the bookmarks of another, that a reminder arrives once. Do not test that a function calls another.
+
+## Where they live
+
+Tests are never in `src/`. Each folder of `tests/` is a test binary, and its `main.rs` names one file for each subject:
+
+```text
+tests/
+  unit/            without a database: the rules of the type, pure functions
+    main.rs
+    conformance.rs
+  integration/     against PostgreSQL
+    main.rs
+    world.rs       the site of each test
+    bookmarks.rs   one test for each behaviour
+  support/         what the others share
+```
+
+The repository check refuses a `#[cfg(test)]` in `src/` and a loose file in `tests/`.
+
+Name a test by the behaviour, in words: `a_link_is_kept_once_and_only_its_owner_sees_it`. When it fails, the name already says what no longer holds.
+
+## Unit
+
+At least, the conformance of the type:
+
+<Sample file="crates/widget/plugins/motto/tests/unit/conformance.rs" />
+
+And every rule you can write as a function without a database. If it is hard to test, perhaps it does too much.
+
+## Integration
+
+The best way to test a plugin with data is inside a real site. The tutorial installs one in a few seconds, with every module, in a schema prefix of its own, and removes it at the end:
+
+<Sample file="crates/widget/plugins/bookmarks/tests/integration/world.rs" from="/// Installs the site." to="^}" />
+
+Copy [`world.rs`](https://github.com/didactika/kampus-docs/blob/release/0.1.0/samples/crates/widget/plugins/bookmarks/tests/integration/world.rs) and its dependencies: `kampus-server` goes in `[dev-dependencies]`. `w.services.service::<T>()` gives any service, and `w.call(…)` sends a request to the routes as the client would.
+
+```rust
+#[tokio::test]
+async fn a_reminder_arrives_once() {
+    let w = world().await;
+    let bookmarks: Bookmarks = w.services.service().unwrap();
+    // …
+    w.drop().await;
+}
+```
+
+The tests run at the same time, each in its site. None needs an order, nor data left by another.
+
+### What to test, at least
+
+1. **What it does**, with the simplest case.
+2. **Who may not.** With another person, without a session, and with a role that lacks the permission.
+3. **What is refused**, with its code and its fields.
+4. **What is repeated**: the same request, the same event, the same job.
+5. **The routes**, for what only they do: the status, the session, `If-Match`.
+6. **The erasure** of a person, if you keep data of theirs.
+
+### Listeners and jobs
+
+Test the service that the job calls. For the whole way, from the change to the listener, run the dispatcher by hand:
+
+```rust
+use kampus_events::Dispatcher;
+use kampus_server::wiring::registry::MODULES;
+
+let dispatcher = Dispatcher::new(events, MODULES, w.services.clone());
+while dispatcher.run_once().await.unwrap() {}
+```
+
+### Time
+
+Do not wait in a test. Write a date in the past, as the test of the reminder does, or use a [`FixedClock`](/plugin-developers/apis/time-and-ids/#what-time-is-it).
+
+## The client half
+
+The logic, in plain functions with [Vitest](https://vitest.dev). Add `"scripts": { "test": "vitest run" }` to `web/package.json`:
+
+<Sample file="crates/widget/plugins/agenda/web/tests/window.test.ts" />
+
+The components are checked by the compiler, by the build, and by looking at them:
+
+```bash
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim npm test -w @kampus/widget-agenda
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim npm run check -w @kampus/web
+```
+
+:::note[Status]
+There is no kit yet to render a component of a plugin on its own, nor to install a site for a test without copying `world.rs`.
+:::
+
+## In a real browser
+
+The client has end to end tests with [Playwright](https://playwright.dev) in `web/tests/e2e`. They sign in, walk through the pages and look for accessibility failures in light and dark. To run them against your site, with your widget placed on the home:
+
+```bash
+docker run --rm --network kampus_default -v "$PWD:/repo" -w /repo \
+  -e KAMPUS_E2E_URL=http://web:3000 -e KAMPUS_E2E_USER=admin -e KAMPUS_E2E_PASSWORD=kampus-development-password \
+  mcr.microsoft.com/playwright:v1.65.1-noble npm run e2e -w @kampus/web
+```
+
+## Adapters
+
+Their test is the [conformance suite](/plugin-developers/tutorials/adapter/#4-the-proof) of the port against the real service.
+
+## Before publishing
+
+```bash
+docker compose run --rm rust cargo fmt --all --check
+docker compose run --rm rust cargo clippy -p kampus-widget-bookmarks --all-targets -- -D warnings
+docker compose run --rm rust cargo test -p kampus-widget-bookmarks
+docker compose run --rm rust cargo test -p kampus-server
+docker compose -f tools/docs-check/compose.yaml run --rm repo
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm run check && npm run build -w @kampus/web"
+```
+
+`cargo test -p kampus-server` includes the linter of the schema, the sizes of the widgets and the description of the API with your plugin inside.

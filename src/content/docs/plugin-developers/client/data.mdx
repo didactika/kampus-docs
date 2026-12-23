@@ -1,0 +1,104 @@
+---
+title: Reading and changing data
+description: Calling the API from a plugin, with the types of the SDK, the session of the person and the errors told well.
+sidebar:
+  order: 1
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+The client half has no other source of data than the [HTTP API](/reference/http-api/), and always as the person who is looking. It needs no token and no address: the session goes with each call.
+
+## Types
+
+`@kampus/sdk` has the types of every route and schema, generated from the description of the API:
+
+```ts
+import type { Schema, paths } from "@kampus/sdk";
+
+type Course = Schema<"Course">;
+type Agenda = Schema<"Agenda">;
+```
+
+When the API of your plugin changes, [generate them again](/plugin-developers/apis/http/#describing-the-operations). Do not write by hand the type of something the API already describes: the compiler would not tell you when it changes.
+
+## Reading, on the server
+
+```tsx
+import { optional } from "@kampus/web/host";
+
+const agenda = await optional<Schema<"Agenda"> | null>(`/calendar/agenda?${query}`, null);
+if (!agenda) return null;
+```
+
+- The path starts after `/api/v1`.
+- `optional` returns the fallback for any answer below 500: not signed in, not allowed, not found. A failure of the server goes up, and the page shows that something went wrong.
+- Several reads that do not depend on each other go together: `await Promise.all([…])`.
+- Build the query with `URLSearchParams`, which escapes the values.
+
+If the data is in `context.course`, use it from there.
+
+## Changing, in the browser
+
+:::note[Status]
+The host package has no function to call the API from the browser yet. Use `fetch`, as here.
+:::
+
+<Sample file="crates/widget/plugins/bookmarks/web/src/api.ts" />
+
+Three things are necessary in each change:
+
+| | Why |
+| --- | --- |
+| `X-Kampus: 1` | Without it, a change made with a session is refused. It is what stops another web site from acting for the person |
+| `credentials: "same-origin"` | Sends the session |
+| Looking at `response.ok` | `fetch` does not fail when the API refuses |
+
+Keep the calls in one file. If a function for this arrives in the host, you will change one place.
+
+### After the change
+
+Show the result at once: put what the API answered in the state of the component, as [`BookmarksPanel`](/plugin-developers/tutorials/plugin-with-data/#11-the-screen) does. Do not show as done something the API has not confirmed, unless you can undo it on the screen when it refuses.
+
+While it runs, `busy` on the `Button` avoids a second press.
+
+### Two people at the same time
+
+Resources with a version answer with `ETag`. Send it back when you change them:
+
+```ts
+const read = await fetch(address);
+const version = read.headers.get("ETag") ?? "";
+// …
+await fetch(address, { method: "PUT", headers: { ...headers, "If-Match": version }, body });
+```
+
+A 412 means that somebody changed it in the meantime. Say so and offer to load it again; do not repeat the call without the header.
+
+## When the API refuses
+
+Every error has the [same shape](/plugin-developers/apis/errors/#what-a-client-receives): `code`, `params`, `fields` and `request_id`.
+
+| Where | What to show |
+| --- | --- |
+| The error names fields (422) | The text of each, under its field |
+| The person can do something about it (409) | A text for that code: "You already keep this link" |
+| Anything else | A general text, and that they can try again |
+
+Write a text for the codes you expect, and one for the rest. A code never appears on the screen.
+
+```tsx
+const key = `widget_bookmarks.error.${code}`;
+const message = t(key) === key ? t("widget_bookmarks.error") : t(key);
+```
+
+`t` returns the key when there is no text, which is how the line above knows.
+
+## Common mistakes
+
+| Mistake | Consequence |
+| --- | --- |
+| Reading in the browser what the server could read | The person sees an empty box first, and the page makes one more trip |
+| Hiding a button and trusting that nobody will call the route | Anybody can. The API decides; the client only avoids offering what will fail |
+| Keeping something of the person in `localStorage` | It stays in a shared computer. Use a [preference](/plugin-developers/apis/settings/#preferences-of-a-person) |
+| Calling another server from the browser | The security policy of the page blocks it. Do it on the server half |

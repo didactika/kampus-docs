@@ -1,0 +1,118 @@
+---
+title: Events
+description: Announcing what happened, reacting to other components, and living with repeated deliveries.
+sidebar:
+  order: 6
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+An **event** says that something happened: a person enrolled, a grade changed, a link was kept. Components publish them and others **listen**, without knowing each other. It is how your plugin reacts to the core, and how others can react to your plugin.
+
+## Listening
+
+Look for the event in the [reference](/reference/events/), then declare a listener in `src/observers/mod.rs` and put it in `listeners` of the descriptor:
+
+```rust
+use kampus_access::PrincipalId;
+use kampus_common::Error;
+use kampus_module::{EventRun, JobFuture, ListenerDeclaration};
+use kampus_notify::Notify;
+use serde_json::json;
+
+/// The reactions of this plugin.
+pub const LISTENERS: &[ListenerDeclaration] = &[ListenerDeclaration {
+    event: "progress.course_completed",
+    name: "congratulate",
+    run: congratulate,
+}];
+
+/// Congratulates a person who completed a course.
+fn congratulate(run: EventRun<'_>) -> JobFuture<'_> {
+    Box::pin(async move {
+        let account: PrincipalId = serde_json::from_value(run.event.payload["account"].clone())
+            .map_err(|_| Error::validation("widget_example.event_invalid", vec![]))?;
+        run.services
+            .service::<Notify>()?
+            .notify(
+                "widget_example.congratulation",
+                account,
+                json!({ "course": run.event.payload["course"] }),
+                Some(&run.event.id.to_string()),
+            )
+            .await
+            .map(drop)
+    })
+}
+```
+
+`run.event` has its `id`, `code`, `version`, `scope` (where), `actor` (who), `object` (about what), `payload`, `occurred_at` and `depth`.
+
+### What to expect
+
+| Rule | What it asks of you |
+| --- | --- |
+| **After the change** | The listener runs once the change is saved, in the worker. It never delays or undoes it |
+| **At least once** | You may receive an event twice. Do nothing the second time: use the `id` of the event as a key, or look at the state first |
+| **In order for each object** | The events about one object arrive in order. Those about different objects do not |
+| **Retried** | A failure is tried again, waiting longer each time, up to eight times. Meanwhile, the next events of that object wait |
+| **One minute** | A run that takes longer is stopped and counts as failed. If there is a lot to do, enqueue a [job](/plugin-developers/apis/jobs/) and finish |
+
+Because of the retries, look at **the state now**, not only at the event. If a person was enrolled and removed within a minute, the first event may arrive when they are no longer there.
+
+The event carries identifiers, not data. Ask the service for what you need, as the person it is about when it matters what they may see: `Records::grades_for(&Actor::Principal(account), …)` never tells a hidden grade.
+
+`events.any` receives every event. Only rules and synchronisations with other systems need it.
+
+## Publishing
+
+<Sample file="crates/widget/plugins/bookmarks/src/events/mod.rs" />
+
+| Field | Meaning |
+| --- | --- |
+| `code` | `<component>.<what happened>`, in the past |
+| `version` | Raise it when a change breaks listeners |
+| `fields` | What every payload has. Publishing without one of them fails |
+| `audited` | Whether it is written in the audit log, which nobody can change. For what a campus may have to explain: grades, access, deletions |
+| `personal_fields` | The fields that identify a person |
+
+Publish **inside the transaction** of the change:
+
+```rust
+let mut event = Publish::new(
+    events::BOOKMARK_ADDED,
+    Some(added.id.as_uuid()),
+    json!({ "bookmark": added.id, "account": owner }),
+);
+event.scope = Some(campus.as_uuid());
+event.actor = Some(owner.as_uuid());
+self.events.publish_in(&mut tx, event).await?;
+tx.commit().await.map_err(kampus_db::classify)?;
+```
+
+If the transaction is undone, the event never existed. If it is saved, the event will arrive, even if the server stops right after.
+
+When a listener publishes, give it its cause: `event.cause = Some(run.event)`. A chain stops after ten events, so two plugins that answer each other cannot go on forever.
+
+Publish what others may want to know, also when nobody listens yet. Rules of a campus can already start from any event with an `account` in its fields.
+
+## Seeing them
+
+```bash
+docker compose exec server kampus-server events --help
+```
+
+lists the commands to see the deliveries, find the ones that died, and run them again once their cause is fixed. To try a listener you do not have to wait for the worker: call its function in an integration test, or do what publishes the event and run the [dispatcher](/plugin-developers/quality/testing/#listeners-and-jobs).
+
+## Common mistakes
+
+| Mistake | Consequence |
+| --- | --- |
+| Publishing after the commit | If the server stops in between, the event is lost |
+| Data in the payload, such as a name or a grade | It gets old, and may show what the person cannot see |
+| Assuming that a listener runs at once | The page that caused it may load before |
+| Returning an error for something that will never work | Eight useless attempts that hold the next events of the object |
+
+## See also
+
+[Every event](/reference/events/) · [Jobs](/plugin-developers/apis/jobs/) · [Notifications](/plugin-developers/apis/notifications/) · [Rules of a campus](/administrators/customisation/#rules)

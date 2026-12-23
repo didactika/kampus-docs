@@ -39,7 +39,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-/** Version of Kampus this documentation describes; it follows the version of the platform (DEC-081). */
+/** Version of Kampus this documentation describes; it follows the version of the platform. */
 const KAMPUS_VERSION = '0.1.0';
 
 /**
@@ -56,6 +56,35 @@ const audience = (label, es, directory) => ({
   collapsed: true,
   items: [{ autogenerate: { directory } }],
 });
+
+/**
+ * Builds a sidebar group inside an audience from a folder.
+ *
+ * @param {string} label Label in English.
+ * @param {string} es Label in Spanish.
+ * @param {string} directory Folder under `src/content/docs`.
+ * @returns {object} A Starlight sidebar group.
+ */
+const chapter = (label, es, directory) => ({ label, translations: { es }, collapsed: true, items: [{ autogenerate: { directory } }] });
+
+/** The guide of plugin developers, by chapters in the order they are read. */
+const pluginDevelopers = {
+  label: 'Plugin developers',
+  translations: { es: 'Desarrolladores de plugins' },
+  collapsed: true,
+  items: [
+    'plugin-developers',
+    chapter('Start here', 'Primeros pasos', 'plugin-developers/start'),
+    chapter('Tutorials', 'Tutoriales', 'plugin-developers/tutorials'),
+    chapter('Plugin types', 'Tipos de plugin', 'plugin-developers/types'),
+    chapter('Server APIs', 'API del servidor', 'plugin-developers/apis'),
+    chapter('Client side', 'Parte del cliente', 'plugin-developers/client'),
+    chapter('Quality', 'Calidad', 'plugin-developers/quality'),
+    chapter('Life of a plugin', 'Vida de un plugin', 'plugin-developers/life'),
+    chapter('Contributing', 'Contribuir', 'plugin-developers/contributing'),
+    'plugin-developers/glossary',
+  ],
+};
 
 export default defineConfig({
   site: 'http://localhost:8096',
@@ -84,7 +113,7 @@ export default defineConfig({
         audience('Administrators', 'Administradores', 'administrators'),
         audience('Operators', 'Operadores', 'operators'),
         audience('Integrators', 'Integradores', 'integrators'),
-        audience('Plugin developers', 'Desarrolladores de plugins', 'plugin-developers'),
+        pluginDevelopers,
         audience('Platform developers', 'Desarrolladores de la plataforma', 'platform-developers'),
         audience('Reference', 'Referencia', 'reference'),
         audience('Releases', 'Versiones', 'releases'),

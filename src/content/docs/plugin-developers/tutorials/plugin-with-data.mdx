@@ -1,0 +1,185 @@
+---
+title: A plugin with data of its own
+description: Tables, permissions, a setting, an API, an event, a job with notifications, privacy and a screen, in one plugin.
+sidebar:
+  order: 2
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+This tutorial builds **Bookmarks**: people keep links for later, see them in a widget, and can be reminded of one. It is a widget plugin that uses nearly everything a component can declare:
+
+| Part | Folder |
+| --- | --- |
+| A table | `src/db` |
+| Two permissions, and what the default roles get | `src/permissions` |
+| A setting: how many links a person may keep | `src/settings` |
+| The service, with its rules | `src/service` |
+| Routes and their description | `src/http` |
+| An event | `src/events` |
+| A scheduled job that sends notifications | `src/jobs`, `src/settings/notifications.rs` |
+| Export and erasure of personal data | `src/privacy` |
+| A screen | `web/` |
+
+Read [your first plugin](/plugin-developers/start/first-plugin/) and [a widget with data](/plugin-developers/tutorials/widget/) before. The complete plugin, with its tests, is in [`samples/`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/crates/widget/plugins/bookmarks).
+
+:::caution[Status]
+A plugin with a service of its own needs **one small change in Kampus** today: the server composes the services by hand, so the plugin has to be added in [step 10](#10-give-the-service-to-the-server). Widgets, outlines and adapters without data of their own need no change.
+:::
+
+## 1. The crate
+
+Create `crates/widget/plugins/bookmarks` as in the first plugin. This time the crate uses core modules:
+
+<Sample file="crates/widget/plugins/bookmarks/Cargo.toml" from="[dependencies]" to="[lints]" />
+
+Core modules outside `[workspace.dependencies]` are named by their path. Each one you use also goes in `[requires]` of `version.toml`.
+
+## 2. The model
+
+<Sample file="crates/widget/plugins/bookmarks/src/model/mod.rs" />
+
+- `define_id!` makes a typed identifier (a UUID version 7, ordered by creation). A `BookmarkId` cannot be passed where an account is expected.
+- What the API answers derives `Serialize`; what it receives derives `Deserialize`. Both derive `JsonSchema`, which describes them in the API and gives the client its types.
+- `Bookmark` and `BookmarkFields` are two types because they are two things: what exists, and what a person may write. A person can never send an `id` or an owner.
+
+## 3. The table
+
+<Sample file="crates/widget/plugins/bookmarks/src/db/steps.rs" from="/// The upgrade steps of this plugin." />
+
+The schema is written once in a neutral form, and Kampus writes the SQL. The linter that runs with the tests asks for what is easy to forget:
+
+- a **foreign key** for every reference, here to the account, with `Cascade`, so nothing is left behind;
+- a **natural key** (`unique`), here one link per person, which also makes a repeated request harmless;
+- an **index** for each query that needs one, here the reminders that are due.
+
+Once you release a step, never edit it: a change is another step. See [database and upgrades](/plugin-developers/apis/database/).
+
+## 4. Permissions
+
+<Sample file="crates/widget/plugins/bookmarks/src/permissions/mod.rs" />
+<Sample file="crates/widget/plugins/bookmarks/src/permissions/templates.rs" />
+
+A permission says what a person may do, never who they are. The templates give the default roles sensible values, so the plugin works when it is installed; each campus changes them as it needs.
+
+## 5. A setting, a type of notification and the widget
+
+<Sample file="crates/widget/plugins/bookmarks/src/settings/mod.rs" />
+<Sample file="crates/widget/plugins/bookmarks/src/settings/notifications.rs" />
+<Sample file="crates/widget/plugins/bookmarks/src/settings/customise.rs" from="/// The widget of this plugin." />
+
+The administration draws a page for the setting without more work, with its history, its default and its lock.
+
+## 6. The service
+
+The service is the only door to the data. Routes, jobs and tests all go through it, so a rule written here holds everywhere.
+
+<Sample file="crates/widget/plugins/bookmarks/src/lib.rs" from="use kampus_access::Access;" />
+<Sample file="crates/widget/plugins/bookmarks/src/service/mod.rs" />
+<Sample file="crates/widget/plugins/bookmarks/src/service/bookmark.rs" from="/// Checks what a person gives" />
+
+Read `add` slowly, since most operations that change something look like it:
+
+1. **Who.** `person` refuses visitors and people who see the site as another role.
+2. **May they.** `require` answers `permission_denied` with one line, before anything else is read.
+3. **What.** `checked` reports every wrong field at once, not the first.
+4. **The setting** is read *before* the transaction. A service never holds a connection while it asks another service: under load, each request would wait for a second connection that never comes.
+5. **The transaction.** The lock makes two requests of the same person wait for each other, so both cannot pass the limit at once.
+6. **The event** is published in the same transaction. If the commit fails, nobody hears about a link that does not exist.
+
+And in the others:
+
+- `list` asks for one row more than the page, to know whether another page follows, and continues from the last identifier instead of counting an offset.
+- `remove` names the owner in the query. A link of someone else and a link that does not exist give the same `not_found`: the answer never confirms that something exists.
+- Only table names go into the text of the SQL; every value is **bound**.
+
+## 7. Routes
+
+<Sample file="crates/widget/plugins/bookmarks/src/http/mod.rs" />
+
+A handler translates between HTTP and the service, and decides nothing. `caller.acting(…)` keeps an API token within the permissions it was given; the service still checks the person. The [description](/plugin-developers/apis/http/#describing-the-operations) in `OPERATIONS` is not optional: a test of the server fails when a route has none.
+
+The server mounts them under the name of the plugin: `/api/v1/widget_bookmarks/bookmarks`.
+
+## 8. The event, the job and the reminders
+
+<Sample file="crates/widget/plugins/bookmarks/src/events/mod.rs" />
+<Sample file="crates/widget/plugins/bookmarks/src/jobs/mod.rs" />
+<Sample file="crates/widget/plugins/bookmarks/src/service/reminder.rs" from="impl Bookmarks" />
+
+A job can stop halfway and run again, so it must do **nothing twice**. Here each notification carries the identifier of its bookmark, and `notify` keeps only one of each. Marking the bookmark comes after: if the server stops in between, the next run tries again and the person still receives one reminder.
+
+## 9. Privacy
+
+<Sample file="crates/widget/plugins/bookmarks/src/privacy/mod.rs" from="/// The handlers of this plugin." />
+
+A person can ask for a copy of their data and for its erasure. Kampus asks every handler of the build, yours included. A plugin that keeps personal data and declares no handler leaves the campus breaking its promise.
+
+## 10. Give the service to the server
+
+In `crates/server/src/wiring/services.rs`, build the service with the others and add it to the context, from where routes, jobs and handlers take it:
+
+```rust
+/// The service of the bookmarks plugin.
+fn bookmarks(
+    db: &Database,
+    access: &Access,
+    settings: &Settings,
+    events: &Events,
+) -> kampus_widget_bookmarks::Bookmarks {
+    kampus_widget_bookmarks::Bookmarks::new(db.clone(), access.clone(), settings.clone(), events.clone())
+}
+```
+
+```rust
+// In Services::build, after `let events = …`
+let bookmarks = bookmarks(&parts.db, &access, &settings, &events);
+
+// In the ServiceContext, before `.with(HttpSettings { … })`
+.with(bookmarks)
+```
+
+Now the descriptor can name everything:
+
+<Sample file="crates/widget/plugins/bookmarks/src/module.rs" from="/// The plugin as the server reads it." />
+
+## 11. The screen
+
+The server half changed the API, so write its description down and give the client its types:
+
+```bash
+docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>"
+docker compose run --rm -e KAMPUS_UPDATE_OPENAPI=1 -e KAMPUS_UPDATE_REFERENCE=1 rust \
+  sh -c "cargo test -p kampus-server the_web_client_knows && cargo test -p kampus-server reference"
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm install && npm run generate -w @kampus/sdk"
+```
+
+`Schema<"Bookmark">` exists from now on. The server component reads the first page, and a client component keeps and removes links:
+
+<Sample file="crates/widget/plugins/bookmarks/web/src/BookmarksWidget.tsx" />
+<Sample file="crates/widget/plugins/bookmarks/web/src/api.ts" />
+<Sample file="crates/widget/plugins/bookmarks/web/src/BookmarksPanel.tsx" />
+
+- Every change sends `X-Kampus: 1`. The API refuses a change with a session and without that header, which is what stops another site from acting for the person.
+- The answer of the API decides what the form says. The codes and the names of the fields are stable, so each one has its text in `strings/`.
+- `useToast` tells the result of an action; an error in a field shows under the field.
+
+## 12. The tests
+
+The integration tests install a whole site in a schema prefix of their own, so they never see the data of another test or of the running site.
+
+<Sample file="crates/widget/plugins/bookmarks/tests/integration/bookmarks.rs" from="/// A link to keep." />
+
+They test **behaviours**: that a link is kept once, that nobody sees the links of another, that a reminder arrives once, that the routes answer what a client expects. [`world.rs`](https://github.com/didactika/kampus-docs/blob/release/0.1.0/samples/crates/widget/plugins/bookmarks/tests/integration/world.rs) installs the site; copy it to start your own.
+
+```bash
+docker compose run --rm rust cargo test -p kampus-widget-bookmarks
+docker compose run --rm rust cargo clippy -p kampus-widget-bookmarks -p kampus-server --all-targets -- -D warnings
+docker compose up -d --build server web
+```
+
+## Next
+
+- [Database and upgrades](/plugin-developers/apis/database/), before your second release.
+- [Security checklist](/plugin-developers/quality/security/)
+- [Distributing a plugin](/plugin-developers/life/distributing/)

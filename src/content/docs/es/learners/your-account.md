@@ -2,7 +2,7 @@
 title: Tu cuenta
 description: Registrarte, elegir tu contraseña, iniciar sesión, los segundos factores, las sesiones, recuperar el acceso y cambiar tu contraseña.
 sidebar:
-  order: 1
+  order: 7
 ---
 
 Disponible desde 0.1.0.

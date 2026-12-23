@@ -1,0 +1,11 @@
+{
+  "widget_agenda.about": "Las próximas fechas del usuario, de todos los calendarios que sigue",
+  "widget_agenda.count.one": "{n} fecha en los próximos {days} días",
+  "widget_agenda.count.other": "{n} fechas en los próximos {days} días",
+  "widget_agenda.empty": "No hay fechas que mostrar.",
+  "widget_agenda.name": "Agenda",
+  "widget_agenda.open": "Abrir el calendario",
+  "widget_agenda.show": "Fechas mostradas",
+  "widget_agenda.show.activities": "Fechas de actividades",
+  "widget_agenda.show.all": "Todas las fechas"
+}

@@ -7,7 +7,7 @@ sidebar:
 
 Available since 0.1.0.
 
-This tutorial builds `bookmarks`, a small module where people keep links in their account. It goes through every piece a module has, in the order you write them, and ends with the checks that must pass before a pull request. Every core module, and every external one, is built the same way; the [module layout](../module-layout/) is the reference for each piece.
+This tutorial builds `bookmarks`, a small module where people keep links in their account. It goes through every piece a module has, in the order you write them, and ends with the checks that must pass before a pull request. Every core module is built the same way; the [module layout](../module-layout/) is the reference for each piece. If what you want can live outside the core, build a [plugin](/plugin-developers/) instead: it has the same pieces.
 
 ## 1. The crate
 
@@ -184,9 +184,15 @@ Errors are `kampus_common::Error` with a stable code (`bookmarks.<what>`); `kamp
 
 ## 6. Routes
 
-`src/http/mod.rs` builds the module's router from the services the server composed:
+`src/http/mod.rs` builds the module's router from the services the server composed, and describes each operation:
 
 ```rust
+pub const OPERATIONS: &[&[Operation]] = &[&[
+    Operation::post("/me/bookmarks", "Keep a link")
+        .body::<NewBookmark>()
+        .creates::<Identified<BookmarkId>>(),
+]];
+
 pub fn routes(context: &ServiceContext) -> Router {
     let shared = Shared { bookmarks: context.service::<Bookmarks>().ok() };
     Router::new()
@@ -203,11 +209,11 @@ async fn add(
         .bookmarks()?
         .add(&caller.actor, caller.campus, &body.url, &body.title)
         .await?;
-    Ok((StatusCode::CREATED, Json(json!({ "id": id }))).into_response())
+    Ok((StatusCode::CREATED, Json(Identified { id })).into_response())
 }
 ```
 
-The server serves it under the name of the module, as `POST /api/v1/bookmarks/me/bookmarks`, after finding the campus and authenticating the caller; see [routes](../module-layout/#routes) for what `Caller`, `Body`, `if_match` and `with_etag` do.
+The types in the operations derive `schemars::JsonSchema`, and the server writes the description of the API from them; a test fails when a route has no operation. The server serves it under the name of the module, as `POST /api/v1/bookmarks/me/bookmarks`, after finding the campus and authenticating the caller; see [routes](../module-layout/#routes) for what `Caller`, `Body`, `if_match` and `with_etag` do.
 
 ## 7. The descriptor
 
@@ -232,15 +238,21 @@ pub const MODULE: Module = Module {
     field_kinds: &[],
     page_kinds: &[],
     widgets: &[],
+    outlines: &[],
     menu_kinds: &[],
     rule_actions: &[],
     file_areas: &[],
     activity_types: &[],
+    notification_types: &[],
+    privacy_handlers: &[],
+    condition_kinds: &[],
+    progress_rules: &[],
     events: &[],
     listeners: &[],
     jobs: &[],
     schedules: &[],
     routes: Some(crate::http::routes),
+    operations: crate::http::OPERATIONS,
 };
 ```
 
@@ -259,7 +271,7 @@ let context = ServiceContext::default()
     .with(bookmarks);
 ```
 
-An external module is declared in `crates/server/modules.toml` instead, with its source; see [adding a module](../module-layout/#adding-a-module).
+`Services::build` keeps to the length Clippy allows: when it grows past it, build the service in a function of its own.
 
 ## 9. Tests
 
@@ -284,11 +296,11 @@ Everything runs in Docker:
 
 ```sh
 docker compose run --rm rust cargo fmt --all --check
-docker compose run --rm rust cargo clippy --workspace --all-targets -- -D warnings
+docker compose run --rm rust cargo clippy --workspace --all-targets --all-features -- -D warnings
 docker compose run --rm rust cargo test --workspace
 docker compose run --rm rust cargo deny check
 docker compose -f tools/docs-check/compose.yaml run --rm repo
 docker compose -f tools/docs-check/compose.yaml run --rm check
 ```
 
-The repository check rejects a file outside the layout, a test in `src/`, a missing header, a registry out of date and a specification identifier in code. Add the module's entry to the `CHANGELOG.md`, its OpenAPI fragment in `docs/03-design/api/`, and its pages in this guide, and open the pull request.
+The repository check rejects a file outside the layout, a test in `src/`, a missing header, a registry out of date and a specification identifier in code. Write the snapshots of the API and of the reference again, as in [HTTP routes](/plugin-developers/apis/http/#describing-the-operations). Add the module's entry to the `CHANGELOG.md` and its pages in this guide, and open the pull request.

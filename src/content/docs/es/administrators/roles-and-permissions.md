@@ -2,10 +2,12 @@
 title: Roles y permisos
 description: Los roles por defecto de un campus, qué puede hacer cada uno y cómo funcionan las anulaciones, la congelación y "ver como".
 sidebar:
-  order: 1
+  order: 2
 ---
 
 Disponible desde 0.1.0.
+
+**Administración › Permisos › Roles y permisos** es una tabla con todos los permisos y lo que cada rol le da a cada uno. Abre un rol para ver quién lo tiene y para cambiarlo. **Comprobar acceso** dice si una persona puede hacer algo, y por qué.
 
 Todo lo que una persona puede hacer en Kampus depende de los roles que tiene y de dónde los tiene. Un rol se tiene en un **ámbito**: la plataforma, un campus, una categoría, un curso, una sección o una actividad. Un rol en un ámbito vale ahí y en todo lo que cuelga de él.
 

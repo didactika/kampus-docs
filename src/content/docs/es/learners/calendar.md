@@ -1,32 +1,48 @@
 ---
 title: Calendario
-description: Ver lo que ocurre en tus cursos y llevar tus propias entradas.
+description: Ver lo que ocurre en tus cursos, llevar tus propias entradas y tener tu calendario en el móvil.
 sidebar:
-  order: 3
+  order: 4
 ---
 
-Disponible desde la 0.1.0.
+Disponible desde 0.1.0.
 
-## Qué muestra el calendario de un curso
+**Calendario**, en la barra principal, muestra juntas tus propias entradas y los calendarios que sigues: el del campus, los de sus categorías y los de tus cursos.
 
-El calendario de un curso enumera, para las fechas que elijas, las entradas que añadió tu profesorado (un examen, una sesión en directo) y, de cada actividad que puedes ver, cuándo **se abre**, cuándo **hay que entregarla**, cuándo **se cierra** y el último momento en que se acepta una entrega tardía. Si tu profesor te dio una prórroga, las fechas que ves son las tuyas y no las de todos.
+## Consultarlo
+
+Elige entre **Mes**, **Semana** y **Agenda**, que enumera los días que tienen algo. Las flechas llevan al periodo anterior o al siguiente, y **Hoy** te devuelve al presente. En un mes, un día con mucho contenido dice cuántas cosas más tiene; púlsalo para verlas todas.
+
+Con **Calendarios mostrados** ocultas los que no necesitas ahora. Cada calendario tiene su color, y cada elemento dice a qué calendario pertenece cuando lo abres, con un enlace a su curso.
+
+De una actividad ves cuándo **se abre**, la fecha de **entrega**, cuándo **se cierra** y el último día para entregas tardías. Si el profesorado te concedió una prórroga, las fechas que ves son las tuyas. Las horas se muestran en la zona horaria de tu dispositivo.
+
+Cada curso tiene además su propio calendario, desde su página.
 
 ## Tus propias entradas
 
-Puedes añadir entradas que solo ves tú, como cuándo piensas estudiar. Nadie más, ni siquiera una persona administradora, puede verlas ni cambiarlas. Bórralas cuando quieras.
+Pulsa **Añadir una entrada**, o un día. Dale un título, cuándo empieza y termina, o **Todo el día**, y si se repite: cada día, semana, mes o año, hasta una fecha o sin fin. En **Calendario** deja **Mis entradas** y solo la verás tú. Nadie más puede verla, ni siquiera una persona administradora.
 
-## Qué pueden hacer el profesorado y la gestión
+Abre una entrada para modificarla o eliminarla. Si se repite, elige:
 
-Quienes gestionan el calendario de un curso, una categoría o el campus añaden entradas para todas las personas que lo ven. Un calendario muestra como máximo un año cada vez.
+| | |
+| --- | --- |
+| **Modificar esta repetición** | Solo cambia ese día, como una clase que esta semana pasa al martes |
+| **Omitir esta repetición** | Ese día no la hay. Puedes restablecerla |
+| **Modificar todas las repeticiones** | Todas |
 
-## Entradas que se repiten, días completos y grupos
+Una entrada que se repite conserva su hora cuando cambia la hora oficial.
 
-Una entrada puede repetirse, como una clase cada lunes a las nueve, cada dos semanas o el día 15 de cada mes, hasta una fecha o un número de veces. Mantiene su hora en la zona horaria en que se creó, también cuando cambia la hora. El profesorado puede cancelar o mover una sola vez, por ejemplo pasar la clase al martes solo esta semana, sin tocar las demás. Una entrada también puede durar días completos, como un festivo, y el profesorado puede añadir entradas que solo ven los miembros de un grupo del curso. Tus propias entradas también pueden repetirse.
+## Entradas para otras personas
+
+Si gestionas el calendario de un curso, de una categoría o del campus, puedes elegirlo al añadir una entrada, y la verán todas las personas que ven ese calendario. El profesorado puede hacerlo en sus cursos.
 
 ## Tu calendario en el móvil
 
-Crea un **feed** y Kampus te da una dirección secreta una sola vez. Añádela a la aplicación de calendario de tu móvil o tu ordenador y mostrará lo que ves en tus cursos y tus propias entradas, desde hace un mes hasta casi un año por delante, actualizado cada vez que la aplicación lo lee. Quien tenga la dirección podría leerlo, así que guárdala para ti; revócala cuando ya no la uses, o si otra persona la consiguió, y crea una nueva.
+En **Direcciones de calendario**, pulsa **Crear una dirección** y ponle el nombre de la aplicación donde vas a usarla. Copia la dirección en esa aplicación, y mostrará lo que ves en Kampus, siempre al día.
+
+La dirección se muestra **una sola vez**, y quien la tenga puede leer tu calendario, así que no la compartas. La lista dice cuándo se leyó cada una por última vez. **Revoca** las que ya no uses y cualquiera que pueda tener otra persona.
 
 ## Calendarios de otros sistemas
 
-Quien gestiona el calendario de un curso o del campus puede suscribirlo a un calendario de otro sistema, como los festivos de tu centro. Sus eventos aparecen con los demás y Kampus lo vuelve a leer cada pocas horas, siguiendo lo que se añadió, movió o quitó.
+Quien gestiona un calendario puede añadirle otro que esté publicado en internet, como los festivos de la región, en **Calendarios de otros sistemas**. Necesita un nombre, su dirección (que empieza por `https`) y cada cuánto se vuelve a leer. Sus eventos se muestran con los demás y siguen lo que cambie en el original. Si la última lectura falló, la lista lo dice, y **Leer ahora** lo intenta de nuevo.

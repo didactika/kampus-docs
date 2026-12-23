@@ -5,7 +5,19 @@ sidebar:
   order: 4
 ---
 
-Disponible desde la 0.1.0. Las fórmulas llegan en una versión posterior.
+Disponible desde 0.1.0.
+
+## Dónde está
+
+En la página de tu curso, **Calificaciones** tiene tres pestañas:
+
+| Pestaña | Qué haces ahí |
+| --- | --- |
+| **Calificador** | Una tabla con una fila por persona y una columna por cada cosa calificada. Escribe una calificación en su celda. El menú de la celda la sobrescribe, la bloquea, la oculta y muestra su historial |
+| **Configuración** | Las categorías y los registros de calificación: cómo se agrega cada uno, su peso, su rango, la calificación para aprobar y las fórmulas |
+| **Exportaciones** | Pedir las calificaciones en un archivo, y descargarlo cuando esté listo |
+
+Un estudiante que abre la misma página solo ve sus propias calificaciones.
 
 ## Los registros de un curso
 

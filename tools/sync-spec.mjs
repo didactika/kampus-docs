@@ -103,7 +103,10 @@ fs.mkdirSync(path.dirname(dataFile), { recursive: true });
 write(dataFile, `${JSON.stringify({ version, useCases }, null, 2)}\n`);
 
 const changelog = fs.existsSync(path.join(repo, 'CHANGELOG.md')) ? fs.readFileSync(path.join(repo, 'CHANGELOG.md'), 'utf8') : '';
-const body = changelog.replace(/^# Changelog\n+/, '');
+// The changelog names files of its repository by their path there, which only leads somewhere in it.
+const body = changelog
+  .replace(/^# Changelog\n+/, '')
+  .replace(/\]\((?!https?:|#|\/)([^)]+)\)/g, `](https://github.com/didactika/kampus/blob/release/${version}/$1)`);
 write(
   changelogPage,
   `---\ntitle: Changelog\ndescription: What changes in each version of Kampus, with the upgrade steps.\nsidebar:\n  order: 1\n---\n\n${body}`,

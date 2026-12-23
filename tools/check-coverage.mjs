@@ -59,7 +59,7 @@ for (const entry of fs.readdirSync(docs, { withFileTypes: true })) {
     folders.set(actor, [...(folders.get(actor) ?? []), entry.name]);
   }
   const names = new Set();
-  for (const file of fs.readdirSync(folder).filter((f) => /\.mdx?$/.test(f))) {
+  for (const file of fs.readdirSync(folder, { recursive: true }).map(String).filter((f) => /\.mdx?$/.test(f))) {
     for (const m of fs.readFileSync(path.join(folder, file), 'utf8').matchAll(/<!-- covers: ([^>]*?) -->/g)) {
       for (const name of m[1].split(',')) names.add(name.trim());
     }

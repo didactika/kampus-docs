@@ -51,23 +51,62 @@ A field is **public**, seen by whoever sees the course, or **private**, seen onl
 
 ## Page layouts
 
-Each kind of page has regions, and you choose which widgets go in each one, in order, with `customise.layout.manage`. The page of a course has the regions top, main and side:
+The home and the page of a course are made of **widgets** on a grid of twelve columns. With `customise.layout.manage` you arrange them, with **Edit mode** in the bar of the page itself: add, drag, resize, write the texts, and open the configuration of each one. What people see is saved as you do it.
 
-| Widget | Shows | Settings |
+| Widget | Shows | Where |
 | --- | --- | --- |
-| `courses.outline` | The sections of the course the reader sees | Collapsed or not |
-| `courses.summary` | The summary and dates of the course | None |
-| `customise.text` | A heading and a text, on any page | Heading, text |
+| Welcome | A greeting with the look of the campus and, when it is tall enough, some figures of the reader | Home |
+| Course catalogue | The courses, with search and filters | Home |
+| Recent notifications | The latest of the reader | Home |
+| Text | A heading and a text of yours, in each language | Both |
+| Course content | The sections and activities. Always there | Course |
+| Course summary | The summary, dates and owners. Always there | Course |
+| Progress, Grades, Upcoming dates | Those of the reader in the course | Course |
 
-A widget can be shown only to people with a given permission. The layout of the nearest scope applies as a whole: arrange the course page for a whole category, and teachers, who hold `customise.layout.manage` in their courses, can rearrange theirs unless you lock it. If a part of Kampus that offered a widget is removed, the widget simply stops showing; the page still opens.
+The plugins that are installed add more.
+
+A page follows the nearest arrangement: the one of the course, that of its category, that of the campus. **Lock for the levels below**, in the bar of a widget, places it for every page below, where it can be neither moved nor removed. Each person arranges **their own home**, starting from the one they are given.
+
+A widget can also be shown only to people with a given permission. If a widget is no longer installed, the page is shown without it.
+
+## Page templates
+
+In **Administration › Appearance › Page templates** you prepare different pages for different people or courses: a home for teachers and another for new learners, or a page for every course of a faculty.
+
+1. **Add a template** for the home or for the page of a course. It starts from an empty page or from the one of the campus.
+2. In **Arrangement**, turn on Edit mode and place its widgets. They show their names, since the content depends on who looks.
+3. In **Audience**, say whom it is for. A home: people by their role, by the category or course they are in, by their groups, or one by one. A course: those of some categories, or chosen one by one.
+4. In **Application**, look at how many it reaches, and preview the home of a person.
+
+The templates are **tried in order**, and the first one that reaches a person or a course gives them the page. Change the order with **Move up** and **Move down**: put the most particular first.
+
+Whoever has arranged their page keeps it. To change that:
+
+| | |
+| --- | --- |
+| **Impose the template** | It is shown to everybody it reaches, whatever they had. If you stop imposing it, each one gets theirs back |
+| **Apply over the arrangements** | Discards the arrangements each one made, once. It cannot be undone, but they can arrange their page again |
+
+## The catalogue of courses
+
+In **Administration › Appearance › Catalogue** you decide, in order:
+
+| | |
+| --- | --- |
+| **Filters** | By what people narrow it down: category, language, state, or a custom field |
+| **Fields of a card** | What a course shows besides its name, category and summary |
+| **Orders** | Those that can be chosen. The first is the one it opens with |
+| **Saved searches** | Searches with a name, to start from, such as "Courses in English" |
+
+A list left empty takes what applies above the campus. A category can have its own.
 
 ## Menus
 
-The main navigation (`customise.main`) and the links at the foot of every page (`customise.footer`) are menus you set with `customise.menu.manage`. Each item has a label, a path of the site (such as `/courses`) or a web address, and optionally the permission that shows it; items can hold items, three levels deep, up to 100 in all. People see only the items they may see, and a hidden item hides the ones under it.
+You set them in **Administration › Appearance › Menus**. The main navigation (`customise.main`) and the links at the foot of every page (`customise.footer`) are menus you set with `customise.menu.manage`. Each item has a label, a path of the site (such as `/courses`) or a web address, and optionally the permission that shows it; items can hold items, three levels deep, up to 100 in all. People see only the items they may see, and a hidden item hides the ones under it.
 
 ## Theme
 
-The theme sets the look of the site, with `customise.theme.manage`. It covers the colours, the fonts, the size of text, the corners, the density, the motion and whether the site is light or dark. It follows Material Design, and its defaults are Didactika's colours. A scope sets only the tokens it wants to change; the others come from above. A locked theme keeps the scopes below from changing anything.
+The theme sets the look of the site, with `customise.theme.manage`, in **Administration › Appearance › Theme**, where you see a preview before saving. There too are the **logo**, wide, for the head of every page and the mail, and the **mark**, square, for beside the name of the campus. It covers the colours, the fonts, the size of text, the corners, the density, the motion and whether the site is light or dark. It follows Material Design, and its defaults are Didactika's colours. A scope sets only the tokens it wants to change; the others come from above. A locked theme keeps the scopes below from changing anything.
 
 | Tokens | What they are |
 | --- | --- |

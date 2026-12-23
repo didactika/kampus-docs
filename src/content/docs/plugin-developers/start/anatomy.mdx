@@ -1,0 +1,126 @@
+---
+title: Anatomy of a plugin
+description: The files of a plugin, the descriptor, the version file and the names, with the reason for each.
+sidebar:
+  order: 4
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+import Sample from '../../../../components/Sample.astro';
+
+Every module and every plugin has the same shape. This page explains each part; the shape of a plugin that uses nearly all of them is in the tutorial [a plugin with data](/plugin-developers/tutorials/plugin-with-data/).
+
+## Names
+
+Everything is derived from the type and the folder:
+
+| | Rule | Example |
+| --- | --- | --- |
+| Folder | `crates/<type>/plugins/<name>`, in snake case | `crates/widget/plugins/exam_timer` |
+| Crate | `kampus-<type>-<name>`, with hyphens | `kampus-widget-exam-timer` |
+| Component | `<type>_<name>` | `widget_exam_timer` |
+| npm package | `@kampus/<type>-<name>` | `@kampus/widget-exam-timer` |
+| Everything it declares | Starts with the name of the component | `widget_exam_timer.limit` |
+| Its database schema | The name of the component, after the prefix of the installation | `kmp_widget_exam_timer` |
+| Its routes | Under the name of the component | `/api/v1/widget_exam_timer/…` |
+
+The prefix keeps plugins from colliding with the core and with each other. Two plugins of the same type cannot share a name in one build, so choose one that says what it does.
+
+## The folders
+
+<FileTree>
+- crates/widget/plugins/exam_timer/
+  - Cargo.toml `kind = "module"`
+  - version.toml
+  - assets/icon.svg optional
+  - src/
+    - lib.rs entry: the service and the re-exports
+    - module.rs entry: the descriptor
+    - db/ **required**: the upgrade steps
+    - permissions/ **required**: permissions and role templates
+    - settings/ settings, widgets, file areas, notification types…
+    - model/ entities and identifiers
+    - service/ the only way to the data
+    - http/ routes and operations
+    - events/ events it publishes
+    - observers/ reactions to events
+    - jobs/ background jobs and schedules
+    - privacy/ export and erasure of personal data
+    - commands/ commands on the command line
+    - ports/ traits others implement
+    - support/ internal helpers
+  - tests/
+    - unit/
+    - integration/
+    - support/ helpers shared by the others
+  - web/
+    - package.json
+    - src/index.ts
+    - strings/en.json
+</FileTree>
+
+`lib.rs` and `module.rs` are the only files at the top of `src/`. Each folder has a `mod.rs`, and a folder exists only when you need it, except `db/` and `permissions/`. The repository check refuses anything else: it is what keeps a hundred plugins readable.
+
+## The descriptor
+
+`src/module.rs` declares one constant, `MODULE`. The server reads nothing else.
+
+| Field | What it holds | Guide |
+| --- | --- | --- |
+| `name`, `manifest`, `summary` | Who the plugin is. `manifest!()` reads `version.toml` and `Cargo.toml` when it compiles | [below](#the-version-file) |
+| `steps` | The upgrade steps of its schema | [Database](/plugin-developers/apis/database/) |
+| `permissions`, `templates` | What it lets people do, and what the default roles get | [Access](/plugin-developers/apis/access/) |
+| `settings`, `preferences` | What a scope, or each person, may configure | [Settings](/plugin-developers/apis/settings/) |
+| `widgets` | The widget of a widget plugin | [Widgets](/plugin-developers/types/widget/) |
+| `outlines` | The outline of an outline plugin | [Outlines](/plugin-developers/types/outline/) |
+| `terms`, `flags`, `field_kinds`, `page_kinds`, `menu_kinds`, `rule_actions` | What a campus customises without code | [Customisation](/plugin-developers/apis/customisation/) |
+| `file_areas` | Where it keeps files | [Files](/plugin-developers/apis/files/) |
+| `activity_types`, `condition_kinds`, `progress_rules` | What courses hold and how they open | [Activity types](/plugin-developers/types/activity/) |
+| `notification_types` | What it tells people | [Notifications](/plugin-developers/apis/notifications/) |
+| `events`, `listeners` | What it announces and what it reacts to | [Events](/plugin-developers/apis/events/) |
+| `jobs`, `schedules` | Work in the background | [Jobs](/plugin-developers/apis/jobs/) |
+| `privacy_handlers` | The personal data it keeps | [Privacy](/plugin-developers/apis/privacy/) |
+| `routes`, `operations` | Its HTTP API and its description | [HTTP routes](/plugin-developers/apis/http/) |
+| `commands` | Its commands for the operator | [Commands](/plugin-developers/apis/commands/) |
+| `plugin_types` | The plugin types it defines; for core modules | — |
+
+Every field must be written, even empty. When a release of Kampus adds one, your plugin needs that line too: see [versions](/plugin-developers/life/versions/#when-the-descriptor-grows).
+
+The declarations are constants, never values built when the server runs. This is what lets the server, the tests and the reference read a plugin without starting it.
+
+## The version file
+
+<Sample file="crates/widget/plugins/bookmarks/version.toml" />
+
+| Key | Meaning |
+| --- | --- |
+| `component.version` | Its version, semantic. It must equal the version of `Cargo.toml`, or the crate does not compile |
+| `component.maturity` | `alpha`, `beta`, `rc` or `stable` (the default) |
+| `component.kampus` | The releases of Kampus it works with. **Always write it**: outside this range the server refuses to start instead of failing later |
+| `component.date` | The day of the release, `YYYY-MM-DD` |
+| `component.icon` | The path of its icon when it is not `assets/icon.svg` |
+| `[requires]` | The components it needs, each with a range of versions |
+
+List in `[requires]` the core modules whose data or services you use. It is how an operator learns, before the upgrade and not after, that a combination does not work.
+
+## The client half
+
+`web/src/index.ts` exports one object: `widget` for a widget, `outline` for an outline, with the `code` of the component and its `render` function. The build of the client finds the folder, so there is no list to edit.
+
+`web/strings/<language>.json` holds the texts, a flat list of keys that start with the name of the component. English is required; a missing text of another language falls back to English. See [texts and translation](/plugin-developers/client/translation/).
+
+## Where the parts meet
+
+| Moment | What Kampus does with your plugin |
+| --- | --- |
+| `repo-check --fix` | Writes it in the registry and in the dependencies of the server |
+| Build of the server | Compiles the crate; `manifest!()` fails on a wrong `version.toml` |
+| Build of the client | Collects the packages and the texts |
+| `kampus-server upgrade` | Checks versions and requirements, applies the pending steps, records the component |
+| Start of the server | Synchronises permissions, settings, events, jobs, widgets and the rest; mounts the routes |
+| While it runs | Calls your routes, listeners, jobs and privacy handlers with the services of the process |
+
+## Next
+
+- [A widget with data](/plugin-developers/tutorials/widget/)
+- [Server APIs](/plugin-developers/apis/)

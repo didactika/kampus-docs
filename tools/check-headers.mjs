@@ -34,7 +34,7 @@
 
 /**
  * Checks, or with `--fix` writes, the standard Kampus header of every source file of the documentation
- * site (DEC-083 of Kampus).
+ * site.
  *
  * Usage: node tools/check-headers.mjs [--fix] [--author "Name <address>"]
  */

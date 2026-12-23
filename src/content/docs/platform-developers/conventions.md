@@ -47,7 +47,7 @@ Every source and configuration file outside the specification starts with the sa
 //! What this module is for.
 ```
 
-TOML, YAML, shell and Dockerfiles use `#`, CSS `/* */`, Svelte and HTML `<!-- -->`, SQL `--`, and Astro components put it inside their front matter. Files that cannot hold comments (JSON, lock files, images) are exempt. The repository check adds missing headers and rewrites outdated ones, keeping their `@since`:
+TypeScript uses the same as Rust. TOML, YAML, shell and Dockerfiles use `#`, CSS `/* */`, HTML `<!-- -->`, SQL `--`, and Astro components put it inside their front matter. Files that cannot hold comments (JSON, lock files, images) are exempt. The repository check adds missing headers and rewrites outdated ones, keeping their `@since`:
 
 ```bash
 docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>"
@@ -59,7 +59,7 @@ Kampus is free software under the **GNU Affero General Public License, version 3
 
 ## Documentation comments
 
-Every item has a documentation comment above it, public or private: `//!` for a module and `///` for an item in Rust, TSDoc in TypeScript and Svelte. Say what the item is for and what a caller must know, not how it works. Comments inside bodies are only for what the code cannot say. Clippy fails on undocumented items (`missing_docs`, `missing_docs_in_private_items`).
+Every item has a documentation comment above it, public or private: `//!` for a module and `///` for an item in Rust, TSDoc in TypeScript. Say what the item is for and what a caller must know, not how it works. Comments inside bodies are only for what the code cannot say. Clippy fails on undocumented items (`missing_docs`, `missing_docs_in_private_items`).
 
 ## Branches
 

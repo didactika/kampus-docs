@@ -9,6 +9,19 @@ sidebar:
 
 Available since 0.1.0.
 
+## Participants
+
+On the page of your course, **Participants** has everything about who takes part, in four tabs:
+
+| Tab | What you do there |
+| --- | --- |
+| **People** | See who takes part, with their status and dates. **Enrol people** finds people by name and enrols them, until a date if you want. Suspend, reactivate or remove an enrolment |
+| **Requests** | Approve or reject those who asked to join |
+| **Ways in** | Add, change and disable the enrolment methods of the course |
+| **Groups** | Create the groups and the group sets, and say who belongs to each |
+
+You see only the tabs that your role lets you use.
+
 ## Enrolment methods
 
 People take part in your course through the **enrolment methods** you add to it. Each one gives a role (learner, for example), and can have:
