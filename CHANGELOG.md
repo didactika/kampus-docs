@@ -6,6 +6,7 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- The guides for learners, teachers and administrators follow the screens of today, in English and Spanish, with the names of the buttons as each language shows them: the account (email, linked accounts, tokens, privacy), signing up and signing in with a provider, the policies accepted when coming in, joining a course from its page, participants and their keys, grades with words and letters, privacy and access methods in the administration.
 - The guides of the calendar, messages, notifications, the courses of a teacher and the administration describe the web client as it is: where each thing is, what its buttons do, page templates, the catalogue and the settings pages, in English and Spanish.
 - The platform developer guides follow the core of today: the descriptor, plugin types, ports, page grids and the web client. What the core shares with plugins is explained once, in the plugin developer guide.
 - The check of links takes seconds instead of minutes, and the coverage reads the guides of subfolders.
@@ -13,6 +14,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Added
 
+- A guide of grading for administrators: scales, letters and how grades are shown.
+- Screenshots of the main screens in those guides, in English and Spanish, with invented people and a tool that takes them again (`tools/guide-screenshots.mjs`).
 - The guide of plugin developers, in chapters: a first plugin in half an hour; tutorials of a widget, a plugin with its own data, an outline and an adapter; a page for each plugin type and port; the server APIs; the client half; quality checklists; versions, upgrades, distribution, deprecations and removal; contributing; and a glossary.
 - The complete plugins of the tutorials in `samples/`, compiled and tested with this version of Kampus. The guides show their files instead of copies.
 - Reference pages generated from Kampus: every operation of the HTTP API, the components of the design system with their props, and the icons.
