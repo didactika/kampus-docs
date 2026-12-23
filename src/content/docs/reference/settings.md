@@ -33,6 +33,17 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | `identity.throttle_lock_after` | Failed sign-ins after which sign-in locks | a whole number from 1 to 1000 (default `10`) | `platform`, `campus` | `identity.policy.manage` | no |
 | `identity.throttle_lock_minutes` | How long a sign-in lock lasts, in minutes | a whole number from 1 to 1440 (default `15`) | `platform`, `campus` | `identity.policy.manage` | no |
 
+## `customise`
+
+Terminology, feature flags, custom fields, layouts, menus and themes resolved through the scope tree.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `customise.name` | The name of the campus, as its mail and its pages tell it | text up to 80 characters (default `Kampus`) | `platform`, `campus` | `customise.theme.manage` | no |
+| `customise.page_sizes` | The sizes of page lists offer, separated by commas, when they set none of their own | text up to 60 characters (default `12, 24, 48, 96`) | `platform`, `campus` | `customise.layout.manage` | no |
+| `customise.languages` | The languages installed, separated by commas | text up to 500 characters (default `en`) | `platform`, `campus` | `customise.language.manage` | no |
+| `customise.default_language` | The language spoken to whoever has chosen none of the installed ones | text up to 16 characters (default `en`) | `platform`, `campus` | `customise.language.manage` | no |
+
 ## `courses`
 
 Categories, courses, sections, groups and group sets.
@@ -40,6 +51,9 @@ Categories, courses, sections, groups and group sets.
 | Setting | What it does | Accepts | Levels | Permission | Restart |
 | --- | --- | --- | --- | --- | --- |
 | `courses.group_mode` | Whether people work in groups: none, separate (each group on its own) or visible | one of `none`, `separate`, `visible` (default `none`) | `course`, `section`, `activity` | `courses.groups.manage` | no |
+| `courses.outline` | How the content of a course presents its sections and activities: an installed outline plugin | text up to undefined characters (default `outline_sections`) | `platform`, `campus`, `category`, `course` | `courses.course.update` | no |
+| `courses.catalogue_view` | How the catalogue lays its courses out: as a grid of cards or as a list | one of `grid`, `list` (default `grid`) | `platform`, `tenant`, `campus`, `category` | `courses.category.manage` | no |
+| `courses.catalogue_size` | How many courses a page of the catalogue holds when the reader chooses none | a whole number from 1 to 500 (default `12`) | `platform`, `tenant`, `campus`, `category` | `courses.category.manage` | no |
 
 ## `progress`
 

@@ -33,6 +33,7 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | --- | --- | --- | --- |
 | `identity.purge` | Remove expired one-time tokens and sessions, and sign-in attempts past their retention | 3 | `0 3 * * *` UTC |
 | `identity.run_deletions` | Delete the accounts whose grace period ended, leaving their tombstones | 5 | `15 * * * *` UTC |
+| `identity.deliver_notice` | Deliver a notice to the owner of an account, such as an invitation | 6 | on demand |
 
 ## `files`
 
@@ -42,6 +43,14 @@ Uploads, de-duplicated storage and permission-checked serving of files.
 | --- | --- | --- | --- |
 | `files.convert` | Make a conversion of some content, such as a thumbnail | 5 | on demand |
 | `files.purge` | Remove expired uploads, files nobody attached, and content past its time in the trash | 3 | `20 * * * *` UTC |
+
+## `customise`
+
+Terminology, feature flags, custom fields, layouts, menus and themes resolved through the scope tree.
+
+| Job | What it does | Attempts | Schedule |
+| --- | --- | --- | --- |
+| `customise.apply_template` | Discard the own arrangements of the pages a page template reaches | 5 | on demand |
 
 ## `courses`
 
