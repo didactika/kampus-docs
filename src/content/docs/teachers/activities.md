@@ -13,6 +13,8 @@ Available since 0.1.0.
 
 On the page of your course, **Edit the content** opens **Content of the course**, with every section and what it holds.
 
+![The content of a course, with its sections, their activities and the buttons to move, edit, copy and delete each one](../../../assets/guides/en/course-content.png)
+
 - **Add a section**, or one inside another. **Add an activity or material** shows what your campus offers, in activities and materials.
 - **Drag** to change the order, or to take something to another section. The buttons of each one move it up and down from the keyboard, show or hide it, copy it, and move it to the recycle bin.
 - **Edit** opens what it is: its title, whether participants see it, its content or its file, and what a person has to do for it to count as done.

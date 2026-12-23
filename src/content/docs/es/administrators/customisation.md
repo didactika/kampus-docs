@@ -74,7 +74,7 @@ En **Administración › Apariencia › Plantillas de página** preparas página
 1. **Añadir una plantilla** para el inicio o para la página de un curso. Parte de una página vacía o de la del campus.
 2. En **Disposición**, activa el modo de edición y coloca sus widgets. Muestran sus nombres, porque el contenido depende de quien mira.
 3. En **Audiencia**, di para quién es. Un inicio: personas por su rol, por la categoría o el curso en que están, por sus grupos, o una a una. Un curso: los de algunas categorías, o elegidos uno a uno.
-4. En **Aplicación**, mira a cuántos alcanza y abre la vista previa del inicio de una persona.
+4. En **Aplicación**, mira a cuántos alcanza y usa **Vista previa como una persona** para ver el inicio de alguien.
 
 Las plantillas se **aplican por orden**, y la primera que alcanza a una persona o a un curso le da la página. Cambia el orden con **Subir** y **Bajar**: pon primero la más particular.
 
@@ -82,8 +82,8 @@ Quien ha organizado su página la conserva. Para cambiar eso:
 
 | | |
 | --- | --- |
-| **Imponer la plantilla** | Se muestra a todas las personas que alcanza, tuvieran lo que tuvieran. Si dejas de imponerla, cada una recupera la suya |
-| **Aplicar sobre las disposiciones** | Descarta una vez las disposiciones que hizo cada una. No se puede deshacer, aunque pueden volver a organizar su página |
+| **Imponer la plantilla sobre las disposiciones de cada uno** | Se muestra a todas las personas que alcanza, tuvieran lo que tuvieran. Si dejas de imponerla, cada una recupera la suya |
+| **Aplicar sobre las disposiciones de cada uno** | Descarta una vez las disposiciones que hizo cada una. No se puede deshacer, aunque pueden volver a organizar su página |
 
 ## El catálogo de cursos
 
@@ -96,15 +96,15 @@ En **Administración › Apariencia › Catálogo** decides, por orden:
 | **Órdenes** | Los que se pueden elegir. El primero es con el que se abre |
 | **Búsquedas guardadas** | Búsquedas con nombre desde las que empezar, como «Cursos en inglés» |
 
-Una lista que se deja vacía toma lo que se aplica por encima del campus. Una categoría puede tener la suya.
+Una lista que se deja vacía toma lo que se aplica por encima del campus, y **Usar la configuración del nivel superior** vuelve a ello en todas. Una categoría puede tener la suya.
 
 ## Menús
 
-La navegación principal (`customise.main`) y los enlaces al pie de cada página (`customise.footer`) son menús que fijas con `customise.menu.manage`. Cada elemento tiene una etiqueta, una ruta del sitio (como `/courses`) o una dirección web, y opcionalmente el permiso que lo muestra; los elementos pueden contener elementos, hasta tres niveles y 100 en total. Cada persona ve solo los elementos que puede ver, y un elemento oculto oculta los de debajo.
+Los fijas en **Administración › Apariencia › Menús**. La navegación principal (`customise.main`) y los enlaces al pie de cada página (`customise.footer`) son menús que fijas con `customise.menu.manage`. Cada elemento tiene una etiqueta, una ruta del sitio (como `/courses`) o una dirección web, y opcionalmente el permiso que lo muestra; los elementos pueden contener elementos, hasta tres niveles y 100 en total. Cada persona ve solo los elementos que puede ver, y un elemento oculto oculta los de debajo.
 
 ## Tema
 
-El tema fija el aspecto del sitio, con `customise.theme.manage`. Abarca los colores, las fuentes, el tamaño del texto, las esquinas, la densidad, el movimiento y si el sitio es claro u oscuro. Sigue Material Design, y sus valores por defecto son los colores de Didactika. Un ámbito fija solo los tokens que quiere cambiar; los demás vienen de arriba. Un tema bloqueado impide a los ámbitos de debajo cambiar nada.
+El tema fija el aspecto del sitio, con `customise.theme.manage`, en **Administración › Apariencia › Tema**, donde ves una vista previa antes de guardar. Ahí también, en **Nombre, logotipo y símbolo**, están el nombre del campus, su **Logotipo**, horizontal, para la cabecera de cada página y del correo, y su **Símbolo**, cuadrado, para junto al nombre. Los dos son imágenes PNG, JPEG o WebP de hasta 1 MB. El tema abarca los colores, las fuentes, el tamaño del texto, las esquinas, la densidad, el movimiento y si el sitio es claro u oscuro. Sigue Material Design, y sus valores por defecto son los colores de Didactika. Un ámbito fija solo los tokens que quiere cambiar; los demás vienen de arriba. Un tema bloqueado impide a los ámbitos de debajo cambiar nada.
 
 | Tokens | Qué son |
 | --- | --- |
@@ -117,7 +117,7 @@ El tema fija el aspecto del sitio, con `customise.theme.manage`. Abarca los colo
 | `radius` | Lo redondeadas que son las esquinas, en píxeles (de 0 a 28); con 0 todas las formas son cuadradas |
 | `density` | `comfortable`, o `compact` para controles más pequeños que dejan ver más en pantalla |
 | `motion` | `full`, o `reduced` para no tener animaciones |
-| `scheme` | `system` para seguir a cada dispositivo, o `light` u `dark` |
+| `scheme` | `system` para seguir a cada dispositivo, o `light` o `dark` |
 
 Los colores se escriben como `#rrggbb`. De cada uno Kampus saca una gama completa de tonos y elige, para el esquema claro y el oscuro, el tono de cada uso: botones, el texto sobre ellos, fondos suaves, bordes y superficies. Si el color que das es demasiado claro u oscuro para leerse, Kampus usa el tono más cercano del mismo color que sí se lee. Así, cada texto mantiene un contraste de al menos 4,5 a 1 sobre su fondo, como pide WCAG 2.2 AA, elijas los colores que elijas.
 

@@ -40,7 +40,7 @@ Un grupo visible solo para cada miembro, o para nadie, no puede usarse para trab
 
 Tú añades personas a mano. Otras partes de Kampus, como las matriculaciones, también pueden añadir personas a un grupo; quitar a alguien a mano nunca quita lo que ellas añadieron, y ellas nunca quitan a quien añadiste tú.
 
-Los **conjuntos de grupos** reúnen grupos del curso, por ejemplo los grupos de laboratorio; un grupo puede estar en varios conjuntos, y una sola vez en cada uno.
+Los conjuntos de grupos reúnen grupos del curso, por ejemplo los grupos de laboratorio; un grupo puede estar en varios conjuntos, y una sola vez en cada uno.
 
 ## Palabras y campos personalizados
 
@@ -60,4 +60,4 @@ La página de tu curso está hecha de widgets sobre una cuadrícula: su contenid
 
 Todas las personas del curso ven la página como tú la organizas. **Restablecer** vuelve a la de tu campus.
 
-**Cómo se presenta el contenido** (sus secciones una debajo de otra, u otra forma que haya instalado tu campus) es un ajuste del curso. Los colores vienen del tema de tu campus.
+**Presentación del contenido del curso** (sus secciones una debajo de otra, u otra forma que haya instalado tu campus) es un ajuste del curso. Los colores vienen del tema de tu campus.

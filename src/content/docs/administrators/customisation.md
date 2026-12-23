@@ -76,7 +76,7 @@ In **Administration › Appearance › Page templates** you prepare different pa
 1. **Add a template** for the home or for the page of a course. It starts from an empty page or from the one of the campus.
 2. In **Arrangement**, turn on Edit mode and place its widgets. They show their names, since the content depends on who looks.
 3. In **Audience**, say whom it is for. A home: people by their role, by the category or course they are in, by their groups, or one by one. A course: those of some categories, or chosen one by one.
-4. In **Application**, look at how many it reaches, and preview the home of a person.
+4. In **Application**, look at how many it reaches, and use **Preview as a person** to see the home of someone.
 
 The templates are **tried in order**, and the first one that reaches a person or a course gives them the page. Change the order with **Move up** and **Move down**: put the most particular first.
 
@@ -84,8 +84,8 @@ Whoever has arranged their page keeps it. To change that:
 
 | | |
 | --- | --- |
-| **Impose the template** | It is shown to everybody it reaches, whatever they had. If you stop imposing it, each one gets theirs back |
-| **Apply over the arrangements** | Discards the arrangements each one made, once. It cannot be undone, but they can arrange their page again |
+| **Impose the template over the arrangements of each one** | It is shown to everybody it reaches, whatever they had. If you stop imposing it, each one gets theirs back |
+| **Apply over the arrangements of each one** | Discards the arrangements each one made, once. It cannot be undone, but they can arrange their page again |
 
 ## The catalogue of courses
 
@@ -98,7 +98,7 @@ In **Administration › Appearance › Catalogue** you decide, in order:
 | **Orders** | Those that can be chosen. The first is the one it opens with |
 | **Saved searches** | Searches with a name, to start from, such as "Courses in English" |
 
-A list left empty takes what applies above the campus. A category can have its own.
+A list left empty takes what applies above the campus, and **Use the configuration of the level above** goes back to it in all of them. A category can have its own.
 
 ## Menus
 
@@ -106,7 +106,7 @@ You set them in **Administration › Appearance › Menus**. The main navigation
 
 ## Theme
 
-The theme sets the look of the site, with `customise.theme.manage`, in **Administration › Appearance › Theme**, where you see a preview before saving. There too are the **logo**, wide, for the head of every page and the mail, and the **mark**, square, for beside the name of the campus. It covers the colours, the fonts, the size of text, the corners, the density, the motion and whether the site is light or dark. It follows Material Design, and its defaults are Didactika's colours. A scope sets only the tokens it wants to change; the others come from above. A locked theme keeps the scopes below from changing anything.
+The theme sets the look of the site, with `customise.theme.manage`, in **Administration › Appearance › Theme**, where you see a preview before saving. There too, in **Name, logo and mark**, are the name of the campus, its **Logo**, wide, for the head of every page and the mail, and its **Mark**, square, for beside the name. Both are PNG, JPEG or WebP images of up to 1 MB. The theme covers the colours, the fonts, the size of text, the corners, the density, the motion and whether the site is light or dark. It follows Material Design, and its defaults are Didactika's colours. A scope sets only the tokens it wants to change; the others come from above. A locked theme keeps the scopes below from changing anything.
 
 | Tokens | What they are |
 | --- | --- |

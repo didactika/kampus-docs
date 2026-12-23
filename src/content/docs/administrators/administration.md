@@ -12,11 +12,12 @@ Available since 0.1.0.
 | Area | What is there |
 | --- | --- |
 | **People** | [Accounts](/administrators/accounts/), system groups, and access methods: registration, invitations, identity providers and guests |
-| **Courses** | [Categories and courses](/administrators/categories-and-courses/) |
+| **Courses** | [Categories and courses](/administrators/categories-and-courses/), and [grading](/administrators/grading/): scales, letters and how grades are shown |
 | **Permissions** | [Roles and permissions](/administrators/roles-and-permissions/), and checking why a person may do something or not |
 | **Settings** | [How each part of Kampus behaves](/administrators/settings-and-activity/), a page for each one |
 | **Appearance** | [Theme, menus, page templates, catalogue, terminology, languages, features and custom fields](/administrators/customisation/) |
 | **Communication** | [What people are told, and with which words](/administrators/notifications/) |
+| **Privacy** | [Requests about personal data, legal holds and retention](/administrators/deletion-and-holds/), and [policies](/administrators/policies/) |
 | **Automation** | [Rules and packages](/administrators/customisation/#rules) |
 
 You see only what you may change. If an area is missing, your roles do not reach it.
@@ -36,4 +37,4 @@ In **Appearance › Languages** you install those that the site offers, and choo
 
 ## What has no page yet
 
-Policies, retention of data, requests about personal data and background tasks are in the API and in the [commands of the operator](/operators/), and will get their pages.
+Background tasks, deliveries and the audit log are in the API and in the [commands of the operator](/operators/). See [settings and activity](/administrators/settings-and-activity/).

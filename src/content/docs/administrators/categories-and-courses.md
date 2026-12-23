@@ -15,6 +15,8 @@ Available since 0.1.0.
 
 A category and a course each have their page, with tabs: their details, the roles given there, the permissions that change there, and their settings.
 
+Beside it, [Grading](/administrators/grading/) has the scales and the letters every course can use.
+
 ## Categories
 
 Courses live in a tree of categories under the campus. A category can hold courses and other categories, as deep as you need. With `courses.category.manage` you create, rename, describe, move and delete categories; holding it in a category lets you manage everything below it.

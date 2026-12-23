@@ -13,6 +13,8 @@ En lo alto de cada página: el menú de tu campus, la campana de las notificacio
 
 ## Tu inicio
 
+![El inicio de una estudiante, con la bienvenida, las últimas notificaciones y el catálogo de cursos](../../../../assets/guides/es/home.png)
+
 El inicio está hecho de **widgets**: una bienvenida, tus últimas notificaciones, el catálogo de cursos. Tu campus te da uno, y puedes hacerlo tuyo:
 
 1. Activa el **Modo de edición** en la barra.
@@ -24,12 +26,18 @@ Lo que cambias es solo tuyo. **Restablecer** devuelve el inicio del campus. Un w
 
 ## Encontrar un curso
 
-**Cursos** es el catálogo del campus. Escribe parte del nombre, del código o de la descripción, y acótalo con **Filtros**: por categoría, idioma o lo que haya elegido tu campus, cada valor con cuántos cursos tiene. Elige el orden, y si quieres tarjetas o una lista. Las **búsquedas guardadas**, si las hay, te llevan directamente a lo que tu campus considera útil.
+![El catálogo de cursos, con la búsqueda, los filtros, el orden y una tarjeta por curso](../../../../assets/guides/es/catalogue.png)
+
+**Cursos** es el catálogo del campus. Escribe parte del nombre, del código o de la descripción, y acótalo con **Filtros**: por categoría, idioma o lo que haya elegido tu campus, cada valor con cuántos cursos tiene. Elige el orden, y si quieres tarjetas o una lista. Las búsquedas guardadas, si las hay, te llevan directamente a lo que tu campus considera útil.
 
 La dirección de la página conserva tu búsqueda, así que puedes guardarla o enviarla.
 
+Si pediste entrar en un curso y nadie ha decidido todavía, **Solicitudes pendientes de decisión** también lo muestra aquí. Mira [Unirte a un curso](/es/learners/joining-a-course/).
+
 ## La página de un curso
 
-Arriba, su nombre y sus fechas. Debajo, su contenido: las secciones, que se pliegan, y en cada una sus actividades con tu estado. Si una actividad te deja decir que la has terminado, tiene el botón **Marcar como hecha**, y puedes quitar la marca.
+![La página de un curso, con sus secciones, las actividades ya completadas, el resumen y el progreso](../../../../assets/guides/es/course.png)
+
+Arriba, su nombre y sus fechas. Debajo, su contenido: las secciones, que se pliegan, y en cada una sus actividades con tu estado. Si una actividad te deja decir que la has terminado, tiene el botón **Marcar como hecha**, y después **Quitar la marca**.
 
 Al lado suelen estar el resumen, tu progreso, tus calificaciones y las próximas fechas. El profesorado organiza esta página, así que cada curso puede ser distinto.

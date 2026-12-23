@@ -19,7 +19,15 @@ Every kind of notification can reach people in their inbox, by email and as a pu
 
 ## Texts
 
-In **Words of the notifications**, with `notify.template.manage`, choose a kind, a channel and a language, and write the subject and the text. The page says whether what is sent is yours or **As it comes**, and takes you back to that one. Write `{{summary}}` for the description of the kind and the name of a field of the notification, such as `{{course}}`, for its value. A person receives the text in their language, or in English when there is none in theirs, and the description of the kind when there is no text at all.
+In **Words of the notifications**, with `notify.template.manage`, choose a kind, a channel and a language, and write the subject and the text. The page says whether what is sent is **Written by the campus** or **As it comes**. **Save the text** sends yours from then on, and **Go back to the text as it comes** deletes it.
+
+Write `{{summary}}` for the description of the kind and the name of a field of the notification, such as `{{course}}`, for its value. A person receives the text in their language, or in English when there is none in theirs, and the description of the kind when there is no text at all.
+
+## How a mail looks
+
+![The preview of a mail, with the colour and the name of the campus at its head and a button to open the campus](../../../assets/guides/en/mail-preview.png)
+
+**Preview** shows the mail as people receive it, with what you have written, even before you save it. Every mail of the campus carries its brand: the colours of its theme, and its logo or its name at the head. You change them in **Appearance › Theme**; see [the theme](/administrators/customisation/#theme).
 
 ## Messages
 

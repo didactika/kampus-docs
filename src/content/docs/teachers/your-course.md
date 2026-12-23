@@ -42,7 +42,7 @@ A group shown to each member only, or to nobody, cannot be used to work in group
 
 You add people by hand. Parts of Kampus, such as enrolment, can also add people to a group; removing someone by hand never removes what they added, and they never remove who you added.
 
-**Group sets** gather groups of the course, for example the lab groups; a group can be in several sets, and once in each.
+Sets of groups gather groups of the course, for example the lab groups; a group can be in several sets, and once in each.
 
 ## Words and custom fields
 
@@ -62,4 +62,4 @@ The page of your course is made of widgets on a grid: its content, its summary, 
 
 Everyone in the course sees the page as you arrange it. **Reset** goes back to the one of your campus.
 
-**How the content looks** (its sections one under another, or another way your campus has installed) is a setting of the course. The colours come from the theme of your campus.
+**Presentation of the course content** (its sections one under another, or another way your campus has installed) is a setting of the course. The colours come from the theme of your campus.

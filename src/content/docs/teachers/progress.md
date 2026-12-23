@@ -18,6 +18,8 @@ What each activity asks is set in the activity, in the [editor of the content](/
 | **Report** | A table with each person and their state in every activity and in the course. Open a state to decide it yourself, or to go back to what the rules say |
 | **Course completion** | The criteria that complete the course, and the courses to complete first |
 
+![The progress of a course, with the state of each person in the course and in each activity](../../../assets/guides/en/progress.png)
+
 ## What an activity asks
 
 For each course module you choose what a learner must do for it to count as done, in any combination:
@@ -31,7 +33,7 @@ For each course module you choose what a learner must do for it to count as done
 | Mark | they mark it done themselves |
 | A rule of its type | the activity says so, for rules a type such as a quiz offers, like using every attempt |
 
-A learner is **not started** until they do something, **in progress** while some of what is asked is missing, and **done** when every rule is met. With a pass rule it ends **passed** or **failed** by the grade: a failing grade ends it even if other rules are still pending.
+A learner is **not started** until they do something, **in progress** while some of what is asked is missing, and **completed** when every rule is met. With a pass rule it ends **passed** or **not passed** by the grade: a failing grade ends it even if other rules are still pending.
 
 Kampus follows each person as they view, submit, mark and receive grades, and the state updates by itself. When you change the rules of a course module, Kampus re-evaluates everyone who had already done something, a few moments later.
 
@@ -45,7 +47,7 @@ A learner sees their own states. While the grade a pass rule depends on is hidde
 
 ## Completing the course
 
-You decide what completing the course means with **criteria**, and whether a person needs all of them or any one:
+In **Course completion**, **Add a criterion** says what completing the course means. Choose whether a person needs **All the criteria** or **Any of the criteria**:
 
 | Criterion | It is met when |
 | --- | --- |
@@ -56,7 +58,7 @@ You decide what completing the course means with **criteria**, and whether a per
 | Approval | Someone who holds a role in the course, such as a teacher, approves the person |
 | Other course | The person completed another course |
 
-Kampus follows the active participants who hold `progress.tracked`, which learners have. Each time something a criterion depends on changes, it checks them again within a few minutes, and it looks at dates and durations once a day. When a person meets the criteria the course is completed for them, with the date, and they are told, unless the course turns off the setting `progress.notify`, which also silences the notices about your decisions. If a criterion stops being met, a grade lowered for instance, the completion is revoked and recorded, unless you say a completion is final.
+Kampus follows the active participants who hold `progress.tracked`, which learners have. Each time something a criterion depends on changes, it checks them again within a few minutes, and it looks at dates and durations once a day. When a person meets the criteria the course is completed for them, with the date, and they are told, unless the course turns off the setting `progress.notify`, which also silences the notices about your decisions. If a criterion stops being met, a grade lowered for instance, the completion is revoked and recorded, unless you turn on **A completion stays even if a criterion stops being met**.
 
 To approve someone, you must hold the role the criterion names in the course. A course cannot require itself, not even through other courses. Changing the criteria keeps the approvals of the criteria that stay the same, and everyone is checked again. You see everyone's progress in the course, each criterion with whether it is met; each learner sees their own.
 

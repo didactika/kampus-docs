@@ -1,6 +1,6 @@
 ---
 title: Accounts
-description: Inviting people, the lifecycle of an account, deletion with a grace period, and service accounts.
+description: Inviting people, the lifecycle of an account, deletion with a grace period, service accounts, and the ways of joining and signing in.
 sidebar:
   order: 2
 ---
@@ -9,7 +9,23 @@ sidebar:
 
 Available since 0.1.0.
 
-**Administration › People › Accounts** lists the people of the campus. Find them by name or email, or by status, and open one to see their profile, roles, sessions and the identifiers other systems give them. With several chosen, you change their status, give them a role or add them to a group together. **Invite** sends an email with a link; from the same menu you create an account with a password, invite many people from a list or a file, or create a service account.
+**Administration › People › Accounts** lists the people of the campus. Find them by name or email, or by status, and open one to see it in full. With several chosen, you change their status, give them a role or add them to a group together.
+
+![The list of accounts, with the search, the filters by status and kind, and the buttons to invite and to create an account](../../../assets/guides/en/accounts.png)
+
+- **Invite** sends an email with a link to choose a password.
+- **Create account** creates one that is active at once, with the password you choose.
+- The menu beside them has **Invite several people**, from a list or a file, and **Create a service account**.
+
+The page of an account has these tabs:
+
+| Tab | What it has |
+| --- | --- |
+| **Profile** | The names, how they are shown, the language, the time zone and the picture |
+| **Roles** | The roles held, and where. **Assign a role in the campus** gives one that counts in every category and course |
+| **Sessions** | Where the person is signed in, to end a session |
+| **External identifiers** | The identifiers other systems give the person |
+| **Tokens** | The API tokens of the account, to issue and revoke them |
 
 An account belongs to one campus. Its username and its email are unique in the campus, and capital letters do not count: `Ana@Example.org` and `ana@example.org` are the same account.
 
@@ -18,18 +34,32 @@ An account belongs to one campus. Its username and its email are unique in the c
 | Status | Meaning |
 | --- | --- |
 | Invited | A manager invited the person; the invitation link lets them choose a password |
-| Pending confirmation | The person signed up; the link sent to their email confirms the account |
+| Waiting for confirmation | The person signed up; the link sent to their email confirms the account |
 | Active | The person can sign in |
 | Suspended | The person cannot sign in; every session and API token ended at once |
+| To be deleted | The person cannot sign in, and the account is deleted when the grace period ends. It can still be kept |
 | Deleted | Personal data was erased; only a pseudonym remains, so records keep pointing to it |
 
 Every change of status keeps who made it, when and why. You cannot change the status of your own account.
 
 ## Inviting people
 
-With `identity.account.invite` you invite a person by email, and optionally a username (the email is used otherwise). They receive a link valid for 7 days to choose their password; the link works once. Kampus never creates, sends or shows a password.
+With `identity.account.invite` you invite a person by email, and optionally a username (the email is used otherwise). They receive a link valid for 7 days to choose their password; the link works once. If it expired or got lost, open the account and choose **Send the invitation again**. Kampus never creates, sends or shows a password.
 
-When the campus allows self sign-up, visitors can create their own account; they confirm it from the link sent to their email, valid for 24 hours.
+When the campus allows self sign-up, visitors create their own account from the sign-in page; they confirm it from the link sent to their email, valid for 24 hours.
+
+## Ways of joining and signing in
+
+**Administration › People › Access methods** lists the ways people join the campus and sign in. Open one to set it up:
+
+| Method | What it does |
+| --- | --- |
+| **Registration by email** | Lets visitors create their own account. It is off until you turn it on |
+| **Invitation** | Always available: you invite, and the link of the invitation works for the days you set |
+| **Identity providers** | People sign in with the account of their institution. See [below](#identity-providers) |
+| **Guests** | What someone who has not signed in may see: the permissions of the guest role |
+
+If the campus has [policies](/administrators/policies/), whoever signs up accepts them first.
 
 ## Suspending and reactivating
 
@@ -37,7 +67,7 @@ With `identity.account.suspend` you suspend an account with a reason, and reacti
 
 ## Deleting
 
-With `identity.account.delete` you schedule a deletion. The account is suspended at once and deleted when the grace period ends (14 days by default). Until then you can cancel the deletion, and reactivating the account cancels it too.
+With `identity.account.delete` you schedule a deletion. The account is suspended at once and deleted when the grace period ends (14 days by default). Until then **Keep the account** cancels the deletion, and reactivating the account cancels it too. When a person asks for the deletion of their own data, you decide in [Privacy](/administrators/deletion-and-holds/) instead.
 
 When the deletion runs, the account's personal data is erased: email, username, password, second factors, sessions, API tokens and the sign-in log. The account stays as a tombstone with a pseudonym such as `deleted-3f9a1c2b7e0d`, so grades and contributions keep a valid reference. The email can then be used for a new account.
 
@@ -47,25 +77,34 @@ With `users.profile.update_any` you change the profile of anyone in your campus:
 
 ## Service accounts
 
-A service account is for an integration, not a person. It has no password and cannot sign in: it acts only with API tokens, and holds only the roles you give it. Create one with `identity.account.invite`; create and revoke its tokens with `identity.token.manage_any`.
+A service account is for an integration, not a person. It has no password and cannot sign in: it acts only with API tokens, and holds only the roles you give it. Create one with `identity.account.invite`; create and revoke its tokens in the **Tokens** tab of its page, with `identity.token.manage_any`. A token is shown once, when it is issued.
 
 ## Identity providers
 
-With `identity.provider.manage` you connect an OpenID Connect provider (your organisation's single sign-on, for example) to the campus: its issuer URL, and the client id and secret the provider gave you. The secret is stored encrypted. People then choose the provider on the sign-in page.
+With `identity.provider.manage` you connect an OpenID Connect provider (your organisation's single sign-on, for example) to the campus. In **Access methods › Identity providers**, **Add a provider** asks for:
 
-A person's account at the provider is linked to their Kampus account once, by the provider's own identifier for it, and from then on that link is used. How the first link is made is the **linking policy**:
-
-| Policy | First sign-in through the provider |
+| Field | What to write |
 | --- | --- |
-| Subject only | Nothing is linked at sign-in: only links made before work |
-| Verified email | Links to the active account with the same email, only when the provider says the email is verified |
-| Confirm | The person confirms by signing in with their Kampus password; then the link is made |
+| **Name** | What the button says: "Continue with" and this name |
+| **Issuer** | The address of the provider, such as `https://login.example.org` |
+| **Client ID** and **Client secret** | Those the provider gave you. The secret is stored encrypted and never shown again |
+| **Linking to accounts** | How the first link is made; see below |
+
+The sign-in page then shows its button, and people who already have an account can link the provider themselves in **My account › Access**.
+
+A person's account at the provider is linked to their Kampus account once, by the provider's own identifier for it, and from then on that link is used. **Linking to accounts** says how the first link is made:
+
+| Choice | First sign-in through the provider |
+| --- | --- |
+| Only the account already linked to the provider | Nothing is linked at sign-in: only links made before work |
+| The account with the same verified email | Links to the active account with the same email, only when the provider says the email is verified |
+| Ask the person to confirm the account | The person confirms by signing in with their Kampus password; then the link is made |
 
 Kampus never links to an account just because the email matches an unverified one. Signing in through a provider asks for the second factor like any other sign-in, and suspended accounts cannot sign in through a provider either.
 
 ## System groups
 
-A system group gathers people of the campus or of a category, for enrolment and reports. With `users.system_group.manage` you create one with a code and a name, and its members come from three origins:
+**Administration › People › System groups** gathers people of the campus or of a category, for enrolment and reports. With `users.system_group.manage` you create one with a code and a name, and its members come from three origins:
 
 | Origin | How |
 | --- | --- |

@@ -11,31 +11,49 @@ Available since 0.1.0.
 
 ## Where it is
 
-On the page of your course, **Grades** has three tabs:
+On the page of your course, **Grades** has four tabs:
 
 | Tab | What you do there |
 | --- | --- |
 | **Grader report** | A table with a row for each person and a column for each thing graded. Write a grade in its cell. The menu of the cell overrides it, locks it, hides it and shows its history |
-| **Setup** | The categories and the grade records: how each one adds up, its weight, its range, the grade to pass, and the formulas |
+| **Setup** | The categories and the grade records: their order, how each one adds up, its weight, its range, the grade to pass, and the formulas |
+| **Scales and letters** | How grades are shown, the words and the letters to grade with |
 | **Exports** | Ask for the grades in a file, and download it when it is ready |
 
 A learner who opens the same page sees only their own grades.
 
+![The grader report of a course, with three people, an oral exam, the participation graded with words, an essay and the total of the course](../../../assets/guides/en/grader-report.png)
+
 ## The records of a course
 
-The records of a course form a tree. At the top is the course itself, with its total; inside it you add **categories** to group what is graded, and each category has a total of its own. A **grade record** is one graded thing: a manual item you define (an oral exam, participation) or one of the grades an activity gives, which Kampus creates when the activity declares it. A record has a title, a lowest and a highest grade, an optional passing grade, a weight, a multiplier and an offset. The counted grade is the grade multiplied and offset, kept inside the range of the record.
+The records of a course form a tree. At the top is the course itself, with its total; inside it you add categories to group what is graded, and each category has a total of its own. A **grade record** is one graded thing: a manual item you define (an oral exam, participation) or one of the grades an activity gives, which Kampus creates when the activity declares it. In **Setup**, **Add a category** and **Add a grade record** create them. What a record grades with is its **Type of grade**:
+
+| Type | How you grade |
+| --- | --- |
+| **Number** | A number between a **Lowest** and a **Highest**, with an optional grade **To pass** |
+| **Scale** | A word of a [scale](#scales-and-letters), such as "Good" |
+| **Text** | A comment. It has no value |
+
+Only records of numbers count in the totals. The type and the scale cannot change once someone has a grade.
+
+A record also has a **Weight**, and may be **Extra credit**. The buttons to move each record up and down set the order of the columns of the report. Through the API a record can also have a multiplier and an offset; the counted grade is then the grade multiplied and offset, kept inside the range of the record.
 
 A category is deleted only when it is empty. Manual records can be deleted; the records of an activity disappear with the activity, and a total with its category.
 
 ## Setting grades
 
-Choose a record and set the grades of several people at once: up to 500 in one go, all or none. Sending the same grade again changes nothing, so you can repeat an import safely. Every change is kept as an entry with where it came from (the activity, you, an import), who made it and when, and the history of a grade is that list of entries.
+In **Grader report**, choose a cell and write the grade: Enter keeps it and Escape leaves it as it was. In a record that grades with a scale, you choose one of its words. **Find a person** narrows a long list.
+
+An application can set the grades of several people at once through the API: up to 500 in one go, all or none. Sending the same grade again changes nothing, so an import can be repeated safely. Every change is kept as an entry with where it came from (the activity, you, an import), who made it and when, and **History**, in the menu of the cell, is that list of entries.
 
 ## Overriding, locking and hiding
 
-- **Override** a grade when the activity gave one you want to replace. The override counts until you remove it, even if the activity later sends a new grade; the activity grade is still kept next to it.
-- **Lock** a record to stop all changes to it and its grades, or one grade to protect it; unlock to change again. Sending the same grade to a locked one is not a change and is accepted; a different one is refused.
-- **Hide** a record or a grade until a date. Until then learners do not see it; you still do.
+They are in the menu of each cell:
+
+- **Override** a grade when the activity gave one you want to replace, with a comment if you want. The override counts until you choose **Clear the override**, even if the activity later sends a new grade; the activity grade is still kept next to it.
+- **Lock** a grade to protect it, or a whole record, in **Setup**, to stop all changes to it and its grades; **Unlock** to change again. Sending the same grade to a locked one is not a change and is accepted; a different one is refused.
+- **Hide from the person** keeps a grade from them until you choose **Show to the person**; you still see it. Through the API, a record or a grade can be hidden until a date.
+- **Leave out of the totals** keeps the grade, but it no longer counts for that person. **Count in the totals** brings it back.
 
 ## What people see
 
@@ -43,37 +61,43 @@ A learner sees their own grades when they are shown, and the structure of the re
 
 ## Totals
 
-Each category and the course have a **total** that Kampus calculates from the grades of what they contain; you do not grade a total by hand, though you can override it like any grade. The calculation runs in the background a moment after a grade or a setting changes, so a total may lag a few seconds. Choose how a category adds up its contents:
+Each category and the course have a **total** that Kampus calculates from the grades of what they contain; you do not grade a total by hand, though you can override it like any grade. The calculation runs in the background a moment after a grade or a setting changes, so a total may lag a few seconds. Choose how a category adds up its contents with its **Calculation method**:
 
 | Method | How it counts |
 | --- | --- |
-| Mean | Every item is worth the same, as a share of its own maximum |
-| Weighted mean | Each item counts by its weight |
-| Simple weighted mean | Each item counts by its range, so a larger item counts more |
-| Natural | The grades are added as they are; the maximum of the total is the sum of the maximums |
-| Median, lowest, highest, mode | The middle, the lowest, the highest or the most frequent share |
+| **Mean** | Every item is worth the same, as a share of its own maximum |
+| **Weighted mean** | Each item counts by its weight |
+| **Mean weighted by maximum** | Each item counts by its range, so a larger item counts more |
+| **Sum** | The grades are added as they are; the maximum of the total is the sum of the maximums |
+| **Median**, **Lowest**, **Highest**, **Most frequent** | The middle, the lowest, the highest or the most frequent share |
 
-An empty grade is left out of the total or counts as zero, as you choose for the category. **Extra credit** adds to the total without raising its maximum. **Drop lowest** and **keep highest** apply to every method except natural, lowest and highest; when two grades tie, the item with the larger maximum is dropped first. You can also leave one person's grade out of the totals without deleting it. A total that adds up something hidden is hidden too, so learners never see a number that gives a hidden grade away.
+With **Only grades given count**, an empty grade is left out of the total; without it, it counts as zero. **Extra credit** adds to the total without raising its maximum. **Lowest left out** and **Highest that count** say how many grades to drop or to keep, one or the other; they apply to every method except **Sum**, **Lowest** and **Highest**, and when two grades tie, the item with the larger maximum is dropped first. A total that adds up something hidden is hidden too, so learners never see a number that gives a hidden grade away.
 
 ## Scales and letters
 
-Instead of numbers, a record can be graded with the items of a **scale**, such as Poor, Fair, Good, Excellent. Administrators and managers define scales in a campus, a category or a course; a scale is available there and below, and the nearest definition of a code wins. Changing a scale creates a new version: records already set up keep the version they were created with, so their grades do not change meaning. A scale record takes the position of an item as its grade, from the first item to the last.
+![The scales and letters of a course, with how grades are shown, their decimals and a scale](../../../assets/guides/en/scales-and-letters.png)
 
-A **letter set** turns a percentage into a letter, with bands that start at a percentage (A from 90, B from 75, and so on); one band starts at 0. It is defined in the same way and the nearest set applies to a course.
+The **Scales and letters** tab has three parts:
+
+- **How grades are shown**: in points, as a percentage or with letters, and with how many decimals. The grade that is kept never changes, only how everyone in the course reads it.
+- **Scales**, to grade with words. **Add a scale** asks for its **Name** and its **Items**, one on each line from the lowest to the highest. Then choose it in **Setup**, in a record of the type **Scale**.
+- **Letters**, from which percentage each one applies. **Set the letters** defines those of your course.
+
+Your course starts with the scales and letters of your campus, marked **Defined above**. **Adapt here** makes your own version for the course. Changing the items of a scale never touches the grades already given: the records that use it keep the items they had. [Grading](/administrators/grading/) explains each part in full.
 
 ## Formulas
 
-A record you add by hand, or the total of a category or of the course, can compute its grades with a **formula** instead. You write the other records it reads as `[[` plus the id of the record plus `]]`, and combine them with numbers, `+`, `-`, `*`, `/`, parentheses and the functions `min`, `max`, `sum`, `average`, `round` (with the decimals you want), `floor`, `ceil` and `abs`. For example, a final mark that counts the exam twice: `round(([[exam]] * 2 + [[essay]]) / 3, 1)`, with the ids of both records in place of the names.
+A record you add by hand, or the total of a category or of the course, can compute its grades with a formula instead. **Formula** opens it, in **Setup**: choose a record to add it, or write the other records it reads as `[[` plus the id of the record plus `]]`, and combine them with numbers, `+`, `-`, `*`, `/`, parentheses and the functions `min`, `max`, `sum`, `average`, `round` (with the decimals you want), `floor`, `ceil` and `abs`. For example, a final mark that counts the exam twice: `round(([[exam]] * 2 + [[essay]]) / 3, 1)`, with the ids of both records in place of the names.
 
 Kampus computes formulas with the totals, after the records they read, and always within the range of the record. If one of the records it reads has no grade, the formula gives no grade rather than a wrong one. A formula that would read itself, directly or through a total, is refused when you save it, and so is one that reads a record of another course. While a record has a formula you cannot type its grades by hand, though you can still override one. A record a formula reads cannot be deleted until you change that formula.
 
 ## Exporting grades
 
-With `records.export` you ask for an export of the grades of a course. A few minutes later you get a CSV file with one line per person, their name, and one column per record, with what you may see at that moment. Only you can download it, for a week; then it goes, and you can ask again.
+In **Exports**, **Export the grades** asks for a file with the grades of the course; you need `records.export`. A few minutes later you download a CSV file with one line per person, their name, and one column per record, with what you may see at that moment. Only you can download it, for a week; then it goes, and you can ask again.
 
 ## When someone leaves the course
 
-Grades are never deleted when an enrolment ends. The grader report and exports show the people who take part now; you can ask to include those who left, and each line says whether the person is still active. If they enrol again, their grades are there as they were.
+Grades are never deleted when an enrolment ends. The grader report and exports show the people who take part now; an export includes those who left if you turn on **Also those who no longer take part**, and each line says whether the person is still active. If they enrol again, their grades are there as they were.
 
 | Permission | What it allows | Default roles |
 | --- | --- | --- |

@@ -17,9 +17,22 @@ An enrolment can have a start and an end. Before it starts and after it ends you
 
 ## Enrolling yourself
 
-When a course lets you enrol yourself, it may ask for an **enrolment key** your teacher gave you. Some keys also put you in a group of the course. If the key is wrong, Kampus only says so, without hints; after five wrong keys in an hour you have to wait before trying again.
+Open a course you do not take part in yet. If it lets you enrol yourself, its page has **Join the course**, with each way there is and what it asks:
 
-A course may require you to complete other courses before you enrol yourself; Kampus tells you which ones are missing. Some courses ask a teacher to **approve** you first: you send a request, optionally with a message, and you take part once it is approved. You can withdraw your request while it waits.
+![The page of a course with the ways of joining it: one asks for a key and another waits for an approval](../../../assets/guides/en/joining-a-course.png)
+
+| It says | What you do |
+| --- | --- |
+| **Open to everyone** | Choose **Join**. You take part at once |
+| **Asks for a key** | Choose **Join** and write the key your teacher gave you. Some keys also put you in a group of the course |
+| **Someone approves each request** | Choose **Ask to join**, and write a message for whoever decides if you want. You take part once it is approved |
+| **No places left**, or a date when it opens | You cannot join that way for now |
+
+It also says how long the enrolment lasts, when it has an end. If the course asks you to complete others first, it lists the ones you are missing. If it shows no way to join, only its teachers can enrol you.
+
+If a key is wrong, Kampus only says so, without hints; after five wrong keys in an hour you have to wait before trying again.
+
+While a request waits, the page of the course says so, and **Withdraw it** takes it back. **Courses** lists all of yours, under **Requests awaiting a decision**.
 
 ## What you may open
 
