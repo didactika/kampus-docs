@@ -5,6 +5,8 @@
   "widget_agenda.empty": "No hay fechas que mostrar.",
   "widget_agenda.name": "Agenda",
   "widget_agenda.open": "Abrir el calendario",
+  "widget_agenda.setting.days": "Días mostrados",
+  "widget_agenda.setting.heading": "Título",
   "widget_agenda.show": "Fechas mostradas",
   "widget_agenda.show.activities": "Fechas de actividades",
   "widget_agenda.show.all": "Todas las fechas"

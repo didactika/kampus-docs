@@ -35,9 +35,10 @@
 /** The routes of the plugin as its client component calls them, from the browser. */
 
 import type { Schema } from "@kampus/sdk";
+import { browserApi } from "@kampus/web/host/client";
 
 /** A link the person keeps. */
-export type Bookmark = Schema<"Bookmark">;
+export type Bookmark = Schema<"WidgetBookmarksBookmark">;
 
 /** A page of links. */
 export interface BookmarkPage {
@@ -47,39 +48,14 @@ export interface BookmarkPage {
 }
 
 /** Where the routes of the plugin are. */
-const ROOT = "/api/v1/widget_bookmarks/bookmarks";
-
-/** What the API refused: the code of the problem and the fields that fail. */
-export class Refused extends Error {
-  constructor(
-    readonly code: string,
-    readonly fields: readonly string[],
-  ) {
-    super(code);
-  }
-}
-
-/** Sends a change with the session of the person; `X-Kampus` tells the API it comes from its own client. */
-async function send(path: string, method: "POST" | "DELETE", body?: unknown): Promise<Response> {
-  const response = await fetch(`${ROOT}${path}`, {
-    method,
-    credentials: "same-origin",
-    headers: { Accept: "application/json", "Content-Type": "application/json", "X-Kampus": "1" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  if (!response.ok) {
-    const problem = (await response.json()) as Schema<"Problem">;
-    throw new Refused(problem.code, problem.fields.map((f) => f.field));
-  }
-  return response;
-}
+const ROOT = "/widget_bookmarks/bookmarks";
 
 /** Keeps a link. */
-export async function keep(url: string, title: string): Promise<Bookmark> {
-  return (await send("", "POST", { url, title })).json() as Promise<Bookmark>;
+export function keep(url: string, title: string): Promise<Bookmark> {
+  return browserApi<Bookmark>(ROOT, { method: "POST", body: { url, title } });
 }
 
 /** Removes a link. */
 export async function remove(id: string): Promise<void> {
-  await send(`/${id}`, "DELETE");
+  await browserApi(`${ROOT}/${id}`, { method: "DELETE" });
 }
