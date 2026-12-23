@@ -2,7 +2,7 @@
 title: Storage adapters
 description: The contract of the file storage port, the behaviour its suite asks for, and how an adapter is chosen.
 sidebar:
-  order: 3
+  order: 11
 ---
 
 The **storage port** keeps the content of every file: uploads, pictures, exports. Kampus stores each content once, under a key made from its SHA-256, and keeps who may read it in the database. So a store only has to keep bytes.
@@ -16,7 +16,6 @@ Kampus brings `kampus-storage-opendal`, which serves `file://` (a disk) and `s3:
 | Implements | `kampus_storage::Storage` |
 | Registers | `pub const ADAPTER: kampus_storage::Adapter` |
 | Chosen with | `KAMPUS_STORAGE_URL` |
-| Options passed on | `s3_endpoint`, `s3_region`, `s3_access_key_id`, `s3_secret_access_key`, `public_url` |
 
 ## The contract
 
@@ -52,6 +51,18 @@ When the store cannot be reached, answer `unavailable`: the work is tried again.
 When an adapter signs links, browsers download from the store and Kampus is spared the traffic. The headers it receives carry the type and the disposition of the file: the store must answer with them, because they are what stops an uploaded web page from running as part of the site.
 
 An adapter that cannot sign answers `Capabilities::default()` and `Ok(None)`, and Kampus serves the content itself.
+
+## Options
+
+An adapter **declares** the options it takes besides its address. The server refuses to start without one that is required, or with one in its file that no adapter declares, and never shows a `Secret`. The operator writes an option in the configuration file under `[storage]`, or in the environment as `KAMPUS_STORAGE_<OPTION>`.
+
+| Of `kampus-storage-opendal` | |
+| --- | --- |
+| `s3_endpoint`, `s3_region` | Where the store is |
+| `s3_access_key_id`, `s3_secret_access_key` | Its keys, both secrets |
+| `public_url` | The address browsers reach the store at |
+
+Yours may have others: see [the registration](/plugin-developers/tutorials/adapter/#2-the-registration).
 
 ## The proof
 

@@ -2,7 +2,7 @@
 title: Types not built yet
 description: The plugin types that are designed, and what to use meanwhile.
 sidebar:
-  order: 10
+  order: 21
 ---
 
 These types have a place in the design of Kampus and **no contract in the code**. Nothing on this page can be built as a plugin today; the last column says what gets you closest.
@@ -13,7 +13,6 @@ These types have a place in the design of Kampus and **no contract in the code**
 | Report | A report over the data of the campus | A widget with routes of its own, or the [HTTP API](/integrators/) from a reporting tool |
 | Question | A type of question for a question bank | — |
 | Theme | Tokens and assets for the look of a campus | The [theme editor](/administrators/customisation/#theme) and [customisation packages](/administrators/customisation/#packages), which carry a theme from one campus to another |
-| Local | Listeners, jobs, routes and rule actions with nothing to show | A widget plugin can declare all of them; it must also have its widget |
 
 ## Plugins as packages
 

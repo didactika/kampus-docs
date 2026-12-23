@@ -38,67 +38,91 @@ if (!agenda) return null;
 
 If the data is in `context.course`, use it from there.
 
+`serverApi` is `optional` without a fallback: use it when the place makes no sense without the data, as the view of an activity.
+
 ## Changing, in the browser
 
-:::note[Status]
-The host package has no function to call the API from the browser yet. Use `fetch`, as here.
-:::
+`browserApi` asks the API with the session of the person, and with the header without which a change is refused. Keep the calls of a plugin in one file:
 
 <Sample file="crates/widget/plugins/bookmarks/web/src/api.ts" />
 
-Three things are necessary in each change:
+`useAction` runs them. The button is busy meanwhile, the result is told in a toast, and what the API refused is told in the words of the campus:
 
-| | Why |
+```tsx
+const { busy, run, problems, forget } = useAction();
+
+run(() => keep(url, title), { done: t("widget_bookmarks.kept") });
+```
+
+| | |
 | --- | --- |
-| `X-Kampus: 1` | Without it, a change made with a session is refused. It is what stops another web site from acting for the person |
-| `credentials: "same-origin"` | Sends the session |
-| Looking at `response.ok` | `fetch` does not fail when the API refuses |
+| `busy` | Whether something is running. Give it to the `Button`, so nobody presses twice |
+| `run(change, ending)` | Runs it, and answers whether it was done. What follows from it (keeping the answer, closing a dialog) goes inside `change`, after the request |
+| `problems` | What is wrong with each field, by its name in the request |
+| `forget(field)` | Forgets it, when the person writes again |
 
-Keep the calls in one file. If a function for this arrives in the host, you will change one place.
+And the ending, for the hook or for one change:
+
+| | |
+| --- | --- |
+| `done` | What is said when it went well. Leave it out when the result is seen |
+| `words` | Your words for the refusals you expect, by code or by status |
+| `otherwise` | What is said of any other |
+| `refresh` | Reads the page again on the server. For a change that is seen in other parts of the page |
 
 ### After the change
 
 Show the result at once: put what the API answered in the state of the component, as [`BookmarksPanel`](/plugin-developers/tutorials/plugin-with-data/#11-the-screen) does. Do not show as done something the API has not confirmed, unless you can undo it on the screen when it refuses.
 
-While it runs, `busy` on the `Button` avoids a second press.
-
 ### Two people at the same time
 
-Resources with a version answer with `ETag`. Send it back when you change them:
+A resource with a version tells it. Send it with the change, and the API refuses one made over that of somebody else:
 
 ```ts
-const read = await fetch(address);
-const version = read.headers.get("ETag") ?? "";
-// …
-await fetch(address, { method: "PUT", headers: { ...headers, "If-Match": version }, body });
+await browserApi(`/widget_example/notes/${note.id}`, { method: "PUT", body, headers: versioned(note.version) });
 ```
 
-A 412 means that somebody changed it in the meantime. Say so and offer to load it again; do not repeat the call without the header.
+A 412 means that somebody changed it in the meantime. `useAction` says so. Offer to load it again; do not repeat the call without the header.
+
+## Reading, in the browser
+
+For what is not there when the page is drawn, such as the content of a dialog or the result of a search:
+
+```tsx
+const { data, reading, failure, again } = useRead<Schema<"Agenda">>(open ? `/calendar/agenda?${query}` : null);
+```
+
+With `null` nothing is read. When the address changes it reads again, and an answer that arrives late never replaces a newer one. `usePolling` repeats a question while the page is in sight.
 
 ## When the API refuses
 
 Every error has the [same shape](/plugin-developers/apis/errors/#what-a-client-receives): `code`, `params`, `fields` and `request_id`.
 
-| Where | What to show |
-| --- | --- |
-| The error names fields (422) | The text of each, under its field |
-| The person can do something about it (409) | A text for that code: "You already keep this link" |
-| Anything else | A general text, and that they can try again |
-
-Write a text for the codes you expect, and one for the rest. A code never appears on the screen.
+`useAction` says what happened when it can be known: the connection was lost, somebody changed the same thing, they may not do it, they tried too many times. What only you know, say it by its code:
 
 ```tsx
-const key = `widget_bookmarks.error.${code}`;
-const message = t(key) === key ? t("widget_bookmarks.error") : t(key);
+const { run } = useAction({
+  words: {
+    "db.unique_violation": t("widget_bookmarks.error.kept"),
+    "widget_bookmarks.limit_reached": t("widget_bookmarks.error.limit"),
+  },
+});
 ```
 
-`t` returns the key when there is no text, which is how the line above knows.
+| Where | What to show |
+| --- | --- |
+| The error names fields (422) | `problems[field]` under each, or your own text when that field fails |
+| The person can do something about it (409) | A text for that code: "You already keep this link" |
+| Anything else | Nothing more: `useAction` has said it |
+
+A code never appears on the screen. Where you do not use `useAction`, `explain(t, failure, words)` gives the same words, and `null` when the person gave up, as when they close the dialog that asks for their password.
 
 ## Common mistakes
 
 | Mistake | Consequence |
 | --- | --- |
 | Reading in the browser what the server could read | The person sees an empty box first, and the page makes one more trip |
+| Calling `fetch` directly | A change without the header `X-Kampus` is refused, and a refusal does not fail: `fetch` only fails when there is no connection |
 | Hiding a button and trusting that nobody will call the route | Anybody can. The API decides; the client only avoids offering what will fail |
 | Keeping something of the person in `localStorage` | It stays in a shared computer. Use a [preference](/plugin-developers/apis/settings/#preferences-of-a-person) |
 | Calling another server from the browser | The security policy of the page blocks it. Do it on the server half |

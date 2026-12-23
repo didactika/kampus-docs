@@ -2,7 +2,7 @@
 title: Push adapters
 description: The contract of the push port, which delivers short messages to the browsers and phones of a person.
 sidebar:
-  order: 6
+  order: 14
 ---
 
 The **push port** hands a short message to the push service of a browser or phone that a person allowed. Kampus brings `kampus-push-webpush`, which speaks Web Push with VAPID keys to every modern browser. **Write another** if your institution must send through a gateway of its own.
@@ -14,7 +14,6 @@ The **push port** hands a short message to the push service of a browser or phon
 | Implements | `kampus_push::Pusher` |
 | Registers | `pub const ADAPTER: kampus_push::Adapter` |
 | Chosen with | `KAMPUS_PUSH_URL` |
-| Options passed on | `vapid_private_key`, `subject`; both are required when push is configured |
 
 ## The contract
 
@@ -37,6 +36,17 @@ pub trait Pusher: Send + Sync + fmt::Debug {
 | `unavailable`, `push.failed` | Not now: Kampus tries again |
 
 `public_key` is the key that browsers subscribe with, P-256 in base64url. If it changes, every subscription is lost, so it must come from the configuration and never be made at the start.
+
+## Options
+
+An adapter **declares** the options it takes besides its address. The server refuses to start without one that is required, or with one in its file that no adapter declares, and never shows a `Secret`. The operator writes an option in the configuration file under `[push]`, or in the environment as `KAMPUS_PUSH_<OPTION>`.
+
+| Of `kampus-push-webpush` | |
+| --- | --- |
+| `vapid_private_key` | The key of the installation. Required, and a secret |
+| `subject` | Whom push services contact, `mailto:` or `https:`. Required |
+
+Yours may have others: see [the registration](/plugin-developers/tutorials/adapter/#2-the-registration).
 
 ## The proof
 

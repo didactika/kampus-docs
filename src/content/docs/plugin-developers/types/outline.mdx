@@ -47,10 +47,13 @@ The setting [`courses.outline`](/reference/settings/#courses) holds the code of 
 | `modules` | For each section, at the same position, its activities and materials |
 | `progress` | The state of the reader on each activity: `course_module` and `state` |
 | `marks` | The activities the reader marks done themselves, each with whether they did |
-| `grades`, `recordTitles` | Their grades, and the title of each grade record |
+| `grades`, `records` | Their grades, and the grade records they are of, with the scales and the way the course shows them |
+| `icons` | The icon of each type of activity, by its code |
 | `items` | The dates of the course in the days ahead |
 
-An activity the reader may see but not open has `available: false`. Show it, and do not pretend it can be opened.
+An activity the reader may see but not open has `available: false`. Show it, and do not pretend it can be opened. What a teacher left off the page of the course is not in the list.
+
+Every activity has [a page of its own](/plugin-developers/types/activity/#the-page-of-an-activity), at `/courses/{course}/activities/{module}`. Link the title there.
 
 ## Building on the standard one
 

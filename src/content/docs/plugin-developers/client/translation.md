@@ -62,12 +62,26 @@ The forms are those of `Intl.PluralRules`: English and Spanish use `one` and `ot
 
 | Key | For |
 | --- | --- |
-| `<component>.name`, `<component>.about` | The name and the description, where people choose a widget or an outline |
+| `<component>.name`, `<component>.about` | The name and the description, where people choose a widget, an outline or an activity, and in the administration |
 | `<permission>.permission` | The name of a permission |
-| `<setting>`, `<setting>.hint`, `<setting>.<option>` | A setting, its help and its options |
+| `<component>.setting.<key>`, `<component>.setting.<key>.hint` | A setting and its help, whether of a scope, of a widget or of an activity |
+| `<component>.choice.<key>.<option>` | An option of a setting that is a choice |
 | `<component>.group.<group>` | The title of a group of settings |
 
-If one is missing, people see the `summary` of the declaration, in English, or the code.
+`<key>` is that of the declaration without the name of the component: `widget_bookmarks.limit` is told by `widget_bookmarks.setting.limit`. The repository check asks for the names, the descriptions and the settings.
+
+If any other is missing, people see the `summary` of the declaration, in English, or the code.
+
+## The words of the campus
+
+A campus may call a course a *module*, or a section a *week* ([terms](/reference/features-and-terms/)). When you name one of those things, ask for its word:
+
+```tsx
+const term = await requestTerms(course.scope);   // on the server
+const term = useTerms(course.scope);             // in the browser
+
+t("widget_example.in", { section: term("courses.section").singular })
+```
 
 ## How to write
 
