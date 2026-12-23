@@ -2,7 +2,7 @@
 title: Design system components
 description: Every component and pattern of @kampus/ui with its props, from their types.
 sidebar:
-  order: 8
+  order: 12
 ---
 
 <!-- Generated from the types of Kampus 0.1.0; do not edit. -->
@@ -105,7 +105,7 @@ The expressive loading indicator, for waits too short to measure: a shape in the
 
 ### MultiSelectField
 
-A list to choose several from, with its label above it like a text field. The options chosen show in the field as chips, each taken away with its cross or with Backspace; the list opens under it with a search, stays open while options are chosen, marks those chosen and lists the options of a group together under its name. A hidden input per value carries them in the form around it.
+A list to choose several from, with its label above it like a text field. The options chosen show in the field as chips, each taken away with its cross or with Backspace; the list opens under it with a search, stays open while options are chosen, marks those chosen and lists the options of a group together under its name. A value with no option is never dropped by choosing others. A hidden input per value carries them in the form around it.
 
 ```tsx
 <MultiSelectField label="Groups" name="groups" options={[…]} placeholder="Search" />
@@ -122,6 +122,7 @@ A list to choose several from, with its label above it like a text field. The op
 | `width` | `FieldWidth` | no | How wide it is, from what its options hold; the whole width when not given. |
 | `hint` | `string` | no | Help under the list. |
 | `error` | `string` | no | An error to show. |
+| `onSearch` | `(words: string) => void` | no |  |
 | `placeholder` | `string` | no | What the search says while nothing is chosen. |
 | `noMatch` | `string` | no | What a search that finds nothing says. |
 | `id` | `string` | no |  |
@@ -148,6 +149,7 @@ A list to choose one from, with its label above it like a text field. It opens a
 | `onChange` | `(value: string) => void` | no | Chooses a value. |
 | `hint` | `string` | no | Help under the list. |
 | `error` | `string` | no | An error to show. |
+| `onSearch` | `(words: string) => void` | no |  |
 | `searchPlaceholder` | `string` | no | What the search says while empty, in a long list. |
 | `noMatch` | `string` | no | What a search that finds nothing says. |
 | `id` | `string` | no |  |
@@ -191,6 +193,14 @@ The results of actions, as short messages stacked at the bottom right of the pag
 | `closeLabel` | `string` | yes | The name of the close button, in the language of the page. |
 | `lifetime` | `number` | no | How long a message stays, in milliseconds; an error stays half as long again. |
 | `children` | `ReactNode` | yes | The page. |
+
+### VisuallyHidden
+
+Text that is read out and not shown, for what the page tells by its place or its colour alone.
+
+```tsx
+<VisuallyHidden>3 not read</VisuallyHidden>
+```
 
 ## Patterns
 
@@ -266,6 +276,23 @@ The toolbar of a list, as Didactika's lists have it: a search that applies while
 | `view` | `ReactNode` | no | Controls of the view, such as the order and the layout. |
 | `actions` | `ReactNode` | no | The actions of the page. |
 
+### OrderButtons
+
+Moves something of a list one place up or down, beside dragging it, so the keyboard and a touch screen do it too. The arrow that leads nowhere is disabled, never hidden.
+
+```tsx
+<OrderButtons index={0} count={3} onMove={(by) => move(0, by)} labels={{ up: "Up", down: "Down" }} />
+```
+
+| Prop | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `index` | `number` | yes | Its place in the list, from 0, and how many the list holds. |
+| `count` | `number` | yes |  |
+| `onMove` | `(by: -1 \| 1) => void` | yes | Moves it one place: -1 up, 1 down. |
+| `disabled` | `boolean` | no | Whether a move is running. |
+| `labels` | `{ up: string` | yes | What the arrows say. |
+| `names` | `{ up: string` | no | What the arrows are called, naming what they move, such as "Move Physics up"; what they say when not given. |
+
 ### Pager
 
 The pages of a list, under it, as Didactika's lists have them: how many items per page on one side, from the sizes the list offers (12, 24, 48 and 96 unless it says others), only those smaller than the list, and All when the list has at most 500 items, chosen only on purpose; and on the other the range shown and the previous and next arrows. With 5, 10 and 200 offered and 10 items, the choice is 5 or All; when only one choice is left, none is shown.
@@ -336,6 +363,21 @@ A list of rows, the same everywhere: each row an icon, what it is, a line about 
 | `actions` | `ReactNode` | no | Its actions, at its end. |
 | `marked` | `boolean` | no | Whether it is marked, such as something not read yet. |
 
+### ScrollRegion
+
+What holds something wider or taller than its place, such as a table: it scrolls on its own, and while there is more than what shows the keyboard can reach it and scroll it with the arrows.
+
+```tsx
+<ScrollRegion label="Participants" framed><Table>…</Table></ScrollRegion>
+```
+
+| Prop | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `label` | `string` | yes | What it holds, for assistive technology. |
+| `tall` | `boolean` | no | Whether it also scrolls down, at the height of most of the screen, so a sticky head stays in sight. |
+| `framed` | `boolean` | no | Whether it is drawn as a card; without it, it has no edge of its own. |
+| `children` | `ReactNode` | yes |  |
+
 ### SectionCard
 
 A section of a page in a card: its title, what it is for, its actions, and its content, with the same spacing on every page. Its title names it for assistive technology.
@@ -352,6 +394,23 @@ A section of a page in a card: its title, what it is for, its actions, and its c
 | `actions` | `ReactNode` | no | Its actions, by its title. |
 | `dense` | `boolean` | no | Whether it is dense, as a card at the side of a page. |
 | `children` | `ReactNode` | no |  |
+
+### SelectionBar
+
+What may be done with the rows chosen in a list: it shows only while some are, above the list, with how many they are, the actions they take together and a way to let them go.
+
+```tsx
+<SelectionBar count={2} label="Actions" message="2 chosen" clearLabel="Clear" onClear={clear}>…</SelectionBar>
+```
+
+| Prop | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `count` | `number` | yes | How many rows are chosen; the bar shows only when some are. |
+| `label` | `string` | yes | What the bar is, for assistive technology. |
+| `message` | `string` | yes | How many are chosen, in words. |
+| `clearLabel` | `string` | yes |  |
+| `onClear` | `() => void` | yes |  |
+| `children` | `ReactNode` | yes | The actions. |
 
 ### ViewToggle
 

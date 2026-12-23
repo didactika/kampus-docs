@@ -72,6 +72,8 @@ Method instances, enrolments and requests to join.
 | `enrol.enrolment_created` | 1 | Someone was enrolled in a course | `enrolment`, `course`, `account`, `instance` | — | no |
 | `enrol.enrolment_updated` | 1 | The status or period of an enrolment changed | `enrolment`, `course`, `account`, `status` | — | no |
 | `enrol.enrolment_removed` | 1 | An enrolment was removed | `enrolment`, `course`, `account` | — | yes |
+| `enrol.request_created` | 1 | Someone asked to join a course | `request`, `course`, `account` | `account` | no |
+| `enrol.request_decided` | 1 | A request to join a course was approved or rejected | `request`, `course`, `account`, `approved` | `account` | yes |
 
 ## `activities`
 
@@ -124,6 +126,7 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | Event | Version | What happened | Fields | Personal fields | Audited |
 | --- | --- | --- | --- | --- | --- |
 | `notify.delivered` | 1 | A notification was delivered to the inbox of a person | `notification`, `type`, `recipient` | `recipient` | no |
+| `notify.delivery_dead` | 1 | The delivery of a notification by email or push was given up | `notification`, `type`, `recipient`, `channel`, `error` | `recipient` | no |
 
 ## `calendar`
 
