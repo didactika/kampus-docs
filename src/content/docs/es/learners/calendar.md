@@ -41,7 +41,7 @@ Si gestionas el calendario de un curso, de una categoría o del campus, puedes e
 
 En **Direcciones de calendario**, pulsa **Crear una dirección** y ponle el nombre de la aplicación donde vas a usarla. Copia la dirección en esa aplicación, y mostrará lo que ves en Kampus, siempre al día.
 
-La dirección se muestra **una sola vez**, y quien la tenga puede leer tu calendario, así que no la compartas. La lista dice cuándo se leyó cada una por última vez. **Revoca** las que ya no uses y cualquiera que pueda tener otra persona.
+La dirección se muestra **una sola vez**, y quien la tenga puede leer tu calendario, así que no la compartas. La lista dice cuándo se leyó cada una por última vez. Usa **Revocar** con las que ya no uses y con cualquiera que pueda tener otra persona.
 
 ## Calendarios de otros sistemas
 
