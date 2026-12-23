@@ -27,6 +27,8 @@ Pages reload when you edit them; the server polls for changes (`KAMPUS_DOCS_POLL
 | `src/styles/kampus-docs.css` | The look of Didactika's documentation: palette, typography, components |
 | `tools/sync-spec.mjs` | Synchronisation with the Kampus repository: use cases, changelog and the reference pages (`tools/reference-pages.mjs`, from the declarations, the description of the API and the design system of Kampus) |
 | `src/content/docs/reference/` | Permissions, settings, features and terms, events, notifications, jobs, the HTTP API, components and icons, generated; do not edit them |
+| `src/assets/guides/` | The screenshots of the guides, one folder for each language |
+| `tools/guide-screenshots.mjs` | Takes them again: it fills a course nobody uses of a development site with invented people, and takes everything away at the end. Its header says what it needs |
 | `tools/check-coverage.mjs` | Every available use case is documented for its roles: a guide of each role declares it with `<!-- covers: name -->` |
 | `tools/check-links.mjs` | Every internal link of the built site leads to a page and an anchor that exist |
 
