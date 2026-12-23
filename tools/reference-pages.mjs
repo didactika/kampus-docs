@@ -145,7 +145,7 @@ const operationsPage = (repo, modules, version) => {
       const [status, answer] = Object.entries(operation.responses).find(([code]) => /^[23]/.test(code)) ?? ['', {}];
       byModule.set(module, [
         ...(byModule.get(module) ?? []),
-        [`\`${method.toUpperCase()} ${route}\``, operation.summary ?? '', carried(operation.requestBody?.content), `${status} ${carried(answer.content)}`],
+        [`\`${method.toUpperCase()} ${route}\`<br/>${operation.summary ?? ''}`, carried(operation.requestBody?.content), `${status} ${carried(answer.content)}`],
       ]);
     }
   }
@@ -157,7 +157,7 @@ const operationsPage = (repo, modules, version) => {
       lead: 'Every path is under `/api/v1`. A server gives the complete description, with every schema, at `/api/v1/openapi.json` (see [the API description](/integrators/api-description/)); the types named here are its schemas, and those of `@kampus/sdk`. How to call it is in [calling the API](/integrators/calling-the-api/), and how a plugin adds routes in [HTTP routes](/plugin-developers/apis/http/).',
     },
     modules,
-    (m) => (byModule.has(m.name) ? table(['Operation', 'What it does', 'Takes', 'Answers'], byModule.get(m.name)) : null),
+    (m) => (byModule.has(m.name) ? table(['Operation', 'Takes', 'Answers'], byModule.get(m.name)) : null),
     version,
   );
 };

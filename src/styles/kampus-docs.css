@@ -313,3 +313,27 @@ header.header {
     overflow-wrap: anywhere;
     text-align: center;
 }
+
+/* Tables sit in a rounded frame, so their first and last columns keep a margin of their own. */
+.sl-markdown-content table:not(:where(.not-content *)) :is(th, td):first-child {
+    padding-inline-start: 1rem;
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) :is(th, td):last-child {
+    padding-inline-end: 1rem;
+}
+
+/* A table of names and values has no head: its empty cells are not drawn. */
+.sl-markdown-content thead:not(:has(th:not(:empty))) {
+    display: none;
+}
+
+.sl-markdown-content td:first-child code {
+    overflow-wrap: anywhere;
+}
+
+/* Checklists show their box instead of a bullet. */
+.sl-markdown-content ul.contains-task-list {
+    padding-inline-start: 0.25rem;
+    list-style: none;
+}
