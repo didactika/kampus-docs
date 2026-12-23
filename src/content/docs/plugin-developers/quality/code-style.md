@@ -68,7 +68,8 @@ docker compose -f tools/docs-check/compose.yaml run --rm repo
 | Layout | A file or a folder that is not in [the layout](/plugin-developers/start/anatomy/#the-folders), a missing `mod.rs`, a test in `src/` |
 | Names | A package that does not follow from its folder |
 | Dependencies | A plugin that depends on another plugin or on an adapter |
-| Imports of the client | Anything outside the [host](/plugin-developers/client/) |
+| Imports of the client | Anything outside the [host](/plugin-developers/client/) and the packages you list |
+| Texts | A plugin without its name in English, or a setting without its label |
 | Connections | Asking another service while one is held |
 | Design | A page title or a soft icon tile drawn by hand |
 | Registries | A plugin that is not registered; `--fix` registers it |

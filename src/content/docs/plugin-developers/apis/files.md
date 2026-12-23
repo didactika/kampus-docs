@@ -77,31 +77,23 @@ The client asks for a link with `POST /files/files/{id}/url` and gets one that w
 
 ## Uploading from the client
 
-:::note[Status]
-The components of the client that upload with a progress bar and crop pictures are not in the host package yet. A plugin sends its files with `fetch`, in the three steps above.
-:::
+`UploadField` of the host does the three steps: people drop files or choose them, each shows its progress, goes on where it was when the connection is lost, and says why when it is refused. You receive the file and send its `id` to your route:
 
-```ts
-const headers = { "Content-Type": "application/json", "X-Kampus": "1" };
-
-const opened = await fetch("/api/v1/files/uploads", {
-  method: "POST",
-  headers,
-  body: JSON.stringify({ area: "widget_reading.cover", scope, name: file.name, size: file.size }),
-});
-const upload = (await opened.json()) as { id: string };
-
-await fetch(`/api/v1/files/uploads/${upload.id}`, {
-  method: "PUT",
-  headers: { "Content-Type": "application/octet-stream", "X-Kampus": "1" },
-  body: file,
-});
-
-const completed = await fetch(`/api/v1/files/uploads/${upload.id}`, { method: "POST", headers });
-const kept = (await completed.json()) as { id: string };
+```tsx
+<UploadField
+  area="widget_reading.cover"
+  scope={scope}
+  label={t("widget_reading.cover.label")}
+  accept="image/*"
+  onUploaded={(file) => run(() => browserApi(`/widget_reading/lists/${list}/cover`, { method: "PUT", body: { file: file.id } }))}
+/>
 ```
 
-Check `ok` in each answer. The codes say why a file was refused (`files.too_large`, `files.type_not_allowed`, `files.infected`, `files.quota_exceeded`), and the person needs to know which.
+See [files in forms](/plugin-developers/client/forms/#files) for the rest: sending one without the field, its miniature and its link.
+
+## When the plugin is uninstalled
+
+`kampus-server uninstall` deletes the files of your areas with your tables. If people will want them, offer a way to take them out before.
 
 ## Common mistakes
 

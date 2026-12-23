@@ -1,0 +1,101 @@
+---
+title: An activity
+description: Build a poll that a teacher adds to a course, where each person votes once, with its page, its votes and its progress.
+sidebar:
+  order: 4
+---
+
+import Sample from '../../../../components/Sample.astro';
+
+This tutorial builds **Poll**: a teacher writes a question with its options in a section of a course, and each person votes once, sees the result and may change their mind. It covers what is particular to an [activity](/plugin-developers/types/activity/):
+
+- the declaration, from which Kampus makes the form of the teacher;
+- the view inside the page of the activity;
+- rules that hold in the API as much as on the page: who sees it, who may enter;
+- telling the progress of the course that a person took part.
+
+Read [a plugin with data](/plugin-developers/tutorials/plugin-with-data/) before. The table, the permissions, the routes and the privacy handler are made in the same way, so here you will find only what changes. The complete plugin is in [`samples/`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/crates/activity/plugins/poll).
+
+## 1. The crate
+
+`crates/activity/plugins/poll` is the package `kampus-activity-poll` and the component `activity_poll`. It uses the crate of its type and four core modules, which go in `[requires]` too:
+
+<Sample file="crates/activity/plugins/poll/Cargo.toml" from="[dependencies]" to="uuid.workspace" />
+
+## 2. The declaration
+
+<Sample file="crates/activity/plugins/poll/src/settings/activities.rs" />
+
+That is already enough for a teacher to add a poll. The dialog of the course editor has the title, the visibility and the conditions of every activity, and a field for each setting of yours, with the names you give them:
+
+<Sample file="crates/activity/plugins/poll/web/strings/en.json" />
+
+`icon` names a drawing that the plugin brings, in `web/icons/ballot.svg` ([icons](/plugin-developers/client/icons/#an-icon-of-your-own)).
+
+## 3. The descriptor
+
+<Sample file="crates/activity/plugins/poll/src/module.rs" />
+
+## 4. The votes
+
+One row for each person in each poll. The primary key says so, and no code has to check it:
+
+<Sample file="crates/activity/plugins/poll/src/db/steps.rs" from="/// The upgrade steps of this plugin." />
+
+- The course module belongs to `activities` and the account to `identity`. With `Cascade`, deleting either takes its votes.
+- The vote keeps the **words** of the option, not its number. If the teacher changes the order of the options, nobody's vote changes. If they remove one, its votes are no longer counted, and those who chose it can vote again.
+
+## 5. The service
+
+<Sample file="crates/activity/plugins/poll/src/service/mod.rs" from="impl Polls {" />
+
+`open` is the part to copy in every activity. Before it reads or writes anything, it asks `activities` for the course module **as the person sees it**:
+
+1. A hidden poll, or one of a course they may not see, is `not_found`.
+2. The identifier of another kind of activity is `not_found` too. All of them share one table.
+3. `available` is `false` while a condition is not met. The page would not show the view, but the API is open to anyone who writes a request, so the rule has to be here.
+
+`vote` then checks the permission in the scope of the activity, so that a teacher may take it away in one poll, and that the option exists. The last line but one tells [progress](/plugin-developers/apis/progress/) that the person took part. If the teacher asked for it, the activity is done.
+
+## 6. The view
+
+The page of the activity has the title, the dates, the state and the way to the next one. The view is what goes inside:
+
+<Sample file="crates/activity/plugins/poll/web/src/index.ts" />
+<Sample file="crates/activity/plugins/poll/web/src/PollView.tsx" />
+
+It reads on the server, with `serverApi`: whoever got here may see it, so a refusal is a failure, and the page tells it in its place. A poll without a question says that it is empty instead of showing a blank card.
+
+<Sample file="crates/activity/plugins/poll/web/src/PollCard.tsx" />
+
+- `refresh: true` reads the page again after a vote. The result comes back from the server, and the state of the activity above it changes at the same time.
+- The options are a group of radio buttons named by the question, so it can be answered with the keyboard and a screen reader says what is asked.
+- Each bar has its number beside it. A length alone tells nothing to whoever does not see it.
+
+## 7. The tests
+
+<Sample file="crates/activity/plugins/poll/tests/integration/polls.rs" from="async fn nobody_votes_where_they_may_not_enter_yet" to="^}" />
+<Sample file="crates/activity/plugins/poll/tests/integration/polls.rs" from="async fn a_vote_completes_the_poll_that_asks_for_it" to="^}" />
+
+Every activity should have these two: that nobody takes part where they may not enter, and that taking part counts. The conformance test of the type is one line, as always:
+
+<Sample file="crates/activity/plugins/poll/tests/unit/conformance.rs" />
+
+## 8. Try it
+
+```bash
+docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>"
+docker compose run --rm rust cargo test -p kampus-activity-poll
+docker compose run --rm rust sh -c "cargo run -q -p kampus-server -- openapi > web/sdk/openapi.json"
+docker compose run --rm rust sh -c "cargo run -q -p kampus-server -- reference > docs/03-design/reference.json"
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm install && npm run check -w @kampus/web"
+docker compose up -d --build server web
+```
+
+Open a course, go to its **Content** tab, add an activity to a section and choose **Poll**. Then sign in as somebody enrolled in the course and vote.
+
+## Next
+
+- [Activity types](/plugin-developers/types/activity/), the reference, with conditions and rules of progress of your own
+- [Grades](/plugin-developers/apis/grades/), if your activity has them
+- [Distributing](/plugin-developers/life/distributing/), from a repository of its own

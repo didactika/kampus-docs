@@ -33,9 +33,7 @@ records
 
 If a teacher has overridden or locked a grade, theirs keeps counting, and yours is kept as the raw one. Do not fight it: sending again does not change it.
 
-:::note[Status]
-Only course modules give these grades, and [plugins cannot provide activity types yet](/plugin-developers/types/activity/). A plugin that grades something else can create a manual record with `define_record` and write with `set_grades`, both with an actor who holds the permissions.
-:::
+Only the course modules of an [activity](/plugin-developers/types/activity/) give these grades. A plugin of another type that grades something can create a manual record with `define_record` and write with `set_grades`, both with an actor who holds the permissions.
 
 ## Reading grades
 
@@ -60,6 +58,10 @@ A teacher may hide a grade, a record or a category until a date. That a grade *e
 | `records.total_changed` | A total was computed again |
 
 They carry no value. Ask for it as the person when you receive them.
+
+## In the client
+
+`gradeText(t, number, grade, record, showing)` of the host writes a grade as its course shows it: a number, a percentage, a letter or the item of a scale. On the page of a course, `context.course` brings `grades` and `records`; a number alone would be wrong in half of them.
 
 ## See also
 

@@ -1,42 +1,66 @@
 ---
 title: Distributing and installing
-description: How to publish a plugin so that others can build Kampus with it, and what they do to install it.
+description: How to publish a plugin from a repository of its own, and the exact steps that bring it to a running site.
 sidebar:
   order: 3
 ---
 
 import { FileTree, Steps } from '@astrojs/starlight/components';
 
-:::caution[Status]
-There is no catalogue of plugins and no installation from the administration. A plugin is distributed as **source code**, and is installed by whoever builds Kampus. This page describes the way that works today, for plugins with and without a client half.
+A plugin is distributed as **source code**, from a Git repository of its own. Whoever runs a campus brings it to their copy of Kampus with one command, builds the server and the client, and deploys them as any upgrade.
+
+:::note[Status]
+There is no catalogue of plugins, and a plugin cannot be installed from the administration of a running site.
 :::
-
-## Prepare a release
-
-1. Go through the [tests](/plugin-developers/quality/testing/#before-publishing) and the checklists of [security](/plugin-developers/quality/security/), [performance](/plugin-developers/quality/performance/) and [accessibility](/plugin-developers/quality/accessibility/).
-2. Raise the [version](/plugin-developers/life/versions/) in its three places, and check the range of `component.kampus`.
-3. Write the changelog, for whoever decides whether to install it: what is new, what changes, and what must be done.
 
 ## Your repository
 
-Keep the plugin in a folder with its name, and everything else beside it:
+The plugin goes **at the root**, with the same folders it has in Kampus:
 
 <FileTree>
-- kampus-widget-agenda/ your repository
+- kampus-activity-poll/ your repository
   - README.md
   - CHANGELOG.md
   - LICENSE
-  - agenda/ **the plugin**, exactly as it goes in Kampus
-    - Cargo.toml
-    - version.toml
+  - Cargo.toml
+  - version.toml
+  - src/
+  - tests/
+  - web/
+    - package.json
+    - icons/
     - src/
-    - tests/
-    - web/
+    - strings/
 </FileTree>
 
-The folder of the plugin admits only what is in [the layout](/plugin-developers/start/anatomy/#the-folders), and a `README.md`. A `.git`, a `LICENSE` or a `CHANGELOG.md` inside it are refused by the repository check, so they go one level above.
+What else your repository needs, such as `.github` or `.gitignore`, can stay beside them. If the plugin is not at the root, whoever installs it says where with `--path`. That is also the way to keep several plugins in one repository, or a `[workspace]` of your own: a plugin cannot have one, since it is a member of that of Kampus.
 
-In each release, publish a file with that folder only: `agenda-1.2.0.tar.gz`, which when unpacked gives `agenda/`. And its SHA-256, so that whoever downloads it can check it.
+### The crates of Kampus
+
+Inside the repository of Kampus a manifest says `workspace = true`. Yours is alone, so it writes each version, and asks for the crates of Kampus by the address of their repository:
+
+```toml
+[package]
+name = "kampus-activity-poll"
+version = "1.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata.kampus]
+kind = "module"
+
+[dependencies]
+kampus-activity = { git = "https://github.com/didactika/kampus", branch = "release/0.1.0" }
+kampus-activities = { git = "https://github.com/didactika/kampus", branch = "release/0.1.0" }
+kampus-module = { git = "https://github.com/didactika/kampus", branch = "release/0.1.0" }
+serde = { version = "1.0.229", features = ["derive"] }
+```
+
+- With that, `cargo test` works in your repository, without a copy of Kampus.
+- When the plugin is built **with** Kampus, those crates are the ones of the build, and not another copy. The repository check writes that in the root `Cargo.toml`, in a `[patch]` you do not touch.
+- The branch or the tag you name must exist in the repository of Kampus, or Cargo stops. Use the one of the release your plugin is for.
+- Ask for the versions of `serde`, `sqlx`, `axum` and the rest that are in the `Cargo.toml` of that release.
 
 ### The README
 
@@ -44,7 +68,7 @@ Whoever finds your plugin wants to know, in this order:
 
 - What it does, with a picture.
 - Which releases of Kampus it works with.
-- How it is installed, and if something of Kampus has to be changed.
+- How it is installed: the command with the address of your repository.
 - Its permissions and settings, with who gets them at the start.
 - What personal data it keeps, and why.
 - How to report a problem, and a security hole [in private](/plugin-developers/quality/security/#if-somebody-finds-a-hole).
@@ -53,41 +77,57 @@ Whoever finds your plugin wants to know, in this order:
 
 Kampus is free software under the AGPL, version 3 or later. A plugin is compiled with it and forms one program, so it has to be distributed under a compatible licence, and the whole, under the AGPL. Choose `AGPL-3.0-or-later` unless you have a reason. Check also that of your dependencies with `cargo deny check`.
 
-## Installing it
-
-What the operator does, in their copy of Kampus, at the release they use:
+## Publishing a version
 
 <Steps>
 
-1. Unpack the plugin in the folder of its type.
+1. Go through the [tests](/plugin-developers/quality/testing/#before-publishing) and the checklists of [security](/plugin-developers/quality/security/), [performance](/plugin-developers/quality/performance/) and [accessibility](/plugin-developers/quality/accessibility/).
+2. Raise the [version](/plugin-developers/life/versions/) in its three places, and check the range of `component.kampus`.
+3. Write the changelog, for whoever decides whether to install it: what is new, what changes, and what must be done.
+4. Install it in a clean copy of Kampus, as below, from the branch: `add <address> --branch main`.
+5. Tag it and push the tag.
 
    ```bash
-   tar -xzf agenda-1.2.0.tar.gz -C crates/widget/plugins/
+   git tag -a v1.0.0 -m "1.0.0"
+   git push origin v1.0.0
    ```
 
-2. Register it.
+</Steps>
+
+A tag that was published does not move. If something is wrong, publish another.
+
+## Installing it
+
+What the operator does, in their copy of Kampus:
+
+<Steps>
+
+1. Bring the plugin.
 
    ```bash
-   docker compose -f tools/docs-check/compose.yaml run --rm repo --fix
+   docker compose -f tools/plugins/compose.yaml run --rm plugins \
+     add https://example.org/kampus-activity-poll.git --tag v1.0.0
    ```
 
-3. Write it in the lock files, so that the images can be built.
+   It copies the plugin to the folder of its type, writes it in `plugins.toml` with its exact commit, registers it, writes the lock files and **compiles the server with it**. The first time it takes some minutes. If anything fails, it says why and leaves everything as it was.
+
+2. Commit what changed. The plugin is now part of this copy, so the build is the same tomorrow, even if your repository is gone.
 
    ```bash
-   docker compose run --rm rust cargo test -p kampus-widget-agenda
-   docker run --rm -v "$PWD:/repo" -w /repo node:24-slim npm install
+   git add -A
+   git commit -m "feat: add the poll activity"
    ```
 
-4. If the plugin says that it needs its service in the server, [make that change](/plugin-developers/tutorials/plugin-with-data/#10-give-the-service-to-the-server).
-
-5. Build the two images, and deploy them as any [upgrade](/operators/upgrades/).
+3. Build the two images.
 
    ```bash
    docker build -t example.org/kampus:0.1.0-1 .
    docker build -t example.org/kampus-web:0.1.0-1 -f web/Dockerfile .
    ```
 
-6. Check that it is there.
+4. Deploy them as any [upgrade](/operators/upgrades/). `kampus-server upgrade` creates the tables of the plugin and gives its permissions to the default roles.
+
+5. Check that it is there.
 
    ```bash
    kampus-server components
@@ -95,27 +135,44 @@ What the operator does, in their copy of Kampus, at the release they use:
 
 </Steps>
 
-It is best to keep all this in a branch of their own. When a new release of Kampus arrives, they merge it, run step 2 again and build.
+Nothing has to be edited by hand: the routes, the services, the jobs, the screens, the texts and the icons of the plugin are found where they are.
 
-## Plugins declared by address
+It is best to keep all this in a branch of their own. When a new release of Kampus arrives, they merge it, run `fetch` and build again.
 
-`crates/server/modules.toml` and `crates/server/adapters.toml` accept a component with a source of Cargo, without copying its folder:
+## The other commands
 
-```toml
-[[adapter]]
-port = "mail"
-crate = "kampus-mail-example"
-source = 'git = "https://example.org/kampus-mail-example.git", tag = "v1.0.0"'
+All of them after `docker compose -f tools/plugins/compose.yaml run --rm plugins`:
+
+| Command | Does |
+| --- | --- |
+| `add <address> [--tag, --branch or --commit <version>] [--path <folder>]` | Brings a plugin |
+| `update <package> [--tag, --branch or --commit <version>]` | Brings another version. With a branch, its last commit |
+| `remove <package>` | Takes it out of the build. What it left in the database is removed [apart](/plugin-developers/life/uninstalling/) |
+| `fetch` | Brings every declared plugin again, at its commit, and registers them |
+| `list` | Says which there are, with their versions |
+
+An **adapter** is installed in the same way: `kampus-mail-<name>` goes to the folder of its port, and is chosen in the [configuration](/plugin-developers/tutorials/adapter/#5-use-it).
+
+### A private repository
+
+The command runs in a container that does not have your credentials, and it refuses an address with a password, since `plugins.toml` would publish it. Clone the repository beside your copy of Kampus and mount it:
+
+```bash
+git clone git@example.org:campus/kampus-local-registry.git ../kampus-local-registry
+docker compose -f tools/plugins/compose.yaml run --rm \
+  -v "$PWD/../kampus-local-registry:/plugin:ro" plugins add /plugin --tag v1.0.0
 ```
 
-:::note[Status]
-This way is incomplete, so do not count on it for what you publish. Cargo sees the crates of Kampus that an external crate asks for by address as **others** than those of the build, and their types do not match unless the operator also adds a `[patch]` to the root `Cargo.toml`. For a widget or an outline, moreover, the client only looks in the folders, so its client half would not be built.
-:::
+`plugins.toml` then keeps `/plugin` as its address, so mount it again to `update` or `fetch`.
 
-## Installing a new version
+## What happens when it does not fit
 
-Replace the folder with the new one, and go through the same steps. Read the changelog of the plugin before.
+| Moment | What stops it |
+| --- | --- |
+| `add` | A package whose name is not of a type of this build, a layout that is not [the one](/plugin-developers/start/anatomy/), an import of the inside of the client, a dependency that cannot be resolved, code that does not compile |
+| Build of the client | A text in no language, an icon that is not a drawing, a type that does not match |
+| Start of the server | A version of Kampus outside `component.kampus`, a component of `[requires]` that is missing, a declaration that breaks the rules of its type |
 
 ## See also
 
-[Uninstalling](/plugin-developers/life/uninstalling/) · [Installation with Docker Compose](/operators/installation-compose/)
+[Your own repository while you write it](/plugin-developers/start/environment/#a-repository-of-your-own) · [Uninstalling](/plugin-developers/life/uninstalling/) · [Installation with Docker Compose](/operators/installation-compose/)

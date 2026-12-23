@@ -6,6 +6,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- The guide of plugin developers follows what a plugin can do now: its own service from the context, the cache, `Module::EMPTY`, changing data, forms and uploads with the host of the client, npm packages and icons of its own, the words of a campus, the options an adapter declares, and uninstalling, which removes its files.
+- Distributing a plugin: its own repository with the plugin at the root, and the command that brings, updates and removes it, step by step to the running site.
 - The guides for learners, teachers and administrators follow the screens of today, in English and Spanish, with the names of the buttons as each language shows them: the account (email, linked accounts, tokens, privacy), signing up and signing in with a provider, the policies accepted when coming in, joining a course from its page, participants and their keys, grades with words and letters, privacy and access methods in the administration.
 - The guides of the calendar, messages, notifications, the courses of a teacher and the administration describe the web client as it is: where each thing is, what its buttons do, page templates, the catalogue and the settings pages, in English and Spanish.
 - The platform developer guides follow the core of today: the descriptor, plugin types, ports, page grids and the web client. What the core shares with plugins is explained once, in the plugin developer guide.
@@ -14,6 +16,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Added
 
+- Plugin types: activities, with the page they have in the client, and local plugins. A tutorial builds a poll, with its complete plugin in `samples/`.
+- Reference pages of what modules declare and had no page: widgets, outlines, kinds of page, menus, types of activity, access conditions, rules of progress, actions of rules, adapters with their options, file areas, personal data and commands.
 - A guide of grading for administrators: scales, letters and how grades are shown.
 - Screenshots of the main screens in those guides, in English and Spanish, with invented people and a tool that takes them again (`tools/guide-screenshots.mjs`).
 - The guide of plugin developers, in chapters: a first plugin in half an hour; tutorials of a widget, a plugin with its own data, an outline and an adapter; a page for each plugin type and port; the server APIs; the client half; quality checklists; versions, upgrades, distribution, deprecations and removal; contributing; and a glossary.

@@ -29,9 +29,7 @@ pub const TERMS: &[TermDeclaration] = &[TermDeclaration {
 
 The first language is used for those you do not write.
 
-:::note[Status]
-Neither host package gives terms to the client half yet. A plugin can read them from the API (`GET /customise/scopes/{scope}/terms`), and most plugins do well with plain texts.
-:::
+In the client, [`requestTerms` and `useTerms`](/plugin-developers/client/translation/#the-words-of-the-campus) give the same words.
 
 ## Features
 

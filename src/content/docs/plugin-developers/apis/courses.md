@@ -72,6 +72,8 @@ How people work in groups in a place (`none`, `separate`, `visible`) is the sett
 | `effective_values(module, account)` | Its dates, time limit and attempts for one person, with their exceptions |
 | `course_of_module(id)`, `scope_of(id)` | Where it is |
 
+A plugin adds a type of its own with an [activity](/plugin-developers/types/activity/).
+
 ## Events
 
 `courses.course_created`, `courses.course_state_changed`, `courses.course_deleted`, and those of [`activities`](/reference/events/#activities).
