@@ -40,12 +40,11 @@ Each one has a name, which people read, and gives a role (learner, for example).
 | --- | --- |
 | **Open from** and **Open until** | People can join only between these dates |
 | **Days enrolled** | Enrolments end this many days after they start, unless you give an end |
+| **When an enrolment ends** | **Suspend it** (the usual), **Keep it without the role**, or **Take the person out**; grades and progress are always kept |
 | **Places** | No more people than this, even when many join at once |
 | **Enrolment key** | Asked to whoever enrols |
 | **Each request waits for a decision** | People ask to join and you decide |
 | **Lets people take part in the course** | Turned off, it stops the participation it gives without deleting anything |
-
-When an enrolment ends it is suspended, unless the way in says to remove it or to keep the person without the role; that rule is set through the API.
 
 You can only add a way in that gives a role you are allowed to give: a teacher can enrol learners, but not managers. Deleting one removes its enrolments, and the roles and groups they brought; grades and progress are kept.
 

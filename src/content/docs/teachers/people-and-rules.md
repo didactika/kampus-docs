@@ -19,7 +19,7 @@ An **override** changes one permission of one role in your course, a section or 
 
 ## Viewing as a learner
 
-Your course, a section or an activity can be shown exactly as another role sees it, such as a learner. While you view as a role you can only read, inside that place. Starting and ending it are recorded. It has no button in Kampus yet: it is offered through the API.
+Kampus is prepared to show your course, a section or an activity exactly as another role sees it, such as a learner, but does not offer a way to start it yet.
 
 ## Settings
 

@@ -17,7 +17,7 @@ Una **excepción de permiso** cambia un permiso de un rol en tu curso, en una se
 
 ## Ver como estudiante
 
-Tu curso, una sección o una actividad se pueden mostrar exactamente como los ve otro rol, por ejemplo un estudiante. Mientras ves como otro rol solo puedes leer, y solo dentro de ese lugar. El inicio y el final quedan registrados. Aún no tiene un botón en Kampus: se ofrece mediante la API.
+Kampus está preparado para mostrar tu curso, una sección o una actividad exactamente como los ve otro rol, por ejemplo un estudiante, pero aún no ofrece una forma de iniciarlo.
 
 ## Ajustes
 
