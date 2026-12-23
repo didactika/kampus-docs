@@ -7,6 +7,19 @@ sidebar:
 
 Disponible desde 0.1.0.
 
+## Participantes
+
+En la página de tu curso, **Participantes** tiene todo sobre quién participa, en cuatro pestañas:
+
+| Pestaña | Qué haces ahí |
+| --- | --- |
+| **Personas** | Ver quién participa, con su estado y sus fechas. **Matricular personas** las busca por su nombre y las matricula, hasta una fecha si quieres. Suspender, reactivar o quitar una matrícula |
+| **Solicitudes** | Aprobar o rechazar a quienes pidieron entrar |
+| **Formas de acceso** | Añadir, cambiar y desactivar los métodos de matriculación del curso |
+| **Grupos** | Crear los grupos y los conjuntos de grupos, y decir quién pertenece a cada uno |
+
+Solo ves las pestañas que tu rol te permite usar.
+
 ## Métodos de matriculación
 
 Las personas participan en tu curso mediante los **métodos de matriculación** que le añades. Cada uno da un rol (estudiante, por ejemplo) y puede tener:

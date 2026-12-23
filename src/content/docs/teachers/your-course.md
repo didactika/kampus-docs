@@ -52,4 +52,14 @@ Your campus may also give courses custom fields, such as credits or a level. Fil
 
 ## The page of your course
 
-You can arrange the page of your course: which widgets go at the top, in the main column and at the side, such as the outline of its sections, its summary and dates, or a text of your own like your office hours. If your campus or category locked the layout, it stays as they set it. The colours and fonts come from the theme of your campus.
+The page of your course is made of widgets on a grid: its content, its summary, the progress and the grades of whoever looks, the next dates, or a text of yours, such as your office hours. To arrange it, turn on **Edit mode** in the bar:
+
+- **Add widget** offers those that a course may have. Drag them to move them, and drag their edges to resize them.
+- Texts are written on the widget itself, in each language of the campus.
+- **Pin its position** keeps a widget where it is. Otherwise it rises to the ones above it.
+- The content and the summary are always there. They can be moved, but not removed.
+- A widget with a lock was placed by your campus or your category, and stays as they left it.
+
+Everyone in the course sees the page as you arrange it. **Reset** goes back to the one of your campus.
+
+**How the content looks** (its sections one under another, or another way your campus has installed) is a setting of the course. The colours come from the theme of your campus.

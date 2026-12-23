@@ -9,6 +9,12 @@ sidebar:
 
 Available since 0.1.0.
 
+## Where it is
+
+**Administration › Courses › Categories and courses** has the tree of categories beside the courses of the one you choose. **Create** makes a category or a course there. Drag a course or a category onto another category to move it, or use **Move**. With several courses chosen, you publish, archive or move them together.
+
+A category and a course each have their page, with tabs: their details, the roles given there, the permissions that change there, and their settings.
+
 ## Categories
 
 Courses live in a tree of categories under the campus. A category can hold courses and other categories, as deep as you need. With `courses.category.manage` you create, rename, describe, move and delete categories; holding it in a category lets you manage everything below it.

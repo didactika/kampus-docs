@@ -1,0 +1,39 @@
+---
+title: Finding your way in the administration
+description: Where each thing is administered, how to search it, and how its pages work.
+sidebar:
+  order: 1
+---
+
+Available since 0.1.0.
+
+**Administration** is in the main bar of whoever may administer something. At one side it has the map, with a search; beside it, the page that is open. On a narrow screen the map opens from its button.
+
+| Area | What is there |
+| --- | --- |
+| **People** | [Accounts](/administrators/accounts/), system groups, and access methods: registration, invitations, identity providers and guests |
+| **Courses** | [Categories and courses](/administrators/categories-and-courses/) |
+| **Permissions** | [Roles and permissions](/administrators/roles-and-permissions/), and checking why a person may do something or not |
+| **Settings** | [How each part of Kampus behaves](/administrators/settings-and-activity/), a page for each one |
+| **Appearance** | [Theme, menus, page templates, catalogue, terminology, languages, features and custom fields](/administrators/customisation/) |
+| **Communication** | [What people are told, and with which words](/administrators/notifications/) |
+| **Automation** | [Rules and packages](/administrators/customisation/#rules) |
+
+You see only what you may change. If an area is missing, your roles do not reach it.
+
+The **search** finds pages by their name, and settings by their name, their help or their key, and takes you to the exact place.
+
+## How its pages work
+
+- **Lists** have a search and filters, a menu in each row and, when you choose several, the actions for all of them.
+- **What you change waits** in a bar at the foot of the page. Save it, or discard it. If you leave without doing it, Kampus asks.
+- **What removes something** asks first, and says what is lost.
+- **What comes from above** says so. The value of the platform or of the campus holds until you set yours, unless it is locked.
+
+## Languages
+
+In **Appearance › Languages** you install those that the site offers, and choose the one for whoever has not chosen any. Each says how much of it is translated; what is missing is shown in English.
+
+## What has no page yet
+
+Policies, retention of data, requests about personal data and background tasks are in the API and in the [commands of the operator](/operators/), and will get their pages.

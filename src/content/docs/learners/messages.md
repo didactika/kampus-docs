@@ -2,39 +2,42 @@
 title: Messages
 description: Writing to other people, in pairs, in groups and in the groups of your courses.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 <!-- covers: sendMessage -->
 
 Available since 0.1.0.
 
-## Conversations
+**Messages**, in the main bar, holds your conversations: the list at one side, the most recently active first and with how many messages you have not read, and the one you choose beside it. On a phone you see one thing at a time.
 
-You write to people in conversations of three kinds:
+## Starting one
 
-- **With one person.** There is only one conversation for each pair of people, whoever opens it first, so everything you two say stays together.
-- **With several people.** You give it a title and choose up to 49 people. Anyone in it can leave.
-- **With a group of a course.** If you belong to a group, it has a conversation. People who join the group join the conversation, and people who leave the group leave it.
+Press **New conversation** and type a name. Only the people you may write to are found. Choose:
 
-Your conversations are listed with the most recently active first, along with how many messages you have not read. Opening a conversation and reading it marks its messages read.
+- **One person.** There is a single conversation for each two people, so everything you say stays together, whoever starts it.
+- **Several people**, up to 49. Give the group a title.
 
-## Who you can write to
+If you belong to a group of a course, that group has its own conversation. Whoever joins the group joins it, and whoever leaves the group leaves it.
 
-Your campus decides who can write to whom. Usually you can write to people who take part in one of your courses, but a campus may let everyone of it write to each other, or turn messages off. Administrators can write to anyone of the campus. If you are not allowed to write to someone, Kampus says so, but never why.
+Your campus decides who may write to whom. Usually you can write to people who take part in one of your courses. A campus may let everyone write to each other, or turn messages off.
 
 ## Writing
 
-Messages can have paragraphs, bold, italics, lists, quotes, code and links to web pages or email addresses. Anything else, such as scripts or embedded pages, is removed before your message is kept.
+Your messages can have paragraphs, bold, italics, lists, quotes, code and links. **Attach files** adds up to 10, of up to 10 MB each: pictures, PDF files, text, office documents and zip files. A message may have only files. Only the people of the conversation can open them.
 
-You can attach up to 10 files to a message, of up to 10 MB each: images, PDFs, text, office documents and zip archives. A message can be only files. The people in the conversation can open them, and they go away with the message.
+Each message reaches the others in their notifications and, if they want, on their phones.
 
-Each new message reaches the other people in your inbox and, if you allow it, as a push notification on your browsers and phones. **Mute** a conversation to stop being notified about it. You still see its messages.
+## The options of a conversation
+
+| | |
+| --- | --- |
+| **Silence the conversation** | You stop being notified about it, and still see its messages |
+| **Leave the conversation** | In a group. You no longer receive what is written in it |
+| **Block this person** | Neither of you can write to the other. They are not told |
+
+To unblock somebody, open **People blocked**. A block does not prevent both of you from writing in a group you share.
 
 ## Deleting
 
-Deleting a message removes it for you only. Once everyone in the conversation has deleted it, Kampus removes it for good. Your campus can also remove messages after a number of days.
-
-## Blocking
-
-Block a person so neither of you can write to the other, in your conversation or a new one. They are not told. You can unblock them whenever you like. A block does not stop you both writing in a group you share.
+**Delete the message for me** removes it from your side only. Once everybody in the conversation has deleted it, it is removed for good. Your campus may also remove messages after a number of days.

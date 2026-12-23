@@ -1,0 +1,39 @@
+---
+title: Orientarse en la administración
+description: Dónde se administra cada cosa, cómo buscarla y cómo funcionan sus páginas.
+sidebar:
+  order: 1
+---
+
+Disponible desde 0.1.0.
+
+**Administración** está en la barra principal de quien puede administrar algo. A un lado tiene el mapa, con un buscador; junto a él, la página abierta. En una pantalla estrecha el mapa se abre con su botón.
+
+| Área | Qué hay |
+| --- | --- |
+| **Personas** | [Cuentas](/es/administrators/accounts/), grupos del sistema y métodos de acceso: registro, invitaciones, proveedores de identidad e invitados |
+| **Cursos** | [Categorías y cursos](/es/administrators/categories-and-courses/) |
+| **Permisos** | [Roles y permisos](/es/administrators/roles-and-permissions/), y comprobar por qué una persona puede hacer algo o no |
+| **Ajustes** | [Cómo se comporta cada parte de Kampus](/es/administrators/settings-and-activity/), una página por cada una |
+| **Apariencia** | [Tema, menús, plantillas de página, catálogo, terminología, idiomas, funcionalidades y campos personalizados](/es/administrators/customisation/) |
+| **Comunicación** | [Qué se comunica a las personas, y con qué palabras](/es/administrators/notifications/) |
+| **Automatización** | [Reglas y paquetes](/es/administrators/customisation/#reglas) |
+
+Solo ves lo que puedes cambiar. Si falta un área, tus roles no llegan a ella.
+
+El **buscador** encuentra páginas por su nombre, y ajustes por su nombre, su ayuda o su clave, y te lleva al sitio exacto.
+
+## Cómo funcionan sus páginas
+
+- **Las listas** tienen búsqueda y filtros, un menú en cada fila y, cuando eliges varias, las acciones para todas.
+- **Lo que cambias espera** en una barra al pie de la página. Guárdalo o descártalo. Si te vas sin hacerlo, Kampus pregunta.
+- **Lo que elimina algo** pregunta antes, y dice qué se pierde.
+- **Lo que viene de arriba** lo dice. El valor de la plataforma o del campus vale hasta que pongas el tuyo, salvo que esté bloqueado.
+
+## Idiomas
+
+En **Apariencia › Idiomas** instalas los que ofrece el sitio, y eliges el de quien no ha elegido ninguno. Cada uno dice cuánto está traducido; lo que falta se muestra en inglés.
+
+## Lo que aún no tiene página
+
+Las políticas, la conservación de datos, las solicitudes sobre datos personales y las tareas en segundo plano están en la API y en las [órdenes del operador](/operators/), y tendrán sus páginas.

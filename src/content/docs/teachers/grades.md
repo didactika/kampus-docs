@@ -7,7 +7,19 @@ sidebar:
 
 <!-- covers: configureRecords, overrideGrade, viewGrades -->
 
-Available since 0.1.0. Formulas arrive in a later release.
+Available since 0.1.0.
+
+## Where it is
+
+On the page of your course, **Grades** has three tabs:
+
+| Tab | What you do there |
+| --- | --- |
+| **Grader report** | A table with a row for each person and a column for each thing graded. Write a grade in its cell. The menu of the cell overrides it, locks it, hides it and shows its history |
+| **Setup** | The categories and the grade records: how each one adds up, its weight, its range, the grade to pass, and the formulas |
+| **Exports** | Ask for the grades in a file, and download it when it is ready |
+
+A learner who opens the same page sees only their own grades.
 
 ## The records of a course
 

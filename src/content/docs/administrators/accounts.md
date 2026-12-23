@@ -9,6 +9,8 @@ sidebar:
 
 Available since 0.1.0.
 
+**Administration › People › Accounts** lists the people of the campus. Find them by name or email, or by status, and open one to see their profile, roles, sessions and the identifiers other systems give them. With several chosen, you change their status, give them a role or add them to a group together. **Invite** sends an email with a link; from the same menu you create an account with a password, invite many people from a list or a file, or create a service account.
+
 An account belongs to one campus. Its username and its email are unique in the campus, and capital letters do not count: `Ana@Example.org` and `ana@example.org` are the same account.
 
 ## Statuses

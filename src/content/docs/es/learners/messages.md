@@ -1,38 +1,41 @@
 ---
 title: Mensajes
-description: Escribir a otras personas, de dos en dos, en grupo y en los grupos de tus cursos.
+description: Escribir a otras personas, entre dos, en grupos y en los grupos de tus cursos.
 sidebar:
-  order: 5
+  order: 6
 ---
 
-Disponible desde la 0.1.0.
+Disponible desde 0.1.0.
 
-## Conversaciones
+**Mensajes**, en la barra principal, reúne tus conversaciones: a un lado la lista, primero las que tienen actividad más reciente y con cuántos mensajes no has leído, y junto a ella la que elijas. En un móvil ves una cosa cada vez.
 
-Escribes a otras personas en conversaciones de tres tipos:
+## Empezar una
 
-- **Con una persona.** Solo hay una conversación por cada pareja, la abra quien la abra primero, así que todo lo que os decís queda junto.
-- **Con varias personas.** Le pones un título y eliges hasta 49 personas. Cualquiera puede salir de ella.
-- **Con un grupo de un curso.** Si perteneces a un grupo, tiene su conversación. Quien entra en el grupo entra en la conversación, y quien sale del grupo sale de ella.
+Pulsa **Nueva conversación** y escribe un nombre. Solo se encuentran las personas a las que puedes escribir. Elige:
 
-Tus conversaciones aparecen con la más activa primero, junto con cuántos mensajes no has leído. Al abrir una conversación y leerla, sus mensajes quedan leídos.
+- **A una persona.** Hay una sola conversación por cada dos personas, así que todo lo que os decís queda junto, empiece quien empiece.
+- **A varias personas**, hasta 49. Pon un título al grupo.
 
-## A quién puedes escribir
+Si perteneces a un grupo de un curso, ese grupo tiene su propia conversación. Quien entra en el grupo entra en ella, y quien sale del grupo sale también.
 
-Tu campus decide quién puede escribir a quién. Normalmente puedes escribir a quienes participan en alguno de tus cursos, pero un campus puede dejar que todo el campus se escriba entre sí, o desactivar los mensajes. Los administradores pueden escribir a cualquiera del campus. Si no puedes escribir a alguien, Kampus te lo dice, pero nunca por qué.
+Tu campus decide quién puede escribir a quién. Lo habitual es poder escribir a las personas que participan en alguno de tus cursos. Un campus puede permitir que todas las personas se escriban, o desactivar los mensajes.
 
 ## Escribir
 
-Los mensajes pueden tener párrafos, negrita, cursiva, listas, citas, código y enlaces a páginas web o a direcciones de correo. Todo lo demás, como scripts o páginas incrustadas, se quita antes de guardar el mensaje.
+Tus mensajes pueden llevar párrafos, negrita, cursiva, listas, citas, código y enlaces. **Adjuntar archivos** añade hasta 10, de hasta 10 MB cada uno: imágenes, PDF, texto, documentos de oficina y archivos zip. Un mensaje puede llevar solo archivos. Solo las personas de la conversación pueden abrirlos.
 
-Puedes adjuntar a un mensaje hasta 10 ficheros de hasta 10 MB cada uno: imágenes, PDF, texto, documentos de oficina y archivos zip. Un mensaje puede ser solo ficheros. Las personas de la conversación pueden abrirlos, y se van con el mensaje.
+Cada mensaje llega a las demás personas en sus notificaciones y, si quieren, en su móvil.
 
-Cada mensaje nuevo llega a las demás personas a su bandeja y, si lo permiten, como notificación push en sus navegadores y móviles. **Silencia** una conversación para dejar de recibir avisos de ella. Seguirás viendo sus mensajes.
+## Las opciones de una conversación
 
-## Borrar
+| | |
+| --- | --- |
+| **Silenciar la conversación** | Dejas de recibir avisos sobre ella, y sigues viendo sus mensajes |
+| **Salir de la conversación** | En un grupo. Ya no recibes lo que se escribe en él |
+| **Bloquear a esta persona** | Ninguna de las dos puede escribir a la otra. No se le avisa |
 
-Borrar un mensaje lo quita solo para ti. Cuando todas las personas de la conversación lo han borrado, Kampus lo elimina para siempre. Tu campus también puede eliminar los mensajes pasado un número de días.
+Para desbloquear a alguien, abre **Personas bloqueadas**. Un bloqueo no impide que ambas escribáis en un grupo que compartís.
 
-## Bloquear
+## Eliminar
 
-Bloquea a una persona para que ninguno de los dos pueda escribir al otro, ni en vuestra conversación ni en una nueva. No se le avisa. Puedes desbloquearla cuando quieras. Un bloqueo no impide que los dos escribáis en un grupo que compartís.
+**Eliminar el mensaje para mí** lo quita solo de tu lado. Cuando todas las personas de la conversación lo han eliminado, se borra definitivamente. Tu campus también puede eliminar los mensajes al cabo de unos días.

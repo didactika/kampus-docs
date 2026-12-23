@@ -2,7 +2,7 @@
 title: Files
 description: Uploading and opening files in Kampus, and why an upload can be refused.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 <!-- covers: uploadFile, downloadFile -->

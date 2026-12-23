@@ -7,17 +7,19 @@ sidebar:
 
 Available since 0.1.0.
 
+Everything on this page is in **Administration › Communication › Notifications**, except who may write to whom, which is in **Settings › Notifications and messages**.
+
 ## Channels
 
 Every kind of notification can reach people in their inbox, by email and as a push notification on the browsers and phones they allow. Each kind comes with the channels its module chose, and people change them channel by channel. Required kinds always reach the inbox.
 
 ## Defaults of the campus
 
-With `notify.defaults.manage` you set what the campus gives for a kind on a channel, for instance grades by email. People who did not choose otherwise get your default. When you **lock** a default, it applies to everyone and nobody can change it, which is how you make a channel compulsory or forbid one.
+**What people receive** is a table with a row for each kind and a column for each channel. With `notify.defaults.manage` you turn each one on or off, for instance grades by email. People who did not choose otherwise get your default. With the lock beside it, it applies to everyone and nobody can change it, which is how you make a channel compulsory or forbid one. A kind that is always sent says so.
 
 ## Texts
 
-With `notify.template.manage` you write the subject and the text of email and push for each kind and language. Write `{{summary}}` for the description of the kind and the name of a field of the notification, such as `{{course}}`, for its value. A person receives the text in their language, or in English when there is none in theirs, and the description of the kind when there is no text at all.
+In **Words of the notifications**, with `notify.template.manage`, choose a kind, a channel and a language, and write the subject and the text. The page says whether what is sent is yours or **As it comes**, and takes you back to that one. Write `{{summary}}` for the description of the kind and the name of a field of the notification, such as `{{course}}`, for its value. A person receives the text in their language, or in English when there is none in theirs, and the description of the kind when there is no text at all.
 
 ## Messages
 

@@ -1,18 +1,34 @@
 ---
 title: Notificaciones
-description: Leer tu bandeja y elegir de qué te avisa Kampus.
+description: Leer lo que Kampus te comunica, elegir cómo te llega y recibirlo en tu móvil o navegador.
 sidebar:
-  order: 4
+  order: 5
 ---
 
-Disponible desde la 0.1.0.
+Disponible desde 0.1.0.
 
-## Tu bandeja
+Kampus te avisa de lo que te concierne: una nota nueva, un mensaje, una decisión del profesorado sobre tu progreso, un curso que has completado. La campana de la barra dice cuántas no has leído.
 
-Kampus te avisa de lo que te concierne, como una nota nueva, una decisión de tu profesor sobre tu progreso en una actividad o un curso que has completado. Todo llega a tu bandeja, lo más reciente primero, con la cuenta de lo que no has leído. Marca una notificación como leída, o todas a la vez.
+## Leerlas
 
-Una nota que se te oculta no se anuncia; la verás cuando puedas, en las vistas normales de notas.
+**Notificaciones** las enumera desde la más reciente, por días, en **Todas** o **Sin leer**. Abre una para ir a su curso, y contará como leída. También puedes **Marcar como leída** una, o **Marcar todas como leídas**.
 
-## Elegir qué recibes
+Una nota que está oculta para ti no se anuncia.
 
-Cada tipo de notificación puede llegarte a tu bandeja, por correo y como notificación push en los navegadores y móviles que permitas; elígelo canal por canal. Algunos tipos son obligatorios y siempre llegan a tu bandeja, y tu campus puede fijar un canal para un tipo, que entonces no puedes cambiar. El correo va a la dirección de tu cuenta; un navegador o móvil que permitas recibe notificaciones push hasta que lo quites.
+## Elegir cómo te llegan
+
+En **Notificaciones › Preferencias**, cada tipo tiene tres canales:
+
+| Canal | |
+| --- | --- |
+| **Plataforma** | La lista que acabas de ver |
+| **Correo electrónico** | La dirección de tu cuenta |
+| **Notificaciones del dispositivo** | Los navegadores y móviles donde las actives |
+
+Un tipo marcado como **Obligatoria** llega siempre a la plataforma. Uno **Definida por la institución** no puedes cambiarlo. Lo que cambies se guarda al momento.
+
+## En este navegador
+
+En la misma página, **Notificaciones en este navegador** activa las del dispositivo para el navegador o el móvil que estás usando ahora, aunque Kampus no esté abierto. El navegador te pide permiso la primera vez. Hazlo en cada dispositivo donde las quieras, y desactívalas en el mismo sitio.
+
+Si dice **Rechazadas**, en algún momento le dijiste que no al navegador: permite las notificaciones de este sitio en sus ajustes.

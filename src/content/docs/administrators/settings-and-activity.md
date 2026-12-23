@@ -11,7 +11,19 @@ Available since 0.1.0.
 
 ## Settings
 
-Every part of Kampus declares its settings, which you set for the campus, a category, a course or a section, as each setting allows. A place takes the value of the nearest place above that sets it, unless that place **locks** it; locking a value for the campus keeps every course from changing it. Every change is recorded with the value before and after, and you can go back to the value from above at any time. The [settings reference](/reference/settings/) lists every setting with what it accepts and who may change it. Until the administration pages arrive, settings are changed with the commands in the [operator guide](/operators/#settings).
+In **Administration › Settings** there is a page for each part of Kampus, in groups. The search of the administration finds a setting by its name, its help or its key. Those of a category or a course are in the **Settings** tab of its page, in **Courses**, and those of a way of joining or signing in, in **People › Access methods**.
+
+Every part of Kampus declares its settings, which you set for the campus, a category, a course or a section, as each setting allows. A place takes the value of the nearest place above that sets it, unless that place **locks** it; locking a value for the campus keeps every course from changing it. Every change is recorded with the value before and after, and you can go back to the value from above at any time. The [settings reference](/reference/settings/) lists every setting with what it accepts and who may change it.
+
+What you change waits in a bar at the foot until you **save** it. Each setting says when it is inherited, locked, not saved, or needs a restart of the server. Its menu has:
+
+| | |
+| --- | --- |
+| **Lock for the levels below** | Keeps every category and course from changing it |
+| **Take the inherited value again** | Removes yours |
+| **History of changes** | Who changed it, when, and from what to what |
+
+If you may set the whole platform, choose the level at the head of the page. The operator can also change settings with [commands](/operators/#settings).
 
 ## Background tasks
 
