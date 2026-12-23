@@ -16,6 +16,8 @@ Lo que pide cada actividad se pone en la propia actividad, en el [editor del con
 | **Informe** | Una tabla con cada persona y su estado en cada actividad y en el curso. Abre un estado para decidirlo tú, o para volver a lo que dicen las reglas |
 | **Finalización del curso** | Los criterios que completan el curso, y los cursos que hay que completar antes |
 
+![El progreso de un curso, con el estado de cada persona en el curso y en cada actividad](../../../../assets/guides/es/progress.png)
+
 ## Qué pide una actividad
 
 Para cada módulo de curso eliges qué debe hacer el alumnado para que cuente como hecho, en cualquier combinación:
@@ -29,7 +31,7 @@ Para cada módulo de curso eliges qué debe hacer el alumnado para que cuente co
 | Marcar | lo marca como hecho ella misma |
 | Una regla de su tipo | la actividad lo indica, para reglas que ofrece un tipo como un cuestionario, por ejemplo usar todos los intentos |
 
-Una persona está **sin empezar** hasta que hace algo, **en curso** mientras falte algo de lo pedido, y **hecha** cuando cumple todas las reglas. Con una regla de aprobar acaba **aprobada** o **suspensa** según la nota: una nota por debajo del aprobado la termina aunque queden otras reglas pendientes.
+Una actividad está **no iniciada** hasta que la persona hace algo, **en curso** mientras falte algo de lo pedido, y **completada** cuando se cumplen todas las reglas. Con una regla de aprobar acaba **aprobada** o **no aprobada** según la nota: una nota por debajo del aprobado la termina aunque queden otras reglas pendientes.
 
 Kampus sigue a cada persona cuando ve, entrega, marca y recibe notas, y el estado se actualiza solo. Cuando cambias las reglas de un módulo, Kampus vuelve a evaluar poco después a quienes ya habían hecho algo.
 
@@ -43,7 +45,7 @@ Cada persona ve sus propios estados. Mientras la nota de la que depende una regl
 
 ## Completar el curso
 
-Decides qué significa completar el curso con **criterios**, y si una persona necesita todos o cualquiera de ellos:
+En **Finalización del curso**, **Añadir un criterio** dice qué significa completar el curso. Elige si una persona necesita **Todos los criterios** o **Cualquiera de los criterios**:
 
 | Criterio | Se cumple cuando |
 | --- | --- |
@@ -54,7 +56,7 @@ Decides qué significa completar el curso con **criterios**, y si una persona ne
 | Aprobación | Alguien con un rol en el curso, como un profesor, aprueba a la persona |
 | Otro curso | La persona completó otro curso |
 
-Kampus sigue a quienes participan activamente y tienen `progress.tracked`, que tiene el alumnado. Cada vez que cambia algo de lo que depende un criterio, vuelve a comprobarlo en unos minutos, y revisa fechas y duraciones una vez al día. Cuando una persona cumple los criterios, el curso queda completado para ella, con la fecha, y se le avisa, salvo que el curso desactive el ajuste `progress.notify`, que también calla los avisos de tus decisiones. Si un criterio deja de cumplirse, por ejemplo porque baja una nota, la finalización se revoca y queda registrada, salvo que digas que una finalización es definitiva.
+Kampus sigue a quienes participan activamente y tienen `progress.tracked`, que tiene el alumnado. Cada vez que cambia algo de lo que depende un criterio, vuelve a comprobarlo en unos minutos, y revisa fechas y duraciones una vez al día. Cuando una persona cumple los criterios, el curso queda completado para ella, con la fecha, y se le avisa, salvo que el curso desactive el ajuste `progress.notify`, que también calla los avisos de tus decisiones. Si un criterio deja de cumplirse, por ejemplo porque baja una nota, la finalización se revoca y queda registrada, salvo que actives **La finalización se mantiene aunque un criterio deje de cumplirse**.
 
 Para aprobar a alguien tienes que tener en el curso el rol que nombra el criterio. Un curso no puede exigirse a sí mismo, ni siquiera a través de otros cursos. Cambiar los criterios conserva las aprobaciones de los que no cambian, y se vuelve a comprobar a todo el mundo. Ves el progreso de todos en el curso, cada criterio con si se cumple; cada estudiante ve el suyo.
 
