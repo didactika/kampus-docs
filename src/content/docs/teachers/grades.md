@@ -38,7 +38,7 @@ Only records of numbers count in the totals. The type and the scale cannot chang
 
 A record also has a **Weight**, and may be **Extra credit**. The buttons to move each record up and down set the order of the columns of the report. Through the API a record can also have a multiplier and an offset; the counted grade is then the grade multiplied and offset, kept inside the range of the record.
 
-A category is deleted only when it is empty. Manual records can be deleted; the records of an activity disappear with the activity, and a total with its category.
+When you delete a category, its records move first to the category above, with their grades. A category that holds other categories, or locked records, cannot be deleted until you delete those categories or unlock those records. Manual records can be deleted; the records of an activity disappear with the activity, and a total with its category.
 
 ## Setting grades
 

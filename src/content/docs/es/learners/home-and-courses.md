@@ -40,4 +40,12 @@ Si pediste entrar en un curso y nadie ha decidido todavía, **Solicitudes pendie
 
 Arriba, su nombre y sus fechas. Debajo, su contenido: las secciones, que se pliegan, y en cada una sus actividades con tu estado. Si una actividad te deja decir que la has terminado, tiene el botón **Marcar como hecha**, y después **Quitar la marca**.
 
+## Abrir una actividad
+
+Elige el título de una actividad para abrirla en su propia página: el texto que hay que leer, el archivo que hay que abrir o lo que traiga ese tipo de actividad. Al final, la página te lleva a la actividad anterior y a la siguiente, así que puedes recorrer el curso sin volver atrás cada vez. Si la actividad cuenta como hecha al verla, basta con abrirla.
+
+Una actividad con un candado todavía no está abierta para ti: antes pide algo, como una fecha o haber terminado otra. Se abre sola cuando eso se cumple.
+
+## Lo que hay junto al contenido
+
 Al lado suelen estar el resumen, tu progreso, tus calificaciones y las próximas fechas. El profesorado organiza esta página, así que cada curso puede ser distinto.

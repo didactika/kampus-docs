@@ -38,12 +38,11 @@ Cada una tiene un nombre, que leen las personas, y da un rol (estudiante, por ej
 | --- | --- |
 | **Abierta desde** y **Abierta hasta** | Solo se puede entrar entre estas fechas |
 | **Días de matrícula** | Las matrículas terminan tantos días después de empezar, salvo que indiques un fin |
+| **Al terminar una matrícula** | **Suspenderla** (lo habitual), **Conservarla sin el rol** o **Dar de baja a la persona**; las calificaciones y el progreso se conservan siempre |
 | **Plazas** | No más personas que estas, aunque muchas entren a la vez |
 | **Clave de matriculación** | Se pide a quien se matricula |
 | **Cada solicitud espera una decisión** | Las personas piden entrar y tú decides |
 | **Permite participar en el curso** | Desactivada, detiene la participación que da sin borrar nada |
-
-Cuando una matrícula termina se suspende, salvo que la forma de acceso diga que se quite o que la persona siga sin el rol; esa regla se fija mediante la API.
 
 Solo puedes añadir una forma de acceso que dé un rol que tú puedas dar: un profesor puede matricular estudiantes, pero no gestores. Eliminar una quita sus matrículas, y los roles y grupos que trajeron; las calificaciones y el progreso se conservan.
 

@@ -102,7 +102,7 @@ A second factor protects your account even if someone learns your password. In *
 
 When you add your first factor you receive ten recovery codes. They are shown only once: keep them somewhere safe. Each one works once, in place of your second factor, for example if you lose your phone. **New recovery codes** creates a new set at any time, which replaces the old one.
 
-Once you have a second factor, every sign-in asks for it. If your campus or one of your roles requires a second factor and you have none yet, you cannot finish signing in, and the page asks you to contact the administration of your campus: add one as soon as you are told it will be required. Adding or removing a factor needs your password again when you signed in more than 15 minutes ago, and you receive an email each time.
+Once you have a second factor, every sign-in asks for it. Each sign-in accepts one attempt: after a wrong code you write your password again. If your campus or one of your roles requires a second factor and you have none yet, you set it up while signing in: scan the code with an authenticator app, or write its key in the app, enter the code the app shows, and save your recovery codes before you go on. Adding or removing a factor needs your password again when you signed in more than 15 minutes ago, and you receive an email each time.
 
 ## Recovering access
 

@@ -36,7 +36,7 @@ Solo los registros con números cuentan en los totales. El tipo y la escala no s
 
 Un registro tiene también un **Peso**, y puede ser **Crédito adicional**. Los botones para subir y bajar cada registro fijan el orden de las columnas del calificador. Mediante la API un registro puede tener además un multiplicador y un desplazamiento; la nota que cuenta es entonces la nota multiplicada y desplazada, mantenida dentro del rango del registro.
 
-Una categoría solo se borra cuando está vacía. Los registros manuales se pueden borrar; los de una actividad desaparecen con ella, y un total con su categoría.
+Al eliminar una categoría, sus registros pasan antes a la categoría superior, con sus calificaciones. Una categoría que contiene otras categorías, o registros bloqueados, no se puede eliminar hasta que elimines esas categorías o desbloquees esos registros. Los registros manuales se pueden borrar; los de una actividad desaparecen con ella, y un total con su categoría.
 
 ## Poner notas
 
