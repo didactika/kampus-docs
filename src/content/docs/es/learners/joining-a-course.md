@@ -15,9 +15,22 @@ Una matrícula puede tener inicio y fin. Antes de que empiece y después de que 
 
 ## Matricularte tú
 
-Si un curso te deja matricularte, puede pedirte una **clave de matriculación** que te dio tu profesor. Algunas claves también te ponen en un grupo del curso. Si la clave es incorrecta, Kampus solo lo dice, sin pistas; tras cinco claves incorrectas en una hora tienes que esperar antes de volver a intentarlo.
+Abre un curso en el que aún no participas. Si te deja matricularte, su página tiene **Inscribirse en el curso**, con cada forma que hay y lo que pide:
 
-Un curso puede exigir que completes otros cursos antes de matricularte; Kampus te dice cuáles te faltan. Algunos cursos piden que un profesor te **apruebe** antes: envías una solicitud, con un mensaje si quieres, y participas en cuanto la aprueban. Puedes retirar tu solicitud mientras espera.
+![La página de un curso con las formas de inscribirse: una pide una clave y otra espera una aprobación](../../../../assets/guides/es/joining-a-course.png)
+
+| Dice | Qué haces |
+| --- | --- |
+| **Abierta a todas las personas** | Elige **Inscribirse**. Participas al momento |
+| **Pide una clave** | Elige **Inscribirse** y escribe la clave que te dio tu profesor. Algunas claves también te ponen en un grupo del curso |
+| **Cada solicitud se aprueba** | Elige **Solicitar plaza** y escribe, si quieres, un mensaje para quien decide. Participas en cuanto la aprueban |
+| **Sin plazas**, o una fecha en la que se abre | Por ahora no puedes entrar de esa forma |
+
+También dice cuánto dura la matrícula, si tiene fin. Si el curso pide que completes otros antes, muestra los que te faltan. Si no muestra ninguna forma de inscribirse, solo puede matricularte su profesorado.
+
+Si una clave es incorrecta, Kampus solo lo dice, sin pistas; tras cinco claves incorrectas en una hora tienes que esperar antes de volver a intentarlo.
+
+Mientras una solicitud espera, la página del curso lo dice, y **Retirarla** la deshace. **Cursos** muestra todas las tuyas, en **Solicitudes pendientes de decisión**.
 
 ## Qué puedes abrir
 

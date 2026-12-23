@@ -12,11 +12,12 @@ Disponible desde 0.1.0.
 | Área | Qué hay |
 | --- | --- |
 | **Personas** | [Cuentas](/es/administrators/accounts/), grupos del sistema y métodos de acceso: registro, invitaciones, proveedores de identidad e invitados |
-| **Cursos** | [Categorías y cursos](/es/administrators/categories-and-courses/) |
+| **Cursos** | [Categorías y cursos](/es/administrators/categories-and-courses/), y [calificación](/es/administrators/grading/): escalas, letras y cómo se muestran las calificaciones |
 | **Permisos** | [Roles y permisos](/es/administrators/roles-and-permissions/), y comprobar por qué una persona puede hacer algo o no |
 | **Ajustes** | [Cómo se comporta cada parte de Kampus](/es/administrators/settings-and-activity/), una página por cada una |
 | **Apariencia** | [Tema, menús, plantillas de página, catálogo, terminología, idiomas, funcionalidades y campos personalizados](/es/administrators/customisation/) |
 | **Comunicación** | [Qué se comunica a las personas, y con qué palabras](/es/administrators/notifications/) |
+| **Privacidad** | [Solicitudes sobre datos personales, retenciones legales y conservación](/es/administrators/deletion-and-holds/), y [políticas](/es/administrators/policies/) |
 | **Automatización** | [Reglas y paquetes](/es/administrators/customisation/#reglas) |
 
 Solo ves lo que puedes cambiar. Si falta un área, tus roles no llegan a ella.
@@ -36,4 +37,4 @@ En **Apariencia › Idiomas** instalas los que ofrece el sitio, y eliges el de q
 
 ## Lo que aún no tiene página
 
-Las políticas, la conservación de datos, las solicitudes sobre datos personales y las tareas en segundo plano están en la API y en las [órdenes del operador](/operators/), y tendrán sus páginas.
+Las tareas en segundo plano, las entregas y el registro de auditoría están en la API y en las [órdenes del operador](/operators/). Mira [ajustes y actividad](/es/administrators/settings-and-activity/).

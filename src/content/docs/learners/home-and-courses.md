@@ -15,6 +15,8 @@ At the top of every page: the menu of your campus, the bell of the notifications
 
 ## Your home
 
+![The home of a learner, with a welcome, the latest notifications and the catalogue of courses](../../../assets/guides/en/home.png)
+
 The home is made of **widgets**: a welcome, your latest notifications, the course catalogue. Your campus gives you one, and you can make it yours:
 
 1. Turn on **Edit mode** in the bar.
@@ -26,12 +28,18 @@ What you change is only yours. **Reset** brings back the home of the campus. A w
 
 ## Finding a course
 
-**Courses** is the catalogue of the campus. Write part of the name, the code or the description, and narrow it down with **Filters**: by category, language or what your campus chose, each with how many courses it has. Choose the order, and if you want cards or a list. The **saved searches**, if there are any, take you straight to what your campus considers useful.
+![The catalogue of courses, with the search, the filters, the order and a card for each course](../../../assets/guides/en/catalogue.png)
+
+**Courses** is the catalogue of the campus. Write part of the name, the code or the description, and narrow it down with **Filters**: by category, language or what your campus chose, each with how many courses it has. Choose the order, and if you want cards or a list. The saved searches, if there are any, take you straight to what your campus considers useful.
 
 The address of the page keeps your search, so you can save it or send it.
 
+If you asked to join a course and nobody has decided yet, **Requests awaiting a decision** shows it here too. See [Joining a course](/learners/joining-a-course/).
+
 ## The page of a course
 
-At its top, its name and its dates. Below, its content: the sections, which fold, and in each one its activities with your state. If an activity lets you say that you finished, it has the button **Mark as done**, and you can take the mark back.
+![The page of a course, with its sections, the activities already completed, the summary and the progress](../../../assets/guides/en/course.png)
+
+At its top, its name and its dates. Below, its content: the sections, which fold, and in each one its activities with your state. If an activity lets you say that you finished, it has the button **Mark as done**, and then **Take back the mark**.
 
 Beside it are usually the summary, your progress, your grades and the next dates. Your teacher arranges this page, so each course may be different.

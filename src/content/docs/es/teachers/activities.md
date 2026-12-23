@@ -11,6 +11,8 @@ Disponible desde 0.1.0.
 
 En la página de tu curso, **Editar el contenido** abre **Contenido del curso**, con todas las secciones y lo que tienen.
 
+![El contenido de un curso, con sus secciones, sus actividades y los botones para mover, editar, copiar y eliminar cada una](../../../../assets/guides/es/course-content.png)
+
 - **Añadir una sección**, o una dentro de otra. **Añadir una actividad o un material** muestra lo que ofrece tu campus, en actividades y materiales.
 - **Arrastra** para cambiar el orden o llevar algo a otra sección. Los botones de cada elemento lo suben y lo bajan desde el teclado, lo muestran u ocultan, lo copian y lo mueven a la papelera.
 - **Editar** abre lo que es: su título, si los participantes lo ven, su contenido o su archivo, y qué debe hacer una persona para que cuente como hecho.
