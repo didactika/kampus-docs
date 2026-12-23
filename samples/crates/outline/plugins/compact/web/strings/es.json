@@ -1,0 +1,11 @@
+{
+  "outline_compact.about": "Todas las actividades del curso en una tabla, con su sección y estado",
+  "outline_compact.activity": "Actividad",
+  "outline_compact.done": "Completada",
+  "outline_compact.empty": "Este curso todavía no tiene actividades.",
+  "outline_compact.name": "Tabla compacta",
+  "outline_compact.pending": "Pendiente",
+  "outline_compact.section": "Sección",
+  "outline_compact.state": "Estado",
+  "outline_compact.untitled": "Sección {position}"
+}

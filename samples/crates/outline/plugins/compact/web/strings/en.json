@@ -1,0 +1,11 @@
+{
+  "outline_compact.about": "Every activity of the course in one table, with its section and state",
+  "outline_compact.activity": "Activity",
+  "outline_compact.done": "Done",
+  "outline_compact.empty": "This course has no activities yet.",
+  "outline_compact.name": "Compact table",
+  "outline_compact.pending": "Pending",
+  "outline_compact.section": "Section",
+  "outline_compact.state": "State",
+  "outline_compact.untitled": "Section {position}"
+}
