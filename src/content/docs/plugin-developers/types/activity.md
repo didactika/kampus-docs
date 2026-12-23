@@ -34,7 +34,7 @@ pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration
     features: &["copy"],
     settings: &[ActivitySetting {
         key: "question",
-        kind: ValueKind::Text { max: 500, default: "" },
+        kind: ValueKind::Text { max: 200, default: "" },
     }],
 }];
 ```
@@ -50,8 +50,9 @@ pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration
 
 ### Settings
 
-The kinds are those of every [setting](/plugin-developers/apis/settings/). Two things are particular to activities:
+The kinds are those of every [setting](/plugin-developers/apis/settings/). Three things are particular to activities:
 
+- A `Text` of more than 200 characters is written in several lines, and a shorter one on one.
 - `ValueKind::RichText { max }` keeps text with format. The teacher writes it in the editor of Kampus, and the server cleans it before it is kept. Show it with `RichText` of the host.
 - The names `opens_at`, `due_at`, `cutoff_at` and `closes_at` mean what they say to the rest of Kampus: the calendar shows them, a teacher can give a person or a group [others](/plugin-developers/apis/courses/), and the page tells each person their own.
 

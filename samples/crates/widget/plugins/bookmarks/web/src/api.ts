@@ -41,11 +41,7 @@ import { browserApi } from "@kampus/web/host/client";
 export type Bookmark = Schema<"WidgetBookmarksBookmark">;
 
 /** A page of links. */
-export interface BookmarkPage {
-  readonly items: readonly Bookmark[];
-  /** Where the next page starts; nothing on the last one. */
-  readonly next: string | null;
-}
+export type BookmarkPage = Schema<"WidgetBookmarksPageOfBookmark">;
 
 /** Where the routes of the plugin are. */
 const ROOT = "/widget_bookmarks/bookmarks";

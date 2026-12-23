@@ -48,7 +48,7 @@ pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration
         ActivitySetting {
             key: "question",
             kind: ValueKind::Text {
-                max: 500,
+                max: 200,
                 default: "",
             },
         },

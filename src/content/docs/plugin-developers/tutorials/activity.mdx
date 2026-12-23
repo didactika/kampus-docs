@@ -5,7 +5,10 @@ sidebar:
   order: 4
 ---
 
+import { Image } from 'astro:assets';
 import Sample from '../../../../components/Sample.astro';
+import voted from '../../../../assets/guides/activity-poll.png';
+import dialog from '../../../../assets/guides/activity-poll-settings.png';
 
 This tutorial builds **Poll**: a teacher writes a question with its options in a section of a course, and each person votes once, sees the result and may change their mind. It covers what is particular to an [activity](/plugin-developers/types/activity/):
 
@@ -13,6 +16,8 @@ This tutorial builds **Poll**: a teacher writes a question with its options in a
 - the view inside the page of the activity;
 - rules that hold in the API as much as on the page: who sees it, who may enter;
 - telling the progress of the course that a person took part.
+
+<Image src={voted} alt="The page of a poll, completed, with its question, three options and the votes of each" />
 
 Read [a plugin with data](/plugin-developers/tutorials/plugin-with-data/) before. The table, the permissions, the routes and the privacy handler are made in the same way, so here you will find only what changes. The complete plugin is in [`samples/`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/crates/activity/plugins/poll).
 
@@ -29,6 +34,8 @@ Read [a plugin with data](/plugin-developers/tutorials/plugin-with-data/) before
 That is already enough for a teacher to add a poll. The dialog of the course editor has the title, the visibility and the conditions of every activity, and a field for each setting of yours, with the names you give them:
 
 <Sample file="crates/activity/plugins/poll/web/strings/en.json" />
+
+<Image src={dialog} alt="The dialog of the poll in the course editor, with its title, the question and one option per line" />
 
 `icon` names a drawing that the plugin brings, in `web/icons/ballot.svg` ([icons](/plugin-developers/client/icons/#an-icon-of-your-own)).
 
@@ -92,7 +99,7 @@ docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm install && npm 
 docker compose up -d --build server web
 ```
 
-Open a course, go to its **Content** tab, add an activity to a section and choose **Poll**. Then sign in as somebody enrolled in the course and vote.
+Open a course, press **Edit the content**, add an activity to a section and choose **Poll**. Then sign in as somebody enrolled in the course and vote.
 
 ## Next
 

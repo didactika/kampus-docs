@@ -79,7 +79,7 @@ export function PollCard({ module, poll }: { readonly module: string; readonly p
                 {count === null ? null : (
                   <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", pl: 4 }}>
                     <LinearProgress variant="determinate" value={total ? (count / total) * 100 : 0} aria-label={one.text} sx={{ flex: 1, blockSize: 8 }} />
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="text.secondary" sx={{ minInlineSize: "4.5rem", textAlign: "end" }}>
                       {t("activity_poll.votes", { n: count })}
                     </Typography>
                   </Stack>

@@ -111,7 +111,7 @@ What the operator does, in their copy of Kampus:
 
    It copies the plugin to the folder of its type, writes it in `plugins.toml` with its exact commit, registers it, writes the lock files and **compiles the server with it**. The first time it takes some minutes. If anything fails, it says why and leaves everything as it was.
 
-2. Commit what changed. The plugin is now part of this copy, so the build is the same tomorrow, even if your repository is gone.
+2. Commit what changed. The plugin is now part of this copy, so the build is the same tomorrow, even if your repository is gone. The lists the client keeps (`web/src/plugins`, `web/src/i18n/generated`) are written by its own build.
 
    ```bash
    git add -A

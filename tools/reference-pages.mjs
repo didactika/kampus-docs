@@ -172,7 +172,7 @@ const sized = (size) => {
 const adaptersPage = (adapters, version) => {
   if (!adapters?.length) return null;
   const ports = [...new Set(adapters.map((a) => a.port))].sort();
-  const one = (a) => `### \`${a.name}\`\n\n${a.summary}. Serves ${codes(a.schemes.map((s) => `${s}://`))}.${a.options.length ? `\n\n${table(['Option', 'In the environment', 'What it is', 'Kind', 'Required'], a.options.map((o) => [`\`${a.port}.${o.name}\``, `\`KAMPUS_${a.port}_${o.name}\``.toUpperCase(), o.summary, o.kind, o.required ? 'yes' : 'no']))}` : ' It takes no options besides its address.'}`;
+  const one = (a) => `### \`${a.name}\`\n\n${a.summary}. Serves ${codes(a.schemes.map((s) => `${s}://`))}.${a.options.length ? `\n\n${table(['Option', 'In the environment', 'What it is', 'Kind', 'Required'], a.options.map((o) => [`\`${a.port}.${o.name}\``, `\`KAMPUS_${a.port}_${o.name}\``.toUpperCase(), o.summary.replaceAll('<', '&lt;'), o.kind, o.required ? 'yes' : 'no']))}` : ' It takes no options besides its address.'}`;
   const parts = ports.map((port) => `## ${port[0].toUpperCase()}${port.slice(1)}\n\nChosen by the address in \`${port}.url\`, or \`KAMPUS_${port.toUpperCase()}_URL\`.\n\n${adapters.filter((a) => a.port === port).map(one).join('\n\n')}`);
   return `---\ntitle: Adapters\ndescription: Every adapter of Kampus, the addresses it serves and the options it takes in the configuration.\nsidebar:\n  order: 9\n---\n\n<!-- Generated from the declarations of Kampus ${version}; do not edit. -->\n\nAn adapter connects Kampus to a service. The operator chooses one for each port by the scheme of its address; a **secret** never shows in the logs. How to write one is in [the tutorial of adapters](/plugin-developers/tutorials/adapter/).\n\n${parts.join('\n\n')}\n`;
 };
