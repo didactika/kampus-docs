@@ -281,3 +281,35 @@ header.header {
     display: block;
     color: var(--k-muted);
 }
+
+/* The icons of the design system, drawn over their names. */
+.k-icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.k-icons li {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1rem 0.5rem;
+    border: 1px solid var(--k-line);
+    border-radius: var(--k-radius);
+    background: var(--k-panel);
+}
+
+.k-icons svg {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    fill: currentColor;
+}
+
+.k-icons code {
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+}

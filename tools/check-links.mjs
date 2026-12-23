@@ -74,6 +74,9 @@ const idsOf = (file) => {
   return ids.get(file);
 };
 
+/** @type {Map<string, string | null>} The file each site path leads to: every page links to the whole sidebar. */
+const found = new Map();
+
 /**
  * The file a site path resolves to, if any.
  *
@@ -81,6 +84,17 @@ const idsOf = (file) => {
  * @returns {string | null} The file.
  */
 const resolve = (target) => {
+  if (!found.has(target)) found.set(target, search(target));
+  return found.get(target) ?? null;
+};
+
+/**
+ * Looks for the file of a site path.
+ *
+ * @param {string} target The path, without query or anchor.
+ * @returns {string | null} The file.
+ */
+const search = (target) => {
   const clean = decodeURIComponent(target).replace(/^\/+/, '');
   for (const candidate of [path.join(dist, clean), path.join(dist, clean, 'index.html'), path.join(dist, `${clean}.html`)]) {
     if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;

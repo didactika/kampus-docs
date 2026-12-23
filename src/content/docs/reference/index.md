@@ -15,5 +15,8 @@ These pages are generated from the declarations of the modules of the version yo
 | [Events](/reference/events/) | Every event, its fields and whether it is audited |
 | [Notifications](/reference/notifications/) | Every type of notification and its channels |
 | [Jobs](/reference/jobs/) | Every background job and its schedule |
+| [HTTP API](/reference/http-api/) | Every operation of the HTTP API, with what it takes and answers |
+| [Design system components](/reference/components/) | Every component and pattern of `@kampus/ui` with its props |
+| [Icons](/reference/icons/) | Every icon, drawn, by its name |
 
-The API has its own description, served by every installation (see [the API description](/integrators/api-description/)).
+Every installation also serves the complete description of its API, with the schemas (see [the API description](/integrators/api-description/)). The Rust types and services have their documentation in the code; build it with `docker compose run --rm rust cargo doc --no-deps --workspace --target-dir /work/target` and open `target/doc/kampus_module/index.html`.
