@@ -15,7 +15,7 @@ Disponible desde 0.1.0.
 | **Cursos** | [Categorías y cursos](/es/administrators/categories-and-courses/), y [calificación](/es/administrators/grading/): escalas, letras y cómo se muestran las calificaciones |
 | **Permisos** | [Roles y permisos](/es/administrators/roles-and-permissions/), y comprobar por qué una persona puede hacer algo o no |
 | **Ajustes** | [Cómo se comporta cada parte de Kampus](/es/administrators/settings-and-activity/), una página por cada una |
-| **Apariencia** | [Tema, menús, plantillas de página, catálogo, terminología, idiomas, funcionalidades y campos personalizados](/es/administrators/customisation/) |
+| **Apariencia** | [Tema, menús, plantillas de página, catálogo, terminología, idiomas y zona horaria, funcionalidades y campos personalizados](/es/administrators/customisation/) |
 | **Plugins** | [Lo que amplía el campus](/es/administrators/plugins/): instalar un plugin, actualizarlo, deshabilitarlo o quitarlo |
 | **Comunicación** | [Qué se comunica a las personas, y con qué palabras](/es/administrators/notifications/) |
 | **Privacidad** | [Solicitudes sobre datos personales, retenciones legales y conservación](/es/administrators/deletion-and-holds/), y [políticas](/es/administrators/policies/) |
@@ -33,6 +33,6 @@ El **buscador** encuentra páginas por su nombre, y ajustes por su nombre, su ay
 - **Lo que elimina algo** pregunta antes, y dice qué se pierde.
 - **Lo que viene de arriba** lo dice. El valor de la plataforma o del campus vale hasta que pongas el tuyo, salvo que esté bloqueado.
 
-## Idiomas
+## Idiomas y zona horaria
 
-En **Apariencia › Idiomas** instalas los que ofrece el sitio, y eliges el de quien no ha elegido ninguno. Cada uno dice cuánto está traducido; lo que falta se muestra en inglés.
+En **Apariencia › Idiomas y zona horaria** instalas los que ofrece el sitio, y eliges el de quien no ha elegido ninguno. Cada uno dice cuánto está traducido; lo que falta se muestra en inglés. También eliges [la zona horaria del campus](/es/administrators/customisation/#la-zona-horaria-de-tu-campus).

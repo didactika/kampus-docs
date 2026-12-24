@@ -17,7 +17,7 @@ On the page of your course, **Participants** has everything about who takes part
 
 | Tab | What you do there |
 | --- | --- |
-| **People** | See who takes part, with their status and dates. **Enrol people** finds people by name and enrols them, until a date if you want. Choose one or several to **Suspend**, **Activate** or **Take out** |
+| **People** | See who takes part, with their status, their dates and [when each was last in](#when-each-person-was-last-in). **Enrol people** finds people by name and enrols them, until a date if you want. Choose one or several to **Suspend**, **Activate** or **Take out** |
 | **Ways in** | Add, change and turn off the ways people come into the course |
 | **Requests** | **Approve** or **Reject** those who asked to join. The tab says how many wait |
 | **Groups** | Create the groups and the sets of groups, and say who belongs to each |
@@ -62,6 +62,12 @@ Turn it off, or delete it, and the course is again only for those who take part.
 ## Managing enrolments
 
 **Suspend** an enrolment and **Activate** it later: while it is suspended the person does not take part and loses the role, and nothing is deleted. **Edit** changes its start and its end, and **Take out** removes it. Removing an enrolment never deletes the person's grades or progress, and only takes away what that enrolment gave: a role given by hand, or by another enrolment, stays.
+
+## When each person was last in
+
+**Last visit** says when each person last opened the course or anything in it. If it says that none is recorded since a date, Kampus has counted visits since that day and the person has not come in from then on; what happened before is not known. Guests leave no visits.
+
+You see it if you have `activities.visits.view`; teachers have it from the start, with or without editing. In a course of separate groups you see only the people of your groups, unless you may see all of them. The other participants never see it.
 
 ## Groups
 

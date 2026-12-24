@@ -13,11 +13,15 @@ Customisation changes Kampus without code. Everything here is set in a scope (th
 
 ## The languages of your campus
 
-**Administration › Appearance › Languages** lists every language Kampus has texts for, with how much of each one is translated. Turn on the ones your campus offers: people choose among them, at the foot of every page and in their account, and texts such as notifications are written in them. A text a language still lacks reads in English, which is the base and always stays installed.
+**Administration › Appearance › Languages and time zone** lists every language Kampus has texts for, with how much of each one is translated. Turn on the ones your campus offers: people choose among them, at the foot of every page and in their account, and texts such as notifications are written in them. A text a language still lacks reads in English, which is the base and always stays installed.
 
 **Default language** is the one for whoever has not chosen any and whose browser asks for none of those installed. To uninstall it, choose another one first. Uninstalling a language deletes nothing: install it again and everything written in it is back.
 
 Whoever runs the platform sets the languages of every campus in the same page, and may lock them; a campus then sees them without being able to change them. New languages arrive with a new version of Kampus.
+
+## The time zone of your campus
+
+In the same page you choose the **Time zone of the campus**. Whoever has not chosen one in their profile reads dates and times in it, and what is counted by days, such as visits to a course, uses its days. While you have not chosen one, the page says so: each person sees the time of their device, and days are counted in UTC. Choose it before your courses start, because the visits already counted keep the day they had. Whoever runs the platform may set it for every campus.
 
 ## The words of your campus
 

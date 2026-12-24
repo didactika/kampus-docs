@@ -15,7 +15,7 @@ Available since 0.1.0.
 | **Courses** | [Categories and courses](/administrators/categories-and-courses/), and [grading](/administrators/grading/): scales, letters and how grades are shown |
 | **Permissions** | [Roles and permissions](/administrators/roles-and-permissions/), and checking why a person may do something or not |
 | **Settings** | [How each part of Kampus behaves](/administrators/settings-and-activity/), a page for each one |
-| **Appearance** | [Theme, menus, page templates, catalogue, terminology, languages, features and custom fields](/administrators/customisation/) |
+| **Appearance** | [Theme, menus, page templates, catalogue, terminology, languages and time zone, features and custom fields](/administrators/customisation/) |
 | **Plugins** | [What extends the campus](/administrators/plugins/): install a plugin, update it, disable it or remove it |
 | **Communication** | [What people are told, and with which words](/administrators/notifications/) |
 | **Privacy** | [Requests about personal data, legal holds and retention](/administrators/deletion-and-holds/), and [policies](/administrators/policies/) |
@@ -33,6 +33,6 @@ The **search** finds pages by their name, and settings by their name, their help
 - **What removes something** asks first, and says what is lost.
 - **What comes from above** says so. The value of the platform or of the campus holds until you set yours, unless it is locked.
 
-## Languages
+## Languages and time zone
 
-In **Appearance › Languages** you install those that the site offers, and choose the one for whoever has not chosen any. Each says how much of it is translated; what is missing is shown in English.
+In **Appearance › Languages and time zone** you install those that the site offers, and choose the one for whoever has not chosen any. Each says how much of it is translated; what is missing is shown in English. You also choose [the time zone of the campus](/administrators/customisation/#the-time-zone-of-your-campus).
