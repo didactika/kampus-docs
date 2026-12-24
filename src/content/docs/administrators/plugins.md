@@ -9,7 +9,7 @@ sidebar:
 
 Available since 0.1.0.
 
-A plugin adds something to the campus: a widget for the pages, some pages of its own, a type of activity. **Administration › Plugins › All plugins** lists all of them:
+A plugin adds something to the campus: a widget for the pages, some pages of its own, a type of activity. **Administration › Plugins › All plugins** lists all of them, by type:
 
 | Origin | What it is |
 | --- | --- |
