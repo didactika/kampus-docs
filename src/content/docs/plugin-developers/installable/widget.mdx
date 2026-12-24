@@ -92,8 +92,8 @@ Add `widget_reminders.due` to each file of `strings/`. A text that is missing in
 <Sample file="installable/widget_reminders/tests/plugin.rs" from="fn it_says_the_day" />
 
 ```bash
-kampus plugin test
-kampus plugin pack --key ../publisher.key
+kampus plugin test widget_reminders
+kampus plugin pack widget_reminders --key publisher.key
 ```
 
 Upload the new package. The campus adds the column, and the reminders of before go on without a day.

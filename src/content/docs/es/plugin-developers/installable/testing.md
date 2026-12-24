@@ -5,9 +5,9 @@ sidebar:
   order: 8
 ---
 
-`kampus plugin test` compila tu plugin, lo empaqueta, lo lee como un campus y lo ejecuta en el mismo motor, con sus límites y solo con las capacidades que pide. El campus de alrededor está en memoria. Si las pruebas pasan, un campus acepta el paquete.
+`kampus plugin test <carpeta>` compila tu plugin, lo empaqueta, lo lee como un campus y lo ejecuta en el mismo motor, con sus límites y solo con las capacidades que pide. El campus de alrededor está en memoria. Si las pruebas pasan, un campus acepta el paquete.
 
-Es `cargo test` en la carpeta del plugin, así que también puedes nombrar una prueba: `cargo test a_reminder`.
+Para ejecutar solo algunas, di qué tiene su nombre: `kampus plugin test widget_reminders -- a_reminder`.
 
 ## Una prueba
 

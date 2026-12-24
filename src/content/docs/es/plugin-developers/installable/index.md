@@ -21,7 +21,7 @@ Está pensado para quien escribe algo para campus que no gestiona. Escribes un p
 | Qué muestra | [Vistas](/es/plugin-developers/installable/views/): dice qué mostrar y el campus lo dibuja | Componentes de React propios |
 | Sus datos | Sus propias tablas, descritas en su manifiesto | Tablas propias y los servicios del núcleo |
 | Si falla | Termina esa llamada y el campus sigue | Es parte del servidor |
-| Qué necesitas | Rust | Rust, Node, Docker y una copia de Kampus |
+| Qué necesitas | Docker o Rust | Rust, Node, Docker y una copia de Kampus |
 | Tipos | Widget y local | Widget, presentación de curso, actividad, local y los adaptadores |
 
 **Empieza por un plugin instalable.** Elige uno compilado con Kampus cuando necesites algo de la segunda columna que la primera no tiene:

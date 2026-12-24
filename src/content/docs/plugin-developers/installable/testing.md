@@ -5,9 +5,9 @@ sidebar:
   order: 8
 ---
 
-`kampus plugin test` builds your plugin, packs it, reads it as a campus does and runs it in the same engine, with its limits and only the capabilities it asks for. The campus around it is in memory. If the tests pass, a campus takes the package.
+`kampus plugin test <folder>` builds your plugin, packs it, reads it as a campus does and runs it in the same engine, with its limits and only the capabilities it asks for. The campus around it is in memory. If the tests pass, a campus takes the package.
 
-It is `cargo test` in the folder of the plugin, so you can also name one test: `cargo test a_reminder`.
+To run only some, say what their name has: `kampus plugin test widget_reminders -- a_reminder`.
 
 ## A test
 

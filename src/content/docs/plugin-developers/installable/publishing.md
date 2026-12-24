@@ -23,7 +23,7 @@ If you lose it or somebody else gets it, make another one and tell the administr
 ## The package
 
 ```bash
-kampus plugin pack --key ../publisher.key
+kampus plugin pack local_suggestions --key publisher.key
 ```
 
 It builds the plugin, checks it as a campus would, signs it and writes `<type>_<name>-<version>.kplugin`. Whoever receives one sees what it is with:

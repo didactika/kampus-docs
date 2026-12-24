@@ -6,11 +6,41 @@ sidebar:
   order: 2
 ---
 
-import { FileTree, Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, FileTree, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
 
-You will start a widget that already works, test it, sign it and install it on a campus. The commands take a few minutes of your time; the first time, the compiler takes about five more.
+You will start a widget that already works, test it, sign it and install it on a campus. It takes a few minutes of your time; the first time, the compiler takes about five more. You do not need a copy of Kampus.
 
-## 1. The tools
+## 1. The tool
+
+The tool is called `kampus`. It starts, tests, signs and packs plugins.
+
+<Tabs syncKey="kampus-cli">
+<TabItem label="With Docker">
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/) and nothing else. One command builds the tool, with the compiler and the kit inside:
+
+```bash
+docker build -t kampus-cli -f tools/kampus/Dockerfile "https://github.com/didactika/kampus.git#release/0.1.0"
+```
+
+It takes about five minutes, once for each version of Kampus, and 4 GB of disk. Then give it a short name in your terminal:
+
+```bash
+# Linux and macOS
+kampus() { docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/work" kampus-cli "$@"; }
+```
+
+```powershell
+# Windows, in PowerShell
+function kampus { docker run --rm -it -v "${PWD}:/work" kampus-cli @args }
+```
+
+The name lasts until you close the terminal. To keep it, write that line in `~/.bashrc`, in `~/.zshrc` or in the file that `$PROFILE` says.
+
+The tool sees **the folder you are in** and what is inside it, so run every command of this guide from the same folder.
+
+</TabItem>
+<TabItem label="With Rust">
 
 You need [Git](https://git-scm.com), and [Rust](https://rustup.rs) 1.100 or later with a C compiler, which its installer asks for. Then:
 
@@ -19,13 +49,19 @@ rustup target add wasm32-unknown-unknown
 cargo install --locked --git https://github.com/didactika/kampus --branch release/0.1.0 kampus-cli
 ```
 
-The first line lets Rust compile to WebAssembly. The second one installs `kampus`, the tool for whoever writes plugins. It is compiled on your machine, which takes about three minutes, and it is done once for each version of Kampus.
+The first line lets Rust compile to WebAssembly. The second one compiles the tool and installs it, which takes about three minutes, once for each version of Kampus.
+
+With Rust on your machine your editor also completes the code and marks its mistakes.
+
+</TabItem>
+</Tabs>
+
+Both do the same, and what one starts the other goes on with.
 
 ## 2. Start the plugin
 
 ```bash
 kampus plugin new widget reminders --title "Reminders" --publisher org.example
-cd widget_reminders
 ```
 
 The **publisher** is you: a domain of yours written backwards. Without it, the tool writes `org.example`, which is good for trying.
@@ -50,12 +86,12 @@ What it wrote is a complete plugin, where each person keeps their own reminders:
 ## 3. Test it
 
 ```bash
-kampus plugin test
+kampus plugin test widget_reminders
 ```
 
-The tests build the plugin as a campus receives it, and run it on a campus in memory. You need no database and no server. The first time compiles the engine of the campus too, which takes about two minutes; after that, a change takes seconds.
+The tests build the plugin as a campus receives it, and run it on a campus in memory. You need no database and no server. It takes a few seconds. Only with Rust on your machine, the first time compiles the engine of the campus too, which takes about two minutes.
 
-What is compiled stays in the folder `target` of the plugin, which takes more than a gigabyte and can be deleted. If you write several plugins, give them the same one with the variable `CARGO_TARGET_DIR`.
+There, what is compiled stays in the folder `target` of the plugin, which takes more than a gigabyte and can be deleted. If you write several plugins, give them the same one with the variable `CARGO_TARGET_DIR`.
 
 ## 4. Change something
 
@@ -72,7 +108,7 @@ Run the tests again. One fails, since it looks for the text of before: correct i
 Whoever installs your plugin has to know that it is yours and that nobody changed it. Make your key, once, **outside the folder of the plugin**:
 
 ```bash
-kampus plugin key ../publisher.key
+kampus plugin key publisher.key
 ```
 
 It says your **public key**, which you give to each campus: it is a line of 44 letters, digits and signs. The file is your private key.
@@ -84,7 +120,7 @@ Whoever has that file can publish plugins as you. Do not put it in a repository,
 Then make the package:
 
 ```bash
-kampus plugin pack --key ../publisher.key
+kampus plugin pack widget_reminders --key publisher.key
 ```
 
 It writes `widget_reminders-0.1.0.kplugin`, and says what the plugin asks for, as the administrator will read it.

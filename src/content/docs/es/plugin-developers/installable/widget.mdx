@@ -92,8 +92,8 @@ Añade `widget_reminders.due` a cada archivo de `strings/`. Un texto que falta e
 <Sample file="installable/widget_reminders/tests/plugin.rs" from="fn it_says_the_day" />
 
 ```bash
-kampus plugin test
-kampus plugin pack --key ../publisher.key
+kampus plugin test widget_reminders
+kampus plugin pack widget_reminders --key publisher.key
 ```
 
 Sube el paquete nuevo. El campus añade la columna, y los recordatorios de antes siguen sin día.

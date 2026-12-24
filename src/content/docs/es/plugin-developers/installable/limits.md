@@ -50,6 +50,7 @@ Así que no uses `unwrap` con algo que viene de fuera. Responde un problema.
 | Dice | Mira |
 | --- | --- |
 | `the code was not compiled` | Lo que dice arriba el compilador. Si no encuentra `core` o `std`, `rustup target add wasm32-unknown-unknown` |
+| `you may want to retry without the offline flag` | La imagen de la herramienta trabaja sin red y solo tiene lo que usa un plugin nuevo. Si el tuyo usa otro crate, escribe `-e CARGO_NET_OFFLINE=false` detrás de `--rm` en el nombre corto del [primer paso](/es/plugin-developers/installable/start/#1-la-herramienta) |
 | `the code is not a plugin` | La línea `kampus_sdk::widget!` o `kampus_sdk::pages!`. Tampoco funciona un crate que pide algo al sistema: archivos, hilos, reloj, números al azar |
 | `capabilities.storage: required` | Declaras tablas, eventos, tareas o eventos que escuchas, y no su capacidad |
 | `widget.sizes[0]: size` | Los tamaños no van de menor a mayor, o cambian en una dirección que `resize` no dice. Con `grows`, las filas son las mismas en los tres |

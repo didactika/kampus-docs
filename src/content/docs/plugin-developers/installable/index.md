@@ -21,7 +21,7 @@ It is made for whoever writes something for campuses they do not operate. You wr
 | What it shows | [Views](/plugin-developers/installable/views/): it says what to show, and the campus draws it | React components of its own |
 | Its data | Its own tables, described in its manifest | Tables of its own, and the services of the core |
 | If it fails | The call ends, and the campus goes on | It is part of the server |
-| What you need | Rust | Rust, Node, Docker and a copy of Kampus |
+| What you need | Docker, or Rust | Rust, Node, Docker and a copy of Kampus |
 | Types | Widget and local | Widget, outline, activity, local and the adapters |
 
 **Start with an installable plugin.** Choose one that is built with Kampus when you need something from the second column that the first does not have:
