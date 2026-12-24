@@ -19,7 +19,16 @@ An **override** changes one permission of one role in your course, a section or 
 
 ## Viewing as a learner
 
-Kampus is prepared to show your course, a section or an activity exactly as another role sees it, such as a learner, but does not offer a way to start it yet.
+Before you publish something, or when a learner tells you they cannot find it, look at your course as they do:
+
+1. Open the course and press **View as**.
+2. Choose the role, such as **Learner**, and press **View**. If you signed in more than 15 minutes ago, you write your password first.
+3. Go through the course: hidden sections and activities are gone, and so is everything only teachers see.
+4. Press **Leave the view** in the bar at the top. It also ends when you leave the course, and after an hour.
+
+While you view, nothing can be changed. In **Participants**, the actions of a person have **View the course with the role of** and their name: it opens the course with the role that person has, and shows nothing of theirs, neither grades nor progress nor messages. To see their grades and their progress, use the [grader report](/teachers/grades/) and the [progress report](/teachers/progress/).
+
+A role that does not take part in the course, such as a guest, may see that the course exists without being let into it: the bar tells you so. In a draft, a learner sees nothing.
 
 ## Settings
 

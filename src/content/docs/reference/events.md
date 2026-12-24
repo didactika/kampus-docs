@@ -32,7 +32,7 @@ Scopes, principals, roles, grants, overrides and permission checks.
 | `access.override_changed` | 1 | The value of a permission for a role changed in a scope | `scope`, `role`, `permission`, `before`, `value` | — | yes |
 | `access.role_created` | 1 | A role was made from a template | `role`, `template` | — | yes |
 | `access.role_updated` | 1 | A role changed: its permissions, whom it may act on or the second factor it asks for | `role`, `what` | — | yes |
-| `access.view_as_started` | 1 | Someone began to see a scope as a role | `session`, `scope`, `role` | — | yes |
+| `access.view_as_started` | 1 | Someone began to see a scope as a role, until the moment it says at the latest | `session`, `scope`, `role`, `expires_at` | — | yes |
 | `access.view_as_ended` | 1 | Someone stopped seeing a scope as a role | `session`, `scope`, `role` | — | yes |
 
 ## `settings`
@@ -61,6 +61,7 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | `identity.sign_in_failed` | 1 | Someone did not prove who they are, at the step it says | `account`, `step` | `account` | yes |
 | `identity.second_factor_added` | 1 | A person added a second factor | `account`, `factor`, `kind` | `account` | yes |
 | `identity.second_factor_removed` | 1 | A person removed a second factor | `account`, `factor` | `account` | yes |
+| `identity.second_factors_reset` | 1 | The administration took the second factors and the recovery codes of a person away, and their sessions ended | `account` | `account` | yes |
 | `identity.recovery_used` | 1 | A person set a new password with a recovery link | `account` | `account` | yes |
 | `identity.token_created` | 1 | An API token was made for an account | `account`, `token`, `expires_at` | `account` | yes |
 | `identity.token_revoked` | 1 | An API token was revoked | `account`, `token` | `account` | yes |

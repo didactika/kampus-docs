@@ -100,7 +100,7 @@ A second factor protects your account even if someone learns your password. In *
 - an authenticator app, with **Add authenticator app**: scan the QR code with the app and type the six-digit code it shows;
 - codes by email, with **Add codes by email**: at sign-in, Kampus sends an eight-digit code to your email, valid for 10 minutes.
 
-When you add your first factor you receive ten recovery codes. They are shown only once: keep them somewhere safe. Each one works once, in place of your second factor, for example if you lose your phone. **New recovery codes** creates a new set at any time, which replaces the old one.
+When you add your first factor you receive ten recovery codes. They are shown only once: keep them somewhere safe. Each one works once, in place of your second factor, for example if you lose your phone. **New recovery codes** creates a new set at any time, which replaces the old one. If you have neither your factor nor a code, ask your campus: whoever manages its accounts can remove your second factors, and you receive an email when they do.
 
 Once you have a second factor, every sign-in asks for it. Each sign-in accepts one attempt: after a wrong code you write your password again. If your campus or one of your roles requires a second factor and you have none yet, you set it up while signing in: scan the code with an authenticator app, or write its key in the app, enter the code the app shows, and save your recovery codes before you go on. Adding or removing a factor needs your password again when you signed in more than 15 minutes ago, and you receive an email each time.
 

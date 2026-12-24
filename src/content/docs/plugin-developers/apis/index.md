@@ -57,9 +57,9 @@ Most methods take an `Actor` first and check what it may do:
 | --- | --- |
 | `Actor::Principal(id)` | A person or a service account |
 | `Actor::Visitor(campus)` | Somebody not signed in |
-| `Actor::ViewAs(id, session)` | A person seeing a place as another role; they can only read |
+| `Actor::ViewAs(id, session)` | A person seeing a place [as another role](/plugin-developers/quality/seen-as-another-role/); they can only read |
 
-In a route, the actor is `caller.actor`. In a job or a listener there is nobody: act for the person the work is about, `Actor::Principal(account)`, when what they may see matters.
+In a route, the actor is `caller.actor`: pass it on as it comes, without building another from the account. In a job or a listener there is nobody: act for the person the work is about, `Actor::Principal(account)`, when what they may see matters.
 
 Methods without an actor (`Courses::takes_part`, `Records::submit_activity_grade`) are for modules that have already decided. If you call one from a route, the check is **yours**.
 

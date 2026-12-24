@@ -21,7 +21,7 @@ La página de una cuenta tiene estas pestañas:
 | --- | --- |
 | **Perfil** | El nombre, cómo se muestra, el idioma, la zona horaria y la foto |
 | **Roles** | Los roles que tiene, y dónde. **Asignar un rol en el campus** da uno que cuenta en todas las categorías y cursos |
-| **Sesiones** | Dónde tiene la sesión iniciada, para cerrar alguna |
+| **Seguridad** | Sus segundos factores, para [quitárselos](#quitar-los-segundos-factores) cuando los ha perdido, y dónde tiene la sesión iniciada, para cerrar alguna |
 | **Identificadores externos** | Los identificadores que otros sistemas dan a la persona |
 | **Tokens** | Los tokens de API de la cuenta, para emitirlos y revocarlos |
 
@@ -45,6 +45,18 @@ Cada cambio de estado guarda quién lo hizo, cuándo y por qué. No puedes cambi
 Con `identity.account.invite` invitas a una persona por correo y, si quieres, con un nombre de usuario (si no, se usa el correo). Recibe un enlace válido 7 días para elegir su contraseña; el enlace funciona una sola vez. Si caducó o se perdió, abre la cuenta y elige **Reenviar la invitación**. Kampus nunca crea, envía ni muestra una contraseña.
 
 Cuando el campus permite el registro libre, los visitantes crean su propia cuenta desde la página de inicio de sesión; la confirman con el enlace enviado a su correo, válido 24 horas.
+
+## Quitar los segundos factores
+
+Quien cambia de móvil y ha perdido sus códigos de recuperación ya no puede terminar de iniciar sesión. Con `identity.second_factor.reset`, que tienen los administradores y los gestores:
+
+1. Comprueba que es la persona quien lo pide, por otro medio que no sea un correo que acabas de recibir: quien conozca su contraseña podría pedirlo en su nombre.
+2. Abre su cuenta y elige **Seguridad**.
+3. Pulsa **Eliminar los segundos factores** y confirma. Si iniciaste sesión hace más de 15 minutos, antes escribes tu contraseña.
+
+Se quitan todos sus segundos factores y códigos de recuperación, y terminan todas sus sesiones. Kampus avisa a la persona por correo y lo escribe en el registro de auditoría. La persona inicia sesión con su contraseña y vuelve a configurar un segundo factor si el campus o uno de sus roles lo exige.
+
+No puedes hacerlo con quien tiene permisos que tú no tienes, ni contigo: los tuyos están en [tu cuenta](/es/learners/your-account/#segundos-factores).
 
 ## Formas de unirse y de entrar
 

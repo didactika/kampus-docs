@@ -60,7 +60,7 @@ The tests run at the same time, each in its site. None needs an order, nor data 
 ### What to test, at least
 
 1. **What it does**, with the simplest case.
-2. **Who may not.** With another person, without a session, and with a role that lacks the permission.
+2. **Who may not.** With another person, without a session, with a role that lacks the permission, and [seen as that role](/plugin-developers/quality/seen-as-another-role/) by somebody who has it.
 3. **What is refused**, with its code and its fields.
 4. **What is repeated**: the same request, the same event, the same job.
 5. **The routes**, for what only they do: the status, the session, `If-Match`.

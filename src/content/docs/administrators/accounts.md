@@ -23,7 +23,7 @@ The page of an account has these tabs:
 | --- | --- |
 | **Profile** | The names, how they are shown, the language, the time zone and the picture |
 | **Roles** | The roles held, and where. **Assign a role in the campus** gives one that counts in every category and course |
-| **Sessions** | Where the person is signed in, to end a session |
+| **Security** | Their second factors, to [take them away](#taking-second-factors-away) when they lost them, and where they are signed in, to end a session |
 | **External identifiers** | The identifiers other systems give the person |
 | **Tokens** | The API tokens of the account, to issue and revoke them |
 
@@ -47,6 +47,18 @@ Every change of status keeps who made it, when and why. You cannot change the st
 With `identity.account.invite` you invite a person by email, and optionally a username (the email is used otherwise). They receive a link valid for 7 days to choose their password; the link works once. If it expired or got lost, open the account and choose **Send the invitation again**. Kampus never creates, sends or shows a password.
 
 When the campus allows self sign-up, visitors create their own account from the sign-in page; they confirm it from the link sent to their email, valid for 24 hours.
+
+## Taking second factors away
+
+Someone who changed their phone and lost their recovery codes can no longer finish signing in. With `identity.second_factor.reset`, which administrators and managers have:
+
+1. Make sure that it is the person who asks for it, by a way other than an email you just received: whoever knows their password could be asking in their name.
+2. Open their account and choose **Security**.
+3. Press **Remove the second factors** and confirm. If you signed in more than 15 minutes ago, you write your password first.
+
+Every second factor and recovery code is removed and all their sessions end. Kampus tells the person by email and writes it in the audit log. They sign in with their password, and set up a second factor again if the campus or one of their roles requires one.
+
+You cannot do it for someone who has permissions that you do not have, nor for yourself: your own are in [your account](/learners/your-account/#second-factors).
 
 ## Ways of joining and signing in
 

@@ -148,6 +148,7 @@ The server accepts the kinds of any plugin, and the page of an activity explains
 ## Checklist
 
 - [ ] Every route starts by asking for the course module as the caller sees it.
+- [ ] [Seen as a learner](/plugin-developers/quality/seen-as-another-role/) it shows what a learner sees, and nobody's answers.
 - [ ] The view reads well with nothing in it yet, for whoever teaches and for whoever learns.
 - [ ] It works in light and in dark, on a narrow window and with the keyboard.
 - [ ] What people do in it is exported and erased by a [privacy handler](/plugin-developers/apis/privacy/).

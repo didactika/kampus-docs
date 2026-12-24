@@ -120,6 +120,7 @@ Ok(Json(shared.bookmarks()?.list(actor, &page).await?))
 | `.body::<T>()`, `.body_media("…")` | What the request carries |
 | `.returns::<T>()`, `.creates::<T>()`, `.answers::<T>(status)` | 200, 201 or another status, with JSON |
 | `.returns_media("text/csv")` | Bytes |
+| `.while_viewing()` | It only reads, although it is not a `GET`, so it is served [while a course is seen as another role](/plugin-developers/quality/seen-as-another-role/) |
 | `.no_content()`, `.accepted()`, `.redirects(303)` | 204, 202 or a redirect |
 
 From this and the doc comments of your types the server writes `/api/v1/openapi.json`, and the client gets its TypeScript types. A test fails when a route has no operation or an operation no route.

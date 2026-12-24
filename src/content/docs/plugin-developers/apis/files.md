@@ -10,6 +10,7 @@ sidebar:
 ## Declaring an area
 
 ```rust
+use kampus_access::Actor;
 use kampus_module::{FileAreaDeclaration, FileRead, ReadFuture};
 
 /// The area of the covers of reading lists.
@@ -27,10 +28,10 @@ pub const FILE_AREAS: &[FileAreaDeclaration] = &[FileAreaDeclaration {
 /// A cover is seen by whoever sees its list.
 fn cover_readable(read: FileRead<'_>) -> ReadFuture<'_> {
     Box::pin(async move {
-        let Some(person) = read.principal else {
+        let Some(actor) = Actor::reading(read.principal, read.viewing) else {
             return Ok(false);
         };
-        read.services.service::<ReadingLists>()?.sees_cover(person, read.file).await
+        read.services.service::<ReadingLists>()?.sees_cover(&actor, read.file).await
     })
 }
 ```
@@ -40,7 +41,7 @@ fn cover_readable(read: FileRead<'_>) -> ReadFuture<'_> {
 | `max_size` | In bytes |
 | `allowed_types` | Exact, or a family such as `image/*`. The type is read from the content; the name and what the browser says do not count |
 | `upload_permission` | What a person needs in the scope the file is for |
-| `readable` | **The only thing that decides who reads a file.** Answer `true` when they may read the record that owns it. In doubt, `false` |
+| `readable` | **The only thing that decides who reads a file.** Answer `true` when they may read the record that owns it. In doubt, `false`. `Actor::reading` says who asks: a person, or a person [seeing the course as another role](/plugin-developers/quality/seen-as-another-role/) |
 
 ## The way of a file
 
@@ -100,6 +101,7 @@ See [files in forms](/plugin-developers/client/forms/#files) for the rest: sendi
 | Mistake | Consequence |
 | --- | --- |
 | A `readable` that only asks whether somebody signed in | Any person of the campus reads the files of any course |
+| A `readable` that looks at `read.principal` alone | Seen as another role, the course still gives the files the role may not read |
 | Allowing `text/html` or `image/svg+xml` without a reason | They are served as downloads, but they are still a risk for whoever opens them |
 | Attaching outside the transaction | A file without an owner, or a record that points to nothing |
 | Receiving the bytes in a route of your own | No scan, no quota, no limit |

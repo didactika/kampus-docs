@@ -15,6 +15,7 @@ A plugin runs **inside** the server, with the same access as the core. Nothing i
 - [ ] Methods without an actor (`course(id)`, `submit_activity_grade`) are preceded by a check of yours.
 - [ ] A route with a permission uses `caller.acting(…)`, so that an API token does not do more than it carries.
 - [ ] A route that no permission guards, for what a person has as themselves, is [closed to tokens](/plugin-developers/apis/http/#who-calls).
+- [ ] The actor of the request reaches every check as it came, so that a course [seen as another role](/plugin-developers/quality/seen-as-another-role/) shows only what that role sees.
 - [ ] A **list** filters by permission in its query. Nothing is hidden only in the client.
 - [ ] What may not be known answers `not_found`, and with the same answer when it does not exist.
 - [ ] There is a test with **another person** for each thing that belongs to somebody.

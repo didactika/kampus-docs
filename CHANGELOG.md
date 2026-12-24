@@ -6,6 +6,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- The guides tell how a course or a category is seen as another role, and how the second factors somebody lost are taken away, in English and Spanish.
+- For plugin developers, a page tells what a plugin does so that a course seen as another role shows what that role sees and changes nothing.
 - The guide of plugin developers follows what a plugin can do now: its own service from the context, the cache, `Module::EMPTY`, changing data, forms and uploads with the host of the client, npm packages and icons of its own, the words of a campus, the options an adapter declares, and uninstalling, which removes its files.
 - Distributing a plugin: its own repository with the plugin at the root, and the command that brings, updates and removes it, step by step to the running site.
 - The guides of enrolling, grades, progress and joining a course tell how a course is opened to guests, how several people are added to a group, and how the lists of a course of any size are searched and filtered, in English and Spanish.

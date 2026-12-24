@@ -34,6 +34,7 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | `identity.account.suspend` | write | `personal_data` | campus | `campus_administrator`, `manager`, `platform_administrator` |
 | `identity.account.delete` | write | `personal_data`, `data_loss` | campus | `campus_administrator`, `platform_administrator` |
 | `identity.account.read` | read | `personal_data` | campus | `campus_administrator`, `manager`, `platform_administrator` |
+| `identity.second_factor.reset` | write | `trust_escalation`, `personal_data` | campus | `campus_administrator`, `manager`, `platform_administrator` |
 | `identity.provider.manage` | write | `trust_escalation`, `configuration` | campus | `campus_administrator`, `platform_administrator` |
 | `identity.token.manage_own` | write | — | campus | `authenticated_user`, `campus_administrator`, `manager`, `platform_administrator` |
 | `identity.token.manage_any` | write | `trust_escalation` | campus | `campus_administrator`, `platform_administrator` |
