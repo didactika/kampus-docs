@@ -26,8 +26,10 @@ Cada sección de tu curso contiene **módulos de curso**: las actividades que la
 
 | Tipo | Qué es |
 | --- | --- |
-| Página | Una página de texto, con negrita y cursiva, listas, citas y enlaces |
+| Página | Una página de texto, con títulos, listas, tablas, enlaces, imágenes, sonido, vídeo y ficheros |
 | Fichero | Un fichero para descargar, como un programa o unas diapositivas |
+
+Para poner una imagen o un fichero en una página, pulsa su botón en la barra del editor, o arrástralo o pégalo donde lo quieras. Una imagen se ve en su sitio, y cualquier otro fichero como un enlace con su nombre. Describe cada imagen cuando el editor lo pida, para quien no la ve. Quien puede abrir la página puede abrir lo que tiene dentro, y nadie más.
 
 Otras partes de Kampus añaden más tipos, como cuestionarios o tareas, y aparecen en la misma lista.
 
@@ -35,7 +37,11 @@ De cada módulo de curso eliges si está **visible**, **oculto** o **visible sol
 
 ## Cambiar, mover y copiar
 
-Puedes editar un módulo de curso cuando quieras; si otra persona lo cambió mientras tanto, Kampus te avisa en vez de pisar su trabajo. Mueve un módulo a otro lugar de su sección, o a otra sección del mismo curso; cópialo a cualquier sección, y un material de fichero copiado tiene su propia copia del fichero sin ocupar más espacio por el mismo contenido.
+Puedes editar un módulo de curso cuando quieras; si otra persona lo cambió mientras tanto, Kampus te avisa en vez de pisar su trabajo. Mueve un módulo a otro lugar de su sección, o a otra sección del mismo curso; cópialo a cualquier sección, y la copia se lleva los ajustes, los ficheros, los permisos que diste en él, sus notas del libro de calificaciones y lo que lo completa, y nada de lo que hizo la gente. Sus ficheros no ocupan más espacio.
+
+## Empezar de nuevo una actividad
+
+Una actividad puede empezar de nuevo, para otro grupo o después de una prueba. Lo que hizo la gente se va: lo que entregaron, sus notas y su progreso. Lo que preparaste se queda: los ajustes, los ficheros, las condiciones y las excepciones que concediste. Si una nota suya está bloqueada, no se quita nada y se te avisa. Por ahora se hace a través de la API del campus; el botón del editor llegará más adelante.
 
 ## La papelera
 

@@ -14,10 +14,12 @@ Kampus brings two materials, a page of text (`activities.page`) and a file (`act
 | Kampus | Your plugin |
 | --- | --- |
 | Creates, moves, copies, hides, restores and deletes the course modules, with their title and place | Says which settings each one keeps |
+| Copies them, starts them again, deletes them and takes them to another course, in one transaction each | Says what happens then to what it keeps in tables of its own |
+| Keeps the pictures and files a teacher puts in a text | Names the setting of that text |
 | Lists the type in the course editor, and draws a field per setting | Gives the name, the icon and the texts of the settings |
 | Gives the page: the way back, the title, the dates and limits, what a person still needs to enter, the completion, the previous and the next | Draws what is inside: its **view** |
 | Notes that the page was opened, and keeps the progress | Says when a person submitted, or met a rule of its own |
-| Keeps the grade book and the calendar | Sends the grades |
+| Keeps the grade book, with a record for each grade your type declares, and the calendar | Sends the grades |
 
 So a type that only shows something, such as a video of a service or a drawing, is a declaration and a view. One that keeps what people do adds tables, a service and routes.
 
@@ -31,11 +33,12 @@ pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration
     kind: ActivityKind::Activity,
     summary: "A question with options, each person votes once",
     icon: "activity_poll.ballot",
-    features: &["copy"],
+    features: &[feature::COPY, feature::SUBMISSIONS],
     settings: &[ActivitySetting {
         key: "question",
         kind: ValueKind::Text { max: 200, default: "" },
     }],
+    ..ActivityTypeDeclaration::EMPTY
 }];
 ```
 
@@ -45,18 +48,68 @@ pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration
 | `kind` | `Activity`, something people do, or `Material`, something they read |
 | `summary` | What it is, in English, for the reference and the operator |
 | `icon` | An [icon](/reference/icons/) of the client, or `<plugin>.<icon>` for [one you bring](/plugin-developers/client/icons/#an-icon-of-your-own) |
-| `features` | What it supports: `copy`, `files`, `exceptions`… Kampus offers only what is listed |
+| `features` | What it supports, below. Kampus offers only what is listed |
 | `settings` | What each course module of the type keeps, checked by its kind |
+| `grades` | The grades it gives, below |
+| `hooks` | What it does at [each moment](#the-life-of-a-course-module) of the life of a course module |
+| `summarise` | What it tells in [the list of the activities](#the-list-of-the-activities) of a course |
+
+End the declaration with `..ActivityTypeDeclaration::EMPTY`: it gives what you do not name, and your type goes on compiling when Kampus adds something.
+
+### Features
+
+| Feature | What Kampus does with it |
+| --- | --- |
+| `COPY` | A teacher may copy it |
+| `EXCEPTIONS` | A teacher may give a person or a group other dates and limits |
+| `SUBMISSIONS` | *Handed in* is one of the things that complete it |
+| `GRADING` | It has records in the grade book, and *graded* and *passed* complete it |
+| `GROUPS` | A teacher chooses how groups work: none, separate or visible |
+| `FILES` | It has the file of a material |
+| `INLINE` | It is shown in the content of the course, and has no page |
 
 ### Settings
 
-The kinds are those of every [setting](/plugin-developers/apis/settings/). Three things are particular to activities:
+The kinds are those of every [setting](/plugin-developers/apis/settings/), and these are particular to activities:
 
 - A `Text` of more than 200 characters is written in several lines, and a shorter one on one.
-- `ValueKind::RichText { max }` keeps text with format. The teacher writes it in the editor of Kampus, and the server cleans it before it is kept. Show it with `RichText` of the host.
-- The names `opens_at`, `due_at`, `cutoff_at` and `closes_at` mean what they say to the rest of Kampus: the calendar shows them, a teacher can give a person or a group [others](/plugin-developers/apis/courses/), and the page tells each person their own.
+- `ValueKind::Content { max }` keeps the text of a teacher, with headings, tables, pictures and files. Kampus cleans it, keeps its files with the course module, copies them with it and lets go of those taken out of the text. Show it with `Content` of the host, which asks for the links of all its files at once. There is nothing else to write.
+- `ValueKind::RichText { max }` keeps text with format, without files. Show it with `RichText`.
+- `ValueKind::Rows { max, fields }` keeps a list, such as the options of a question. The editor lets the teacher add, order and remove rows. Each row has an `id` that never changes, so what a person chose points to it and not to its words or its place.
+- `ValueKind::Decimal` keeps a number with two decimals, such as a grade, and `ValueKind::Instant` a date with its time.
+- The names `opens_at`, `due_at`, `cutoff_at` and `closes_at` are instants, and `time_limit_seconds` and `attempts` whole numbers where 0 is without a limit. They mean what they say to the rest of Kampus: the calendar shows them, a teacher can give a person or a group [others](/plugin-developers/apis/courses/), and the page tells each person their own.
 
 The texts are in `web/strings`: `activity_poll.name` is what a teacher picks, `activity_poll.about` explains it, and each setting has `activity_poll.setting.<key>` and, when it needs one, `activity_poll.setting.<key>.hint`.
+
+### Grades
+
+A type with `GRADING` names each grade it gives, with the settings that hold its highest grade and the one that passes:
+
+```rust
+grades: &[GradeItemDeclaration { number: 0, name: None, max: "grade_max", pass: Some("grade_pass") }],
+```
+
+Kampus adds the record with the course module, names it after its title and changes it when the settings change. Your service only sends the grades of people.
+
+## The life of a course module
+
+What your type keeps in its settings needs nothing: Kampus copies it, takes it out and brings it in. What it keeps in **tables of its own** takes part through `hooks`:
+
+| Hook | When | What yours does |
+| --- | --- | --- |
+| `created` | One was added, by hand, by a copy or by an import | Makes the rows it needs |
+| `updated` | Its title or its settings changed | Follows them |
+| `copied` | One was copied | Copies what the teacher prepared, never what people did |
+| `reset` | A teacher starts it again | Deletes what people did |
+| `deleted` | It is about to be removed for good | What a foreign key does not reach |
+| `export` | It is taken to another course or campus | Gives its data as JSON, with what people did only when `people` is true |
+| `import` | It is brought in | Makes the rows from that JSON |
+
+Each one receives the connection of the transaction, `conn`. Do everything on it: if you answer an error, the whole change is undone, and nobody is left with half a copy.
+
+In an export, people, groups, files and other course modules are named by their identifiers. On the way in, ask `identities` what each one is in the new place. What is not there did not come, so leave it out. `format` is the version of your JSON: raise it when an older version of your plugin could not read it, and Kampus refuses what is too new.
+
+The tutorial has [the three hooks of a poll](/plugin-developers/tutorials/activity/#6-the-life-of-a-poll).
 
 ## The page of an activity
 
@@ -104,20 +157,31 @@ An activity tells the rest of Kampus what happens in it. Your service calls:
 
 | When | It calls |
 | --- | --- |
-| Anybody reads or changes anything of a course module | `Activities::available_module(actor, id, services)`. It answers `not_found` to whoever does not see it. Then check `available`: `false` means that they may not enter yet |
-| A person submitted | `Progress::notify_submission(module, account)` ([progress](/plugin-developers/apis/progress/)) |
-| A person has a grade | `Records::declare_activity_record`, then `Records::submit_activity_grade` ([grades](/plugin-developers/apis/grades/)) |
-| It needs the dates and attempts that apply to a person | `Activities::effective_values(module, account)` |
+| Anybody reads or changes anything of a course module | `Activities::opened(actor, id, NAME, services)`. It answers `not_found` to whoever does not see it and to the identifier of another type, and `permission_denied` to whoever may not enter yet. What it gives has the dates and limits that apply to the person |
+| A person submitted | `Progress::notify_submission_in(conn, module, account)`, in the transaction that keeps it; `withdraw_submission_in` when they take it back ([progress](/plugin-developers/apis/progress/)) |
+| People have grades | `Records::submit_activity_grades_in(conn, …)`, many at once ([grades](/plugin-developers/apis/grades/)) |
+| Somebody looks at the work of others | `Activities::reviewed(actor, permission, …)`, which says of whom: everybody, or those of their groups when groups are separate |
+| It needs the dates of somebody else | `Activities::effective_values(module, account)` |
 
 :::caution
-Your routes are public like any other. The page hides your view from whoever may not enter, but nothing stops them from calling your API, so **every** route starts with `available_module`. A test of the tutorial proves it: *nobody votes where they may not enter yet*.
+Your routes are public like any other. The page hides your view from whoever may not enter, but nothing stops them from calling your API, so **every** route starts with `opened`. A test of the tutorial proves it: *nobody votes where they may not enter yet*.
 :::
 
-A table of yours that belongs to a course module points to `activities.course_module` with a foreign key and `Cascade`. Copying a course module copies its settings, and nothing of what people did.
+A table of yours that belongs to a course module points to `activities.course_module` with a foreign key and `Cascade`.
+
+## The list of the activities
+
+The activities of a course are listed together, with what each person has to do. `summarise` tells it for your type:
+
+```rust
+summarise: Some(SummaryDeclaration { review: VIEW_ANSWERS, read: summary }),
+```
+
+`read` receives **all** the course modules of your type at once, so answer with one query, not one for each. For each it tells where the person stands (`Nothing`, `Started`, `HandedIn`, `Returned` or `Graded`) and, in those listed in `reviewed`, how many people handed something in and how many wait to be graded. `review` is the permission of your plugin to look at the work of others.
 
 ## Rules of progress
 
-A teacher can always ask that a person opens an activity, submits it or gets a grade. `progress_rules` adds what is particular to your type, such as using every attempt. Progress never calls you: when a person meets the rule, or stops meeting it, your service says so with `Progress::report_type_rule(module, account, code, met)`.
+A teacher can always ask that a person opens an activity or marks it as done, and what your features allow: that they submit it, get a grade or pass. `progress_rules` adds what is particular to your type, such as using every attempt. Progress never calls you: when a person meets the rule, or stops meeting it, your service says so with `Progress::report_type_rule(module, account, code, met)`.
 
 ## Access conditions
 
@@ -142,8 +206,28 @@ The server accepts the kinds of any plugin, and the page of an activity explains
 
 - the plugin declares one type, whose code is its name, with a summary and an icon;
 - no two settings share a key;
-- its rules of progress are of its own type;
+- its rules of progress are of its own type, and its codes start with its name;
+- its dates are instants, and its grades read settings that are numbers;
+- its tables go with their course module, and what they keep is taken out and brought in;
+- what people did in it starts again, and has a privacy handler;
 - it declares no widget and no outline.
+
+## The kit
+
+`crates/activity/tests/support` runs, on a whole site, what every activity promises. Give it your type, what a teacher sets and what a person does:
+
+```rust
+keeps_the_contract(&Subject {
+    code: "activity_poll",
+    settings: || json!({ "question": "Where to?", "options": "The coast\nThe museum" }),
+    prepare: None,
+    read: Some("/activity_poll/polls/{module}"),
+    take_part: Some(vote),
+})
+.await;
+```
+
+It checks that only the course reads it, that hidden and restricted ones are closed in your routes too, that seeing it as a learner changes nothing, that a person receives their data and it is erased, and that it is copied, started again, deleted and taken to another course whole.
 
 ## Checklist
 

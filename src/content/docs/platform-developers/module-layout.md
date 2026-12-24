@@ -263,8 +263,10 @@ pub const TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration {
     code: "activities.page",
     kind: ActivityKind::Material,
     summary: "A page of text",
-    features: &["copy"],
-    settings: &[ActivitySetting { key: "content", kind: ValueKind::Text { max: 20_000, default: "" } }],
+    icon: "description",
+    features: &[feature::COPY],
+    settings: &[ActivitySetting { key: "content", kind: ValueKind::Content { max: 100_000 } }],
+    ..ActivityTypeDeclaration::EMPTY
 }];
 ```
 
