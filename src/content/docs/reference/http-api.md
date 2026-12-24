@@ -149,6 +149,7 @@ Uploads, de-duplicated storage and permission-checked serving of files.
 | `GET /files/files/{id}`<br/>A file the caller may read | — | 200 `File` |
 | `GET /files/files/{id}/conversions/{kind}`<br/>A conversion of a file, such as its thumbnail; 202 while it is queued | — | 200 `Conversion` |
 | `POST /files/files/{id}/url`<br/>A signed link that reads the file for a few minutes | — | 200 `SignedUrl` |
+| `POST /files/links`<br/>Signed links to several files at once, such as those of a text; those the caller may not read are left out | `JSON` | 200 `LinkedFile[]` |
 | `GET /files/people/{id}/quota`<br/>How much the files of a person may take, and take | — | 200 `Quota` |
 | `PUT /files/people/{id}/quota`<br/>Set the limit of a person; no limit with null | `JSON` | 200 `Quota` |
 | `GET /files/scopes/{scope}/quota`<br/>How much the files of a scope may take, and take | — | 200 `Quota` |
@@ -236,6 +237,7 @@ Profiles, preferences and system groups.
 | `GET /users/scopes/{scope}/system-groups`<br/>The system groups of a scope, by name, with how many people each holds | — | 200 `GroupSummary[]` |
 | `POST /users/scopes/{scope}/system-groups`<br/>Create a system group in a scope | `JSON` | 201 `IdentifiedGroupId` |
 | `PUT /users/scopes/{scope}/system-groups/by-reference/{system}/{external_id}`<br/>The group a system knows by an identifier; 201 when it was created in the scope | `JSON` | 200 `IdentifiedGroupId` |
+| `DELETE /users/system-groups/{id}`<br/>Delete a system group with its memberships | — | 204 — |
 | `GET /users/system-groups/{id}`<br/>A system group | — | 200 `SystemGroup` |
 | `POST /users/system-groups/{id}/apply-rule`<br/>Apply the rule of a group to its members now | — | 200 `AppliedGroupRule` |
 | `GET /users/system-groups/{id}/members`<br/>The members of a system group | — | 200 `SystemGroupMember[]` |
@@ -366,9 +368,11 @@ Course modules: activities and materials placed in the sections of a course.
 | `DELETE /activities/course-modules/{id}/references/{system}`<br/>Remove the identifier a system gave a course module | — | 204 — |
 | `PUT /activities/course-modules/{id}/references/{system}`<br/>Give a course module the identifier a system uses for it | `JSON` | 200 `ExternalReference[]` |
 | `GET /activities/course-modules/{id}/requirements`<br/>What the caller must meet to open a course module they see, with whether they meet each part now | — | 200 `Requirement[]` |
+| `POST /activities/course-modules/{id}/reset`<br/>Take away what people did in a course module, with their grades and their progress; what teachers prepared stays | — | 200 `Module` |
 | `POST /activities/course-modules/{id}/restore`<br/>Restore a course module from the recycle bin | — | 200 `Module` |
 | `GET /activities/courses/{id}/bin`<br/>The recycle bin of a course | — | 200 `BinItem[]` |
 | `GET /activities/courses/{id}/course-modules`<br/>The course modules of a course, section by section, as the caller may see them | — | 200 `Module[]` |
+| `GET /activities/courses/{id}/overview`<br/>What the caller has to do in each course module of a course and, for whoever looks at the work of others, how many handed something in | — | 200 `Overview[]` |
 | `DELETE /activities/exceptions/{id}`<br/>Remove an exception | — | 204 — |
 | `GET /activities/sections/{id}/conditions`<br/>The access conditions of a section | — | 200 `JSON` |
 | `PUT /activities/sections/{id}/conditions`<br/>Replace the access conditions of a section; null removes them | `JSON` | 200 `JSON` |

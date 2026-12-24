@@ -27,7 +27,7 @@ Course modules: activities and materials placed in the sections of a course.
 
 | Type | What it is | Kind | Supports | Settings |
 | --- | --- | --- | --- | --- |
-| `activities.page` | A page of text | material | `copy` | `content`: text with format, up to 100000 characters of HTML |
+| `activities.page` | A page of text | material | `copy` | `content`: text up to 100000 characters |
 | `activities.file` | A file to download | material | `copy`, `files` | — |
 
 ### Access conditions

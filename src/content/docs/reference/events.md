@@ -107,6 +107,7 @@ Profiles, preferences and system groups.
 | Event | Version | What happened | Fields | Personal fields | Audited |
 | --- | --- | --- | --- | --- | --- |
 | `users.system_group_members_changed` | 1 | The members of a system group changed | `group` | — | no |
+| `users.system_group_deleted` | 1 | A system group was deleted, with its memberships | `group`, `code` | — | yes |
 | `users.profile_updated` | 1 | The profile of a person changed: which fields, `picture` among them, without their values | `account`, `fields` | `account` | yes |
 
 ## `courses`
@@ -142,6 +143,7 @@ Course modules: activities and materials placed in the sections of a course.
 | `activities.module_moved` | 1 | A course module moved to another place | `module`, `section`, `type` | — | no |
 | `activities.module_deleted` | 1 | A course module went to the recycle bin | `module`, `section`, `type` | — | no |
 | `activities.module_restored` | 1 | A course module came back from the recycle bin | `module`, `section`, `type` | — | no |
+| `activities.module_reset` | 1 | What people did in a course module was taken away, to start again | `module`, `section`, `type` | — | yes |
 | `activities.module_purged` | 1 | A course module was removed for good | `module`, `section`, `type` | — | no |
 | `activities.exception_changed` | 1 | An exception of a course module was granted, changed or removed | `module`, `section`, `type` | — | no |
 | `activities.conditions_changed` | 1 | The access conditions of a course module or a section changed | `module`, `section` | — | yes |
