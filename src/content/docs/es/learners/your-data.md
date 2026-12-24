@@ -13,7 +13,7 @@ Todo lo de esta página está en **Mi cuenta**, en la pestaña **Privacidad**.
 
 ## Pedir una copia
 
-**Solicitar una copia** prepara una exportación de los datos personales que Kampus guarda sobre ti: tus notas y su historial, lo que has hecho en tus cursos, tus notificaciones y tus entradas personales del calendario. Cada parte de Kampus responde por sus propios datos, así que la petición tiene una parte por tipo de dato y está lista cuando lo están todas.
+**Solicitar una copia** prepara una exportación de los datos personales que Kampus guarda sobre ti: tus notas y su historial, lo que has hecho en tus cursos, tus notificaciones y tus eventos personales del calendario. Cada parte de Kampus responde por sus propios datos, así que la petición tiene una parte por tipo de dato y está lista cuando lo están todas.
 
 ## Recibirla
 
@@ -38,6 +38,6 @@ Tu campus puede publicar políticas, como sus términos de uso, y pedirte que la
 
 Si eres administrador, tu propia petición sigue adelante al momento. Solo puedes tener un borrado abierto a la vez, y uno rechazado no te impide pedirlo de nuevo.
 
-Cuando se aprueba, cada parte de Kampus borra lo que solo te afecta a ti, como tus notificaciones y tus entradas personales del calendario. Lo que pertenece al expediente académico, tus notas y tu progreso, se conserva el tiempo que decida tu campus y después se borra para siempre. Apunta a tu cuenta, que queda como una cáscara vacía con un nombre inventado en lugar del tuyo. Se borran tu usuario, tu correo, tu contraseña y tus sesiones, y no podrás volver a entrar.
+Cuando se aprueba, cada parte de Kampus borra lo que solo te afecta a ti, como tus notificaciones y tus eventos personales del calendario. Lo que pertenece al expediente académico, tus notas y tu progreso, se conserva el tiempo que decida tu campus y después se borra para siempre. Apunta a tu cuenta, que queda como una cáscara vacía con un nombre inventado en lugar del tuyo. Se borran tu usuario, tu correo, tu contraseña y tus sesiones, y no podrás volver a entrar.
 
 Si tu campus tiene un motivo legal para conservar tus datos, como una investigación abierta, la petición espera hasta que ese motivo termine.
