@@ -35,6 +35,7 @@ The text says what will happen, with a verb: "Add link", never "OK".
 | A box with a title, inside a page | `SectionCard`, or MUI's `Card` in a widget |
 | A state or a count | `StatusBadge` with its `tone` |
 | Progress that can be measured | `ProgressRing`, or MUI's `LinearProgress` |
+| How many people chose something | `Tally`, a bar with its number beside it; one under another they compare at a glance |
 | A list with something to do in each row | `RowList` and its `Row` |
 | Data in columns | MUI's `Table`, with `size="small"` |
 | An icon that stands for something | `IconTile` |
