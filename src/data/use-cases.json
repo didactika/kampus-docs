@@ -667,6 +667,16 @@
         "Campus administrator"
       ],
       "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-066",
+      "name": "convertPlugin",
+      "title": "Convert a plugin of another platform",
+      "goal": "Bring a plugin to Kampus and know what is left to do",
+      "actors": [
+        "Plugin developer"
+      ],
+      "availableSince": "0.1.0"
     }
   ]
 }

@@ -26,6 +26,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Added
 
+- For plugin developers, a chapter of installable plugins in English and Spanish: which kind of plugin to choose, the first one from an empty folder to a campus, a tutorial of a widget and another of a local plugin with their complete plugins in `samples/`, the manifest, views, what a plugin may ask of the campus, tests, signing and publishing, and limits. The reference has the interfaces of installable plugins, generated from the file the campus reads.
+- For plugin developers, how a Moodle plugin is converted with `moodle2kampus`: what it becomes, how its report is read, how the functions it leaves are finished by hand or with an assistant, and how the result gets to a campus, in English and Spanish.
 - A guide of plugins for administrators: whose plugins the campus accepts, installing one from a file, what it asks to do and its risk, updating it, disabling it, and removing it with what it keeps, in English and Spanish.
 - Plugin types: activities, with the page they have in the client, and local plugins. A tutorial builds a poll, with its complete plugin in `samples/`.
 - Reference pages of what modules declare and had no page: widgets, outlines, kinds of page, menus, types of activity, access conditions, rules of progress, actions of rules, adapters with their options, file areas, personal data and commands.

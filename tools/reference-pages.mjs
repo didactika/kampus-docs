@@ -283,6 +283,37 @@ const iconsPage = (repo, version) => {
 };
 
 /**
+ * Writes what an installable plugin may ask of the campus and what it answers, from the interfaces the host reads.
+ *
+ * @param {string} repo The Kampus repository.
+ * @param {string} version The version of Kampus.
+ * @returns {string | null} The page, or null without the interfaces.
+ */
+const interfacesPage = (repo, version) => {
+  const source = path.join(repo, 'crates/plugin-host/wit/kampus.wit');
+  if (!fs.existsSync(source)) return null;
+  const text = fs.readFileSync(source, 'utf8').replaceAll('\r\n', '\n');
+  const contract = text.match(/^package kampus:plugin@([\d.]+);/m)?.[1] ?? '';
+  const said = (comment) => (comment ?? '').replace(/^ *\/\/\/ ?/gm, '').replace(/\n/g, ' ').trim();
+  const blocks = [...text.matchAll(/^((?:\/\/\/[^\n]*\n)*)(interface|world) ([\w-]+) \{\n([\s\S]*?)\n\}/gm)].map(([, about, kind, name, body]) => ({ about: said(about), kind, name, body }));
+  const exported = new Set(blocks.filter((b) => b.kind === 'world').flatMap((b) => [...b.body.matchAll(/^ *export ([\w-]+);/gm)].map((m) => m[1])));
+  const section = ({ about, name, body }) => {
+    const functions = [...body.matchAll(/((?:^ {2}\/\/\/[^\n]*\n)*)^ {2}([\w-]+): func([^;]*);/gm)].map(([, comment, name, signature]) => [`\`${name}${signature}\``, said(comment)]);
+    const types = body
+      .replace(/((?:^ {2}\/\/\/[^\n]*\n)*)^ {2}[\w-]+: func[^;]*;\n?/gm, '')
+      .replace(/^ {2}use [^;]*;\n?/gm, '')
+      .replace(/^ {2}/gm, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    return `### ${name}\n\n${about}${functions.length ? `\n\n${table(['Function', 'What it does'], functions)}` : ''}${types ? `\n\n\`\`\`text\n${types}\n\`\`\`` : ''}`;
+  };
+  const interfaces = blocks.filter((b) => b.kind === 'interface');
+  const asked = interfaces.filter((b) => !exported.has(b.name));
+  const answered = interfaces.filter((b) => exported.has(b.name));
+  return `---\ntitle: Interfaces of installable plugins\ndescription: What a plugin installed on a running campus may ask of it, and what it answers, from the interfaces the campus reads.\nsidebar:\n  order: 14\n---\n\n<!-- Generated from the interfaces of Kampus ${version}; do not edit. -->\n\nVersion ${contract} of the contract between a campus and the plugins that are [installed on it](/plugin-developers/installable/). In Rust, \`kampus-sdk\` gives them as functions; another language takes them from [the file itself](https://github.com/didactika/kampus/blob/release/0.1.0/crates/plugin-host/wit/kampus.wit). Which capability opens each one is in [the manifest](/plugin-developers/installable/manifest/#capabilities).\n\n## What a plugin may ask\n\n${asked.map(section).join('\n\n')}\n\n## What a plugin answers\n\n${answered.map(section).join('\n\n')}\n`;
+};
+
+/**
  * Writes the reference pages when the snapshot exists.
  *
  * @param {string} repo The Kampus repository.
@@ -461,6 +492,7 @@ export function writeReference(repo, write) {
     'http-api.md': operationsPage(repo, modules, version),
     'components.md': componentsPage(repo, version),
     'icons.md': iconsPage(repo, version),
+    'plugin-interfaces.md': interfacesPage(repo, version),
   };
   for (const [file, text] of Object.entries({ ...pages, ...optional })) if (text) write(path.join(dir, file), text);
   return modules.length;

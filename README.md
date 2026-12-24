@@ -22,7 +22,7 @@ Pages reload when you edit them; the server polls for changes (`KAMPUS_DOCS_POLL
 | --- | --- |
 | `src/content/docs/<audience>/` | The guides of each audience, in English |
 | `src/content/docs/es/<audience>/` | The same guides in Spanish; a missing page falls back to English |
-| `samples/` | The complete plugins of the tutorials, compiled and tested with Kampus, at the paths they have in its repository |
+| `samples/` | The complete plugins of the tutorials, compiled and tested with Kampus: in `crates/`, at the paths they have in its repository; in `installable/`, as plugins on their own |
 | `src/components/` | The site title, the use-case list and `Sample`, which shows a file of `samples/` in a page |
 | `src/styles/kampus-docs.css` | The look of Didactika's documentation: palette, typography, components |
 | `tools/sync-spec.mjs` | Synchronisation with the Kampus repository: use cases, changelog and the reference pages (`tools/reference-pages.mjs`, from the declarations, the description of the API and the design system of Kampus) |
