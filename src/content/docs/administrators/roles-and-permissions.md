@@ -33,6 +33,26 @@ Visitors who are not signed in read with the **Guest** role of the campus.
 
 When a new part of Kampus is installed on a running site, the roles that already exist get its permissions with the values their template gives them; the values you changed stay as they are.
 
+## Creating and changing a role
+
+With `access.role.manage` you make the roles your campus needs. In **Administration › Permissions › Roles and permissions**, press **Create a role** and choose:
+
+- **Name**: what people read, the same in every language. The default roles are translated to the language of each reader until you give them a name of your own.
+- **Based on**: the role whose template gives the new one its permissions. Whoever may give that role may give the new one too.
+- **Assigned in**: the places where a person may be given the role, such as categories or courses.
+
+The page of the new role opens. There you change its permissions and, in **Use of the role**, its name, where it is assigned and which roles it may assign, change or see a place as. What you change waits in a bar at the foot until you save it, all at once. If somebody else saved the same role meanwhile, Kampus shows you the role as it is now, so neither of you overwrites the other.
+
+**Compare with its template** lists the permissions that differ, with the value of each side. **Use the values of the template** gives the role those values; its name, its places and the roles it may deal with stay as they are.
+
+**Delete the role** is offered for the roles you created. A role that somebody holds, or that a course uses to enrol people or to approve them, cannot be deleted: take it back, or change it in the course, first. The default roles cannot be deleted.
+
+## Giving a role for a time
+
+In the page of a category or a course, **Administration › Courses**, the **Roles** tab says who was given a role there. Press **Give a role here**, choose the person and the role and, if you want, **From** and **Until**: the role counts only between those days and ends by itself. To change the period of a role somebody already holds, give it again with the new one.
+
+A role that comes from an enrolment or a group is shown there too, and is taken away where it came from.
+
 ## The access permissions
 
 | Permission | What it allows | Lowest scope |

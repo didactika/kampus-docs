@@ -31,6 +31,26 @@ Los visitantes sin sesión leen con el rol **Invitado** del campus.
 
 Cuando se instala una parte nueva de Kampus en un sitio en marcha, los roles que ya existen reciben sus permisos con los valores que les da su plantilla; los valores que cambiaste se quedan como están.
 
+## Crear y cambiar un rol
+
+Con `access.role.manage` creas los roles que necesita tu campus. En **Administración › Permisos › Roles y permisos**, pulsa **Crear un rol** y elige:
+
+- **Nombre**: lo que leen las personas, igual en todos los idiomas. Los roles por defecto se traducen al idioma de cada lector mientras no les pongas un nombre propio.
+- **Basado en**: el rol cuya plantilla da sus permisos al nuevo. Quien puede dar ese rol puede dar también el nuevo.
+- **Se asigna en**: los lugares donde se puede dar el rol a una persona, como las categorías o los cursos.
+
+Se abre la página del rol nuevo. Ahí cambias sus permisos y, en **Uso del rol**, su nombre, dónde se asigna y qué roles puede asignar, cambiar o adoptar para ver un lugar. Lo que cambias espera en una barra al pie hasta que lo guardas, todo a la vez. Si otra persona guardó el mismo rol entretanto, Kampus te lo muestra como está ahora, así que ninguna de las dos pisa lo de la otra.
+
+**Comparar con su plantilla** enumera los permisos que difieren, con el valor de cada lado. **Usar los valores de la plantilla** da al rol esos valores; su nombre, sus lugares y los roles con los que puede tratar se quedan como están.
+
+**Eliminar el rol** se ofrece en los roles que creaste. No se puede eliminar un rol que alguien tiene, o que un curso usa para matricular a personas o para aprobarlas: retíralo antes, o cámbialo en el curso. Los roles por defecto no se pueden eliminar.
+
+## Dar un rol durante un tiempo
+
+En la página de una categoría o de un curso, en **Administración › Cursos**, la pestaña **Roles** dice a quién se dio un rol ahí. Pulsa **Asignar un rol aquí**, elige la persona y el rol y, si quieres, **Desde** y **Hasta**: el rol solo vale entre esos días y termina solo. Para cambiar el periodo de un rol que alguien ya tiene, asígnalo de nuevo con el periodo nuevo.
+
+Un rol que viene de una matrícula o de un grupo también aparece ahí, y se retira desde donde vino.
+
 ## Los permisos de acceso
 
 | Permiso | Qué permite | Ámbito más bajo |
