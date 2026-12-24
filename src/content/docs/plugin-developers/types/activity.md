@@ -66,7 +66,7 @@ End the declaration with `..ActivityTypeDeclaration::EMPTY`: it gives what you d
 | `GRADING` | It has records in the grade book, and *graded* and *passed* complete it |
 | `GROUPS` | A teacher chooses how groups work: none, separate or visible |
 | `FILES` | It has the file of a material |
-| `INLINE` | It is shown in the content of the course, and has no page |
+| `INLINE` | Its first setting of kind `Content` is shown in the content of the course, and it has no page |
 
 ### Settings
 
@@ -109,7 +109,30 @@ Each one receives the connection of the transaction, `conn`. Do everything on it
 
 In an export, people, groups, files and other course modules are named by their identifiers. On the way in, ask `identities` what each one is in the new place. What is not there did not come, so leave it out. `format` is the version of your JSON: raise it when an older version of your plugin could not read it, and Kampus refuses what is too new.
 
-The tutorial has [the three hooks of a poll](/plugin-developers/tutorials/activity/#6-the-life-of-a-poll).
+### Tables of its own
+
+You seldom write those hooks. Say which tables go with a course module and what their columns hold, in a `KeptRows` of `kampus_activity::rows`, and name its functions in the declaration: `copied: Some(|copy| KEPT.copied(copy))`, and the same for `created`, `updated`, `reset`, `export` and `import`. The tutorial has [the one of a poll](/plugin-developers/tutorials/activity/#6-the-life-of-a-poll).
+
+| Part | What it says |
+| --- | --- |
+| `by` | The column with the course module, or with the row of another table that has it |
+| `people` | Whether its rows are what people did. Those stay out of a copy and go away when the activity starts again |
+| `columns` | What each column holds. One you do not name goes nowhere, neither to a copy nor to an export |
+| `instance` | The table with one row for each course module, if you have one, and what in it follows the title and the settings |
+
+| A column | Holds |
+| --- | --- |
+| `KeptColumn::value("text")` | Something that is the same anywhere |
+| `Holds::Decimal` | A number that has to stay exact |
+| `Holds::Row("card")` | A row of another of your tables, which has another identifier in the new place |
+| `Holds::Known(Identities::ACCOUNT)` | A person, a group or a course module |
+| `Holds::File(AREA)` | A file of one of your areas. A copy has a file of its own |
+| `Holds::Author` | Whoever wrote it. Where they are not, it is whoever brings it in |
+| `Holds::Course`, `Holds::Campus` | The course; something that only this campus has, such as a role |
+
+Each table needs a primary key `id` with an identifier. A row that needs something that did not come is left out, with those that need it. With `.optional()` the row stays and forgets it.
+
+Write a hook yourself only for what this does not cover, such as a limit that an export could pass, and call these from it.
 
 ## The page of an activity
 
@@ -226,6 +249,8 @@ keeps_the_contract(&Subject {
 })
 .await;
 ```
+
+If the teacher does something beyond the settings, such as adding files, tell it in `prepare`. The kit uses `kampus-files`, `kampus-courses`, `kampus-events` and `kampus-server`, which go in the `[dev-dependencies]` of your crate.
 
 It checks that only the course reads it, that hidden and restricted ones are closed in your routes too, that seeing it as a learner changes nothing, that a person receives their data and it is erased, and that it is copied, started again, deleted and taken to another course whole.
 
