@@ -40,6 +40,8 @@ What you change is only yours. **Restore the original widgets** brings back the 
 
 ## My courses
 
+![My courses, with the search, the filters with how many courses each one has, the order and a card for each course](../../../assets/guides/en/my-courses.png)
+
 **My courses** has every course you take part in. Choose which ones to see: **In progress**, **Upcoming**, **Past**, **Starred** or **Hidden**, each with how many there are. Search them, choose their order, and see them as cards or as a list. Each one says how many of its activities you have completed.
 
 - The **star** keeps a course at hand, in **Starred**.

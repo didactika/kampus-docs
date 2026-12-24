@@ -9,6 +9,8 @@ Available since 0.1.0.
 
 **Administration** is in the main bar of whoever may administer something. Its pages are in **tabs** by subject, at the top. Each tab opens a page of links, in groups, with a line that says what each one is for. When you open a page its tab stays open, and over its title you see where it is.
 
+![The administration, with its tabs, the search over them and the links of the first one, in groups](../../../assets/guides/en/administration.png)
+
 | Tab | What is there |
 | --- | --- |
 | **General** | [Features, languages and terminology](/administrators/customisation/); [what people are told, and with which words](/administrators/notifications/); privacy: [requests, retention and legal holds](/administrators/deletion-and-holds/), and [policies](/administrators/policies/); [rules and packages](/administrators/customisation/#rules) |

@@ -9,6 +9,8 @@ Disponible desde 0.1.0.
 
 **Administración** está en la barra principal de quien puede administrar algo. Sus páginas están en **pestañas** por temas, en la parte superior. Cada pestaña abre una página de enlaces, en grupos, con una línea que dice para qué es cada uno. Al abrir una página su pestaña sigue abierta, y sobre el título ves dónde está.
 
+![La administración, con sus pestañas, la búsqueda sobre ellas y los enlaces de la primera, en grupos](../../../../assets/guides/es/administration.png)
+
 | Pestaña | Qué hay |
 | --- | --- |
 | **General** | [Funcionalidades, idiomas y terminología](/es/administrators/customisation/); [qué se comunica a las personas, y con qué palabras](/es/administrators/notifications/); privacidad: [solicitudes, conservación y retenciones legales](/es/administrators/deletion-and-holds/), y [políticas](/es/administrators/policies/); [reglas y paquetes](/es/administrators/customisation/#reglas) |

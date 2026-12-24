@@ -38,6 +38,8 @@ Lo que cambias es solo tuyo. **Restaurar los widgets originales** devuelve el in
 
 ## Mis cursos
 
+![Mis cursos, con la búsqueda, los filtros con cuántos cursos tiene cada uno, el orden y una tarjeta por curso](../../../../assets/guides/es/my-courses.png)
+
 **Mis cursos** tiene todos los cursos en los que participas. Elige cuáles ver: **En curso**, **Próximos**, **Finalizados**, **Destacados** u **Ocultos**, cada grupo con cuántos hay. Búscalos, elige su orden, y míralos como tarjetas o como lista. Cada uno dice cuántas de sus actividades has completado.
 
 - La **estrella** deja un curso a mano, en **Destacados**.
