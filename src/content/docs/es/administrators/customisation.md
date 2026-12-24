@@ -19,13 +19,17 @@ Quien administra la plataforma fija en la misma página los idiomas de todos los
 
 ## Las palabras de tu campus
 
-Kampus llama a las cosas por su nombre habitual: curso, categoría, sección. Con `customise.term.manage` las renombras, por idioma, con singular y plural: una facultad puede llamar «asignaturas» a sus cursos mientras otra sigue con «cursos». Un idioma que no renombras conserva la palabra declarada, y quitar tu palabra recupera la de arriba.
+Kampus llama a las cosas por su nombre habitual: curso, categoría, sección. Con `customise.term.manage` las renombras, por idioma, con singular y plural: una facultad puede llamar «asignaturas» a sus cursos mientras otra sigue con «cursos». Todas las páginas dicen entonces tu palabra: sus títulos, sus botones y sus mensajes. Un idioma que no renombras conserva la palabra declarada, y quitar tu palabra recupera la de arriba.
 
 | Término | Inglés | Español |
 | --- | --- | --- |
 | `courses.category` | category / categories | categoría / categorías |
 | `courses.course` | course / courses | curso / cursos |
 | `courses.section` | section / sections | sección / secciones |
+
+En los idiomas cuyas palabras tienen género, como el español, elige el de la tuya, para que concuerde lo que la acompaña: *Asignatura creada*, y no *Asignatura creado*. Si lo dejas vacío, tu palabra toma el género de la que sustituye.
+
+Los correos y las notificaciones conservan por ahora el nombre habitual.
 
 Bloquea una palabra para mantenerla en todos los ámbitos de debajo: renombrarla ahí se rechaza hasta que la desbloquees.
 

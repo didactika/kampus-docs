@@ -11,7 +11,7 @@ Available since 0.1.0.
 
 ## Preparing it
 
-A new course is a draft with one untitled section, and you, its creator, own it and teach it. Give it a short name, unique in the campus, a full name, and optionally a code, a summary, dates and a language. The layout (topics by default) only decides how the course is presented: changing it keeps every section.
+A new course is a draft with one untitled section, and you, its creator, own it and teach it. Give it a short name, unique in the campus, a full name, and optionally a code, a summary, dates and a language. The layout (topics by default) only decides how the course is presented: changing it keeps every section. If you give the course a language, everybody reads its pages in it, whatever their own; the bar, the menus and the foot of the page stay in the language of each person.
 
 When someone changed the course while you were editing it, Kampus asks you to reload instead of overwriting their change.
 

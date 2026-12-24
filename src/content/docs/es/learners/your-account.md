@@ -54,7 +54,7 @@ Tus preferencias, como cada cuánto recibes resúmenes, pertenecen a las partes 
 
 ## Idioma y ayuda
 
-Kampus habla el idioma de tu perfil; hasta que eliges uno, usa el de tu navegador si el campus lo ofrece. Las fechas y los números siguen tu idioma y tu zona horaria. En cada pantalla, el icono de ayuda de la barra abre la guía que la explica, si tu campus enlaza su manual.
+Kampus habla el idioma de tu perfil; hasta que eliges uno, usa el de tu navegador si el campus lo ofrece. Un curso que se imparte en un idioma muestra sus páginas en ese; lo que las rodea sigue en el tuyo. Las fechas y los números siguen tu idioma y tu zona horaria. En cada pantalla, el icono de ayuda de la barra abre la guía que la explica, si tu campus enlaza su manual.
 
 ## Cambiar tu correo
 

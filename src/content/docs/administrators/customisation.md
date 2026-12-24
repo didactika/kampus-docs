@@ -21,13 +21,17 @@ Whoever runs the platform sets the languages of every campus in the same page, a
 
 ## The words of your campus
 
-Kampus calls things by their usual names: course, category, section. With `customise.term.manage` you rename them, per language, with a singular and a plural: a faculty can call its courses "subjects" while another keeps "courses". A language you do not rename keeps the declared word, and removing your word brings back the one from above.
+Kampus calls things by their usual names: course, category, section. With `customise.term.manage` you rename them, per language, with a singular and a plural: a faculty can call its courses "subjects" while another keeps "courses". Every page then says your word: its titles, its buttons and its messages. A language you do not rename keeps the declared word, and removing your word brings back the one from above.
 
 | Term | English | Spanish |
 | --- | --- | --- |
 | `courses.category` | category / categories | categoría / categorías |
 | `courses.course` | course / courses | curso / cursos |
 | `courses.section` | section / sections | sección / secciones |
+
+In the languages whose words have a gender, such as Spanish, choose the one of yours, so that what goes with it agrees: *Asignatura creada*, and not *Asignatura creado*. If you leave it empty, your word takes the gender of the one it replaces.
+
+The emails and the notifications keep the usual name for now.
 
 Lock a word to keep it in every scope below: renaming it there is refused until you unlock it.
 
