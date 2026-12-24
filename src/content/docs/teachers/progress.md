@@ -11,7 +11,7 @@ Available since 0.1.0.
 
 ## Where it is
 
-What each activity asks is set in the activity, in the [editor of the content](/teachers/activities/#the-editor-of-the-content). On the page of your course, **Progress** has the rest:
+What each activity asks is in [its settings](/teachers/activities/#the-settings-of-an-activity). The **Progress** tab of your course has the rest:
 
 | Tab | What you do there |
 | --- | --- |

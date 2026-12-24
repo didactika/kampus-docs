@@ -9,7 +9,7 @@ Disponible desde 0.1.0.
 
 ## Participantes
 
-En la página de tu curso, **Participantes** tiene todo sobre quién participa, en cuatro pestañas:
+La pestaña **Participantes** de tu curso tiene todo sobre quién participa, en cuatro partes:
 
 ![Los participantes de un curso, con la forma en que entró cada uno, su estado y el botón para matricular personas](../../../../assets/guides/es/participants.png)
 
@@ -17,7 +17,7 @@ En la página de tu curso, **Participantes** tiene todo sobre quién participa, 
 | --- | --- |
 | **Personas** | Ver quién participa, con su estado y sus fechas. **Matricular personas** las busca por su nombre y las matricula, hasta una fecha si quieres. Elige una o varias para **Suspender**, **Activar** o **Dar de baja** |
 | **Formas de acceso** | Añadir, cambiar y desactivar las formas de entrar en el curso |
-| **Solicitudes** | **Aprobar** o **Rechazar** a quienes pidieron entrar. La pestaña dice cuántas esperan |
+| **Solicitudes** | **Aprobar** o **Rechazar** a quienes pidieron entrar. Dice cuántas esperan |
 | **Grupos** | Crear los grupos y los conjuntos de grupos, y decir quién pertenece a cada uno |
 
 Solo ves las pestañas que tu rol te permite usar.

@@ -15,13 +15,13 @@ Además de matricular a personas, puedes dar un rol a alguien en tu curso, en un
 
 Una **excepción de permiso** cambia un permiso de un rol en tu curso, en una sección o en una actividad, sin tocar ese rol en ningún otro sitio: por ejemplo, dejar que los estudiantes vean a los participantes de una sola sección. Puedes permitir, denegar o prohibir; lo que se prohíbe no puede deshacerse más abajo. Kampus puede explicar cualquier decisión: qué roles contaron, el valor de cada uno y de dónde vino. Se aplican los mismos límites que al dar roles (consulta [roles y permisos](/es/administrators/roles-and-permissions/)).
 
-Para hacerlo en una sección o en una actividad, abre el contenido del curso para editarlo y pulsa **Permisos** junto a esa sección o actividad: la página enumera lo que se cambió ahí, y ofrece solo los permisos que tienen efecto en ese lugar. Para todo el curso, quien lo administra usa la pestaña **Permisos** de su página en la administración.
+Para hacerlo en una sección o en una actividad, elige **Permisos** en su menú, con el [modo de edición](/es/teachers/activities/#editar-el-contenido) activado, o en **Más** cuando estás en la actividad: la página enumera lo que se cambió ahí, y ofrece solo los permisos que tienen efecto en ese lugar. Para todo el curso están en **Más › Roles y permisos**, donde también ves a quién se dio un rol en él.
 
 ## Ver como estudiante
 
 Antes de publicar algo, o cuando un estudiante te dice que no lo encuentra, mira tu curso como lo ve él:
 
-1. Abre el curso y pulsa **Ver como**.
+1. Abre el curso y elige **Más › Ver como**.
 2. Elige el rol, por ejemplo **Estudiante**, y pulsa **Ver**. Si iniciaste sesión hace más de 15 minutos, antes escribes tu contraseña.
 3. Recorre el curso: no están las secciones ni las actividades ocultas, ni nada de lo que solo ven los profesores.
 4. Pulsa **Salir de la vista** en la barra de arriba. También termina al salir del curso y al cabo de una hora.
@@ -40,4 +40,4 @@ Una regla hace algo por sí sola cuando ocurre algo en tu curso: «cuando alguie
 
 ## Historial
 
-Los cambios importantes de tu curso, como quitar una matrícula, sobrescribir una calificación o archivar el curso, se escriben en el **registro de auditoría** con quién los hizo y cuándo. Nadie puede cambiar una anotación. Puedes leer las de tu curso si tu rol lo permite.
+Los cambios importantes de tu curso, como quitar una matrícula, sobrescribir una calificación o archivar el curso, se escriben en el **registro de auditoría** con quién los hizo y cuándo. Nadie puede cambiar una anotación. Lees las de tu curso en **Más › Registro de actividad** si tu rol lo permite.
