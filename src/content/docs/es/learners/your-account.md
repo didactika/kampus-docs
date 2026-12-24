@@ -98,7 +98,7 @@ Un segundo factor protege tu cuenta aunque alguien conozca tu contraseña. En **
 - una aplicación de autenticación, con **Añadir aplicación de autenticación**: escanea el código QR con la aplicación y escribe el código de seis cifras que muestra;
 - códigos por correo, con **Añadir códigos por correo**: al iniciar sesión, Kampus envía a tu correo un código de ocho cifras, válido 10 minutos.
 
-Al añadir tu primer factor recibes diez códigos de recuperación. Solo se muestran una vez: guárdalos en un lugar seguro. Cada uno sirve una sola vez en lugar de tu segundo factor, por ejemplo si pierdes el móvil. **Nuevos códigos de recuperación** crea otro juego cuando quieras, que sustituye al anterior.
+Al añadir tu primer factor recibes diez códigos de recuperación. Solo se muestran una vez: guárdalos en un lugar seguro. Cada uno sirve una sola vez en lugar de tu segundo factor, por ejemplo si pierdes el móvil. **Nuevos códigos de recuperación** crea otro juego cuando quieras, que sustituye al anterior. Si no tienes ni tu factor ni un código, pídeselo a tu campus: quien gestiona las cuentas puede quitar tus segundos factores, y recibes un correo cuando lo hace.
 
 Cuando tienes un segundo factor, cada inicio de sesión lo pide. Cada inicio de sesión acepta un solo intento: tras un código equivocado vuelves a escribir tu contraseña. Si tu campus o uno de tus roles exige un segundo factor y aún no tienes ninguno, lo configuras al iniciar sesión: escanea el código con una aplicación de autenticación, o escribe su clave en ella, introduce el código que muestra y guarda tus códigos de recuperación antes de continuar. Añadir o quitar un factor pide tu contraseña de nuevo si iniciaste sesión hace más de 15 minutos, y cada vez recibes un correo.
 

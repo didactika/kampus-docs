@@ -71,4 +71,16 @@ Con `access.role.manage` puedes hacer que un rol exija un segundo factor. Quien 
 
 ## Ver como
 
-Con `access.view_as` puedes ver un curso, una sección o una actividad tal y como lo ve otro rol, por ejemplo como estudiante. Mientras ves como otro rol solo puedes leer, y solo dentro de ese ámbito. El inicio y el fin de cada sesión de "ver como" quedan registrados. El permiso existe, pero Kampus aún no ofrece una forma de iniciarlo.
+Con `access.view_as`, que tienen los administradores, los gestores y los profesores, ves una categoría o un curso tal y como los ve otro rol, por ejemplo como estudiante. Solo puedes elegir los roles que el tuyo tiene [permitidos](#roles-asignables).
+
+- Para ver una categoría, ábrela en **Administración › Cursos** y pulsa **Ver como**.
+- Para ver un curso, ábrelo y pulsa **Ver como**, o elige **Ver el curso con el rol de** alguien en sus participantes. Consulta [ver como estudiante](/es/teachers/people-and-rules/#ver-como-estudiante).
+
+Elige el rol y pulsa **Ver**. Si iniciaste sesión hace más de 15 minutos, antes escribes tu contraseña. A partir de ahí:
+
+- una barra en lo alto de cada página dice qué estás viendo, con qué rol y hasta cuándo;
+- solo puedes leer: se rechaza todo lo que cambiaría algo;
+- vale para esa categoría o ese curso y todo lo que contiene. Si vas a otra parte del campus, la vista termina;
+- termina cuando pulsas **Salir de la vista**, cuando cierras sesión o al cabo de una hora.
+
+Ves lo que ve **cualquiera** con ese rol, nunca los datos de una persona concreta. Si el rol no puede entrar en el curso, la barra lo dice. Tus otros navegadores siguen mostrando el campus con tus propios roles, y los tokens de API nunca ven como otro rol. El inicio y el fin quedan escritos en el registro de auditoría.

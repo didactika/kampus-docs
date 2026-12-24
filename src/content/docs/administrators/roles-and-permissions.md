@@ -73,4 +73,16 @@ With `access.role.manage` you can make a role require a second factor. Everyone 
 
 ## View as
 
-With `access.view_as` you can see a course, section or activity exactly as another role sees it, for example as a learner. While viewing as a role you can only read, and only inside that scope. Starting and ending a "view as" session is recorded. The permission exists, but Kampus does not offer a way to start it yet.
+With `access.view_as`, which administrators, managers and teachers have, you see a category or a course exactly as another role sees it, for example as a learner. You can only choose the roles yours is [allowed](#allowances) to view as.
+
+- To see a category, open it in **Administration › Courses** and press **View as**.
+- To see a course, open it and press **View as**, or choose **View the course with the role of** someone in its participants. See [viewing as a learner](/teachers/people-and-rules/#viewing-as-a-learner).
+
+Choose the role and press **View**. If you signed in more than 15 minutes ago, you write your password first. From then on:
+
+- a bar at the top of every page says what you are viewing, as which role and until when;
+- you can only read: anything that would change something is refused;
+- it counts for that category or course and everything in it. If you go to another part of the campus, the view ends;
+- it ends when you press **Leave the view**, when you sign out, or after an hour.
+
+You see what **anybody** with that role sees, never the data of a particular person. If the role is not let into the course, the bar says so. Your other browsers keep showing the campus with your own roles, and API tokens never view as another role. The start and the end are written in the audit log.

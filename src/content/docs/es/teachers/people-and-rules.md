@@ -17,7 +17,16 @@ Una **excepción de permiso** cambia un permiso de un rol en tu curso, en una se
 
 ## Ver como estudiante
 
-Kampus está preparado para mostrar tu curso, una sección o una actividad exactamente como los ve otro rol, por ejemplo un estudiante, pero aún no ofrece una forma de iniciarlo.
+Antes de publicar algo, o cuando un estudiante te dice que no lo encuentra, mira tu curso como lo ve él:
+
+1. Abre el curso y pulsa **Ver como**.
+2. Elige el rol, por ejemplo **Estudiante**, y pulsa **Ver**. Si iniciaste sesión hace más de 15 minutos, antes escribes tu contraseña.
+3. Recorre el curso: no están las secciones ni las actividades ocultas, ni nada de lo que solo ven los profesores.
+4. Pulsa **Salir de la vista** en la barra de arriba. También termina al salir del curso y al cabo de una hora.
+
+Mientras miras, no se puede cambiar nada. En **Participantes**, las acciones de una persona tienen **Ver el curso con el rol de** y su nombre: abre el curso con el rol que tiene esa persona, sin mostrar nada suyo, ni calificaciones, ni progreso, ni mensajes. Para ver sus calificaciones y su progreso, usa el [informe de calificaciones](/es/teachers/grades/) y el [informe de progreso](/es/teachers/progress/).
+
+Un rol que no participa en el curso, como el de invitado, puede ver que el curso existe sin poder entrar en él: la barra te lo dice. En un borrador, un estudiante no ve nada.
 
 ## Ajustes
 
