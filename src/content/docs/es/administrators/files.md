@@ -20,7 +20,7 @@ Dos ajustes del campus dicen hasta dónde llegan los materiales de sus cursos:
 | Ajuste | Qué hace |
 | --- | --- |
 | Carpeta más grande que se descarga de una vez | Hasta qué tamaño se puede descargar una carpeta entera, en megabytes: 500 al principio. Con 0, ninguna carpeta se ofrece entera. Sus ficheros siempre se pueden abrir uno a uno |
-| Sitios que se muestran dentro de una página | Los sitios que un enlace puede mostrar dentro de la página de un curso, uno por línea, como `video.example.org`; con `*.example.org`, todos los que estén bajo ese nombre. Al principio está vacío, así que todos los enlaces se abren aparte |
+| Sitios que se muestran dentro de una página | Los sitios que un enlace puede mostrar dentro de la página de un curso, uno por línea, como `video.example.org`; con `*.example.org`, todos los que estén bajo ese nombre. Al principio está vacío, así que todos los enlaces se abren aparte; el propio campus nunca se muestra dentro, aunque esté en la lista |
 
 Un sitio que se muestra dentro de una página parece una parte de tu campus, así que añade solo aquellos en los que confías. Lo que haga con los datos de quien lo visita sigue sus propias normas.
 

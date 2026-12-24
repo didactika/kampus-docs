@@ -22,7 +22,7 @@ Two settings of the campus say how far the materials of its courses go:
 | Setting | What it does |
 | --- | --- |
 | Largest folder downloaded at once | Up to which size a folder may be downloaded whole, in megabytes: 500 from the start. With 0, no folder is offered whole. Its files can always be opened one by one |
-| Sites shown inside a page | The sites a link may show inside the page of a course, one per line, such as `video.example.org`; with `*.example.org`, every site under that name. It is empty from the start, so every link opens apart |
+| Sites shown inside a page | The sites a link may show inside the page of a course, one per line, such as `video.example.org`; with `*.example.org`, every site under that name. It is empty from the start, so every link opens apart; the campus itself is never shown inside, even if the list names it |
 
 A site shown inside a page looks like a part of your campus, so add only those you trust. What it does with the data of whoever visits it follows its own rules.
 
