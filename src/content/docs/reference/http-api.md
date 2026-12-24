@@ -18,7 +18,7 @@ Events with their outbox, listeners and the audit log.
 | `GET /events/deliveries`<br/>The deliveries of the installation in a state (query `state`, `dead` when not given), the newest event first, a page at a time (query `limit`, `after`) | — | 200 `PageOfDelivery` |
 | `POST /events/deliveries/retry`<br/>Run every dead delivery again | — | 202 `Retried` |
 | `POST /events/deliveries/{listener}/{event}/retry`<br/>Run the dead delivery of an event to a listener again | — | 202 `Retried` |
-| `GET /events/scopes/{scope}/audit`<br/>What happened in a scope and below it, newest first, a page at a time (query `actor`, `object`, `code`, `from`, `until`, `limit`, `after`) | — | 200 `PageOfAuditEntry` |
+| `GET /events/scopes/{scope}/audit`<br/>What happened in a scope and below it, newest first, a page at a time (query `person` who did it or whom it is about, `actor`, `object`, `code`, `from`, `until`, `limit`, `after`) | — | 200 `PageOfAuditEntry` |
 | `GET /events/scopes/{scope}/audited-types`<br/>The types of events the audit log keeps | — | 200 `AuditedType[]` |
 
 ## `tasks`
