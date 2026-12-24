@@ -36,7 +36,8 @@
 //! fields from here. The options are one per line. `EMPTY` gives what a poll does not name, such as grades.
 
 use kampus_activity::{
-    ActivityKind, ActivitySetting, ActivityTypeDeclaration, CourseModuleHooks, ValueKind, feature,
+    ActivityKind, ActivitySetting, ActivityTypeDeclaration, CourseModuleHooks, PeopleHooks, ValueKind,
+    feature,
 };
 
 use crate::service::life::KEPT;
@@ -68,6 +69,10 @@ pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration
         reset: Some(|reset| KEPT.reset(reset)),
         export: Some(|export| KEPT.export(export)),
         import: Some(|import| KEPT.import(import)),
+        people: Some(PeopleHooks {
+            export: |export| KEPT.export_people(export),
+            import: |import| KEPT.import_people(import),
+        }),
         ..CourseModuleHooks::NONE
     },
     ..ActivityTypeDeclaration::EMPTY

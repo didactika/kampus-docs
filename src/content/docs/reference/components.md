@@ -435,6 +435,21 @@ What may be done with the rows chosen in a list: it shows only while some are, a
 | `onClear` | `() => void` | yes |  |
 | `children` | `ReactNode` | yes | The actions. |
 
+### Tally
+
+How much of a whole something has, as a thin bar with its number written beside it: how many people chose an option or gave an answer. Several of them, one under another, are compared at a glance, since all start and end together.
+
+```tsx
+<Tally value={12} total={30} label="Monday" text="12 · 40 %" />
+```
+
+| Prop | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `value` | `number` | yes | How many it has. |
+| `total` | `number` | yes | Of how many. |
+| `label` | `string` | yes | What it counts, for assistive technology. |
+| `text` | `string` | yes | Its number in words, such as `12 · 40 %`: what the bar tells, for whoever reads it. |
+
 ### ViewToggle
 
 A choice among a few ways of showing the same thing (cards, a list), as one connected control of icons.
