@@ -8,7 +8,7 @@ sidebar:
 
 import { FileTree, Steps, Aside } from '@astrojs/starlight/components';
 
-You will start a widget that already works, test it, sign it and install it on a campus. The commands take a few minutes of your time; the first time, the compiler takes several more.
+You will start a widget that already works, test it, sign it and install it on a campus. The commands take a few minutes of your time; the first time, the compiler takes about five more.
 
 ## 1. The tools
 
@@ -19,7 +19,7 @@ rustup target add wasm32-unknown-unknown
 cargo install --locked --git https://github.com/didactika/kampus --branch release/0.1.0 kampus-cli
 ```
 
-The first line lets Rust compile to WebAssembly. The second one installs `kampus`, the tool for whoever writes plugins. It is compiled on your machine, so it takes some minutes, and it is done once for each version of Kampus.
+The first line lets Rust compile to WebAssembly. The second one installs `kampus`, the tool for whoever writes plugins. It is compiled on your machine, which takes about three minutes, and it is done once for each version of Kampus.
 
 ## 2. Start the plugin
 
@@ -53,7 +53,9 @@ What it wrote is a complete plugin, where each person keeps their own reminders:
 kampus plugin test
 ```
 
-The tests build the plugin as a campus receives it, and run it on a campus in memory. You need no database and no server. The first time compiles the engine of the campus too, which takes several minutes; after that, a change takes seconds.
+The tests build the plugin as a campus receives it, and run it on a campus in memory. You need no database and no server. The first time compiles the engine of the campus too, which takes about two minutes; after that, a change takes seconds.
+
+What is compiled stays in the folder `target` of the plugin, which takes more than a gigabyte and can be deleted. If you write several plugins, give them the same one with the variable `CARGO_TARGET_DIR`.
 
 ## 4. Change something
 
@@ -96,7 +98,7 @@ You need a campus where you manage plugins. To have one on your machine, follow 
 1. In **Administration › Plugins › Publishers**, choose **Accept a publisher**. Write the name of your publisher, `org.example`, and your public key.
 2. In **Administration › Plugins**, choose **Install a plugin** and drop the `.kplugin` file.
 3. Read what it asks to do, and choose **Accept and install**.
-4. Go to your home, choose to arrange it, and add **Reminders**.
+4. Go to your home, turn on **Edit mode**, choose **Add widget** and then **Reminders**.
 
 </Steps>
 
@@ -104,7 +106,7 @@ The guide of administrators tells [each of these steps](/administrators/plugins/
 
 ## 7. A new version
 
-Change `version` in `kampus-plugin.toml`, pack it again, and in the menu of the plugin choose **Upload a new version**. What people wrote stays. A campus never takes the same version twice, or an older one.
+Change `version` in `kampus-plugin.toml`, pack it again, and in the menu of the plugin choose **Upload a new version** and **Accept and update**. What people wrote stays. A campus never takes the same version twice, or an older one.
 
 ## Next
 

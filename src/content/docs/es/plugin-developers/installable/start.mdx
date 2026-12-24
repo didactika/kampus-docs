@@ -8,7 +8,7 @@ sidebar:
 
 import { FileTree, Steps, Aside } from '@astrojs/starlight/components';
 
-Vas a empezar un widget que ya funciona, probarlo, firmarlo e instalarlo en un campus. Las órdenes te llevan unos minutos; la primera vez, el compilador tarda varios más.
+Vas a empezar un widget que ya funciona, probarlo, firmarlo e instalarlo en un campus. Las órdenes te llevan unos minutos; la primera vez, el compilador tarda unos cinco más.
 
 ## 1. Las herramientas
 
@@ -19,7 +19,7 @@ rustup target add wasm32-unknown-unknown
 cargo install --locked --git https://github.com/didactika/kampus --branch release/0.1.0 kampus-cli
 ```
 
-La primera línea permite a Rust compilar a WebAssembly. La segunda instala `kampus`, la herramienta de quien escribe plugins. Se compila en tu equipo, así que tarda unos minutos, y se hace una vez por cada versión de Kampus.
+La primera línea permite a Rust compilar a WebAssembly. La segunda instala `kampus`, la herramienta de quien escribe plugins. Se compila en tu equipo, lo que tarda unos tres minutos, y se hace una vez por cada versión de Kampus.
 
 ## 2. Empieza el plugin
 
@@ -53,7 +53,9 @@ Lo que ha escrito es un plugin completo, donde cada persona guarda sus recordato
 kampus plugin test
 ```
 
-Las pruebas compilan el plugin tal como lo recibe un campus y lo ejecutan en un campus en memoria. No necesitas base de datos ni servidor. La primera vez se compila también el motor del campus, que tarda varios minutos; después, un cambio tarda segundos.
+Las pruebas compilan el plugin tal como lo recibe un campus y lo ejecutan en un campus en memoria. No necesitas base de datos ni servidor. La primera vez se compila también el motor del campus, que tarda unos dos minutos; después, un cambio tarda segundos.
+
+Lo que se compila queda en la carpeta `target` del plugin, que ocupa más de un gigabyte y se puede borrar. Si escribes varios plugins, dales la misma con la variable `CARGO_TARGET_DIR`.
 
 ## 4. Cambia algo
 
@@ -96,7 +98,7 @@ Necesitas un campus donde gestiones plugins. Para tener uno en tu equipo, sigue 
 1. En **Administración › Plugins › Editores**, elige **Aceptar un editor**. Escribe el nombre de tu editor, `org.example`, y tu clave pública.
 2. En **Administración › Plugins**, elige **Instalar un plugin** y suelta el archivo `.kplugin`.
 3. Lee lo que pide hacer y elige **Aceptar e instalar**.
-4. Ve a tu inicio, organízalo y añade **Recordatorios**.
+4. Ve a tu inicio, activa el **Modo de edición**, elige **Añadir widget** y después **Reminders**.
 
 </Steps>
 
@@ -104,7 +106,7 @@ La guía de administradores cuenta [cada uno de estos pasos](/es/administrators/
 
 ## 7. Una versión nueva
 
-Cambia `version` en `kampus-plugin.toml`, vuelve a empaquetar y, en el menú del plugin, elige **Subir una nueva versión**. Lo que escribieron las personas se conserva. Un campus nunca acepta dos veces la misma versión ni una anterior.
+Cambia `version` en `kampus-plugin.toml`, vuelve a empaquetar y, en el menú del plugin, elige **Subir una nueva versión** y **Aceptar y actualizar**. Lo que escribieron las personas se conserva. Un campus nunca acepta dos veces la misma versión ni una anterior.
 
 ## Siguiente
 
