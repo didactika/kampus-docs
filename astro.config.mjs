@@ -81,6 +81,7 @@ const pluginDevelopers = {
     chapter('Server APIs', 'API del servidor', 'plugin-developers/apis'),
     chapter('Client side', 'Parte del cliente', 'plugin-developers/client'),
     chapter('Quality', 'Calidad', 'plugin-developers/quality'),
+    chapter('Converting a plugin', 'Convertir un plugin', 'plugin-developers/converting'),
     chapter('Life of a plugin', 'Vida de un plugin', 'plugin-developers/life'),
     chapter('Contributing', 'Contribuir', 'plugin-developers/contributing'),
     'plugin-developers/glossary',

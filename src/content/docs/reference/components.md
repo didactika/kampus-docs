@@ -392,7 +392,7 @@ A list of rows, the same everywhere: each row an icon, what it is, a line about 
 | `tone` | `IconTileProps["tone"]` | no | RowProps |
 | `title` | `ReactNode` | yes | What it is. |
 | `meta` | `ReactNode` | no | A line about it. |
-| `actions` | `ReactNode` | no | Its actions, at its end. |
+| `actions` | `ReactNode` | no | Its actions, at its end; assistive technology says what the row is with them, so each only needs its verb. |
 | `marked` | `boolean` | no | Whether it is marked, such as something not read yet. |
 
 ### ScrollRegion
@@ -446,6 +446,21 @@ What may be done with the rows chosen in a list: it shows only while some are, a
 | `clearLabel` | `string` | yes |  |
 | `onClear` | `() => void` | yes |  |
 | `children` | `ReactNode` | yes | The actions. |
+
+### Tally
+
+How much of a whole something has, as a thin bar with its number written beside it: how many people chose an option or gave an answer. Several of them, one under another, are compared at a glance, since all start and end together.
+
+```tsx
+<Tally value={12} total={30} label="Monday" text="12 · 40 %" />
+```
+
+| Prop | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `value` | `number` | yes | How many it has. |
+| `total` | `number` | yes | Of how many. |
+| `label` | `string` | yes | What it counts, for assistive technology. |
+| `text` | `string` | yes | Its number in words, such as `12 · 40 %`: what the bar tells, for whoever reads it. |
 
 ### ViewToggle
 
