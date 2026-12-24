@@ -214,3 +214,18 @@ Privacy: exports of personal data answered by each module, and the policies of a
 | `privacy.hold_placed` | 1 | A legal hold was placed | `hold`, `account`, `campus` | `account` | yes |
 | `privacy.hold_released` | 1 | A legal hold was released | `hold` | — | yes |
 | `privacy.data_purged` | 1 | The data of a deleted account was purged when its retention period ended | `account`, `category` | `account` | yes |
+
+## `plugins`
+
+Plugins: packages installed on a running campus, what they were granted and how they do.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `plugins.installed` | 1 | A plugin was installed, with what it was granted | `plugin`, `component`, `version`, `capabilities` | — | yes |
+| `plugins.upgraded` | 1 | A new version of a plugin took the place of the one before | `plugin`, `component`, `version`, `from`, `capabilities` | — | yes |
+| `plugins.enabled` | 1 | A plugin started to run | `plugin`, `component`, `version` | — | yes |
+| `plugins.disabled` | 1 | A plugin stopped running; its data stays | `plugin`, `component`, `version`, `reason` | — | yes |
+| `plugins.removed` | 1 | A plugin was removed with its data | `plugin`, `component`, `version` | — | yes |
+| `plugins.failed` | 1 | A plugin failed several times in a row and was disabled | `plugin`, `component`, `version`, `kind`, `during` | — | yes |
+| `plugins.publisher_added` | 1 | A publisher is trusted | `publisher`, `name` | — | yes |
+| `plugins.publisher_removed` | 1 | A publisher is trusted no more | `publisher`, `name` | — | yes |
