@@ -42,4 +42,12 @@ If you asked to join a course and nobody has decided yet, **Requests awaiting a 
 
 At its top, its name and its dates. Below, its content: the sections, which fold, and in each one its activities with your state. If an activity lets you say that you finished, it has the button **Mark as done**, and then **Take back the mark**.
 
+## Opening an activity
+
+Choose the title of an activity to open it on a page of its own: the text to read, the file to open or whatever that kind of activity brings. At the bottom, the page takes you to the activity before and to the one after, so you can go through the course without coming back each time. If the activity counts as done when you see it, opening it is enough.
+
+An activity with a padlock is not open to you yet: it asks for something first, such as a date or having finished another one. It opens by itself when that is met.
+
+## What is beside the content
+
 Beside it are usually the summary, your progress, your grades and the next dates. Your teacher arranges this page, so each course may be different.

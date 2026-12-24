@@ -100,7 +100,7 @@ Un segundo factor protege tu cuenta aunque alguien conozca tu contraseña. En **
 
 Al añadir tu primer factor recibes diez códigos de recuperación. Solo se muestran una vez: guárdalos en un lugar seguro. Cada uno sirve una sola vez en lugar de tu segundo factor, por ejemplo si pierdes el móvil. **Nuevos códigos de recuperación** crea otro juego cuando quieras, que sustituye al anterior.
 
-Cuando tienes un segundo factor, cada inicio de sesión lo pide. Si tu campus o uno de tus roles exige un segundo factor y aún no tienes ninguno, no puedes terminar de iniciar sesión, y la página te pide que contactes con la administración de tu campus: añade uno en cuanto te avisen de que será obligatorio. Añadir o quitar un factor pide tu contraseña de nuevo si iniciaste sesión hace más de 15 minutos, y cada vez recibes un correo.
+Cuando tienes un segundo factor, cada inicio de sesión lo pide. Cada inicio de sesión acepta un solo intento: tras un código equivocado vuelves a escribir tu contraseña. Si tu campus o uno de tus roles exige un segundo factor y aún no tienes ninguno, lo configuras al iniciar sesión: escanea el código con una aplicación de autenticación, o escribe su clave en ella, introduce el código que muestra y guarda tus códigos de recuperación antes de continuar. Añadir o quitar un factor pide tu contraseña de nuevo si iniciaste sesión hace más de 15 minutos, y cada vez recibes un correo.
 
 ## Recuperar el acceso
 

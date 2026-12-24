@@ -18,7 +18,7 @@ On the page of your course, **Edit the content** opens **Content of the course**
 - **Add a section**, or one inside another. **Add an activity or material** shows what your campus offers, in activities and materials.
 - **Drag** to change the order, or to take something to another section. The buttons of each one move it up and down from the keyboard, show or hide it, copy it, and move it to the recycle bin.
 - **Edit** opens what it is: its title, whether participants see it, its content or its file, and what a person has to do for it to count as done.
-- Its access conditions are set there too: see [below](#restricting-access).
+- Its access conditions are set there too, those of an activity and those of a whole section: see [below](#restricting-access).
 
 What you change is saved at once, and the page of the course shows it.
 
@@ -28,7 +28,7 @@ Each section of your course holds **course modules**: the activities people do a
 
 | Type | What it is |
 | --- | --- |
-| Page | A page of text |
+| Page | A page of text, with bold and italic, lists, quotes and links |
 | File | A file to download, such as a syllabus or slides |
 
 Other parts of Kampus add more types, such as quizzes or assignments, and they appear in the same list.
