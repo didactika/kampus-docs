@@ -254,7 +254,7 @@ Categories, courses, sections, groups and group sets.
 | `DELETE /courses/groups/{id}`<br/>Delete a group | — | 204 — |
 | `GET /courses/groups/{id}`<br/>A group the caller sees, with its version as ETag | — | 200 `Group` |
 | `PUT /courses/groups/{id}`<br/>Replace a group | `JSON` | 200 `Group` |
-| `GET /courses/groups/{id}/members`<br/>The members of a group with their origin | — | 200 `Member[]` |
+| `GET /courses/groups/{id}/members`<br/>The members of a group with their names and their origin; deleted accounts are left out | — | 200 `NamedMember[]` |
 | `POST /courses/groups/{id}/members`<br/>Add a participant to a group by hand | `JSON` | 204 — |
 | `DELETE /courses/groups/{id}/members/{account}`<br/>Remove a manual membership | — | 204 — |
 | `DELETE /courses/saved-searches/{id}`<br/>Delete a saved search | — | 204 — |
@@ -277,11 +277,11 @@ Method instances, enrolments and requests to join.
 | --- | --- | --- |
 | `GET /enrol/campuses/{campus}/enrolments/by-reference/{system}/{external_id}`<br/>The enrolment a system knows by an identifier in a campus | — | 200 `Enrolment` |
 | `GET /enrol/courses/{id}/door`<br/>What the caller finds at the door of a course: whether they are in, what they must do first and the ways in they may take | — | 200 `Door` |
-| `GET /enrol/courses/{id}/enrolment-instances`<br/>The enrolment instances of a course | — | 200 `Instance[]` |
+| `GET /enrol/courses/{id}/enrolment-instances`<br/>The enrolment instances of a course, each with how many people are enrolled through it | — | 200 `CountedInstance[]` |
 | `POST /enrol/courses/{id}/enrolment-instances`<br/>Add an enrolment instance to a course | `JSON` | 201 `Instance` |
 | `GET /enrol/courses/{id}/enrolment-requests`<br/>The pending enrolment requests of a course | — | 200 `NamedRequest[]` |
-| `GET /enrol/courses/{id}/participants`<br/>The enrolments of a course (query `active`) | — | 200 `Participant[]` |
-| `GET /enrol/courses/{id}/people`<br/>A page of the enrolments of a course by name (query `search`, `active`, `limit`, `after`) | — | 200 `PageOfParticipant` |
+| `GET /enrol/courses/{id}/participants`<br/>The enrolments of a course in the order they were made (query `active`, `limit` up to 500, `after`); the `Link` header leads to the next ones | — | 200 `Participant[]` |
+| `GET /enrol/courses/{id}/people`<br/>A page of the enrolments of a course by name (query `search`, `active`, `limit`, `after`) | — | 200 `People` |
 | `DELETE /enrol/enrolment-instances/{id}`<br/>Delete an enrolment instance with its enrolments | — | 204 — |
 | `GET /enrol/enrolment-instances/{id}`<br/>An enrolment instance, with its version as ETag | — | 200 `Instance` |
 | `PUT /enrol/enrolment-instances/{id}`<br/>Replace the settings of an enrolment instance | `JSON` | 200 `Instance` |
@@ -327,6 +327,7 @@ Course modules: activities and materials placed in the sections of a course.
 | `GET /activities/course-modules/{id}/requirements`<br/>What the caller must meet to open a course module they see, with whether they meet each part now | — | 200 `Requirement[]` |
 | `POST /activities/course-modules/{id}/restore`<br/>Restore a course module from the recycle bin | — | 200 `Module` |
 | `GET /activities/courses/{id}/bin`<br/>The recycle bin of a course | — | 200 `BinItem[]` |
+| `GET /activities/courses/{id}/course-modules`<br/>The course modules of a course, section by section, as the caller may see them | — | 200 `Module[]` |
 | `DELETE /activities/exceptions/{id}`<br/>Remove an exception | — | 204 — |
 | `GET /activities/sections/{id}/conditions`<br/>The access conditions of a section | — | 200 `JSON` |
 | `PUT /activities/sections/{id}/conditions`<br/>Replace the access conditions of a section; null removes them | `JSON` | 200 `JSON` |
@@ -343,7 +344,7 @@ Academic records: the grade records of a course, their categories and the grades
 | --- | --- | --- |
 | `GET /records/courses/{id}/exports`<br/>The exports of grades of a course | — | 200 `Export[]` |
 | `POST /records/courses/{id}/exports`<br/>Ask for an export of the grades of a course | `JSON` | 202 `Export` |
-| `GET /records/courses/{id}/grader-report`<br/>A page of the grader report of a course (query `limit`, `after`) | — | 200 `Report` |
+| `GET /records/courses/{id}/grader-report`<br/>A page of the grader report of a course, by name (query `search`, `active`, `limit`, `after`) | — | 200 `Report` |
 | `GET /records/courses/{id}/grades/{account}`<br/>The grades of a person in a course | — | 200 `Grade[]` |
 | `GET /records/courses/{id}/letters`<br/>The letters that apply to a course, if any | — | 200 `JSON` |
 | `GET /records/courses/{id}/my-grades`<br/>The grades of the caller in a course | — | 200 `Grade[]` |
@@ -354,6 +355,7 @@ Academic records: the grade records of a course, their categories and the grades
 | `GET /records/exports/{id}`<br/>An export of grades | — | 200 `Export` |
 | `DELETE /records/record-categories/{id}`<br/>Delete a category of records | — | 204 — |
 | `PUT /records/record-categories/{id}`<br/>Replace a category of records | `JSON` | 200 `RecordCategory` |
+| `POST /records/record-categories/{id}/move`<br/>Move a category of records, with everything in it, under another and/or to another place | `JSON` | 200 `RecordCategory` |
 | `DELETE /records/records/{id}`<br/>Delete a grade record | — | 204 — |
 | `GET /records/records/{id}`<br/>A grade record, with its version as ETag | — | 200 `Record` |
 | `PUT /records/records/{id}`<br/>Replace a grade record | `JSON` | 200 `Record` |
@@ -407,7 +409,7 @@ Progress: whether a person has done what a course module asks, derived from rule
 | `GET /progress/courses/{id}/my-progress`<br/>Where the caller stands in every course module of a course | — | 200 `ActivityState[]` |
 | `GET /progress/courses/{id}/prerequisites`<br/>The courses that must be complete before a course | — | 200 `Prerequisites` |
 | `PUT /progress/courses/{id}/prerequisites`<br/>Replace the prerequisites of a course | `JSON` | 200 `Prerequisites` |
-| `GET /progress/courses/{id}/progress-report`<br/>A page of the progress report of a course (query `limit`, `after`) | — | 200 `ProgressReport` |
+| `GET /progress/courses/{id}/progress-report`<br/>A page of the progress report of a course, by name (query `search`, `active`, `completed`, `limit`, `after`) | — | 200 `ProgressReport` |
 | `GET /progress/courses/{id}/rules`<br/>What each course module of a course requires to be complete | — | 200 `ModuleRules[]` |
 | `GET /progress/courses/{id}/states/{account}`<br/>Where a person stands in every course module of a course | — | 200 `ActivityState[]` |
 | `PUT /progress/criteria/{id}/approvals/{account}`<br/>Approve a person on a criterion that needs a person | — | 204 — |

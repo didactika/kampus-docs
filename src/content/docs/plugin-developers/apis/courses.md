@@ -12,25 +12,33 @@ sidebar:
 | Method | Gives |
 | --- | --- |
 | `course(id)`, `course_in(&mut tx, id)` | A course: names, code, dates, state, `scope`, `campus`, `category` |
-| `sections(actor, course)` | The sections the actor sees, in order, each followed by those inside it |
+| `sections(actor, course)` | The sections the actor enters, `not_found` for a course they do not enter, in order, each followed by those inside it |
 | `section(id)`, `section_in(&mut tx, id)` | A section |
 | `categories(actor, campus, parent)` | The categories under another, as the actor sees them |
 | `catalogue(actor, campus, root, query)` | The courses the actor finds, with search, facets, order and pages |
 | `named(&[scope])` | The names of the courses and categories of some scopes, in one read |
 | `find_by_reference(kind, campus, reference)` | What another system knows by its identifier |
 
-`course(id)` and `section(id)` **check nothing**: they are for components that already decided. Before showing something of a course, ask:
+`course(id)` and `section(id)` **check nothing**: they are for components that already decided. Before showing something of what is **inside** a course, ask whether the person is let in:
 
 ```rust
 let course = courses.course(id).await?;
-if !courses.sees(&actor, course.scope).await? {
+if !courses.enters(&actor, course.scope).await? {
     return Err(Error::not_found("widget_example.course_not_found"));
 }
 ```
 
-`sees` looks at the whole way up. A course inside a hidden category is hidden, unless the person holds `courses.hidden.view`.
+Seeing a course is not entering it:
 
-Seeing a course is not taking part in it:
+| Ask | Who | For |
+| --- | --- | --- |
+| `sees(actor, scope)` | Everybody who finds it in the catalogue. It looks at the whole way up: a course inside a hidden category is hidden, unless the person holds `courses.hidden.view`, and a draft is for who may change it | Its card: name, description, fields, the ways in |
+| `enters(actor, scope)` | Whoever holds `courses.course.view` there, which taking part gives, and guests while the course is open to them | Everything else |
+| `entrance(actor, scope)` | As `enters`, and says how: `Member` or `Guest` | What a guest may not have. They only read: keep nothing of theirs, and show them nobody else |
+
+Pass the scope of a section when what you show is in one: a person may be let into one section only. With many courses at once, `entered_among(actor, scopes)` answers for all of them in one go.
+
+To know whether an account is enrolled now, whatever it may do:
 
 ```rust
 if courses.takes_part(course.id, account).await? { /* enrolled, now */ }

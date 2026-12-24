@@ -79,9 +79,18 @@ pub const RULE_ACTIONS: &[RuleActionDeclaration] = &[RuleActionDeclaration {
 | `publishes` | The events it may cause. A rule that runs it cannot start from them, so it never feeds itself |
 | `run` | Receives the `event`, the `params` already checked, the `owner` and the services |
 
+Whoever writes a rule reads the action and its parameters in their language, from the `web/strings` of your plugin: `<action>.action`, `<action>.<param>` and, for the options of a choice, `<action>.<param>.<option>`.
+
+```json
+{
+  "widget_bookmarks.keep_for.action": "Keep a link for the person",
+  "widget_bookmarks.keep_for.url": "Address"
+}
+```
+
 Like a listener, it may run twice for the same event, and does nothing the second time. When it publishes, pass the event as the cause.
 
-Your events are also triggers for rules, without any work: the more your event says in its `fields`, the more a rule can compare.
+Your events are also triggers for rules, named by `<event>.event` in the same strings (`"widget_bookmarks.bookmark_added.event": "A bookmark was kept"`), or by their `summary` without it. There is nothing else to do: the more your event says in its `fields`, the more a rule can compare.
 
 ## Custom fields
 

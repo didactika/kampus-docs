@@ -106,6 +106,7 @@ async fn course_with_poll(w: &World) -> (String, String, String) {
         poll,
     )
     .await;
+    w.publish(&admin, &course).await;
     (poll, admin, learner)
 }
 
@@ -154,7 +155,7 @@ async fn a_person_votes_once_and_then_sees_the_result() {
     let (visitor, _) = w
         .call(Method::PUT, &vote, None, Some(json!({ "choice": "The coast" })))
         .await;
-    assert_eq!(visitor, StatusCode::FORBIDDEN);
+    assert_eq!(visitor, StatusCode::NOT_FOUND, "only who enters the course");
     w.drop().await;
 }
 

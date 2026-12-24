@@ -52,6 +52,7 @@ index.ts ──► AgendaWidget.tsx        server: reads the API, chooses what t
 | `optional<T>(path, fallback)` | The same, with a fallback for when they may not or it does not exist |
 | `ApiError` | What a refusal is: `status`, `code`, `params` and `fields` |
 | `currentAccount()` | The account that is signed in, or `null` |
+| `currentName()` | The name to greet that person by, or an empty text |
 | `requestI18n()` | The language: `t`, `date`, `day`, `relative`, `number`, `language`, `direction` |
 | `requestTerms(scope)` | The [words of the campus](/plugin-developers/client/translation/#the-words-of-the-campus) |
 | `listSizes()` | The page sizes that the campus offers in its lists |
@@ -76,6 +77,7 @@ They remember their answer during the request, so calling them from several widg
 | `EmptyState` | What a place shows when it has nothing |
 | `gradeText(t, number, grade, record, showing)` | A grade as its course shows it: a number, a letter, an item of a scale |
 | `isDone(state)` | Whether a state of progress counts as done |
+| `advanceOf(modules, progress, tracked)` | How many of some activities are done, of those that count: `{ done, total }` |
 | `DAYS_AHEAD` | How many days of dates the page of a course reads |
 
 ### Types

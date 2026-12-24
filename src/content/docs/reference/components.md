@@ -57,6 +57,7 @@ The question asked before an action that removes or stops something. Its title a
 | `cancelLabel` | `string` | yes | The text of the button that does not. |
 | `tone` | `ButtonTone` | no | What the action does; `danger` unless said otherwise. |
 | `busy` | `boolean` | no | Whether the action is running. |
+| `ready` | `boolean` | no | Whether the action can be done now; when not, the body says why. |
 | `onConfirm` | `() => void` | yes | Acts. |
 | `onClose` | `() => void` | yes | Closes it without acting. |
 
@@ -310,6 +311,7 @@ The pages of a list, under it, as Didactika's lists have them: how many items pe
 | `onSize` | `(size: number) => void` | yes | Changes the size. |
 | `preferred` | `number` | no | A size the list prefers, offered beside the usual ones. |
 | `sizes` | `number[]` | no | The sizes the list offers; 12, 24, 48 and 96 unless it says others. |
+| `allUpTo` | `number` | no | The largest list "All" is offered for: 500 unless it says another, such as what a server gives at once. |
 | `labels` | `{ perPage: string; all: string; previous: string; next: string; /** The range, as "1–12 of 62". */ range: (from: number, to: number, total: number) => string; }` | yes | The words of the pager. |
 
 ### PillSelect
@@ -376,6 +378,7 @@ What holds something wider or taller than its place, such as a table: it scrolls
 | `label` | `string` | yes | What it holds, for assistive technology. |
 | `tall` | `boolean` | no | Whether it also scrolls down, at the height of most of the screen, so a sticky head stays in sight. |
 | `framed` | `boolean` | no | Whether it is drawn as a card; without it, it has no edge of its own. |
+| `busy` | `boolean` | no | Whether what it holds is about to change, such as while another page of a list is read: it shows faded. |
 | `children` | `ReactNode` | yes |  |
 
 ### SectionCard

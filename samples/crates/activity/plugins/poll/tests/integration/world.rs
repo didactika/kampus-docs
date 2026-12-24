@@ -167,7 +167,29 @@ impl World {
         session: Option<&str>,
         body: Option<Value>,
     ) -> (StatusCode, Value) {
-        let mut request = Request::builder().method(method).uri(path);
+        self.send(Request::builder().method(method).uri(path), session, body)
+            .await
+    }
+
+    /// Publishes a course, which until then only who changes it enters.
+    pub(crate) async fn publish(&self, admin: &str, course: &str) {
+        let path = format!("/api/v1/courses/courses/{course}");
+        let (_, read) = self.call(Method::GET, &path, Some(admin), None).await;
+        let request = Request::put(format!("{path}/state"))
+            .header(header::IF_MATCH, format!("\"{}\"", read["version"]));
+        let (status, published) = self
+            .send(request, Some(admin), Some(json!({ "to": "published" })))
+            .await;
+        assert_eq!(status, StatusCode::OK, "{published}");
+    }
+
+    /// Sends a request already addressed.
+    async fn send(
+        &self,
+        mut request: axum::http::request::Builder,
+        session: Option<&str>,
+        body: Option<Value>,
+    ) -> (StatusCode, Value) {
         if let Some(cookie) = session {
             request = request.header(header::COOKIE, cookie).header("x-kampus", "1");
         }
