@@ -571,6 +571,19 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | `POST /plugins/widgets/{widget}/actions/{action}`<br/>Run an action of what a widget shows at its place on a page | `JSON` | 200 `PluginActed` |
 | `GET /plugins/widgets/{widget}/view`<br/>What a widget shows at its place on a page (query `page`, `scope`, `x`, `y`, `language`, `time_zone`) | — | 200 `PluginShown` |
 
+## `activity_choice`
+
+A question with options to choose from.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /activity_choice/choices/{id}`<br/>A choice as the caller finds it, by its course module: its options, what they chose and the results they may see | — | 200 `ActivityChoiceChoice` |
+| `PUT /activity_choice/choices/{id}/answer`<br/>Choose: the options given take the place of those chosen before, and none takes them back | `JSON` | 200 `ActivityChoiceChoice` |
+| `GET /activity_choice/choices/{id}/export`<br/>Who chose what, in a CSV file | — | 200 `text/csv` |
+| `GET /activity_choice/choices/{id}/options/{option}/people`<br/>Those who chose an option, by name, for whoever may read who they are (query `search`, `limit`, `after`) | — | 200 `ActivityChoiceChoosers` |
+| `GET /activity_choice/choices/{id}/people`<br/>The people of a choice with what each chose, by name (query `search`, `group`, `answered`, `option`, `limit`, `after`) | — | 200 `ActivityChoiceAnswerers` |
+| `PUT /activity_choice/choices/{id}/people/answers`<br/>Choose for up to 200 people, or take away what they chose with no options | `JSON` | 204 — |
+
 ## `activity_folder`
 
 Files kept together in folders.

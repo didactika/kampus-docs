@@ -229,3 +229,12 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | `plugins.failed` | 1 | A plugin failed several times in a row and was disabled | `plugin`, `component`, `version`, `kind`, `during` | — | yes |
 | `plugins.publisher_added` | 1 | A publisher is trusted | `publisher`, `name` | — | yes |
 | `plugins.publisher_removed` | 1 | A publisher is trusted no more | `publisher`, `name` | — | yes |
+
+## `activity_choice`
+
+A question with options to choose from.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `activity_choice.answered` | 1 | Somebody chose in a choice, or changed what they had chosen | `module`, `course`, `account`, `options` | `account`, `options` | no |
+| `activity_choice.withdrawn` | 1 | What somebody chose in a choice was taken away | `module`, `course`, `account`, `options` | `account`, `options` | no |

@@ -254,6 +254,16 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | --- | --- | --- | --- | --- |
 | `plugins.files` | Files kept by plugins | 1 MB | `image/png`, `image/jpeg`, `image/gif`, `image/webp`, `application/pdf`, `application/json`, `text/plain`, `text/csv`, `application/octet-stream` | `plugins.manage` |
 
+## `activity_choice`
+
+A question with options to choose from.
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `activity_choice.answers` | What the person chose, to count it and to give them the place they asked for |
+
 ## `activity_folder`
 
 Files kept together in folders.

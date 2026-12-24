@@ -204,6 +204,16 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | --- | --- | --- | --- | --- |
 | `plugins.manage` | write | `configuration`, `personal_data`, `data_loss` | campus | `campus_administrator`, `platform_administrator` |
 
+## `activity_choice`
+
+A question with options to choose from.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_choice.answer` | write | — | activity | `learner` |
+| `activity_choice.answers.view` | read | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_choice.answers.manage` | write | `personal_data`, `data_loss` | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
+
 ## `activity_folder`
 
 Files kept together in folders.

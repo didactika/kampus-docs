@@ -58,6 +58,16 @@ Progress: whether a person has done what a course module asks, derived from rule
 | --- | --- |
 | `progress.state` | Another course module of the course is done, not done, passed or failed |
 
+## `activity_choice`
+
+A question with options to choose from.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activity_choice` | A question with options to choose from | activity | `copy`, `exceptions`, `submissions`, `groups` | `about`: text up to 20000 characters<br/>`options`: text up to 100 characters (default ``)<br/>`several`: yes or no (default `false`)<br/>`change`: yes or no (default `true`)<br/>`show_left`: yes or no (default `true`)<br/>`opens_at`: text up to undefined characters<br/>`closes_at`: text up to undefined characters<br/>`results`: one of `never`, `after_answering`, `after_closing`, `always` (default `after_answering`)<br/>`named`: yes or no (default `false`) |
+
 ## `activity_folder`
 
 Files kept together in folders.
