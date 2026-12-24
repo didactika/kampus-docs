@@ -192,6 +192,7 @@ Profiles, preferences and system groups.
 | `GET /users/accounts/{id}/picture`<br/>The file of the picture of an account | — | 200 `PictureFile` |
 | `GET /users/accounts/{id}/profile`<br/>The profile of an account, with its version as ETag | — | 200 `Profile` |
 | `PUT /users/accounts/{id}/profile`<br/>Replace the profile of an account | `JSON` | 200 `Profile` |
+| `GET /users/campuses/{campus}/accounts`<br/>The accounts of a campus with the names they show, newest first, a page at a time (query `q`, `status`, `kind`, `ids`, `limit`, `after`); deleted ones only with `status=deleted` | — | 200 `PageOfNamedAccount` |
 | `GET /users/campuses/{campus}/system-groups/by-reference/{system}/{external_id}`<br/>The group a system knows by an identifier in a campus | — | 200 `SystemGroup` |
 | `DELETE /users/me/picture`<br/>Remove the picture of the caller | — | 204 — |
 | `PUT /users/me/picture`<br/>Set the picture of the caller from an uploaded file | `JSON` | 204 — |
@@ -237,7 +238,7 @@ Categories, courses, sections, groups and group sets.
 | `DELETE /courses/categories/{id}/catalogue/config`<br/>Remove the lists the category sets, which then takes those of the scopes above | — | 200 `CatalogueConfig` |
 | `GET /courses/categories/{id}/catalogue/config`<br/>The facets, fields of a card and orders of the catalogue of a category, with where each list comes from | — | 200 `CatalogueConfig` |
 | `PUT /courses/categories/{id}/catalogue/config`<br/>Replace the lists the category sets for its catalogue; a list left empty is the one of the scopes above | `JSON` | 200 `CatalogueConfig` |
-| `GET /courses/categories/{id}/courses`<br/>Courses of a category the caller sees | — | 200 `Course[]` |
+| `GET /courses/categories/{id}/courses`<br/>Courses of a category the caller sees, in their order, a page at a time | — | 200 `PageOfCourse` |
 | `POST /courses/categories/{id}/courses`<br/>Create a course as a draft, with its first section | `JSON` | 201 `Course` |
 | `POST /courses/categories/{id}/move`<br/>Move a category under another parent and/or between two siblings | `JSON` | 200 `Category` |
 | `GET /courses/categories/{id}/saved-searches`<br/>The saved searches of the catalogue of a category, those of the scopes above first | — | 200 `SavedSearch[]` |
@@ -407,7 +408,7 @@ Progress: whether a person has done what a course module asks, derived from rule
 | `PUT /progress/course-modules/{id}/type-rules`<br/>Replace the rules of its type a course module requires | `JSON` | 200 `JSON[]` |
 | `POST /progress/course-modules/{id}/views`<br/>Record that the caller viewed a course module | — | 200 `ActivityState` |
 | `GET /progress/courses/{id}/abilities`<br/>What the caller may do with progress in a course | — | 200 `Abilities` |
-| `GET /progress/courses/{id}/course-progress`<br/>The progress of every participant in a course | — | 200 `CourseProgress[]` |
+| `GET /progress/courses/{id}/course-progress`<br/>The progress of every participant in a course, a page at a time | — | 200 `PageOfCourseProgress` |
 | `GET /progress/courses/{id}/course-progress/{account}`<br/>The progress of a person in a course | — | 200 `CourseProgress` |
 | `GET /progress/courses/{id}/criteria`<br/>What completes a course | — | 200 `CourseCriteria` |
 | `PUT /progress/courses/{id}/criteria`<br/>Replace what completes a course | `JSON` | 200 `CourseCriteria` |
