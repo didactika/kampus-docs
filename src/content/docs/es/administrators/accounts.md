@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde 0.1.0.
 
-**Administración › Personas › Cuentas** enumera a las personas del campus. Encuéntralas por su nombre o correo, o por su estado, y abre una para verla entera. Con varias elegidas, cambias su estado, les das un rol o las añades a un grupo a la vez.
+**Administración › Personas › Cuentas** enumera a las personas del campus. Encuéntralas por su nombre, usuario o correo, con las palabras en cualquier orden y con o sin tildes, o por su estado, y abre una para verla entera. Con varias elegidas, cambias su estado, les das un rol o las añades a un grupo a la vez.
 
 ![La lista de cuentas, con la búsqueda, los filtros por estado y tipo, y los botones para invitar y crear una cuenta](../../../../assets/guides/es/accounts.png)
 

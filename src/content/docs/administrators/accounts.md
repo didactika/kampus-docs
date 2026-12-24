@@ -9,7 +9,7 @@ sidebar:
 
 Available since 0.1.0.
 
-**Administration › People › Accounts** lists the people of the campus. Find them by name or email, or by status, and open one to see it in full. With several chosen, you change their status, give them a role or add them to a group together.
+**Administration › People › Accounts** lists the people of the campus. Find them by name, username or email, with the words in any order and with or without accents, or by status, and open one to see it in full. With several chosen, you change their status, give them a role or add them to a group together.
 
 ![The list of accounts, with the search, the filters by status and kind, and the buttons to invite and to create an account](../../../assets/guides/en/accounts.png)
 
