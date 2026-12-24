@@ -102,6 +102,16 @@ The summary and dates of the course.
 | --- | --- | --- | --- |
 | `widget_course_summary`<br/>once in a page | The summary and dates of the course | `courses.course`: 4×4 | — |
 
+## `widget_my_courses`
+
+The courses the person takes part in now, with how far they have gone in each.
+
+### Widgets
+
+| Widget | What it shows | Sizes | Settings |
+| --- | --- | --- | --- |
+| `widget_my_courses` | The courses the person takes part in now, with how far they have gone in each | `customise.dashboard`: 4×4 to 12×16, 8×8 at first | `heading`: text up to 100 characters<br/>`view`: one of `in_progress`, `starred`, `all` (default `in_progress`)<br/>`size`: a whole number from 3 to 24 (default `6`) |
+
 ## `widget_notifications`
 
 The latest notifications of the reader.
@@ -124,13 +134,13 @@ A heading and a text, on any page.
 
 ## `widget_upcoming`
 
-The dates of the course ahead.
+The dates ahead: of the person on their home, of the course on its page.
 
 ### Widgets
 
 | Widget | What it shows | Sizes | Settings |
 | --- | --- | --- | --- |
-| `widget_upcoming` | The dates of the course ahead | `courses.course`: 3×3 to 6×8, 4×4 at first | `days`: a whole number from 7 to 90 (default `30`) |
+| `widget_upcoming` | The dates ahead: of the person on their home, of the course on its page | `courses.course`: 3×3 to 6×8, 4×4 at first<br/>`customise.dashboard`: 3×4 to 6×12, 4×5 at first | `days`: a whole number from 7 to 90 (default `30`) |
 
 ## `widget_welcome`
 

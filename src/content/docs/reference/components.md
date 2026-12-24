@@ -241,6 +241,18 @@ The cover of an item without an image of its own: a composition of the colour ro
 | `height` | `number` | no | Its height in pixels. |
 | `children` | `ReactNode` | no | What sits over it, such as badges. |
 
+### FactList
+
+What there is to know of something: the name of each fact beside it, or over it on a narrow screen.
+
+```tsx
+<FactList facts={[{ label: "Version", value: "1.2.0" }]} />
+```
+
+| Prop | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `facts` | `(Fact \| false \| null \| undefined)[]` | yes | The facts; what is false is left out. |
+
 ### FilterGroup
 
 One filter of a list: a small title and its values as chips with their counts, any number of them on.
