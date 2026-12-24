@@ -15,6 +15,8 @@ Además de matricular a personas, puedes dar un rol a alguien en tu curso, en un
 
 Una **excepción de permiso** cambia un permiso de un rol en tu curso, en una sección o en una actividad, sin tocar ese rol en ningún otro sitio: por ejemplo, dejar que los estudiantes vean a los participantes de una sola sección. Puedes permitir, denegar o prohibir; lo que se prohíbe no puede deshacerse más abajo. Kampus puede explicar cualquier decisión: qué roles contaron, el valor de cada uno y de dónde vino. Se aplican los mismos límites que al dar roles (consulta [roles y permisos](/es/administrators/roles-and-permissions/)).
 
+Para hacerlo en una sección o en una actividad, abre el contenido del curso para editarlo y pulsa **Permisos** junto a esa sección o actividad: la página enumera lo que se cambió ahí, y ofrece solo los permisos que tienen efecto en ese lugar. Para todo el curso, quien lo administra usa la pestaña **Permisos** de su página en la administración.
+
 ## Ver como estudiante
 
 Antes de publicar algo, o cuando un estudiante te dice que no lo encuentra, mira tu curso como lo ve él:
