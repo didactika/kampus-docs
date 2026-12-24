@@ -68,6 +68,7 @@ Method instances, enrolments and requests to join.
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `enrol.sync` | Bring the enrolments of every system group instance in step with its group | 5 | `*/15 * * * *` UTC |
+| `enrol.sync_instance` | Bring the enrolments of one system group instance in step with its group | 5 | on demand |
 | `enrol.run_expiry` | Apply the expiry rule to the enrolments whose end has passed | 5 | `5 * * * *` UTC |
 | `enrol.purge_attempts` | Delete the old attempts with self-enrolment keys | 3 | `15 4 * * *` UTC |
 
