@@ -16,6 +16,18 @@ Events with their outbox, listeners and the audit log.
 | Event | Version | What happened | Fields | Personal fields | Audited |
 | --- | --- | --- | --- | --- | --- |
 | `events.any` | 1 | Any event: a listener of it receives every event; it is never published | — | — | no |
+| `events.deliveries_retried` | 1 | Someone had failed deliveries run again | `listener`, `event`, `deliveries` | — | yes |
+
+## `tasks`
+
+Durable job queue and schedules.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `tasks.job_retried` | 1 | Someone had a failed job done again | `job`, `type` | — | yes |
+| `tasks.job_cancelled` | 1 | Someone cancelled a job | `job`, `type` | — | yes |
+| `tasks.schedule_changed` | 1 | Someone changed when a job is done | `type`, `before`, `after` | — | yes |
+| `tasks.schedule_run` | 1 | Someone had a scheduled job done outside its schedule | `job`, `type` | — | yes |
 
 ## `access`
 
@@ -28,10 +40,12 @@ Scopes, principals, roles, grants, overrides and permission checks.
 | `access.scope_frozen` | 1 | A scope was frozen or open again | `scope`, `frozen` | — | yes |
 | `access.scope_deleted` | 1 | A scope was deleted with the grants and overrides in it and below it | `scope`, `kind` | — | no |
 | `access.grant_created` | 1 | A role was granted to someone in a scope, until the moment it says if it ends | `grant`, `role`, `scope`, `principal`, `module`, `valid_from`, `valid_until` | `principal` | yes |
+| `access.grant_updated` | 1 | A role someone holds starts or ends at another moment, and `before` is the period it had | `grant`, `role`, `scope`, `principal`, `module`, `valid_from`, `valid_until`, `before` | `principal` | yes |
 | `access.grant_removed` | 1 | A role was taken from someone in a scope | `grant`, `role`, `scope`, `principal`, `module` | `principal` | yes |
 | `access.override_changed` | 1 | The value of a permission for a role changed in a scope | `scope`, `role`, `permission`, `before`, `value` | — | yes |
 | `access.role_created` | 1 | A role was made from a template | `role`, `template` | — | yes |
-| `access.role_updated` | 1 | A role changed: its permissions, whom it may act on or the second factor it asks for | `role`, `what` | — | yes |
+| `access.role_updated` | 1 | A role changed: its name, where it is granted, whom it may act on, its permissions or the second factor it asks for | `role`, `what` | — | yes |
+| `access.role_deleted` | 1 | A role nobody held was deleted, with its overrides | `role`, `short_name`, `template` | — | yes |
 | `access.view_as_started` | 1 | Someone began to see a scope as a role, until the moment it says at the latest | `session`, `scope`, `role`, `expires_at` | — | yes |
 | `access.view_as_ended` | 1 | Someone stopped seeing a scope as a role | `session`, `scope`, `role` | — | yes |
 

@@ -9,6 +9,23 @@ sidebar:
 
 A permission is allowed, denied or forbidden in a scope by the roles a person holds there (see [roles and permissions](/administrators/roles-and-permissions/)). **Granted by** lists the role templates that allow it out of the box; a campus can change them.
 
+## `events`
+
+Events with their outbox, listeners and the audit log.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `events.audit.view` | read | `personal_data` | course | `campus_administrator`, `manager`, `platform_administrator`, `teacher` |
+| `events.delivery.manage` | write | `configuration` | campus | `campus_administrator`, `platform_administrator` |
+
+## `tasks`
+
+Durable job queue and schedules.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `tasks.job.manage` | write | `configuration` | campus | `campus_administrator`, `platform_administrator` |
+
 ## `access`
 
 Scopes, principals, roles, grants, overrides and permission checks.

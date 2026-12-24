@@ -9,6 +9,33 @@ sidebar:
 
 Every path is under `/api/v1`. A server gives the complete description, with every schema, at `/api/v1/openapi.json` (see [the API description](/integrators/api-description/)); the types named here are its schemas, and those of `@kampus/sdk`. How to call it is in [calling the API](/integrators/calling-the-api/), and how a plugin adds routes in [HTTP routes](/plugin-developers/apis/http/).
 
+## `events`
+
+Events with their outbox, listeners and the audit log.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /events/deliveries`<br/>The deliveries of the installation in a state (query `state`, `dead` when not given), the newest event first, a page at a time (query `limit`, `after`) | — | 200 `PageOfDelivery` |
+| `POST /events/deliveries/retry`<br/>Run every dead delivery again | — | 202 `Retried` |
+| `POST /events/deliveries/{listener}/{event}/retry`<br/>Run the dead delivery of an event to a listener again | — | 202 `Retried` |
+| `GET /events/scopes/{scope}/audit`<br/>What happened in a scope and below it, newest first, a page at a time (query `actor`, `object`, `code`, `from`, `until`, `limit`, `after`) | — | 200 `PageOfAuditEntry` |
+| `GET /events/scopes/{scope}/audited-types`<br/>The types of events the audit log keeps | — | 200 `AuditedType[]` |
+
+## `tasks`
+
+Durable job queue and schedules.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /tasks/job-types`<br/>The types of jobs of the installation | — | 200 `JobType[]` |
+| `GET /tasks/jobs`<br/>The background work of the installation, newest first, a page at a time (query `type`, `state`, `limit`, `after`) | — | 200 `PageOfJob` |
+| `GET /tasks/jobs/{job}`<br/>A job with its attempts, oldest first | — | 200 `JobDetail` |
+| `POST /tasks/jobs/{job}/cancel`<br/>Cancel a job: one that waits at once, and one that runs at its next step | — | 202 `Job` |
+| `POST /tasks/jobs/{job}/retry`<br/>Do a failed job again | — | 202 `Job` |
+| `GET /tasks/schedules`<br/>When what repeats is done, with its last and next time | — | 200 `Schedule[]` |
+| `PATCH /tasks/schedules/{schedule}`<br/>Change when a job is done, or stop doing it; `If-Match` carries its version | `JSON` | 200 `Schedule` |
+| `POST /tasks/schedules/{schedule}/run`<br/>Do the job of a schedule now | — | 202 `Job` |
+
 ## `access`
 
 Scopes, principals, roles, grants, overrides and permission checks.
@@ -17,15 +44,19 @@ Scopes, principals, roles, grants, overrides and permission checks.
 | --- | --- | --- |
 | `DELETE /access/grants/{grant}`<br/>Take a grant back | — | 204 — |
 | `GET /access/principals/{principal}/grants`<br/>The roles a principal holds in every scope, newest first | — | 200 `GrantView[]` |
+| `DELETE /access/roles/{role}`<br/>Delete a role nobody holds that is not the one the campus has from its template (`If-Match` with its version) | — | 204 — |
 | `GET /access/roles/{role}`<br/>A role with its values | — | 200 `RoleView` |
-| `PUT /access/roles/{role}/permissions/{permission}`<br/>Set the value a role gives a permission; null takes it away | `JSON` | 200 `RoleView` |
-| `PUT /access/roles/{role}/second-factor`<br/>Whether whoever holds a role must sign in with a second factor | `JSON` | 200 `RoleView` |
+| `PATCH /access/roles/{role}`<br/>Change the name of a role, where it is granted, whom it may act on, its values or its second factor, all or nothing (`If-Match` with its version) | `JSON` | 200 `RoleView` |
+| `PUT /access/roles/{role}/permissions/{permission}`<br/>Set the value a role gives a permission; null takes it away (`If-Match` with the version of the role) | `JSON` | 200 `RoleView` |
+| `POST /access/roles/{role}/reset`<br/>Give a role back the values of the latest version of its template (`If-Match` with the version its differences were read of) | — | 200 `RoleView` |
+| `PUT /access/roles/{role}/second-factor`<br/>Whether whoever holds a role must sign in with a second factor (`If-Match` with the version of the role) | `JSON` | 200 `RoleView` |
+| `GET /access/roles/{role}/template-differences`<br/>What a role gives that the latest version of its template does not, and the other way round, with the version of the role in `ETag` | — | 200 `RoleDifference[]` |
 | `GET /access/scopes/{scope}/abilities`<br/>What the caller may do in a scope: the permissions a check there would allow | — | 200 `PermissionInfo[]` |
 | `GET /access/scopes/{scope}/explain`<br/>Why a principal may or may not use a permission in a scope (query `principal` and `permission`) | — | 200 `Decision` |
 | `GET /access/scopes/{scope}/grants`<br/>The roles granted in a scope itself, newest first, a thousand at most (query `role`, `limit`, `after`) | — | 200 `GrantView[]` |
-| `POST /access/scopes/{scope}/grants`<br/>Grant a role to a principal in a scope | `JSON` | 201 `IdentifiedGrantId` |
+| `POST /access/scopes/{scope}/grants`<br/>Grant a role to a principal in a scope; whoever holds it there already keeps their grant, with the period this one says (200) | `JSON` | 201 `IdentifiedGrantId` |
 | `GET /access/scopes/{scope}/overrides`<br/>The values a scope gives permissions for roles, in place of theirs | — | 200 `OverrideView[]` |
-| `PUT /access/scopes/{scope}/overrides/{role}/{permission}`<br/>Override the value of a permission for a role in a scope and below; null takes the override away | `JSON` | 204 — |
+| `PUT /access/scopes/{scope}/overrides/{role}/{permission}`<br/>Override the value of a permission for a role in a scope and below; null takes the override away (`If-Match` with the version of the override, 0 when there is none) | `JSON` | 204 — |
 | `GET /access/scopes/{scope}/path`<br/>A scope and the scopes above it, nearest first, with their kinds, for whoever is signed in | — | 200 `PathScope[]` |
 | `GET /access/scopes/{scope}/permissions`<br/>Every declared permission, with what it can expose and the lowest scope where it means something | — | 200 `PermissionInfo[]` |
 | `GET /access/scopes/{scope}/roles`<br/>The roles of the campus of a scope, with their values | — | 200 `RoleView[]` |
@@ -150,6 +181,7 @@ Terminology, feature flags, custom fields, layouts, menus and themes resolved th
 | `GET /customise/scopes/{scope}/fields`<br/>The custom fields of a kind of entity in a scope (query `kind`) | — | 200 `Field[]` |
 | `POST /customise/scopes/{scope}/fields`<br/>Create a custom field in a scope | `JSON` | 201 `Field` |
 | `GET /customise/scopes/{scope}/flags`<br/>The features of a scope, on or off | — | 200 `Flag[]` |
+| `DELETE /customise/scopes/{scope}/flags/{code}`<br/>Take back the value a scope gave a feature, so it is the one above gives | — | 200 `Flag` |
 | `GET /customise/scopes/{scope}/flags/{code}`<br/>A feature of a scope | — | 200 `Flag` |
 | `PUT /customise/scopes/{scope}/flags/{code}`<br/>Turn a feature of a scope on or off, and lock it | `JSON` | 200 `Flag` |
 | `POST /customise/scopes/{scope}/imports`<br/>Preview the import of a package into a scope | `JSON` | 201 `Import` |
@@ -273,6 +305,7 @@ Categories, courses, sections, groups and group sets.
 | `PUT /courses/sections/{id}`<br/>Replace the title, summary and visibility of a section | `JSON` | 200 `Section` |
 | `POST /courses/sections/{id}/move`<br/>Move a section with its subtree under another parent and/or place | `JSON` | 200 `Section` |
 | `POST /courses/sections/{id}/restore`<br/>Restore a deleted section with the sections deleted with it | — | 200 `Section` |
+| `GET /courses/whereabouts`<br/>The course or the category each of some scopes is in, of those the caller sees (query `scopes`, separated by commas, at most 200) | — | 200 `Whereabouts[]` |
 | `GET /courses/{kind}/{id}/references`<br/>The identifiers systems give a record (kind: categories, courses, sections, groups, group-sets) | — | 200 `ExternalReference[]` |
 | `DELETE /courses/{kind}/{id}/references/{system}`<br/>Remove the identifier a system gave a record | — | 204 — |
 | `PUT /courses/{kind}/{id}/references/{system}`<br/>Give a record the identifier a system uses for it | `JSON` | 200 `ExternalReference[]` |
