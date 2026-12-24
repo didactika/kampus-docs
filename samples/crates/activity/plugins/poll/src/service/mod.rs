@@ -35,6 +35,8 @@
 //! The service: the only way to the votes. It asks activities for the poll as the person sees it, so what hides or
 //! closes an activity holds here too, and progress is told of each vote.
 
+pub(crate) mod life;
+
 use std::collections::BTreeMap;
 
 use kampus_access::{Access, Actor, PrincipalId};
@@ -126,25 +128,13 @@ impl Polls {
         format!("{}.\"{name}\"", self.db.prefix().schema(NAME))
     }
 
-    /// A poll the actor may open.
-    async fn open(&self, actor: &Actor, id: ModuleId, services: &ServiceContext) -> Result<Module> {
-        let module = self.activities.available_module(actor, id, services).await?;
-        if module.type_code != NAME {
-            return Err(Error::not_found("activity_poll.poll_not_found"));
-        }
-        if !module.available {
-            return Err(Error::permission_denied("activity_poll.not_available"));
-        }
-        Ok(module)
-    }
-
     /// A poll as the actor sees it.
     ///
     /// # Errors
     ///
     /// `not_found` when they do not see it, `permission_denied` when they may not open it yet.
     pub async fn poll(&self, actor: &Actor, id: ModuleId, services: &ServiceContext) -> Result<Poll> {
-        let module = self.open(actor, id, services).await?;
+        let module = self.activities.opened(actor, id, NAME, services).await?.module;
         let mine: Option<String> = match person(actor) {
             Some(account) => sqlx::query_scalar(sql(format!(
                 "select choice from {} where course_module_id = $1 and account_id = $2",
@@ -203,7 +193,7 @@ impl Polls {
         choice: &str,
         services: &ServiceContext,
     ) -> Result<Poll> {
-        let module = self.open(actor, id, services).await?;
+        let module = self.activities.opened(actor, id, NAME, services).await?.module;
         self.access.require(actor, VOTE, module.scope).await?;
         let account =
             person(actor).ok_or_else(|| Error::permission_denied("activity_poll.person_required"))?;
@@ -213,6 +203,7 @@ impl Polls {
                 vec![FieldError::new("choice", "one_of")],
             ));
         }
+        let mut tx = self.db.begin().await?;
         sqlx::query(sql(format!(
             "insert into {} (course_module_id, account_id, choice) values ($1, $2, $3)
              on conflict (course_module_id, account_id) do update set choice = excluded.choice, voted_at = now()",
@@ -221,10 +212,11 @@ impl Polls {
         .bind(id.as_uuid())
         .bind(account.as_uuid())
         .bind(choice)
-        .execute(self.db.pool())
+        .execute(&mut *tx)
         .await
         .map_err(kampus_db::classify)?;
-        self.progress.notify_submission(id, account).await?;
+        self.progress.notify_submission_in(&mut tx, id, account).await?;
+        tx.commit().await.map_err(kampus_db::classify)?;
         self.poll(actor, id, services).await
     }
 }

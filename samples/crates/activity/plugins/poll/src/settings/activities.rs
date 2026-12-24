@@ -33,9 +33,13 @@
 // ------------------------------------------------------------------------------
 
 //! The type of activity this plugin offers, with the settings each poll keeps: the editor of a course builds their
-//! fields from here. The options are one per line.
+//! fields from here. The options are one per line. `EMPTY` gives what a poll does not name, such as grades.
 
-use kampus_activity::{ActivityKind, ActivitySetting, ActivityTypeDeclaration, ValueKind};
+use kampus_activity::{
+    ActivityKind, ActivitySetting, ActivityTypeDeclaration, CourseModuleHooks, ValueKind, feature,
+};
+
+use crate::service::life;
 
 /// The type of this plugin.
 pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration {
@@ -43,7 +47,7 @@ pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration
     kind: ActivityKind::Activity,
     summary: "A question with options, each person votes once",
     icon: "activity_poll.ballot",
-    features: &["copy"],
+    features: &[feature::COPY, feature::SUBMISSIONS],
     settings: &[
         ActivitySetting {
             key: "question",
@@ -60,4 +64,11 @@ pub const ACTIVITY_TYPES: &[ActivityTypeDeclaration] = &[ActivityTypeDeclaration
             },
         },
     ],
+    hooks: CourseModuleHooks {
+        reset: Some(life::reset),
+        export: Some(life::export),
+        import: Some(life::import),
+        ..CourseModuleHooks::NONE
+    },
+    ..ActivityTypeDeclaration::EMPTY
 }];
