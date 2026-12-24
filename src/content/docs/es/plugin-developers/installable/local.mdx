@@ -1,0 +1,95 @@
+---
+title: Un plugin local, pieza a pieza
+description: Páginas propias, un permiso, un evento y una tarea que se ejecuta días después.
+sidebar:
+  label: 'Tutorial: un plugin local'
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Sample from '../../../../../components/Sample.astro';
+
+Un plugin local tiene **páginas** en una dirección propia, y puede trabajar sin que nadie mire. Este es un buzón de sugerencias: cualquiera deja una, y quien tiene el permiso las lee. Después aprende a eliminar cada una pasados unos días.
+
+```bash
+kampus plugin new local suggestions --title "Suggestions"
+cd local_suggestions
+kampus plugin test
+```
+
+El resultado completo está en [`samples/installable/local_suggestions`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/installable/local_suggestions).
+
+## Las páginas
+
+Cada página se declara en el manifiesto:
+
+<Sample file="installable/local_suggestions/kampus-plugin.toml" from='name = "index"' to='^permission = "read"' />
+
+`index` se abre en `/local/suggestions`, y `all`, en `/local/suggestions/all`. Lo que sigue al nombre de una página en su dirección llega en `page.path`, y la consulta, en `page.query("name")`.
+
+El campus abre `all` solo a quien tiene el permiso `read`, y pide a un visitante que inicie sesión. No hace falta que lo compruebes otra vez ahí. Una acción es de su página: quien no puede abrir la página no puede llamar a sus acciones.
+
+## El permiso
+
+<Sample file="installable/local_suggestions/kampus-plugin.toml" from='name = "read"' to="^roles" />
+
+Se nombra sin el nombre del plugin; en el campus es `local_suggestions.read`. `roles` son los que lo tienen desde el principio, y un administrador los cambia después. En el código, `may("local_suggestions.read")` dice si lo tiene quien mira, aquí para mostrarle un enlace.
+
+## Dejar una sugerencia
+
+<Sample file="installable/local_suggestions/src/lib.rs" from="fn leave" to="^}" />
+
+Una sola lista de cambios guarda la fila, se lo dice al campus y deja una tarea para más tarde. Si uno no se puede hacer, no se hace ninguno, así que el campus nunca se entera de algo que no ocurrió.
+
+- El **evento** se declara en el manifiesto y lleva identificadores, nunca lo que alguien escribió. Las [reglas](/es/administrators/customisation/) de un campus pueden reaccionar a él.
+- La respuesta tiene un mensaje además de la vista. `toast` lo muestra sobre la página.
+
+## Una lista por páginas
+
+<Sample file="installable/local_suggestions/src/lib.rs" from="fn list" to="^}" />
+
+- Una lectura da 500 filas como máximo, así que una lista que crece se lee siempre por páginas.
+- Los nombres de las personas no están en tus tablas. `people::names` los pide **todos a la vez** y responde solo los que puede ver quien mira. Necesita la capacidad `read:people`, que tiene un riesgo alto: pídela solo si muestras nombres.
+- Cuando se elimina una cuenta, el campus vacía su columna `account` donde es `optional`, y elimina la fila donde no lo es. Por eso la lista sabe qué decir de una sugerencia sin autor.
+
+## Eliminar cada una pasados unos días
+
+### Decláralo
+
+La tarea necesita su capacidad, y los días son un ajuste que cambia el administrador:
+
+<Sample file="installable/local_suggestions/kampus-plugin.toml" from="[capabilities]" to='^"read:people"' />
+<Sample file="installable/local_suggestions/kampus-plugin.toml" from='name = "kept_days"' to="^summary" />
+
+### Déjala para más tarde
+
+En la lista de cambios de arriba, `storage::enqueue` deja la tarea con la espera en segundos: 30 días como máximo. Lo que lleva es el identificador, y nada personal.
+
+Para algo que se repite, añade `schedule = "0 3 * * *"` a la tarea: minuto, hora, día del mes, mes y día de la semana, en UTC, y nunca más a menudo que cada cinco minutos.
+
+### Hazla
+
+`Plugin` tiene una función para las tareas:
+
+<Sample file="installable/local_suggestions/src/lib.rs" from="impl Plugin for Suggestions" to="^}" />
+
+Una tarea que falla se ejecuta otra vez más tarde, y puede ejecutarse dos veces. Por eso no hace nada la segunda vez: eliminar lo que no está no es un error.
+
+<Aside title="En una tarea no mira nadie">
+En una tarea y en un evento no hay ninguna persona: `signed_in()` rechaza, `may` es siempre falso y no hay nombres de personas que leer.
+</Aside>
+
+### Pruébala
+
+Una prueba no espera días. Mira lo que el plugin dejó para más tarde y lo ejecuta:
+
+<Sample file="installable/local_suggestions/tests/plugin.rs" from="fn a_suggestion_is_deleted" />
+
+## Míralo
+
+Empaquétalo e [instálalo](/es/plugin-developers/installable/start/#6-instálalo). La página del plugin en la administración muestra sus direcciones y sus ajustes. Para tenerlo a mano, alguien añade la dirección a un menú del campus.
+
+## Siguiente
+
+- [Lo que un plugin puede pedir al campus](/es/plugin-developers/installable/campus/)
+- [Pruebas](/es/plugin-developers/installable/testing/)

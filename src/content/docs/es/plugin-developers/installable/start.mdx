@@ -1,0 +1,112 @@
+---
+title: Tu primer plugin instalable
+description: De una carpeta vacía a un widget instalado en un campus, con todas las órdenes.
+sidebar:
+  label: El primero
+  order: 2
+---
+
+import { FileTree, Steps, Aside } from '@astrojs/starlight/components';
+
+Vas a empezar un widget que ya funciona, probarlo, firmarlo e instalarlo en un campus. Las órdenes te llevan unos minutos; la primera vez, el compilador tarda varios más.
+
+## 1. Las herramientas
+
+Necesitas [Git](https://git-scm.com) y [Rust](https://rustup.rs) 1.100 o posterior con un compilador de C, que su instalador te pide. Después:
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo install --locked --git https://github.com/didactika/kampus --branch release/0.1.0 kampus-cli
+```
+
+La primera línea permite a Rust compilar a WebAssembly. La segunda instala `kampus`, la herramienta de quien escribe plugins. Se compila en tu equipo, así que tarda unos minutos, y se hace una vez por cada versión de Kampus.
+
+## 2. Empieza el plugin
+
+```bash
+kampus plugin new widget reminders --title "Reminders" --publisher org.example
+cd widget_reminders
+```
+
+El **editor** eres tú: un dominio tuyo escrito al revés. Si no lo dices, la herramienta escribe `org.example`, que sirve para probar.
+
+Lo que ha escrito es un plugin completo, donde cada persona guarda sus recordatorios:
+
+<FileTree>
+- widget_reminders/
+  - kampus-plugin.toml quién es, qué pide, sus tamaños y sus tablas
+  - Cargo.toml
+  - src/
+    - lib.rs qué muestra y qué hacen sus botones
+  - strings/
+    - en.json sus textos, un archivo por idioma
+    - es.json
+  - icons/
+    - plugin.svg
+  - tests/
+    - plugin.rs
+</FileTree>
+
+## 3. Pruébalo
+
+```bash
+kampus plugin test
+```
+
+Las pruebas compilan el plugin tal como lo recibe un campus y lo ejecutan en un campus en memoria. No necesitas base de datos ni servidor. La primera vez se compila también el motor del campus, que tarda varios minutos; después, un cambio tarda segundos.
+
+## 4. Cambia algo
+
+Abre `strings/en.json` y cambia lo que dice el widget cuando está vacío:
+
+```json
+  "widget_reminders.none": "Nothing on your mind.",
+```
+
+Vuelve a pasar las pruebas. Una falla, porque busca el texto de antes: corrígela en `tests/plugin.rs` y pasa. Ese es todo el ciclo: cambiar y probar.
+
+## 5. Fírmalo
+
+Quien instala tu plugin tiene que saber que es tuyo y que nadie lo ha cambiado. Crea tu clave una sola vez, **fuera de la carpeta del plugin**:
+
+```bash
+kampus plugin key ../publisher.key
+```
+
+Te dice tu **clave pública**, una línea de 44 letras, cifras y signos. Es la que das a cada campus. El archivo es tu clave privada.
+
+<Aside type="caution" title="La clave privada es solo tuya">
+Quien tenga ese archivo puede publicar plugins en tu nombre. No lo pongas en un repositorio, guarda una copia en un lugar seguro y no lo envíes a nadie, tampoco a quien instala tu plugin.
+</Aside>
+
+Después haz el paquete:
+
+```bash
+kampus plugin pack --key ../publisher.key
+```
+
+Escribe `widget_reminders-0.1.0.kplugin` y dice lo que pide el plugin, tal como lo leerá el administrador.
+
+## 6. Instálalo
+
+Necesitas un campus donde gestiones plugins. Para tener uno en tu equipo, sigue [lo que necesitas](/es/plugin-developers/start/environment/#get-kampus-running).
+
+<Steps>
+
+1. En **Administración › Plugins › Editores**, elige **Aceptar un editor**. Escribe el nombre de tu editor, `org.example`, y tu clave pública.
+2. En **Administración › Plugins**, elige **Instalar un plugin** y suelta el archivo `.kplugin`.
+3. Lee lo que pide hacer y elige **Aceptar e instalar**.
+4. Ve a tu inicio, organízalo y añade **Recordatorios**.
+
+</Steps>
+
+La guía de administradores cuenta [cada uno de estos pasos](/es/administrators/plugins/) y qué hace cada botón.
+
+## 7. Una versión nueva
+
+Cambia `version` en `kampus-plugin.toml`, vuelve a empaquetar y, en el menú del plugin, elige **Subir una nueva versión**. Lo que escribieron las personas se conserva. Un campus nunca acepta dos veces la misma versión ni una anterior.
+
+## Siguiente
+
+- [Un widget](/es/plugin-developers/installable/widget/), pieza a pieza, con un cambio en sus tablas
+- [Un plugin local](/es/plugin-developers/installable/local/), con páginas, permisos y trabajo en segundo plano

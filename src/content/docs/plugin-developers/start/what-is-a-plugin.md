@@ -17,6 +17,10 @@ Kampus is made of **components**. Each has a name, a version, a maturity and the
 
 As a developer outside the core you write plugins and adapters. This guide calls both *plugins* when the difference does not matter.
 
+:::note
+This chapter and those after it are about plugins that are **built with Kampus**. To write one that an administrator uploads to a running campus, go to [installable plugins](/plugin-developers/installable/), which also tells which kind to choose.
+:::
+
 ## How a plugin plugs in
 
 Kampus never discovers a plugin by running it. A plugin **declares** what it adds in constants the server reads: one `Module` descriptor for a plugin, one `ADAPTER` registration for an adapter. From those declarations the server creates its tables, registers its permissions and settings, lists its widget in the editor of pages, mounts its routes and runs its jobs.

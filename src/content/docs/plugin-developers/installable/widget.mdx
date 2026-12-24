@@ -1,0 +1,110 @@
+---
+title: A widget, piece by piece
+description: The view, the actions, the tables and the settings of a widget, and a second version that adds a column.
+sidebar:
+  label: 'Tutorial: a widget'
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Sample from '../../../../components/Sample.astro';
+
+This tutorial takes the widget you [started](/plugin-developers/installable/start/) and explains each part. Then it adds a day to each reminder, which changes its table, its form and its tests. The complete result is in [`samples/installable/widget_reminders`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/installable/widget_reminders).
+
+## The manifest
+
+`kampus-plugin.toml` says who the plugin is and everything it adds. What is not there does not exist for the campus.
+
+<Sample file="installable/widget_reminders/kampus-plugin.toml" to="[[migrations.tables]]" />
+
+- `capabilities` is what it asks for, each with the **reason an administrator reads** before accepting. This one only keeps data of its own.
+- `single` says that a page holds it once.
+- `sizes` says on which kinds of page it goes and how wide and tall it is, in cells of a grid of twelve columns. As it `grows` with its content, only its width is chosen.
+- `settings` are the fields of the dialog of the widget. The campus draws them and refuses a value out of their limits.
+
+[The manifest](/plugin-developers/installable/manifest/) has every part.
+
+## What it shows
+
+A plugin is a type with two traits: `Plugin`, which every plugin has, and the one of its type. One line at the end makes it the plugin of the crate:
+
+```rust
+struct Reminders;
+
+impl Plugin for Reminders {}
+
+impl Widget for Reminders {
+    fn render(place: &Place) -> Result<View> { … }
+    fn act(place: &Place, action: &Action) -> Result<Answer> { … }
+}
+
+kampus_sdk::widget!(Reminders);
+```
+
+`render` answers what to show:
+
+<Sample file="installable/widget_reminders/src/lib.rs" from="    fn render" to="^    }" />
+
+- `signed_in()` is the account of whoever looks. For a visitor it is an error, and the `?` ends there.
+- `storage::rows` reads rows of a table of yours into a structure. **Each person sees only their own because the code asks for it**, with `.eq("account", me)`. Nobody else does it for you.
+- `place.setting` reads a setting of this widget on this page.
+- `text` reads a text of `strings/` in the language of the person.
+
+<Aside title="Rendering changes nothing">
+The campus refuses any change while a plugin renders. Whoever only looks at a page must not write in the database, and a page may be drawn twice.
+</Aside>
+
+## What its buttons do
+
+A button and a form name an **action**. When somebody uses them, the campus calls `act`:
+
+<Sample file="installable/widget_reminders/src/lib.rs" from="    fn act" to="^    }" />
+
+- `action.filled()` reads what the person wrote in a form, and `action.input()` what your own button said. Both come from a browser, where anybody can change them, so **check them again**: the one that ends a reminder looks for the row *and* its owner.
+- To say what is wrong with a field, refuse with `Problem::invalid` and name it. The person keeps what they wrote, with the reason under the field. The [rules](/plugin-developers/installable/views/#what-is-wrong-with-a-field) already have their text in every language.
+- `storage::apply` makes a list of changes, all or none.
+- The answer is another view, which takes the place of the one shown.
+
+## Add a day to each reminder
+
+### The table
+
+A table changes with a new step. A step that was published never changes, since campuses already ran it, so add another one at the end of the manifest:
+
+<Sample file="installable/widget_reminders/kampus-plugin.toml" from='name = "the day each one is due"' />
+
+The column is `optional`, because the reminders that are there have none. A column that is added has to be optional or have a `default`. Raise also `version` to `0.2.0`.
+
+### The code
+
+The row and what the form sends have one field more:
+
+<Sample file="installable/widget_reminders/src/lib.rs" from="/// A row of the table" to="struct Reminders;" />
+
+The form has one more field, `Field::new("due", text("due"), Input::Day { value: None })`, and the item of the list shows the day when there is one. `Day` writes it as the person writes dates. The functions above are already the ones of the second version.
+
+### The texts
+
+Add `widget_reminders.due` to each file of `strings/`. A text that is missing in a language is read in English.
+
+### The tests
+
+<Sample file="installable/widget_reminders/tests/plugin.rs" from="fn it_says_the_day" />
+
+```bash
+kampus plugin test
+kampus plugin pack --key ../publisher.key
+```
+
+Upload the new package. The campus adds the column, and the reminders of before go on without a day.
+
+## Before you publish it
+
+- Look at it at its narrowest and at its widest, with nothing and with many, in light and in dark, on a phone, and in each language.
+- Sign in as somebody else, and check that they see nothing of yours.
+- Read what it asks for as if you were the administrator. Take out what it does not need.
+
+## Next
+
+- [A local plugin](/plugin-developers/installable/local/)
+- [Views](/plugin-developers/installable/views/)

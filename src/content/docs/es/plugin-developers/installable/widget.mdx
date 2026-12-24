@@ -1,0 +1,110 @@
+---
+title: Un widget, pieza a pieza
+description: La vista, las acciones, las tablas y los ajustes de un widget, y una segunda versión que añade una columna.
+sidebar:
+  label: 'Tutorial: un widget'
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Sample from '../../../../../components/Sample.astro';
+
+Este tutorial toma el widget que [empezaste](/es/plugin-developers/installable/start/) y explica cada parte. Después añade un día a cada recordatorio, lo que cambia su tabla, su formulario y sus pruebas. El resultado completo está en [`samples/installable/widget_reminders`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/installable/widget_reminders).
+
+## El manifiesto
+
+`kampus-plugin.toml` dice quién es el plugin y todo lo que añade. Lo que no está ahí no existe para el campus.
+
+<Sample file="installable/widget_reminders/kampus-plugin.toml" to="[[migrations.tables]]" />
+
+- `capabilities` es lo que pide, cada cosa con el **motivo que lee un administrador** antes de aceptar. Este solo guarda datos propios.
+- `single` dice que una página lo tiene una vez.
+- `sizes` dice en qué clases de página va y su ancho y su alto, en celdas de una cuadrícula de doce columnas. Como crece con su contenido (`grows`), solo se elige su ancho.
+- `settings` son los campos del cuadro de ajustes del widget. El campus los dibuja y rechaza un valor fuera de sus límites.
+
+En [el manifiesto](/es/plugin-developers/installable/manifest/) está cada parte.
+
+## Lo que muestra
+
+Un plugin es un tipo con dos traits: `Plugin`, que tienen todos, y el de su tipo. Una línea al final lo convierte en el plugin del crate:
+
+```rust
+struct Reminders;
+
+impl Plugin for Reminders {}
+
+impl Widget for Reminders {
+    fn render(place: &Place) -> Result<View> { … }
+    fn act(place: &Place, action: &Action) -> Result<Answer> { … }
+}
+
+kampus_sdk::widget!(Reminders);
+```
+
+`render` responde qué mostrar:
+
+<Sample file="installable/widget_reminders/src/lib.rs" from="    fn render" to="^    }" />
+
+- `signed_in()` es la cuenta de quien mira. Con un visitante es un error, y el `?` termina ahí.
+- `storage::rows` lee filas de una tabla tuya en una estructura. **Cada persona ve solo lo suyo porque el código lo pide**, con `.eq("account", me)`. Nadie más lo hace por ti.
+- `place.setting` lee un ajuste de este widget en esta página.
+- `text` lee un texto de `strings/` en el idioma de la persona.
+
+<Aside title="Mostrar no cambia nada">
+El campus rechaza cualquier cambio mientras un plugin muestra algo. Quien solo mira una página no debe escribir en la base de datos, y una página puede dibujarse dos veces.
+</Aside>
+
+## Lo que hacen sus botones
+
+Un botón y un formulario nombran una **acción**. Cuando alguien los usa, el campus llama a `act`:
+
+<Sample file="installable/widget_reminders/src/lib.rs" from="    fn act" to="^    }" />
+
+- `action.filled()` lee lo que la persona escribió en un formulario, y `action.input()`, lo que dijo tu propio botón. Ambos vienen de un navegador, donde cualquiera puede cambiarlos, así que **compruébalos de nuevo**: la acción que termina un recordatorio busca la fila *y* a su dueño.
+- Para decir qué está mal en un campo, rechaza con `Problem::invalid` y nómbralo. La persona conserva lo que escribió, con el motivo bajo el campo. Las [reglas](/es/plugin-developers/installable/views/#lo-que-está-mal-en-un-campo) ya tienen su texto en cada idioma.
+- `storage::apply` hace una lista de cambios, todos o ninguno.
+- La respuesta es otra vista, que ocupa el lugar de la que se veía.
+
+## Añade un día a cada recordatorio
+
+### La tabla
+
+Una tabla cambia con un paso nuevo. Un paso publicado no cambia nunca, porque hay campus que ya lo han aplicado, así que añade otro al final del manifiesto:
+
+<Sample file="installable/widget_reminders/kampus-plugin.toml" from='name = "the day each one is due"' />
+
+La columna es `optional`, porque los recordatorios que ya existen no tienen día. Una columna que se añade tiene que ser opcional o tener un valor `default`. Sube también `version` a `0.2.0`.
+
+### El código
+
+La fila y lo que envía el formulario tienen un campo más:
+
+<Sample file="installable/widget_reminders/src/lib.rs" from="/// A row of the table" to="struct Reminders;" />
+
+El formulario tiene un campo más, `Field::new("due", text("due"), Input::Day { value: None })`, y el elemento de la lista muestra el día cuando lo hay. `Day` lo escribe como la persona escribe las fechas. Las funciones de arriba ya son las de la segunda versión.
+
+### Los textos
+
+Añade `widget_reminders.due` a cada archivo de `strings/`. Un texto que falta en un idioma se lee en inglés.
+
+### Las pruebas
+
+<Sample file="installable/widget_reminders/tests/plugin.rs" from="fn it_says_the_day" />
+
+```bash
+kampus plugin test
+kampus plugin pack --key ../publisher.key
+```
+
+Sube el paquete nuevo. El campus añade la columna, y los recordatorios de antes siguen sin día.
+
+## Antes de publicarlo
+
+- Míralo en su ancho menor y en el mayor, sin nada y con mucho, en claro y en oscuro, en un teléfono y en cada idioma.
+- Inicia sesión con otra cuenta y comprueba que no ve nada tuyo.
+- Lee lo que pide como si fueras el administrador. Quita lo que no necesite.
+
+## Siguiente
+
+- [Un plugin local](/es/plugin-developers/installable/local/)
+- [Vistas](/es/plugin-developers/installable/views/)

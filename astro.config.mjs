@@ -74,7 +74,8 @@ const pluginDevelopers = {
   collapsed: true,
   items: [
     'plugin-developers',
-    chapter('Start here', 'Primeros pasos', 'plugin-developers/start'),
+    chapter('Installable plugins', 'Plugins instalables', 'plugin-developers/installable'),
+    chapter('Plugins built with Kampus', 'Plugins compilados con Kampus', 'plugin-developers/start'),
     chapter('Tutorials', 'Tutoriales', 'plugin-developers/tutorials'),
     chapter('Plugin types', 'Tipos de plugin', 'plugin-developers/types'),
     chapter('Server APIs', 'API del servidor', 'plugin-developers/apis'),
