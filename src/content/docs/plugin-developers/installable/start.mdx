@@ -1,0 +1,150 @@
+---
+title: Your first installable plugin
+description: From an empty folder to a widget installed on a campus, with every command.
+sidebar:
+  label: Your first one
+  order: 2
+---
+
+import { Aside, FileTree, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+You will start a widget that already works, test it, sign it and install it on a campus. It takes a few minutes of your time; the first time, the compiler takes about five more. You do not need a copy of Kampus.
+
+## 1. The tool
+
+The tool is called `kampus`. It starts, tests, signs and packs plugins.
+
+<Tabs syncKey="kampus-cli">
+<TabItem label="With Docker">
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/) and nothing else. One command builds the tool, with the compiler and the kit inside:
+
+```bash
+docker build -t kampus-cli -f tools/kampus/Dockerfile "https://github.com/didactika/kampus.git#release/0.1.0"
+```
+
+It takes about five minutes, once for each version of Kampus, and 4 GB of disk. Then give it a short name in your terminal:
+
+```bash
+# Linux and macOS
+kampus() { docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/work" kampus-cli "$@"; }
+```
+
+```powershell
+# Windows, in PowerShell
+function kampus { docker run --rm -it -v "${PWD}:/work" kampus-cli @args }
+```
+
+The name lasts until you close the terminal. To keep it, write that line in `~/.bashrc`, in `~/.zshrc` or in the file that `$PROFILE` says.
+
+The tool sees **the folder you are in** and what is inside it, so run every command of this guide from the same folder.
+
+</TabItem>
+<TabItem label="With Rust">
+
+You need [Git](https://git-scm.com), and [Rust](https://rustup.rs) 1.100 or later with a C compiler, which its installer asks for. Then:
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo install --locked --git https://github.com/didactika/kampus --branch release/0.1.0 kampus-cli
+```
+
+The first line lets Rust compile to WebAssembly. The second one compiles the tool and installs it, which takes about three minutes, once for each version of Kampus.
+
+With Rust on your machine your editor also completes the code and marks its mistakes.
+
+</TabItem>
+</Tabs>
+
+Both do the same, and what one starts the other goes on with.
+
+## 2. Start the plugin
+
+```bash
+kampus plugin new widget reminders --title "Reminders" --publisher org.example
+```
+
+The **publisher** is you: a domain of yours written backwards. Without it, the tool writes `org.example`, which is good for trying.
+
+What it wrote is a complete plugin, where each person keeps their own reminders:
+
+<FileTree>
+- widget_reminders/
+  - kampus-plugin.toml who it is, what it asks for, its sizes and its tables
+  - Cargo.toml
+  - src/
+    - lib.rs what it shows and what its buttons do
+  - strings/
+    - en.json its texts, one file for each language
+    - es.json
+  - icons/
+    - plugin.svg
+  - tests/
+    - plugin.rs
+</FileTree>
+
+## 3. Test it
+
+```bash
+kampus plugin test widget_reminders
+```
+
+The tests build the plugin as a campus receives it, and run it on a campus in memory. You need no database and no server. It takes a few seconds. Only with Rust on your machine, the first time compiles the engine of the campus too, which takes about two minutes.
+
+There, what is compiled stays in the folder `target` of the plugin, which takes more than a gigabyte and can be deleted. If you write several plugins, give them the same one with the variable `CARGO_TARGET_DIR`.
+
+## 4. Change something
+
+Open `strings/en.json` and change what the widget says when it is empty:
+
+```json
+  "widget_reminders.none": "Nothing on your mind.",
+```
+
+Run the tests again. One fails, since it looks for the text of before: correct it in `tests/plugin.rs`, and it passes. That is the whole cycle: change, test.
+
+## 5. Sign it
+
+Whoever installs your plugin has to know that it is yours and that nobody changed it. Make your key, once, **outside the folder of the plugin**:
+
+```bash
+kampus plugin key publisher.key
+```
+
+It says your **public key**, which you give to each campus: it is a line of 44 letters, digits and signs. The file is your private key.
+
+<Aside type="caution" title="The private key is yours alone">
+Whoever has that file can publish plugins as you. Do not put it in a repository, keep a copy in a safe place, and do not send it to anyone, not even to who installs your plugin.
+</Aside>
+
+Then make the package:
+
+```bash
+kampus plugin pack widget_reminders --key publisher.key
+```
+
+It writes `widget_reminders-0.1.0.kplugin`, and says what the plugin asks for, as the administrator will read it.
+
+## 6. Install it
+
+You need a campus where you manage plugins. To have one on your machine, follow [what you need](/plugin-developers/start/environment/#get-kampus-running).
+
+<Steps>
+
+1. In **Administration › Plugins › Publishers**, choose **Accept a publisher**. Write the name of your publisher, `org.example`, and your public key.
+2. In **Administration › Plugins › All plugins**, choose **Install a plugin** and drop the `.kplugin` file.
+3. Read what it asks to do, and choose **Accept and install**.
+4. Go to your home, turn on **Edit mode**, choose **Add widget** and then **Reminders**.
+
+</Steps>
+
+The guide of administrators tells [each of these steps](/administrators/plugins/), and what each button does.
+
+## 7. A new version
+
+Change `version` in `kampus-plugin.toml`, pack it again, and in the menu of the plugin choose **Upload a new version** and **Accept and update**. What people wrote stays. A campus never takes the same version twice, or an older one.
+
+## Next
+
+- [A widget](/plugin-developers/installable/widget/), piece by piece, with a change in its tables
+- [A local plugin](/plugin-developers/installable/local/), with pages, permissions and work in the background

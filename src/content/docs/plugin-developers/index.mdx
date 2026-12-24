@@ -11,17 +11,19 @@ import UseCaseList from '../../../components/UseCaseList.astro';
 
 A plugin adds something to Kampus without changing it: a widget for the home of every person, another way of presenting the content of a course, a different mail server or cache. This guide takes you from an empty folder to a plugin that others install, and stays useful after that as the reference of what a plugin can use.
 
-You need to read some Rust and some TypeScript with React. You need no knowledge of Kampus.
+There are two kinds. An **installable plugin** is a file that an administrator uploads to a campus that is running; you need some Rust. One **built with Kampus** is source code that whoever operates the campus adds to their copy; you need some Rust, and some TypeScript with React. [Which kind to choose](/plugin-developers/installable/) compares them. You need no knowledge of Kampus for either.
 
 ## Where to go
 
 <CardGrid>
-  <LinkCard title="Your first plugin" description="A widget of your own on the home of a campus, in about half an hour." href="/plugin-developers/start/first-plugin/" />
+  <LinkCard title="Your first installable plugin" description="A widget started, tested, signed and installed on a running campus, with every command." href="/plugin-developers/installable/start/" />
+  <LinkCard title="Your first plugin built with Kampus" description="A widget of your own on the home of a campus, in about half an hour." href="/plugin-developers/start/first-plugin/" />
   <LinkCard title="Tutorials" description="A widget with settings, translations and tests; a plugin with tables, routes and jobs; an outline; an activity; an adapter." href="/plugin-developers/tutorials/widget/" />
   <LinkCard title="Plugin types" description="What each type is for, its contract, its limits and its checklist." href="/plugin-developers/types/" />
   <LinkCard title="Server APIs" description="Permissions, settings, database, events, jobs, notifications, files, courses, grades and the rest." href="/plugin-developers/apis/" />
   <LinkCard title="Client side" description="What a plugin may use in the browser: the host package, the design system, themes, icons, texts." href="/plugin-developers/client/" />
   <LinkCard title="Quality" description="Tests, style, and the checklists of security, performance and accessibility." href="/plugin-developers/quality/testing/" />
+  <LinkCard title="Converting a plugin" description="From a Moodle plugin to one of Kampus: the conversion, its report, finishing it and taking it to a campus." href="/plugin-developers/converting/" />
   <LinkCard title="Life of a plugin" description="Versions, upgrades, distribution, deprecations and removal." href="/plugin-developers/life/versions/" />
   <LinkCard title="Reference" description="Every permission, setting, event, job, route, component and icon of this version, generated from the code." href="/reference/" />
 </CardGrid>
@@ -32,12 +34,13 @@ This guide describes version 0.1.0, which is an **alpha**: the interfaces plugin
 
 | | Today |
 | --- | --- |
-| Plugin types you can build | [Widgets](/plugin-developers/types/widget/), [outlines](/plugin-developers/types/outline/), [activities](/plugin-developers/types/activity/), [local plugins](/plugin-developers/types/local/) and the adapters of [storage](/plugin-developers/types/storage/), [cache](/plugin-developers/types/cache/), [mail](/plugin-developers/types/mail/), [push](/plugin-developers/types/push/) and [malware scanning](/plugin-developers/types/scan/) |
-| How a plugin is made | Rust for the server and TypeScript for the client, compiled **with** Kampus |
-| How a plugin is installed | One command brings it from its Git repository into a copy of Kampus, and the server and the client are built again |
+| Types built with Kampus | [Widgets](/plugin-developers/types/widget/), [outlines](/plugin-developers/types/outline/), [activities](/plugin-developers/types/activity/), [local plugins](/plugin-developers/types/local/) and the adapters of [storage](/plugin-developers/types/storage/), [cache](/plugin-developers/types/cache/), [mail](/plugin-developers/types/mail/), [push](/plugin-developers/types/push/) and [malware scanning](/plugin-developers/types/scan/) |
+| [Installable plugins](/plugin-developers/installable/) | Widgets and local plugins, in Rust. An administrator uploads the signed package to a running campus |
+| How the others are made | Rust for the server and TypeScript for the client, compiled **with** Kampus |
+| How the others are installed | One command brings the plugin from its Git repository into a copy of Kampus, and the server and the client are built again |
 
 :::note[Status]
-Plugins that install into a running site as signed WebAssembly packages, with capabilities an administrator grants, are designed and not built. So are the `kampus plugin` commands that would scaffold and pack them. Until then a plugin is source code that is built with Kampus; [distributing a plugin](/plugin-developers/life/distributing/) explains how.
+Activities will be installable next. The rest of the types are built with Kampus; [distributing a plugin](/plugin-developers/life/distributing/) explains how.
 :::
 
 <UseCaseList actors={['Plugin developer']} />

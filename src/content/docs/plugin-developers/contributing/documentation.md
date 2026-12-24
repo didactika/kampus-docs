@@ -39,7 +39,7 @@ import Sample from '../../../../components/Sample.astro';
 <Sample file="crates/widget/plugins/bookmarks/src/privacy/mod.rs" from="/// The handlers of this plugin." />
 ```
 
-The files of `samples/` keep the paths of Kampus. To try a change, copy them over a checkout, register them, compile and test. What does not compile is not published. Short fragments in a page follow the same rule: they are taken from real code, or tried before.
+The files of `samples/crates/` keep the paths of Kampus; those of `samples/installable/` are plugins on their own, where `kampus plugin test` works. To try a change, copy them over a checkout, register them, compile and test. What does not compile is not published. Short fragments in a page follow the same rule: they are taken from real code, or tried before.
 
 ## Writing
 
@@ -72,4 +72,4 @@ Add a line to `CHANGELOG.md`, and open a pull request against the release branch
 
 ## Translating
 
-The guides of learners, teachers and administrators are in English and Spanish, and a change goes in both. Those of developers are in English. To add another language, open an issue: it needs somebody to keep it.
+The guides of learners, teachers and administrators are in English and Spanish, and a change goes in both. Those of developers are in English, but for the chapter of [installable plugins](/plugin-developers/installable/), which is in both. To add another language, open an issue: it needs somebody to keep it.

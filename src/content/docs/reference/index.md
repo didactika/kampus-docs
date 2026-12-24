@@ -22,5 +22,6 @@ These pages are generated from the declarations of the modules of the version yo
 | [HTTP API](/reference/http-api/) | Every operation of the HTTP API, with what it takes and answers |
 | [Design system components](/reference/components/) | Every component and pattern of `@kampus/ui` with its props |
 | [Icons](/reference/icons/) | Every icon, drawn, by its name |
+| [Interfaces of installable plugins](/reference/plugin-interfaces/) | What a plugin installed on a running campus may ask of it, and what it answers |
 
 Every installation also serves the complete description of its API, with the schemas (see [the API description](/integrators/api-description/)). The Rust types and services have their documentation in the code; build it with `docker compose run --rm rust cargo doc --no-deps --workspace --target-dir /work/target` and open `target/doc/kampus_module/index.html`.
