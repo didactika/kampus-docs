@@ -9,18 +9,24 @@ sidebar:
 
 Available since 0.1.0.
 
-## The editor of the content
+## Editing the content
 
-On the page of your course, **Edit the content** opens **Content of the course**, with every section and what it holds.
+Turn on **Edit mode** in the bar, on the page of your course. The content is edited where it is read: every section and activity shows what you can do with it.
 
-![The content of a course, with its sections, their activities and the buttons to move, edit, copy and delete each one](../../../assets/guides/en/course-content.png)
+![The content of a course in the edit mode, with its sections, their activities and the menu of one of them](../../../assets/guides/en/course-content.png)
 
-- **Add a section**, or one inside another. **Add an activity or material** shows what your campus offers, in activities and materials.
-- **Drag** to change the order, or to take something to another section. The buttons of each one move it up and down from the keyboard, show or hide it, copy it, and move it to the recycle bin.
-- **Edit** opens what it is: its title, whether participants see it, its content or its file, and what a person has to do for it to count as done.
-- Its access conditions are set there too, those of an activity and those of a whole section: see [below](#restricting-access).
+- **Add an activity or material**, at the end of each section, shows what your campus offers. **Add a section** is at the end of the course.
+- **Drag** something by its handle to change the order, or to take it to another section.
+- The **pencil** beside a name changes it in place: Enter keeps it, and Escape leaves it as it was.
+- The **menu** of each section and activity has the rest: its settings, moving it up, down or to another section, hiding or showing it, duplicating it, its permissions and deleting it. With the keyboard you do everything from this menu.
 
-What you change is saved at once, and the page of the course shows it.
+What you change is saved at once. The edit mode stays on in your other courses until you turn it off.
+
+## The settings of an activity
+
+Open them from its menu, or with the **Settings** tab when you are in the activity. They hold its title, whether participants see it, its content or its file, [who may open it](#restricting-access) and what a person has to do for it to count as done. You save them together.
+
+In the activity, **More** has its **Permissions**, its [**Exceptions**](#exceptions-for-a-person-or-a-group) when its type has dates or limits, and the **Grades given** when it is graded.
 
 ## Adding content
 
@@ -53,11 +59,11 @@ An activity can start again, for another class or after a trial. What people did
 
 ## The recycle bin
 
-Deleting a course module sends it to the recycle bin of the course, where it stays 30 days. From there you can restore it to the place where it was, as long as its section still exists. After 30 days Kampus removes it for good, with its file; if removing fails, it stays in the bin with the reason so you can see it.
+Deleting a course module sends it to the recycle bin of the course, in **More › Recycle bin**, where it stays 30 days. From there you can restore it to the place where it was, as long as its section still exists. After 30 days Kampus removes it for good, with its file; if removing fails, it stays in the bin with the reason so you can see it.
 
 ## Exceptions for a person or a group
 
-Some types, such as quizzes and assignments, let you give one person or one group a different opening or closing date, due date, cut-off date, time limit or number of attempts, without changing the activity for everyone else. Each person or group has at most one exception per course module; granting another replaces it, and you can add a reason. Kampus decides what applies to someone in this order, setting by setting: their own exception, then the most generous of the exceptions of the groups they belong to (the earliest opening, the latest closing, the largest limit), then the activity itself. A type that does not support exceptions, such as a page, refuses them.
+Some types, such as quizzes and assignments, let you give, in **More › Exceptions** of the activity, one person or one group a different opening or closing date, due date, cut-off date, time limit or number of attempts, without changing the activity for everyone else. Each person or group has at most one exception per course module; granting another replaces it, and you can add a reason. Kampus decides what applies to someone in this order, setting by setting: their own exception, then the most generous of the exceptions of the groups they belong to (the earliest opening, the latest closing, the largest limit), then the activity itself. A type that does not support exceptions, such as a page, refuses them.
 
 ## Restricting access
 

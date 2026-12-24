@@ -17,7 +17,7 @@ Kampus brings two materials, a page of text (`activities.page`) and a file (`act
 | Copies them, starts them again, deletes them and takes them to another course, in one transaction each | Says what happens then to what it keeps in tables of its own |
 | Keeps the pictures and files a teacher puts in a text | Names the setting of that text |
 | Lists the type in the course editor, and draws a field per setting | Gives the name, the icon and the texts of the settings |
-| Gives the page: the way back, the title, the dates and limits, what a person still needs to enter, the completion, the previous and the next | Draws what is inside: its **view** |
+| Gives the page: the head and the tabs of the course, the index, the title, its settings, the dates and limits, what a person still needs to enter, the completion, the previous and the next | Draws what is inside: its **view** |
 | Notes that the page was opened, and keeps the progress | Says when a person submitted, or met a rule of its own |
 | Keeps the grade book, with a record for each grade your type declares, and the calendar | Sends the grades |
 
@@ -140,10 +140,11 @@ Write a hook yourself only for what this does not cover, such as a limit that an
 
 Every activity is at `/courses/{course}/activities/{module}`. The content of the course links there. The page shows, from top to bottom:
 
-1. The way back to the course, and the title with the icon and the name of the type.
-2. The state of the person, and the dates and limits **as they apply to them**, with their exceptions.
-3. Your view.
-4. The previous and the next activity, among those the person may open.
+1. The head and the tabs of the course, with its index at the side.
+2. The title, with the icon and the name of the type, and the tabs of the activity: itself, [your pages](#pages-of-its-own), its settings and, under **More**, its permissions, its exceptions and the grades given. Whoever only has the first sees no tabs.
+3. The state of the person, and the dates and limits **as they apply to them**, with their exceptions.
+4. Your view.
+5. The previous and the next activity, among those the person may open.
 
 You get the rest without writing it:
 
@@ -175,6 +176,28 @@ The build of the client finds the folder and writes the registry; there is no li
 | `language` | The language of the reader |
 
 What answers a click is a client component inside it, which asks the routes of your plugin. Draw no title: the page has it.
+
+## Pages of its own
+
+What is not for everybody, such as what people handed in or the questions of a quiz, goes in a page of its own beside the view:
+
+```ts
+export const activity: ActivityPlugin = {
+  code: "activity_poll",
+  render: PollView,
+  pages: [{ code: "votes", label: "activity_poll.page.votes", icon: "list", offered: mayReview, render: VotesPage }],
+};
+```
+
+| Field | What it is |
+| --- | --- |
+| `code` | Its part of the address, `/courses/{course}/activities/{module}/votes`: lower case, with dashes. `settings`, `permissions`, `exceptions` and `history` are of Kampus |
+| `label` | The key of its name in your texts, a word or two: the text of the tab and the title of the page |
+| `icon` | Its icon, by name |
+| `offered` | Whether this person is offered it. Who is not finds no tab, and a page that does not exist |
+| `render` | A server component. It receives the same as the view and `asked`, the parameters of the address |
+
+The tabs follow the order you give. Write their links with `activityHref(course.id, module.id, "votes")`. `offered` only decides what is shown: the routes behind the page ask for the permission again.
 
 ## What people do
 

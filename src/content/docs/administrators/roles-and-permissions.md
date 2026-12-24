@@ -9,7 +9,7 @@ sidebar:
 
 Available since 0.1.0.
 
-**Administration › Permissions › Roles and permissions** is a table with every permission and what each role gives it. Open a role to see who holds it and to change it. **Check access** says whether a person may do something, and why.
+**Administration › People › Roles and permissions** is a table with every permission and what each role gives it. Open a role to see who holds it and to change it. **Check access** says whether a person may do something, and why.
 
 Everything a person may do in Kampus is decided by the roles they hold and where they hold them. A role is held in a **scope**: the platform, a campus, a category, a course, a section or an activity. A role held in a scope applies there and in everything below it.
 
@@ -35,7 +35,7 @@ When a new part of Kampus is installed on a running site, the roles that already
 
 ## Creating and changing a role
 
-With `access.role.manage` you make the roles your campus needs. In **Administration › Permissions › Roles and permissions**, press **Create a role** and choose:
+With `access.role.manage` you make the roles your campus needs. In **Administration › People › Roles and permissions**, press **Create a role** and choose:
 
 - **Name**: what people read, the same in every language. The default roles are translated to the language of each reader until you give them a name of your own.
 - **Based on**: the role whose template gives the new one its permissions. Whoever may give that role may give the new one too.
@@ -51,7 +51,7 @@ The page of the new role opens. There you change its permissions and, in **Use o
 
 ## Giving a role for a time
 
-In the page of a category or a course, **Administration › Courses**, the **Roles** tab says who was given a role there. Press **Give a role here**, choose the person and the role and, if you want, **From** and **Until**: the role counts only between those days and ends by itself. To change the period of a role somebody already holds, give it again with the new one.
+The **Roles** tab says who was given a role in a place. That of a category is in its page, in **Administration › Courses**; that of a course is in the course, in **More › Roles and permissions**. Press **Give a role here**, choose the person and the role and, if you want, **From** and **Until**: the role counts only between those days and ends by itself. To change the period of a role somebody already holds, give it again with the new one.
 
 A role that comes from an enrolment or a group is shown there too, and is taken away where it came from.
 
@@ -98,7 +98,7 @@ With `access.role.manage` you can make a role require a second factor. Everyone 
 With `access.view_as`, which administrators, managers and teachers have, you see a category or a course exactly as another role sees it, for example as a learner. You can only choose the roles yours is [allowed](#allowances) to view as.
 
 - To see a category, open it in **Administration › Courses** and press **View as**.
-- To see a course, open it and press **View as**, or choose **View the course with the role of** someone in its participants. See [viewing as a learner](/teachers/people-and-rules/#viewing-as-a-learner).
+- To see a course, open it and choose **More › View as**, or choose **View the course with the role of** someone in its participants. See [viewing as a learner](/teachers/people-and-rules/#viewing-as-a-learner).
 
 Choose the role and press **View**. If you signed in more than 15 minutes ago, you write your password first. From then on:
 

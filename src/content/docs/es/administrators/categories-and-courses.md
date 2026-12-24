@@ -11,9 +11,17 @@ Disponible desde 0.1.0.
 
 **Administración › Cursos › Categorías y cursos** tiene el árbol de categorías junto a los cursos de la que elijas. **Crear** hace ahí una categoría o un curso. Arrastra un curso o una categoría sobre otra categoría para moverlo, o usa **Mover**. Con varios cursos elegidos, los publicas, archivas o mueves a la vez.
 
-Una categoría y un curso tienen cada uno su página, con pestañas: sus datos, los roles que se dan ahí, los permisos que cambian ahí y sus ajustes.
+Una categoría tiene aquí su página, con pestañas: sus datos, los roles que se dan ahí, los permisos que cambian ahí, sus ajustes y su actividad.
 
-Junto a ella, [Calificación](/es/administrators/grading/) tiene las escalas y las letras que puede usar cualquier curso.
+Un curso se administra en el propio curso, donde también trabaja su profesorado. Al elegirlo en la lista se abre:
+
+| En el curso | Qué tiene |
+| --- | --- |
+| **Ajustes** | Sus datos, como su nombre, sus fechas y su categoría, y los ajustes que cambian en él |
+| **Más › Roles y permisos** | Los roles que se dan ahí, y los permisos que cambian ahí |
+| **Más › Registro de actividad** | Lo que ha ocurrido en él |
+
+En la pestaña **Calificaciones**, [Calificación](/es/administrators/grading/) tiene las escalas y las letras que puede usar cualquier curso.
 
 ## Categorías
 

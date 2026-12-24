@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde la 0.1.0.
 
-**Administración › Privacidad** tiene cuatro páginas: **Solicitudes**, [Políticas](/es/administrators/policies/), **Conservación** y **Retenciones legales**.
+**Administración › General** tiene cuatro páginas en **Privacidad**: **Solicitudes**, [Políticas](/es/administrators/policies/), **Conservación** y **Retenciones legales**.
 
 ## Las solicitudes
 

@@ -17,13 +17,13 @@ Besides enrolling people, you can give a role to someone in your course, in one 
 
 An **override** changes one permission of one role in your course, a section or an activity, without touching the role elsewhere: for example, let learners see the participants of one section only. You can allow, deny or forbid; a forbid cannot be undone by anything below. Kampus can explain any decision: which roles counted, the value of each and the place it came from. Overrides follow the same allowances as giving roles (see [roles and permissions](/administrators/roles-and-permissions/)).
 
-To do it in a section or an activity, open the content of the course to edit it and press **Permissions** beside that section or activity: the page lists what is changed there, and offers only the permissions that have an effect in it. For the whole course, whoever administers it uses the **Permissions** tab of its page in the administration.
+To do it in a section or an activity, choose **Permissions** in its menu, with the [edit mode](/teachers/activities/#editing-the-content) on, or in **More** when you are in the activity: the page lists what is changed there, and offers only the permissions that have an effect in it. For the whole course, they are in **More › Roles and permissions**, where you also see who was given a role in it.
 
 ## Viewing as a learner
 
 Before you publish something, or when a learner tells you they cannot find it, look at your course as they do:
 
-1. Open the course and press **View as**.
+1. Open the course and choose **More › View as**.
 2. Choose the role, such as **Learner**, and press **View**. If you signed in more than 15 minutes ago, you write your password first.
 3. Go through the course: hidden sections and activities are gone, and so is everything only teachers see.
 4. Press **Leave the view** in the bar at the top. It also ends when you leave the course, and after an hour.
@@ -42,4 +42,4 @@ A rule does something on its own when something happens in your course: "when so
 
 ## History
 
-Significant changes to your course, such as removing an enrolment, overriding a grade or archiving the course, are written in the **audit log** with who made them and when. Nobody can change an entry. You can read the entries of your course when your role may.
+Significant changes to your course, such as removing an enrolment, overriding a grade or archiving the course, are written in the **audit log** with who made them and when. Nobody can change an entry. You read those of your course in **More › Activity log** when your role may.

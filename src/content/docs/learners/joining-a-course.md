@@ -34,7 +34,7 @@ Some courses are open to guests: you can read their content without enrolling, a
 
 If a key is wrong, Kampus only says so, without hints; after five wrong keys in an hour you have to wait before trying again.
 
-While a request waits, the page of the course says so, and **Withdraw it** takes it back. **Courses** lists all of yours, under **Requests awaiting a decision**.
+While a request waits, the page of the course says so, and **Withdraw it** takes it back. **Catalogue** lists all of yours, under **Requests awaiting a decision**.
 
 ## What you may open
 

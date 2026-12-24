@@ -11,7 +11,7 @@ Una **consulta** te hace una pregunta con opciones, como el día de una sesión 
 
 - Una opción puede tener **plazas**. Cuando dice **Completa**, nadie más puede elegirla. Si se completa mientras decides, Kampus te avisa y eliges otra.
 - Si la consulta lo permite, puedes **cambiar mi respuesta** o **retirar mi respuesta** mientras esté abierta. Si la retiras, tu plaza queda libre para otra persona.
-- Debajo de las opciones lees, antes de responder, si los demás verán tu nombre junto a lo que elegiste y cuándo se muestran los resultados.
+- Debajo de las opciones lees, antes de responder, quién verá tu nombre junto a lo que elegiste, solo el profesorado o también los demás, y cuándo se muestran los resultados. Eso no cambia después para que lo vean más personas.
 - Si alguien del profesorado responde por ti, la consulta lo dice.
 
 ![Una consulta ya respondida, con cuántas personas eligieron cada opción](../../../../assets/guides/es/choice-answered.png)

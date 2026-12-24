@@ -1,0 +1,97 @@
+---
+title: From the conversion to a campus
+description: Take a converted plugin to a campus, built with it or as a package that is uploaded from the administration.
+sidebar:
+  order: 3
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A native plugin and an installable one get to a campus by different ways. See [which kind you want](/plugin-developers/converting/#choose-which-kind-of-plugin-you-want).
+
+## A native plugin
+
+Once [it is finished](/plugin-developers/converting/finishing/), it is a plugin like any other:
+
+<Steps>
+
+1. Publish its repository, as [distributing a plugin](/plugin-developers/life/distributing/) says. Its manifest was written to be built inside Kampus: change it as [the crates of Kampus](/plugin-developers/life/distributing/#the-crates-of-kampus) explains.
+2. Whoever operates the campus [brings it](/plugin-developers/life/distributing/#installing-it) with one command, builds the campus and deploys it as any upgrade.
+3. In **Administration › Plugins** it appears as **Included in the campus**.
+
+</Steps>
+
+## An installable plugin
+
+What `convert --installable` writes is what a package declares, and not yet a package: its component is missing, which is the code of the plugin.
+
+| In `plugin/` | What it has |
+| --- | --- |
+| `kampus-plugin.toml` | The manifest: who the plugin is, what it asks for, its tables, permissions, settings, events, tasks and pages |
+| `strings/` | Its texts, by language |
+
+<Steps>
+
+1. Read in the report what an installable plugin does another way. It has no operations in the API, no notifications of its own and no cache; its schedules are in UTC.
+2. Check the capabilities in the manifest. An administrator reads each one with its reason, and accepts all or none: ask only for what the plugin uses, and say why in plain words.
+3. Start a plugin of the same type and name, and put the manifest and the texts of the conversion in place of its own.
+
+   ```bash
+   kampus plugin new local loans
+   cp dist/loans/plugin/kampus-plugin.toml loans/
+   cp dist/loans/plugin/strings/* loans/strings/
+   ```
+
+4. Write its code. The documents of `dist/loans/views/` are its views: give each one its data. What each function of the original did is in the report.
+5. Run its tests.
+
+   ```bash
+   kampus plugin test
+   ```
+
+6. Make your key, once. Keep the file as a password: whoever has it can publish as you. The command shows the public key, which is what you give to others.
+
+   ```bash
+   kampus plugin key ~/publisher.key
+   ```
+
+7. Make the package.
+
+   ```bash
+   kampus plugin pack --key ~/publisher.key
+   ```
+
+</Steps>
+
+:::note[Status]
+The command `kampus plugin` arrives with the kit to write installable plugins.
+:::
+
+### Upload it
+
+Whoever manages the plugins of the campus does this, in **Administration › Plugins**:
+
+<Steps>
+
+1. In **Publishers**, **Accept a publisher**: the name of the manifest and the public key, received by a means they trust.
+2. **Install a plugin**, and drop the `.kplugin` file.
+3. Read what it asks to do, and choose **Accept and install**.
+
+</Steps>
+
+The [guide of plugins](/administrators/plugins/) explains each step. A campus that is only for development can accept packages without a signature, with the setting **Accept unsigned packages**.
+
+If the campus refuses the package, it says why, with a detail for you: the file and what is not right in it.
+
+## Bring the data
+
+The converter does not bring what people wrote in Moodle. If the campus needs it, plan it before people use the plugin:
+
+1. Accounts and courses have to be in Kampus first, with their number of Moodle as an [external reference](/integrators/calling-the-api/#external-references), to know who is who.
+2. Run the queries of the report on the database of Moodle: they list the rows that name something that is no longer there. Decide what to do with them.
+3. Write each row with its new identifiers. The report says what changes on the way: dates that were zero, numbers that are yes or no, texts that have another format.
+
+## Next
+
+- [Versions](/plugin-developers/life/versions/) and [upgrades](/plugin-developers/life/upgrades/) of a plugin
+- [Uninstalling](/plugin-developers/life/uninstalling/)

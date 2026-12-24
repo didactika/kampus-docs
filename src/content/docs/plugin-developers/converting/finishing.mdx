@@ -1,0 +1,123 @@
+---
+title: Finishing a converted plugin
+description: Build the converted plugin, write the functions that wait, by hand or with an assistant, and prove that it does what the original did.
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A converted native plugin compiles as it is. What is left is to write the functions that wait, to make its screens and to check what changed. This page follows the plugin `loans` of the [previous one](/plugin-developers/converting/).
+
+## Put it where it is built
+
+<Steps>
+
+1. Copy the plugin to the folder of its type, and give it a repository of its own. With it, the checks of Kampus respect the licence and the authors that are written in each file.
+
+   ```bash
+   cp -r dist/loans/plugin crates/local/plugins/loans
+   git -C crates/local/plugins/loans init
+   ```
+
+2. Register it.
+
+   ```bash
+   docker compose -f tools/docs-check/compose.yaml run --rm repo --fix
+   ```
+
+3. Build it and run its tests.
+
+   ```bash
+   docker compose run --rm rust cargo test -p kampus-local-loans
+   ```
+
+4. Keep this first version, so that each change after it can be read.
+
+   ```bash
+   git -C crates/local/plugins/loans add -A
+   git -C crates/local/plugins/loans commit -m "feat: the plugin as it was converted"
+   ```
+
+</Steps>
+
+If the first build fails before you change anything, it is a fault of the converter. [Tell us](/plugin-developers/contributing/kampus/) with the message of the compiler.
+
+## See what waits
+
+```bash
+docker compose run --rm rust cargo run -q -p moodle2kampus -- \
+  finish crates/local/plugins/loans --work dist/loans/work
+```
+
+```text
+2 of 8 functions are finished.
+- manager::overdue: it asks the database with a statement of its own
+- manager::states: it gives a record that has no type
+```
+
+What waits is read from the plugin itself: when you write a function, it goes out of the list.
+
+## Write a function by hand
+
+Each function that waits has two places with what you need:
+
+- **Its documentation**, in the plugin: what it does, what is left step by step, and the line of the original where the converter stopped.
+- **Its package**, in `work/<file>/<function>.json`: the original code, the tests of the original that called it, the tables with their old and new names, what each thing of Moodle is in Kampus, the functions it can call and the tests that are expected.
+
+<Steps>
+
+1. Write the function, and take the call of `waiting` away.
+2. Write what it does in its documentation, in place of what was left.
+3. Write at least one test. Start with those the package lists.
+4. Run the tests again.
+
+</Steps>
+
+Rules that save time:
+
+- Ask for the permission in the function, and not where it is called.
+- Changes that go together go in one transaction, with the event that tells them.
+- Never read the tables of another module: ask its service.
+- What the original did through a page or a form, an operation does now. See [HTTP](/plugin-developers/apis/http/).
+
+## Write them with an assistant
+
+If you use a program that writes code, `finish` can give it the packages and keep only what passes:
+
+```bash
+moodle2kampus finish crates/local/plugins/loans --work dist/loans/work \
+  --assistant '<command>'
+```
+
+The command is any program that reads a package from its standard input and answers a [unified diff](https://www.gnu.org/software/diffutils/manual/html_node/Unified-Format.html). Kampus knows none of them and needs no account of any: what connects yours is a small script.
+
+For each function, the answer has to build without warnings, pass every test, bring a new one and silence no check. If something fails, the plugin is put back as it was and the assistant is asked again, with the reason. When the attempts end, the function keeps waiting, and its last answer is beside its package, in `<function>.refused.txt`.
+
+| Option | What it is for |
+| --- | --- |
+| `--only manager::overdue` | One function. Start like this, to see how your assistant does |
+| `--check '<command>'` | What an answer has to pass, in place of the formatter, Clippy and the tests |
+| `--attempts 3`, `--limit 1800` | How many times each function is tried, and how many seconds a command may take |
+
+:::caution
+The checks build and run what the assistant answers. Do it in a container without credentials, and commit the plugin first. The packages have the code of the original: decide whether it may be sent to a service outside. And read each function before anybody uses it: the checks say that it does what its tests ask, not that its tests ask enough.
+:::
+
+## Make its screens
+
+The converter turns the templates of the original into views, in `views/`. A view shows its data; what answers to a click is yours to write. Put them in the `web/` folder of the plugin, as [its type](/plugin-developers/types/) says, and see [the client side](/plugin-developers/client/).
+
+A local plugin of Moodle often had pages. In Kampus a native one has no place of its own on a page: think where people need it, and make it a widget or an activity if they look at it every day.
+
+## Before anybody uses it
+
+- Every line of **To do** and **To check** of the report has been looked at.
+- `finish` says that nothing waits.
+- The tests of the original have their equal in the plugin.
+- The checklists of [security](/plugin-developers/quality/security/), [performance](/plugin-developers/quality/performance/) and [accessibility](/plugin-developers/quality/accessibility/) are done.
+- Somebody who used the original has used this one.
+
+## Next
+
+[Take it to a campus](/plugin-developers/converting/to-a-campus/).

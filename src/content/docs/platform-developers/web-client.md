@@ -47,7 +47,13 @@ A page never decides who may do what. It asks the API, and hides what it would r
 
 ## The administration
 
-Its map is `src/features/admin/sections.ts`: the areas, their pages and their icons. Each page is a list, an item, a form or settings, always with the same arrangement. The settings of a module need **no page**: they are drawn from what it declares, grouped by its `group`. A group with a page of its own is named there.
+Its map is `src/features/admin/sections.ts`: the tabs, their groups, and the pages of each with their icon and the permissions that open them. To add a page, add its entry there and two texts: its name, and the same key with `.short` for the line that says what it is for. Each page is a list, an item, a form or settings, always with the same arrangement.
+
+The settings of a module need **no page**: they are drawn from what it declares, grouped by its `group`. `SETTINGS_IN` says the tab and the group where each module of the core shows its settings; those of a plugin go to **Plugins**.
+
+## The frame of a course
+
+Every page under `/courses/[id]` has the head and the tabs of the course, and an activity adds its own under them. The tabs, with who is offered each, are in `src/features/course/frame/tabs.ts`. A new page of a course goes in that list; it draws no way back and no title of the course. An address that leads to nothing answers `404`, and it is decided before the first byte is sent.
 
 ## The host of plugins
 

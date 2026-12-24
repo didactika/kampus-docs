@@ -32,7 +32,7 @@ Algunos cursos están abiertos a invitados: puedes leer su contenido sin matricu
 
 Si una clave es incorrecta, Kampus solo lo dice, sin pistas; tras cinco claves incorrectas en una hora tienes que esperar antes de volver a intentarlo.
 
-Mientras una solicitud espera, la página del curso lo dice, y **Retirarla** la deshace. **Cursos** muestra todas las tuyas, en **Solicitudes pendientes de decisión**.
+Mientras una solicitud espera, la página del curso lo dice, y **Retirarla** la deshace. **Catálogo** muestra todas las tuyas, en **Solicitudes pendientes de decisión**.
 
 ## Qué puedes abrir
 

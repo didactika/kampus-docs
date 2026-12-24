@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde 0.1.0.
 
-Un plugin añade algo al campus: un widget para las páginas, unas páginas propias, un tipo de actividad. **Administración › Plugins** los muestra todos:
+Un plugin añade algo al campus: un widget para las páginas, unas páginas propias, un tipo de actividad. **Administración › Plugins › Todos los plugins** los muestra todos, por tipo:
 
 | Origen | Qué es |
 | --- | --- |
@@ -31,7 +31,7 @@ Un paquete sin firma se rechaza. El ajuste **Aceptar paquetes sin firma** lo cam
 
 ## Instala un plugin
 
-1. En **Administración › Plugins**, elige **Instalar un plugin** y suelta su archivo `.kplugin`, o elígelo.
+1. En **Administración › Plugins › Todos los plugins**, elige **Instalar un plugin** y suelta su archivo `.kplugin`, o elígelo.
 2. El campus comprueba el paquete antes de que nada suyo funcione. Si lo rechaza, dice por qué, con un detalle para quien hace el plugin.
 3. Lee **Lo que solicita hacer**. Todavía no se ha instalado nada.
 4. Elige **Aceptar e instalar**, o **Descartar esta versión**.
