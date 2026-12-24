@@ -90,3 +90,11 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | `notify.messaging` | Who may write to whom: people who take part in a course together, anyone of the campus, or nobody | one of `course`, `campus`, `nobody` (default `course`) | `campus` | `notify.defaults.manage` | no |
 | `notify.message_retention_days` | How many days messages are kept before they are removed; 0 keeps them until every member deletes them | a whole number from 0 to 3650 (default `0`) | `campus` | `notify.defaults.manage` | no |
 | `notify.notification_retention_days` | How many days notifications are kept before they are removed, read or not; 0 keeps them | a whole number from 0 to 3650 (default `365`) | `platform`, `campus` | `notify.defaults.manage` | no |
+
+## `plugins`
+
+Plugins: packages installed on a running campus, what they were granted and how they do.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `plugins.allow_unsigned` | Take packages nobody signed, for whoever develops plugins; nothing says who made them | yes or no (default `false`) | `platform`, `campus` | `plugins.manage` | no |
