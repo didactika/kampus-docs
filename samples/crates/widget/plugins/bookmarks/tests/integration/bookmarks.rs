@@ -69,7 +69,7 @@ async fn a_link_is_kept_once_and_only_its_owner_sees_it() {
     assert_eq!(again.kind(), ErrorKind::Conflict);
     let page = PageRequest::default();
     assert_eq!(bookmarks.list(&w.lea, &page).await.unwrap().items.len(), 1);
-    assert!(bookmarks.list(&w.max, &page).await.unwrap().items.is_empty());
+    assert_eq!(bookmarks.list(&w.max, &page).await.unwrap().items, Vec::new());
     w.drop().await;
 }
 

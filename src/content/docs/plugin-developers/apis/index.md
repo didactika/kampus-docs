@@ -29,11 +29,25 @@ fn remind(run: JobRun<'_>) -> JobFuture<'_> {
 }
 ```
 
-These services are in the context of every process: `Access`, `Identity`, `Users`, `Settings`, `Customise`, `Files`, `Courses`, `Enrol`, `Activities`, `Records`, `Progress`, `Calendar`, `Notify`, `Privacy`, `Events`, `Tasks`. They are cheap to clone.
+These services are in the context of every process: `Access`, `Identity`, `Users`, `Settings`, `Customise`, `Files`, `Courses`, `Enrol`, `Activities`, `Records`, `Progress`, `Calendar`, `Notify`, `Privacy`, `Events`, `Tasks`. So are what a service of yours is built with: the `Database`, the `Arc<dyn Clock>` and the `Arc<dyn Cache>`. All are cheap to clone.
 
-:::caution[Status]
-A service of **your own** has to be added by hand to the composition of the server, in `crates/server/src/wiring/services.rs`, as [the tutorial shows](/plugin-developers/tutorials/plugin-with-data/#10-give-the-service-to-the-server). The context does not offer the `Database`, the `Clock` or the `Cache`, so a plugin that keeps data cannot build its service alone yet. Plugins that only use the services above need no change.
-:::
+## A service of your own
+
+A plugin that keeps data has a service: the only door to its tables. It builds it from the context and adds it, so its routes, its jobs and its handlers find it like any other:
+
+```rust
+pub fn register(context: ServiceContext) -> Result<ServiceContext> {
+    let bookmarks = Bookmarks::new(
+        context.service()?,   // Database
+        context.service()?,   // Access
+        context.service()?,   // Settings
+        context.service()?,   // Events
+    );
+    Ok(context.with(bookmarks))
+}
+```
+
+In the descriptor: `services: Some(crate::service::register)`. Kampus calls it once, when each process starts, after its own services. Do nothing there but build: no query, no call to another system. If it fails, the server does not start.
 
 ## Who acts
 

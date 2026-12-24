@@ -2,7 +2,7 @@
 title: Malware scanning adapters
 description: The contract of the scanning port, which looks at every upload before it is kept.
 sidebar:
-  order: 7
+  order: 15
 ---
 
 The **scanning port** looks at each upload before Kampus keeps it. When it finds malware, nothing is stored and the person is told. Without a scanner configured, files are kept and marked as not scanned.
@@ -16,7 +16,6 @@ Kampus brings `kampus-scan-clamd`, for the daemon of ClamAV. **Write another** f
 | Implements | `kampus_scan::Scanner` |
 | Registers | `pub const ADAPTER: kampus_scan::Adapter` |
 | Chosen with | `KAMPUS_SCAN_URL` |
-| Options passed on | None: read what you need from the URL |
 
 ## The contract
 
@@ -31,6 +30,14 @@ pub trait Scanner: Send + Sync + fmt::Debug {
 `Verdict` is `Clean` or `Infected(name)`, with the name the scanner gives to what it found.
 
 **When in doubt, fail.** If the scanner cannot be reached or does not finish, answer `unavailable`. Kampus then does not keep the content. Answering `Clean` because the scanner was busy lets malware in and nobody ever knows.
+
+## Options
+
+An adapter **declares** the options it takes besides its address. The server refuses to start without one that is required, or with one in its file that no adapter declares, and never shows a `Secret`. The operator writes an option in the configuration file under `[scan]`, or in the environment as `KAMPUS_SCAN_<OPTION>`.
+
+`kampus-scan-clamd` takes everything from its address.
+
+Yours may have others: see [the registration](/plugin-developers/tutorials/adapter/#2-the-registration).
 
 ## The proof
 

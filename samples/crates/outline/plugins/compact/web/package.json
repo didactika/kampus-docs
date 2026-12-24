@@ -16,6 +16,7 @@
     "@kampus/ui": "*",
     "@kampus/web": "*",
     "@mui/material": "*",
+    "next": "*",
     "react": "*"
   }
 }

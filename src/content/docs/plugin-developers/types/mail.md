@@ -2,7 +2,7 @@
 title: Mail adapters
 description: The contract of the mail port, its errors and the conformance suite that proves an adapter.
 sidebar:
-  order: 5
+  order: 13
 ---
 
 The **mail port** sends plain text messages: invitations, confirmations, and the notifications people asked to receive by email. Without an adapter configured, messages go to the log of the server.
@@ -16,7 +16,6 @@ Kampus brings `kampus-mail-smtp`, for `smtp://` and `smtps://`. **Write another*
 | Implements | `kampus_mail::Mailer` |
 | Registers | `pub const ADAPTER: kampus_mail::Adapter` |
 | Chosen with | `KAMPUS_MAIL_URL` |
-| Options passed on | `from`, `username`, `password` |
 
 ## The contract
 
@@ -38,7 +37,16 @@ pub trait Mailer: Send + Sync + fmt::Debug {
 
 Telling the two failures apart is the most important thing an adapter does. A mailbox that does not exist is `mail.rejected`. A server that is down, a limit of messages per minute and a time limit are `mail.failed`.
 
-`from` is always present when a mail server is configured: the server refuses to start without it.
+## Options
+
+An adapter **declares** the options it takes besides its address. The server refuses to start without one that is required, or with one in its file that no adapter declares, and never shows a `Secret`. The operator writes an option in the configuration file under `[mail]`, or in the environment as `KAMPUS_MAIL_<OPTION>`.
+
+| Of `kampus-mail-smtp` | |
+| --- | --- |
+| `from` | The sender of every message. Required: declare it too, since every message needs one |
+| `username`, `password` | The account of the mail server |
+
+Yours may have others: see [the registration](/plugin-developers/tutorials/adapter/#2-the-registration).
 
 ## The proof
 

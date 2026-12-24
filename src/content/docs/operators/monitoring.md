@@ -14,7 +14,7 @@ Every role answers on `KAMPUS_SERVER_HTTP_ADDRESS`:
 | Path | Answers 200 when |
 | --- | --- |
 | `/health/live` | The process runs; restart it otherwise |
-| `/health/ready` | The database answers and matches the build, and the file store, the cache and the malware scanner, when configured, answer; send no traffic to it otherwise |
+| `/health/ready` | The database answers and matches the build, and so do the file store and the malware scanner, when configured. Send no traffic to a process that is not ready. A cache that does not answer is only told as `degraded` |
 
 The images use them as health checks, and the Helm chart as probes.
 

@@ -2,7 +2,7 @@
 title: Icons
 description: Every icon of the design system, by the name a declaration or a component gives.
 sidebar:
-  order: 9
+  order: 13
 ---
 
 <!-- Generated from the icons of Kampus 0.1.0; do not edit. -->

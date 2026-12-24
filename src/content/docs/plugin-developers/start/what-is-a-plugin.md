@@ -12,7 +12,7 @@ Kampus is made of **components**. Each has a name, a version, a maturity and the
 | Component | What it is | Examples |
 | --- | --- | --- |
 | **Module** | A part of the core that owns an area of learning or of the platform: its tables, its rules, its routes | `courses`, `records`, `calendar`, `notify` |
-| **Plugin** | An extension of a **type** that the core defines. Many plugins of a type work side by side | `widget_text`, `outline_sections` |
+| **Plugin** | An extension of a **type** that the core defines. Many plugins of a type work side by side | `widget_text`, `outline_sections`, `activity_poll` |
 | **Adapter** | The implementation of a **port**, an infrastructure service that Kampus uses without knowing its brand. The operator chooses one by its URL | `mail_smtp`, `storage_opendal` |
 
 As a developer outside the core you write plugins and adapters. This guide calls both *plugins* when the difference does not matter.
@@ -41,8 +41,8 @@ They never call each other directly. The client half asks the **HTTP API**, like
 ## What a plugin may depend on
 
 - The crates of the **core modules**, through their public services, never their tables.
-- The crate of its **type** (`kampus-widget`, `kampus-outline`) or of its **port** (`kampus-mail`…).
-- In the client: `@kampus/ui`, `@kampus/sdk`, `@kampus/web/host`, MUI's components and React.
+- The crate of its **type** (`kampus-widget`, `kampus-outline`, `kampus-activity`, `kampus-local`) or of its **port** (`kampus-mail`…).
+- In the client: `@kampus/ui`, `@kampus/sdk`, `@kampus/web/host`, MUI's components, React, and the packages it [brings](/plugin-developers/client/#packages-of-your-own).
 
 A plugin never depends on another plugin. When two plugins need the same thing, it belongs in the core: [propose it](/plugin-developers/contributing/kampus/). The [repository check](/plugin-developers/quality/code-style/#the-repository-check) refuses anything else.
 
@@ -52,7 +52,9 @@ A plugin never depends on another plugin. When two plugins need the same thing, 
 | --- | --- |
 | Show something on the home of people or on the page of a course | A [widget](/plugin-developers/types/widget/) |
 | Keep data of your own, with an API, jobs or notifications | A widget with [data](/plugin-developers/tutorials/plugin-with-data/): a widget may declare everything a module can |
+| Add something people do or read in a course: a poll, a quiz, a glossary | An [activity](/plugin-developers/types/activity/) |
 | Present the sections and activities of a course differently | An [outline](/plugin-developers/types/outline/) |
+| Exchange data with another system, run a task every night or add an action to the rules, with nothing to show | A [local plugin](/plugin-developers/types/local/) |
 | Send mail through a service without SMTP | A [mail adapter](/plugin-developers/types/mail/) |
 | Keep files in a store that is neither a disk nor S3 | A [storage adapter](/plugin-developers/types/storage/) |
 | Use another shared cache, push service or malware scanner | An adapter of its [port](/plugin-developers/types/) |

@@ -2,7 +2,7 @@
 title: An adapter
 description: Build a mail adapter that writes messages to a folder, and prove it with the conformance suite of its port.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 import Sample from '../../../../components/Sample.astro';
@@ -38,6 +38,8 @@ crates/mail/adapters/folder/
 <Sample file="crates/mail/adapters/folder/src/lib.rs" />
 
 `schemes` is what chooses it: the operator writes `folder:///var/spool/kampus` as the address of the mail server, and Kampus opens the adapter that serves `folder`. A scheme belongs to one adapter of a build.
+
+`with_options` declares what the adapter takes besides its address. The server reads each one from the configuration, refuses to start without the required ones, and gives them in `settings`. An `OptionKind::Secret` is never shown, and an `OptionKind::Url` has to be an address of the web.
 
 ## 3. The implementation
 
@@ -76,18 +78,18 @@ The first command registers the adapter in the server. Then the operator chooses
 [mail]
 url = "folder:///var/spool/kampus"
 from = "Campus <no-reply@example.org>"
+extension = "txt"
 ```
 
 ```bash
 KAMPUS_MAIL_URL=folder:///var/spool/kampus
 KAMPUS_MAIL_FROM="Campus <no-reply@example.org>"
+KAMPUS_MAIL_EXTENSION=txt
 ```
 
 Nothing else in Kampus knows that mail now goes to a folder.
 
-:::note[Status]
-The configuration passes each port a fixed list of options (for mail: `from`, `username` and `password`). An adapter that needs another one has to take it from its URL, for example `folder:///var/spool/kampus?mode=0640`.
-:::
+`kampus-server components` lists the adapter with those of Kampus, and the [reference](/reference/adapters/) of your build lists its options.
 
 ## Next
 

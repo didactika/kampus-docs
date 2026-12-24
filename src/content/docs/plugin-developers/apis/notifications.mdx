@@ -16,7 +16,7 @@ A **notification** tells one person about something that concerns them. You say 
 | Field | Meaning |
 | --- | --- |
 | `code` | `<component>.<what happened>` |
-| `summary` | What it tells, in English. It is also the text of the mail when the campus wrote none |
+| `summary` | What it tells, in English. It is what mail and push say when neither the plugin nor the campus wrote a text |
 | `channels` | Where it arrives unless the person or the campus say otherwise: `inbox`, `email`, `push` |
 | `required` | It always reaches the inbox. Only for what a person must know |
 
@@ -41,12 +41,37 @@ Call it from a listener or a job, not inside a transaction: `notify` opens its o
 
 Before notifying about something, make sure that **the person may see it**. Kampus does it with grades: it asks `Records::grades_for` as the person, and says nothing about a hidden one.
 
-The payload travels to the client and to the templates of the campus. If it names a `course`, the inbox links to that course.
+The payload travels to the client and to the templates of the campus.
 
 ## The texts
 
+They are in the `web/strings` of the plugin, in each language, by the code of the type:
+
+| Key | Where it is read |
+| --- | --- |
+| `<code>.notification` | The inbox, the preferences of the person, the administration, the push message and the subject of the mail |
+| `<code>.mail` | The body of the mail |
+
+```json
+{
+  "widget_bookmarks.reminder.notification": "Reminder of a bookmark",
+  "widget_bookmarks.reminder.mail": "You asked to be reminded of a link you keep. Open the campus to see it."
+}
+```
+
+The client finds them by itself. Mail and push are written by the server, so **list the files in the descriptor** too:
+
+```rust
+strings: &[
+    ("en", include_str!("../web/strings/en.json")),
+    ("es", include_str!("../web/strings/es.json")),
+],
+```
+
+A person whose language you do not have reads English. Without any text, the inbox shows the code in plain words ("Widget bookmarks reminder"), and mail and push the `summary`.
+
 :::note[Status]
-The inbox takes the text of a type from the key `notification.<code>`, and its icon from a list in the client. A plugin can add neither: its keys must start with its name. A notification of a plugin therefore shows its code in plain words ("Widget bookmarks reminder") with the bell. Mail and push use the `summary` and the templates of the campus, so they read well.
+The icon of a type comes from a list in the client, so a notification of a plugin shows the bell. If the payload names a `course`, the inbox links to the course; it cannot link to a page of a plugin.
 :::
 
 A campus writes its own text for mail and push, for each type and language, with `{{summary}}` and the fields of the payload, such as `{{title}}`. So name the fields for a person who will read them in a template.

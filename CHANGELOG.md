@@ -6,6 +6,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- The guide of plugin developers follows what a plugin can do now: its own service from the context, the cache, `Module::EMPTY`, changing data, forms and uploads with the host of the client, npm packages and icons of its own, the words of a campus, the options an adapter declares, and uninstalling, which removes its files.
+- Distributing a plugin: its own repository with the plugin at the root, and the command that brings, updates and removes it, step by step to the running site.
 - The guides of enrolling, grades, progress and joining a course tell how a course is opened to guests, how several people are added to a group, and how the lists of a course of any size are searched and filtered, in English and Spanish.
 - The guide of customisation tells how the languages of a campus are installed and which one is the default, in English and Spanish.
 - The guides tell what the client does now: a second factor set up while signing in, what happens when an enrolment ends, chosen in each way into a course, and a category of grades deleted once its records have moved to the one above. They no longer say that "view as" is offered through the API, which has no way to start it yet, in English and Spanish.
@@ -18,6 +20,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Added
 
+- Plugin types: activities, with the page they have in the client, and local plugins. A tutorial builds a poll, with its complete plugin in `samples/`.
+- Reference pages of what modules declare and had no page: widgets, outlines, kinds of page, menus, types of activity, access conditions, rules of progress, actions of rules, adapters with their options, file areas, personal data and commands.
 - A guide of grading for administrators: scales, letters and how grades are shown.
 - Screenshots of the main screens in those guides, in English and Spanish, with invented people and a tool that takes them again (`tools/guide-screenshots.mjs`).
 - The guide of plugin developers, in chapters: a first plugin in half an hour; tutorials of a widget, a plugin with its own data, an outline and an adapter; a page for each plugin type and port; the server APIs; the client half; quality checklists; versions, upgrades, distribution, deprecations and removal; contributing; and a glossary.

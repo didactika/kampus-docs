@@ -1,0 +1,23 @@
+{
+  "name": "@kampus/activity-poll",
+  "version": "0.1.0",
+  "description": "A question with options, each person votes once",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "strings",
+    "icons"
+  ],
+  "peerDependencies": {
+    "@kampus/sdk": "*",
+    "@kampus/ui": "*",
+    "@kampus/web": "*",
+    "@mui/material": "*",
+    "react": "*"
+  }
+}

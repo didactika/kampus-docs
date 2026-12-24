@@ -12,7 +12,7 @@ One crate per module, in a strict order: a module depends only on modules **befo
 | Level | Crates |
 | --- | --- |
 | 0 Foundation | `kampus-macros`, `kampus-common`, `kampus-db`, `kampus-module` |
-| 0 Plugin types | `kampus-widget`, `kampus-outline` |
+| 0 Plugin types | `kampus-widget`, `kampus-outline`, `kampus-activity`, `kampus-local` |
 | 0 Ports | `kampus-storage`, `kampus-cache`, `kampus-scan`, `kampus-mail`, `kampus-push` |
 | 0 Foundation services | `kampus-events`, `kampus-tasks` |
 | 1 Platform | `kampus-access`, `kampus-settings`, `kampus-identity` |
@@ -21,7 +21,7 @@ One crate per module, in a strict order: a module depends only on modules **befo
 | 4 Learning | `kampus-enrol`, `kampus-activities` |
 | 5 Learning | `kampus-records`, `kampus-progress` |
 | 6 Services | `kampus-notify`, `kampus-calendar`, `kampus-privacy` |
-| Plugins | `kampus-widget-…`, `kampus-outline-…` |
+| Plugins | `kampus-widget-…`, `kampus-outline-…`, `kampus-activity-…`, `kampus-local-…` |
 | Binary | `kampus-server` |
 
 :::note[Status]
@@ -64,7 +64,7 @@ docker compose run --rm rust cargo test --workspace --all-features --locked
 
 ## Adding an adapter
 
-The [tutorial of adapters](/plugin-developers/tutorials/adapter/) builds one from an empty folder. The registry of the server is written by the repository check, and CI fails while an adapter folder is not registered.
+The [tutorial of adapters](/plugin-developers/tutorials/adapter/) builds one from an empty folder. The registry of the server is written by the repository check, and CI fails while an adapter folder is not registered. An adapter of another repository is added [as any other plugin](/plugin-developers/life/distributing/).
 
 Code that needs an optional feature asks the port for its capabilities (for example `presign_read` of the storage port), never for the adapter's name.
 

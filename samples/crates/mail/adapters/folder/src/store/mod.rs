@@ -50,6 +50,8 @@ pub struct Folder {
     path: PathBuf,
     /// Who they come from.
     from: Mailbox,
+    /// The ending of their files.
+    extension: String,
 }
 
 /// The error of settings that cannot open the adapter.
@@ -67,7 +69,8 @@ impl Folder {
     ///
     /// # Errors
     ///
-    /// `validation` (`mail.settings_invalid`) for a path that is not absolute, or without a `from` that is an address.
+    /// `validation` (`mail.settings_invalid`) for a path that is not absolute, or without a `from` that is an address,
+    /// or for an `extension` that is not letters and digits.
     pub fn open(settings: &AdapterSettings) -> Result<Self> {
         let path = PathBuf::from(settings.location());
         if !path.is_absolute() {
@@ -78,7 +81,15 @@ impl Folder {
             .ok_or_else(|| invalid("from", "required"))?
             .parse()
             .map_err(|_| invalid("from", "email"))?;
-        Ok(Self { path, from })
+        let extension = settings.option("extension").unwrap_or("eml").to_owned();
+        if extension.is_empty() || !extension.chars().all(|c| c.is_ascii_alphanumeric()) {
+            return Err(invalid("extension", "alphanumeric"));
+        }
+        Ok(Self {
+            path,
+            from,
+            extension,
+        })
     }
 
     /// The email of a message.
@@ -107,7 +118,7 @@ impl Mailer for Folder {
         let name = uuid::Uuid::now_v7();
         let draft = self.path.join(format!("{name}.part"));
         tokio::fs::write(&draft, message).await.map_err(failed)?;
-        tokio::fs::rename(&draft, self.path.join(format!("{name}.eml")))
+        tokio::fs::rename(&draft, self.path.join(format!("{name}.{}", self.extension)))
             .await
             .map_err(failed)
     }

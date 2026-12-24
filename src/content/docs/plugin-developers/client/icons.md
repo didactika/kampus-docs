@@ -15,7 +15,7 @@ import { Icon } from "@kampus/ui";
 <Icon name="verified" label={t("widget_example.verified")} />
 ```
 
-The icon takes the colour of the text around it. Sizes are `small`, `medium` and `large`. A name also goes in the `icon` of a `Button`, an `IconTile`, an `EmptyState` and in the declaration of a widget or an outline.
+The icon takes the colour of the text around it. Sizes are `small`, `medium` and `large`. A name also goes in the `icon` of a `Button`, an `IconTile`, an `EmptyState` and in the declaration of a widget, an outline or an activity.
 
 A theme may replace any icon by its name, so never paste the drawing.
 
@@ -33,26 +33,27 @@ A theme may replace any icon by its name, so never paste the drawing.
 
 Do not use one of these for something else, nor another icon for the same.
 
-## An icon that is not there
+## An icon of your own
 
-First look for one that says it. If there is none, define yours, with a name that starts with that of the plugin:
+First look for one that says it. If there is none, put yours in `web/icons/<name>.svg`:
 
-```tsx
-"use client";
-
-import { defineIcons, Icon } from "@kampus/ui";
-
-defineIcons({
-  "widget_example.compass":
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="…"/></svg>',
-});
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="…"/></svg>
 ```
 
-- In a file with `"use client"`, outside the component. There it is defined both on the server and in the browser.
-- Take it from Material Symbols, rounded, weight 400, so it goes with the others. Its licence (Apache 2.0) allows it.
-- Only the path, in one colour, without `fill`: the component gives it that of the text.
+Its name is that of the plugin, a dot and that of the file. The build of the client finds it, so it works everywhere a name does, the **declaration** included:
 
-In the **declaration** of a widget or an outline use an icon of the design system. The list where people choose widgets does not load your code, so it would not find yours.
+```rust
+icon: "activity_poll.ballot",
+```
+
+```tsx
+<Icon name="activity_poll.ballot" />
+```
+
+- Take it from Material Symbols, rounded, weight 400, so it goes with the others. Its licence (Apache 2.0) allows it.
+- Only shapes, in one colour: the component gives it that of the text. The build refuses a `fill`, a style, a link or a script.
+- The name of the file is in lower case, with digits and `_`.
 
 ## Saying what it means
 

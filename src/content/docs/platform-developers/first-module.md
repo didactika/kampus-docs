@@ -180,6 +180,15 @@ impl Bookmarks {
 }
 ```
 
+The process has one service of each module. `register` builds it from those that are already there and adds it to the context, where the routes, the jobs and the modules after it find it:
+
+```rust
+pub fn register(context: ServiceContext) -> Result<ServiceContext> {
+    let bookmarks = Bookmarks::new(context.service()?, context.service()?);
+    Ok(context.with(bookmarks))
+}
+```
+
 Errors are `kampus_common::Error` with a stable code (`bookmarks.<what>`); `kampus_db::classify` turns a unique violation into a `conflict`. Only quoted, prefixed table names are interpolated into SQL, and every value is bound.
 
 ## 6. Routes
@@ -229,30 +238,10 @@ pub const MODULE: Module = Module {
     steps: crate::db::STEPS,
     permissions: crate::permissions::PERMISSIONS,
     templates: crate::permissions::TEMPLATES,
-    plugin_types: &[],
-    commands: &[],
-    preferences: &[],
-    settings: &[],
-    terms: &[],
-    flags: &[],
-    field_kinds: &[],
-    page_kinds: &[],
-    widgets: &[],
-    outlines: &[],
-    menu_kinds: &[],
-    rule_actions: &[],
-    file_areas: &[],
-    activity_types: &[],
-    notification_types: &[],
-    privacy_handlers: &[],
-    condition_kinds: &[],
-    progress_rules: &[],
-    events: &[],
-    listeners: &[],
-    jobs: &[],
-    schedules: &[],
+    services: Some(crate::service::register),
     routes: Some(crate::http::routes),
     operations: crate::http::OPERATIONS,
+    ..Module::EMPTY
 };
 ```
 
@@ -262,16 +251,9 @@ pub const MODULE: Module = Module {
 docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>" --files new-files.txt
 ```
 
-The repository check, with `--fix`, writes the module into the server's registry and its dependencies, and the header into every new file listed. Then build the service in `crates/server/src/wiring/services.rs` and add it to the `ServiceContext`, next to the others:
+The repository check, with `--fix`, writes the module into the server's registry and its dependencies, and the header into every new file listed.
 
-```rust
-let bookmarks = Bookmarks::new(parts.db.clone(), access.clone());
-let context = ServiceContext::default()
-    // ...
-    .with(bookmarks);
-```
-
-`Services::build` keeps to the length Clippy allows: when it grows past it, build the service in a function of its own.
+Nothing in the server is edited by hand: it builds the service of the module with the function named in `services`.
 
 ## 9. Tests
 

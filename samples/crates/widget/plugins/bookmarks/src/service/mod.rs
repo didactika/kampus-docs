@@ -39,6 +39,24 @@ mod reminder;
 
 use kampus_access::{Actor, PrincipalId};
 use kampus_common::{Error, Result};
+use kampus_module::ServiceContext;
+
+use crate::Bookmarks;
+
+/// Adds the bookmarks to the services of the process, built from those of the core.
+///
+/// # Errors
+///
+/// `internal` (`module.service_missing`) when a service it needs is not there.
+pub fn register(context: ServiceContext) -> Result<ServiceContext> {
+    let bookmarks = Bookmarks::new(
+        context.service()?,
+        context.service()?,
+        context.service()?,
+        context.service()?,
+    );
+    Ok(context.with(bookmarks))
+}
 
 /// The person behind an actor; a visitor, or someone seeing the site as another role, keeps nothing.
 fn person(actor: &Actor) -> Result<PrincipalId> {

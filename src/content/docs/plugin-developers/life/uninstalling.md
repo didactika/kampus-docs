@@ -7,8 +7,13 @@ sidebar:
 
 ## What the operator does
 
-1. Takes the folder out of `crates/<type>/plugins/`, runs the repository check with `--fix`, and builds the images again. If the plugin had its service in the server, they take that out too.
-2. Before starting the new image in its roles, runs it once to remove what the plugin left in the database:
+1. Takes it out of the build and builds the images again. One that came from [its own repository](/plugin-developers/life/distributing/) goes with a command; for any other, delete its folder and run the repository check with `--fix`.
+
+   ```bash
+   docker compose -f tools/plugins/compose.yaml run --rm plugins remove kampus-widget-agenda
+   ```
+
+2. Before starting the new image in its roles, runs it once to remove what the plugin left:
 
    ```bash
    kampus-server uninstall widget_agenda --yes
@@ -16,7 +21,7 @@ sidebar:
 
 The order matters. A component that is still in the build cannot be uninstalled, and one that is installed but missing from the build **stops the start**, so that nobody loses its data without having decided it.
 
-`uninstall` deletes the schema of the plugin, with all its tables, and its record. It is refused if another component requires it. There is no way back other than a [backup](/operators/backup/).
+`uninstall` deletes the schema of the plugin, with all its tables, its record and the files of its areas. It is refused if another component requires it. There is no way back other than a [backup](/operators/backup/).
 
 ## What happens with the rest
 
@@ -24,13 +29,14 @@ The order matters. A component that is still in the build cannot be uninstalled,
 | --- | --- |
 | The pages that had its widget | Are shown without it |
 | The courses that had its outline | Use the standard one |
+| The activities of its type | Stay in the course, and say that they are not available. If the plugin comes back, so do they, with their settings |
 | Its permissions, settings, events and jobs | Are retired |
 | Rules that used its actions | Fail, and their history says why |
 | Notifications already sent | Stay in the inbox of each person |
-| Files in its areas | **Stay** in the store, and nobody can open them |
+| Files in its areas | Are deleted, with their content |
 
 :::note[Status]
-Uninstalling does not call your plugin. If it keeps files, or something in another system, offer a [command](/plugin-developers/apis/commands/) that removes them, and say in the `README.md` that it has to be run **before**.
+Uninstalling does not call your plugin. If it keeps something in another system, offer a [command](/plugin-developers/apis/commands/) that removes it, and say in the `README.md` that it has to be run **before**.
 :::
 
 ## Trying it without losing anything

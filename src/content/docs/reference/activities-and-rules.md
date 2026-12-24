@@ -1,0 +1,59 @@
+---
+title: Activities, conditions and rules
+description: The types of activity with their settings, the kinds of access condition, the rules of progress and the actions of rules.
+sidebar:
+  order: 8
+---
+
+<!-- Generated from the declarations of Kampus 0.1.0; do not edit. -->
+
+What the sections of a course hold, what may be required before a person enters, and what a rule of the campus can do. How a plugin adds a type or a condition is in [activity types](/plugin-developers/types/activity/), and an action in [customisation](/plugin-developers/apis/customisation/#actions-for-rules).
+
+## `courses`
+
+Categories, courses, sections, groups and group sets.
+
+### Actions of rules
+
+| Action | What it does | Filled in by whoever writes the rule | Fields the event must have | Permission |
+| --- | --- | --- | --- | --- |
+| `courses.add_to_group` | Adds the account of the event to a group; the membership belongs to rules | `group` (required): text up to 36 characters | `account` | `courses.groups.manage` |
+
+## `activities`
+
+Course modules: activities and materials placed in the sections of a course.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activities.page` | A page of text | material | `copy` | `content`: text with format, up to 100000 characters of HTML |
+| `activities.file` | A file to download | material | `copy`, `files` | — |
+
+### Access conditions
+
+| Condition | What it asks |
+| --- | --- |
+| `activities.date` | From a moment, until a moment, or between both |
+| `activities.group` | Belonging to a group, to one of the groups of a set, or to any group of the course |
+| `activities.profile` | A field of the profile of the person is, is not, contains, starts or ends with a value, or is empty |
+
+## `records`
+
+Academic records: the grade records of a course, their categories and the grades people get.
+
+### Access conditions
+
+| Condition | What it asks |
+| --- | --- |
+| `records.grade` | A grade of the course is at least a percentage of its range, below one, or between both |
+
+## `progress`
+
+Progress: whether a person has done what a course module asks, derived from rules and kept apart from teacher decisions.
+
+### Access conditions
+
+| Condition | What it asks |
+| --- | --- |
+| `progress.state` | Another course module of the course is done, not done, passed or failed |

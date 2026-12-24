@@ -74,9 +74,7 @@ Each `WidgetSetting` has a `key`, a `kind`, and two switches.
 - `required`: a text may not be left empty.
 - `translatable`: a text has one value per language, and the reader gets theirs.
 
-:::note[Status]
-The label of a setting comes from the texts of the client (`setting.<key>`), which a plugin cannot extend yet. The keys `heading`, `text`, `days`, `limit`, `size`, `sizes`, `view` and `collapsed` have one, and the options `grid` and `list`. Any other shows its key. Prefer those names, or edit the setting in place with `EditableText`.
-:::
+The label of each comes from your texts, `widget_<name>.setting.<key>`, with an optional `.hint`, and those of the options of a `Choice` from `widget_<name>.choice.<key>.<option>`. The repository check asks for them.
 
 ## Rendering
 
@@ -86,8 +84,8 @@ The label of a setting comes from the texts of the client (`setting.<key>`), whi
 | --- | --- |
 | `settings` | The values, with the defaults filled in. Read them with `text(settings, key)` and `number(settings, key, fallback)` |
 | `context.campus` | The campus of the page |
-| `context.course` | On the page of a course, everything the page read: `course`, `categoryPath`, `sections`, `modules`, `progress`, `marks`, `grades`, `recordTitles`, `items` (its dates) |
-| `size` | `{ w, h }` in cells |
+| `context.course` | On the page of a course, everything the page read: `course`, `categoryPath`, `sections`, `modules`, `progress`, `marks`, `grades`, `records` (the grade records), `icons` (of the types of activity), `items` (its dates) |
+| `size` | `{ w, h }` in cells, and `row`, the pixels of a row when the page has others |
 | `language` | The language of the reader |
 
 On the page of a course, use `context.course` instead of asking the API: the data is already there, read once for every widget of the page. The grades widget of Kampus is only this:
@@ -98,7 +96,7 @@ import { GradesCard, type WidgetProps } from "@kampus/web/host";
 /** The grades of the reader in the course. */
 export function GradesWidget({ settings, context }: WidgetProps) {
   const course = context.course;
-  return course ? <GradesCard heading={settings["heading"]} grades={course.grades} titles={course.recordTitles} /> : null;
+  return course ? <GradesCard heading={settings["heading"]} grades={course.grades} records={course.records} /> : null;
 }
 ```
 
@@ -130,7 +128,7 @@ When it starts, that each size fits the grid of its page. When somebody saves a 
 
 - One widget per plugin.
 - A widget goes on the two kinds of page above. A plugin cannot add a page to the client yet.
-- The client half may import only what the [host package](/plugin-developers/client/) offers.
+- The client half takes from the client only what the [host package](/plugin-developers/client/) offers.
 
 ## Common mistakes
 

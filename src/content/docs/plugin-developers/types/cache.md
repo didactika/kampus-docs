@@ -2,7 +2,7 @@
 title: Cache adapters
 description: The contract of the cache port, with entries, counters and locks, and the behaviour its suite asks for.
 sidebar:
-  order: 4
+  order: 12
 ---
 
 The **cache port** holds what is cheap to lose: entries with an expiry, counters in a window and locks with a lease. Nothing in it is the only copy of anything.
@@ -16,7 +16,6 @@ Every process has an in-process cache (`kampus-cache-moka`). When `KAMPUS_CACHE_
 | Implements | `kampus_cache::Cache` |
 | Registers | `pub const ADAPTER: kampus_cache::Adapter` |
 | Chosen with | `KAMPUS_CACHE_URL` |
-| Options passed on | None |
 
 ## The contract
 
@@ -43,6 +42,18 @@ pub trait Cache: Send + Sync + fmt::Debug {
 | `unlock` | Only the holder releases it: compare the token and delete in one step |
 
 Build the full key with `kampus_cache::entry_key(namespace, key)`, which checks both, and put the `prefix` of the settings in front: two installations may share one cache.
+
+## Options
+
+An adapter **declares** the options it takes besides its address. The server refuses to start without one that is required, or with one in its file that no adapter declares, and never shows a `Secret`. The operator writes an option in the configuration file under `[cache]`, or in the environment as `KAMPUS_CACHE_<OPTION>`.
+
+| Of `kampus-cache-moka` | |
+| --- | --- |
+| `max_entries` | The entries the cache of a process holds at most |
+
+`kampus-cache-redis` takes everything from its address.
+
+Yours may have others: see [the registration](/plugin-developers/tutorials/adapter/#2-the-registration).
 
 ## The proof
 

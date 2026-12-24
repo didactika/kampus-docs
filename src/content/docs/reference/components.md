@@ -2,7 +2,7 @@
 title: Design system components
 description: Every component and pattern of @kampus/ui with its props, from their types.
 sidebar:
-  order: 8
+  order: 12
 ---
 
 <!-- Generated from the types of Kampus 0.1.0; do not edit. -->

@@ -33,6 +33,7 @@ The prefix keeps plugins from colliding with the core and with each other. Two p
   - Cargo.toml `kind = "module"`
   - version.toml
   - assets/icon.svg optional
+  - README.md, CHANGELOG.md, LICENSE optional
   - src/
     - lib.rs entry: the service and the re-exports
     - module.rs entry: the descriptor
@@ -56,6 +57,7 @@ The prefix keeps plugins from colliding with the core and with each other. Two p
   - web/
     - package.json
     - src/index.ts
+    - icons/ the icons it brings, optional
     - strings/en.json
 </FileTree>
 
@@ -80,11 +82,12 @@ The prefix keeps plugins from colliding with the core and with each other. Two p
 | `events`, `listeners` | What it announces and what it reacts to | [Events](/plugin-developers/apis/events/) |
 | `jobs`, `schedules` | Work in the background | [Jobs](/plugin-developers/apis/jobs/) |
 | `privacy_handlers` | The personal data it keeps | [Privacy](/plugin-developers/apis/privacy/) |
+| `services` | Builds its own service and gives it to the process | [Your own service](/plugin-developers/apis/#a-service-of-your-own) |
 | `routes`, `operations` | Its HTTP API and its description | [HTTP routes](/plugin-developers/apis/http/) |
 | `commands` | Its commands for the operator | [Commands](/plugin-developers/apis/commands/) |
 | `plugin_types` | The plugin types it defines; for core modules | — |
 
-Every field must be written, even empty. When a release of Kampus adds one, your plugin needs that line too: see [versions](/plugin-developers/life/versions/#when-the-descriptor-grows).
+Write only the fields you use and end with `..Module::EMPTY`, which leaves the rest empty. It also keeps the plugin compiling when a release of Kampus [adds a field](/plugin-developers/life/versions/#when-the-descriptor-grows).
 
 The declarations are constants, never values built when the server runs. This is what lets the server, the tests and the reference read a plugin without starting it.
 
@@ -105,9 +108,9 @@ List in `[requires]` the core modules whose data or services you use. It is how 
 
 ## The client half
 
-`web/src/index.ts` exports one object: `widget` for a widget, `outline` for an outline, with the `code` of the component and its `render` function. The build of the client finds the folder, so there is no list to edit.
+`web/src/index.ts` exports one object: `widget` for a widget, `outline` for an outline, `activity` for an activity, with the `code` of the component and its `render` function. The build of the client finds the folder, so there is no list to edit.
 
-`web/strings/<language>.json` holds the texts, a flat list of keys that start with the name of the component. English is required; a missing text of another language falls back to English. See [texts and translation](/plugin-developers/client/translation/).
+`web/strings/<language>.json` holds the texts, a flat list of keys that start with the name of the component. English is required; a missing text of another language falls back to English. `web/icons/<name>.svg` is an [icon](/plugin-developers/client/icons/#an-icon-of-your-own) of yours. A local plugin has only the texts. See [texts and translation](/plugin-developers/client/translation/).
 
 ## Where the parts meet
 
@@ -115,9 +118,9 @@ List in `[requires]` the core modules whose data or services you use. It is how 
 | --- | --- |
 | `repo-check --fix` | Writes it in the registry and in the dependencies of the server |
 | Build of the server | Compiles the crate; `manifest!()` fails on a wrong `version.toml` |
-| Build of the client | Collects the packages and the texts |
+| Build of the client | Collects the packages, the texts and the icons |
 | `kampus-server upgrade` | Checks versions and requirements, applies the pending steps, records the component |
-| Start of the server | Synchronises permissions, settings, events, jobs, widgets and the rest; mounts the routes |
+| Start of the server | Synchronises permissions, settings, events, jobs, widgets and the rest; builds the services, mounts the routes |
 | While it runs | Calls your routes, listeners, jobs and privacy handlers with the services of the process |
 
 ## Next

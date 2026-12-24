@@ -60,7 +60,7 @@ Categories, courses, sections, groups and group sets.
 | Setting | What it does | Accepts | Levels | Permission | Restart |
 | --- | --- | --- | --- | --- | --- |
 | `courses.group_mode` | Whether people work in groups: none, separate (each group on its own) or visible | one of `none`, `separate`, `visible` (default `none`) | `course`, `section`, `activity` | `courses.groups.manage` | no |
-| `courses.outline` | How the content of a course presents its sections and activities: an installed outline plugin | text up to undefined characters (default `outline_sections`) | `platform`, `campus`, `category`, `course` | `courses.course.update` | no |
+| `courses.outline` | How the content of a course presents its sections and activities: an installed outline plugin | an installed plugin of the type `outline` (default `outline_sections`) | `platform`, `campus`, `category`, `course` | `courses.course.update` | no |
 | `courses.catalogue_view` | How the catalogue lays its courses out: as a grid of cards or as a list | one of `grid`, `list` (default `grid`) | `platform`, `tenant`, `campus`, `category` | `courses.category.manage` | no |
 | `courses.catalogue_size` | How many courses a page of the catalogue holds when the reader chooses none | a whole number from 1 to 500 (default `12`) | `platform`, `tenant`, `campus`, `category` | `courses.category.manage` | no |
 
