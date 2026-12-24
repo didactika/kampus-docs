@@ -7,7 +7,7 @@ sidebar:
 
 Available since 0.1.0.
 
-Everything on this page is in **Administration › Communication › Notifications**, except who may write to whom, which is in **Settings › Notifications and messages**.
+Everything on this page is in **Administration › General › Notifications**, except who may write to whom, which is in the settings **Notifications and messages**, in the same group.
 
 ## Channels
 

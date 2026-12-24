@@ -7,23 +7,24 @@ sidebar:
 
 Available since 0.1.0.
 
-**Administration** is in the main bar of whoever may administer something. At one side it has the map, with a search; beside it, the page that is open. On a narrow screen the map opens from its button.
+**Administration** is in the main bar of whoever may administer something. Its pages are in **tabs** by subject, at the top. Each tab opens a page of links, in groups, with a line that says what each one is for. When you open a page its tab stays open, and over its title you see where it is.
 
-| Area | What is there |
+| Tab | What is there |
 | --- | --- |
-| **People** | [Accounts](/administrators/accounts/), system groups, and access methods: registration, invitations, identity providers and guests |
-| **Courses** | [Categories and courses](/administrators/categories-and-courses/), and [grading](/administrators/grading/): scales, letters and how grades are shown |
-| **Permissions** | [Roles and permissions](/administrators/roles-and-permissions/), and checking why a person may do something or not |
-| **Settings** | [How each part of Kampus behaves](/administrators/settings-and-activity/), a page for each one |
-| **Appearance** | [Theme, menus, page templates, catalogue, terminology, languages, features and custom fields](/administrators/customisation/) |
-| **Communication** | [What people are told, and with which words](/administrators/notifications/) |
-| **Privacy** | [Requests about personal data, legal holds and retention](/administrators/deletion-and-holds/), and [policies](/administrators/policies/) |
-| **Automation** | [Rules and packages](/administrators/customisation/#rules) |
-| **System** | [The activity log, background and scheduled tasks, and what could not be done](/administrators/settings-and-activity/#activity-log) |
+| **General** | [Features, languages and terminology](/administrators/customisation/); [what people are told, and with which words](/administrators/notifications/); privacy: [requests, retention and legal holds](/administrators/deletion-and-holds/), and [policies](/administrators/policies/); [rules and packages](/administrators/customisation/#rules) |
+| **People** | [Accounts](/administrators/accounts/) and system groups; the ways of joining and signing in; [roles and permissions](/administrators/roles-and-permissions/), and checking why a person may do something or not |
+| **Courses** | [Categories and courses](/administrators/categories-and-courses/), the [catalogue and custom fields](/administrators/customisation/), and how courses work |
+| **Grades** | [Scales, letters and how grades are shown](/administrators/grading/) |
+| **Plugins** | The settings of the plugins that are installed, when they have any |
+| **Appearance** | [Theme, menus and page templates](/administrators/customisation/) |
+| **System** | [Background and scheduled tasks, and what could not be done](/administrators/settings-and-activity/#background-tasks), and the settings of the platform |
+| **Reports** | [The activity log](/administrators/settings-and-activity/#activity-log) |
 
-You see only what you may change. If an area is missing, your roles do not reach it.
+The settings of each part of Kampus are in the tab of what they are about: see [Settings](/administrators/settings-and-activity/). A course is not administered here but [in the course itself](/administrators/categories-and-courses/#where-it-is).
 
-The **search** finds pages by their name, and settings by their name, their help or their key, and takes you to the exact place.
+You see only what you may change. If a tab or a page is missing, your roles do not reach it. On a narrow screen, the tabs that do not fit are in the menu at their end.
+
+The **search**, over the tabs, finds pages by their name, and settings by their name, their help or their key, and takes you to the exact place.
 
 ## How its pages work
 
@@ -34,4 +35,4 @@ The **search** finds pages by their name, and settings by their name, their help
 
 ## Languages
 
-In **Appearance › Languages** you install those that the site offers, and choose the one for whoever has not chosen any. Each says how much of it is translated; what is missing is shown in English.
+In **General › Languages** you install those that the site offers, and choose the one for whoever has not chosen any. Each says how much of it is translated; what is missing is shown in English.

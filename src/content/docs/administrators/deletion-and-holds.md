@@ -9,7 +9,7 @@ sidebar:
 
 Available since 0.1.0.
 
-**Administration › Privacy** has four pages: **Requests**, [Policies](/administrators/policies/), **Retention** and **Legal holds**.
+**Administration › General** has four pages under **Privacy**: **Requests**, [Policies](/administrators/policies/), **Retention** and **Legal holds**.
 
 ## The requests
 

@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde la 0.1.0.
 
-Todo lo de esta página está en **Administración › Comunicación › Notificaciones**, salvo quién puede escribir a quién, que está en **Ajustes › Notificaciones y mensajes**.
+Todo lo de esta página está en **Administración › General › Notificaciones**, salvo quién puede escribir a quién, que está en los ajustes **Notificaciones y mensajes**, en el mismo grupo.
 
 ## Canales
 

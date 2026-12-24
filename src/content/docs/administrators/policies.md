@@ -15,7 +15,7 @@ A policy is a text your campus asks people to accept: the terms of use, the priv
 
 ![The dialog of a new policy, with its title and its text](../../../assets/guides/en/policy.png)
 
-**Administration › Privacy › Policies** lists the policies in the version people accept now, and the day it was published.
+**Administration › General › Policies** lists the policies in the version people accept now, and the day it was published.
 
 - **New policy** asks for a title and a text. Kampus makes its code from the title.
 - **New version**, beside a policy, starts from the text people accept now, for you to change it.

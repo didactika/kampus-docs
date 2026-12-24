@@ -7,7 +7,7 @@ sidebar:
 
 Available since 0.1.0.
 
-**Administration › Courses › Grading** holds what every course of the campus grades with. A course can define its own in **Grades › Scales and letters**, a page that works in the same way; what is set nearest the course wins. You need `records.manage` in the campus.
+**Administration › Grades › Grading** holds what every course of the campus grades with. A course can define its own in **Grades › Scales and letters**, a page that works in the same way; what is set nearest the course wins. You need `records.manage` in the campus.
 
 ![The page of grading, with how grades are shown, their decimals and the scales](../../../assets/guides/en/grading.png)
 

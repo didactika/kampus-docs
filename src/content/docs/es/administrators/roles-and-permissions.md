@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde 0.1.0.
 
-**Administración › Permisos › Roles y permisos** es una tabla con todos los permisos y lo que cada rol le da a cada uno. Abre un rol para ver quién lo tiene y para cambiarlo. **Comprobar acceso** dice si una persona puede hacer algo, y por qué.
+**Administración › Personas › Roles y permisos** es una tabla con todos los permisos y lo que cada rol le da a cada uno. Abre un rol para ver quién lo tiene y para cambiarlo. **Comprobar acceso** dice si una persona puede hacer algo, y por qué.
 
 Todo lo que una persona puede hacer en Kampus depende de los roles que tiene y de dónde los tiene. Un rol se tiene en un **ámbito**: la plataforma, un campus, una categoría, un curso, una sección o una actividad. Un rol en un ámbito vale ahí y en todo lo que cuelga de él.
 
@@ -33,7 +33,7 @@ Cuando se instala una parte nueva de Kampus en un sitio en marcha, los roles que
 
 ## Crear y cambiar un rol
 
-Con `access.role.manage` creas los roles que necesita tu campus. En **Administración › Permisos › Roles y permisos**, pulsa **Crear un rol** y elige:
+Con `access.role.manage` creas los roles que necesita tu campus. En **Administración › Personas › Roles y permisos**, pulsa **Crear un rol** y elige:
 
 - **Nombre**: lo que leen las personas, igual en todos los idiomas. Los roles por defecto se traducen al idioma de cada lector mientras no les pongas un nombre propio.
 - **Basado en**: el rol cuya plantilla da sus permisos al nuevo. Quien puede dar ese rol puede dar también el nuevo.
@@ -49,7 +49,7 @@ Se abre la página del rol nuevo. Ahí cambias sus permisos y, en **Uso del rol*
 
 ## Dar un rol durante un tiempo
 
-En la página de una categoría o de un curso, en **Administración › Cursos**, la pestaña **Roles** dice a quién se dio un rol ahí. Pulsa **Asignar un rol aquí**, elige la persona y el rol y, si quieres, **Desde** y **Hasta**: el rol solo vale entre esos días y termina solo. Para cambiar el periodo de un rol que alguien ya tiene, asígnalo de nuevo con el periodo nuevo.
+La pestaña **Roles** dice a quién se dio un rol en un lugar. La de una categoría está en su página, en **Administración › Cursos**; la de un curso está en el curso, en **Más › Roles y permisos**. Pulsa **Asignar un rol aquí**, elige la persona y el rol y, si quieres, **Desde** y **Hasta**: el rol solo vale entre esos días y termina solo. Para cambiar el periodo de un rol que alguien ya tiene, asígnalo de nuevo con el periodo nuevo.
 
 Un rol que viene de una matrícula o de un grupo también aparece ahí, y se retira desde donde vino.
 
@@ -96,7 +96,7 @@ Con `access.role.manage` puedes hacer que un rol exija un segundo factor. Quien 
 Con `access.view_as`, que tienen los administradores, los gestores y los profesores, ves una categoría o un curso tal y como los ve otro rol, por ejemplo como estudiante. Solo puedes elegir los roles que el tuyo tiene [permitidos](#roles-asignables).
 
 - Para ver una categoría, ábrela en **Administración › Cursos** y pulsa **Ver como**.
-- Para ver un curso, ábrelo y pulsa **Ver como**, o elige **Ver el curso con el rol de** alguien en sus participantes. Consulta [ver como estudiante](/es/teachers/people-and-rules/#ver-como-estudiante).
+- Para ver un curso, ábrelo y elige **Más › Ver como**, o elige **Ver el curso con el rol de** alguien en sus participantes. Consulta [ver como estudiante](/es/teachers/people-and-rules/#ver-como-estudiante).
 
 Elige el rol y pulsa **Ver**. Si iniciaste sesión hace más de 15 minutos, antes escribes tu contraseña. A partir de ahí:
 
