@@ -33,8 +33,9 @@ People take part in your course through its ways in. **Add a way in** asks how p
 - **Enrolled by hand**: you enrol people yourself, one or many at once; Kampus says what happened to each one.
 - **They enrol themselves**: the page of the course offers it to those who do not take part yet. It can ask for a key, wait for your approval, or both.
 - **Members of a system group**: the members of a group of your campus, such as a cohort. Kampus enrols those who join the group and removes those who leave it; you do not enrol or remove them by hand. **Synchronise** does it at once.
+- **Open to guests**: people read the course without enrolling. See [below](#guests).
 
-Each one has a name, which people read, and gives a role (learner, for example). It can also have:
+Each one has a name, which people read, and, except for guests, gives a role (learner, for example). It can also have:
 
 | Field | What it does |
 | --- | --- |
@@ -52,12 +53,18 @@ You can only add a way in that gives a role you are allowed to give: a teacher c
 
 **Keys**, beside a way in people enrol themselves through, sets the key of the whole course and one for each group. Whoever writes the key of a group joins the course and that group. A new key replaces the one before and is not shown again, so write it down before you save it.
 
+### Guests
+
+With **Open to guests**, whoever can see the course reads its content without enrolling, from the date and until the date you set if you want. Guests only read: they cannot hand anything in, belong to no group, and appear in no list, grade or report. If the course also lets people enrol themselves, its page keeps offering it to them.
+
+Turn it off, or delete it, and the course is again only for those who take part. What someone who has not signed in may see is decided by whoever administers the campus, in [access methods](/administrators/accounts/#ways-of-joining-and-signing-in).
+
 ## Managing enrolments
 
 **Suspend** an enrolment and **Activate** it later: while it is suspended the person does not take part and loses the role, and nothing is deleted. **Edit** changes its start and its end, and **Take out** removes it. Removing an enrolment never deletes the person's grades or progress, and only takes away what that enrolment gave: a role given by hand, or by another enrolment, stays.
 
 ## Groups
 
-In **Groups**, **Create a group** and drag people onto it, or use **Add a participant**. **Create a set of groups** gathers several to organise an activity, such as the teams of a project. Only people who take part in the course can be in its groups. [Your course](/teachers/your-course/#groups) explains who sees each one.
+In **Groups**, **Create a group** and drag people onto it, or choose **Add people** in the group: find them by name, tick as many as you need and add them together. A group with many members shows the first ones, and **Show all** the rest. **Create a set of groups** gathers several to organise an activity, such as the teams of a project. Only people who take part in the course can be in its groups. [Your course](/teachers/your-course/#groups) explains who sees each one.
 
 While people take part in a published course it cannot go back to draft.

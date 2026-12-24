@@ -5,11 +5,19 @@ sidebar:
   order: 4
 ---
 
-<!-- covers: renameTerms, defineCustomField, arrangeLayout, editTheme, createRule, switchFeature, shareCustomisation -->
+<!-- covers: manageLanguagePacks, renameTerms, defineCustomField, arrangeLayout, editTheme, createRule, switchFeature, shareCustomisation -->
 
 Available since 0.1.0.
 
 Customisation changes Kampus without code. Everything here is set in a scope (the platform, a campus, a category, a course or a section) and applies there and below: the nearest scope that sets something wins, unless a scope above **locks** it. Every answer says where its value came from, and every change is recorded with who made it, before and after.
+
+## The languages of your campus
+
+**Administration › Appearance › Languages** lists every language Kampus has texts for, with how much of each one is translated. Turn on the ones your campus offers: people choose among them, at the foot of every page and in their account, and texts such as notifications are written in them. A text a language still lacks reads in English, which is the base and always stays installed.
+
+**Default language** is the one for whoever has not chosen any and whose browser asks for none of those installed. To uninstall it, choose another one first. Uninstalling a language deletes nothing: install it again and everything written in it is back.
+
+Whoever runs the platform sets the languages of every campus in the same page, and may lock them; a campus then sees them without being able to change them. New languages arrive with a new version of Kampus.
 
 ## The words of your campus
 

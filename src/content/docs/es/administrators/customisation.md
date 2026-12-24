@@ -9,6 +9,14 @@ Disponible desde 0.1.0.
 
 La personalización cambia Kampus sin código. Todo se fija en un ámbito (la plataforma, un campus, una categoría, un curso o una sección) y vale ahí y debajo: gana el ámbito más cercano que lo fija, salvo que un ámbito superior lo **bloquee**. Cada respuesta dice de dónde viene su valor, y cada cambio queda registrado con quién lo hizo, el antes y el después.
 
+## Los idiomas de tu campus
+
+**Administración › Apariencia › Idiomas** muestra todos los idiomas para los que Kampus tiene textos, con cuánto está traducido cada uno. Activa los que ofrece tu campus: las personas eligen entre ellos, al pie de cada página y en su cuenta, y en ellos se escriben textos como las notificaciones. Un texto que a un idioma todavía le falta se lee en inglés, que es la base y siempre queda instalado.
+
+El **Idioma predeterminado** es el de quien no ha elegido ninguno y cuyo navegador no solicita ninguno de los instalados. Para desinstalarlo, elige antes otro. Desinstalar un idioma no borra nada: instálalo de nuevo y todo lo escrito en él vuelve.
+
+Quien administra la plataforma fija en la misma página los idiomas de todos los campus, y puede bloquearlos; entonces el campus los ve sin poder cambiarlos. Los idiomas nuevos llegan con una versión nueva de Kampus.
+
 ## Las palabras de tu campus
 
 Kampus llama a las cosas por su nombre habitual: curso, categoría, sección. Con `customise.term.manage` las renombras, por idioma, con singular y plural: una facultad puede llamar «asignaturas» a sus cursos mientras otra sigue con «cursos». Un idioma que no renombras conserva la palabra declarada, y quitar tu palabra recupera la de arriba.
