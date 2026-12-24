@@ -9,7 +9,7 @@ Disponible desde 0.1.0.
 
 ## Ajustes
 
-Los ajustes del campus están en **Administración**, una página por cada parte de Kampus, en la pestaña de aquello de lo que trata: los de los cursos en **Cursos**, los de las cuentas en **Personas**, los de los mensajes en **General**, los de cada plugin en **Plugins**. El buscador de la administración es el camino más corto: encuentra un ajuste por su nombre, su ayuda o su clave.
+Los ajustes del campus están en **Administración**, una página por cada parte de Kampus, en la pestaña de aquello de lo que trata: **Ajustes de cursos** en **Cursos**, **Ajustes de cuentas y acceso** en **Personas**, **Ajustes de notificaciones y mensajes** en **General**, los de cada plugin en **Plugins**. El buscador de la administración es el camino más corto: encuentra un ajuste por su nombre, su ayuda o su clave.
 
 Los ajustes de un curso están en la pestaña **Ajustes** del curso, los de una categoría en la pestaña **Ajustes** de su página, y los de una forma de registrarse o de iniciar sesión, en **Personas › Métodos de acceso**.
 

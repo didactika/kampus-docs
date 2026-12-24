@@ -76,6 +76,6 @@ The page of your course is made of widgets on a grid: its content, its summary, 
 - The content and the summary are always there. They can be moved, but not removed.
 - A widget with a lock was placed by your campus or your category, and stays as they left it.
 
-Everyone in the course sees the page as you arrange it. **Reset** goes back to the one of your campus.
+Everyone in the course sees the page as you arrange it. **Restore the original widgets** goes back to the one of your campus: it asks first, and what the course teaches does not change.
 
 **Presentation of the course content** (its sections one under another, or another way your campus has installed) is in **Settings › How it works**. The colours come from the theme of your campus.

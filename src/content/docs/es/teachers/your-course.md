@@ -74,6 +74,6 @@ La página de tu curso está hecha de widgets sobre una cuadrícula: su contenid
 - El contenido y el resumen están siempre. Se pueden mover, pero no quitar.
 - Un widget con un candado lo colocó tu campus o tu categoría, y se queda como lo dejaron.
 
-Todas las personas del curso ven la página como tú la organizas. **Restablecer** vuelve a la de tu campus.
+Todas las personas del curso ven la página como tú la organizas. **Restaurar los widgets originales** vuelve a la de tu campus: antes te pregunta, y lo que enseña el curso no cambia.
 
 **Presentación del contenido del curso** (sus secciones una debajo de otra, u otra forma que haya instalado tu campus) está en **Ajustes › Funcionamiento**. Los colores vienen del tema de tu campus.

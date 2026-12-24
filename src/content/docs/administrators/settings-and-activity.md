@@ -11,7 +11,7 @@ Available since 0.1.0.
 
 ## Settings
 
-The settings of the campus are in **Administration**, a page for each part of Kampus, in the tab of what it is about: those of courses in **Courses**, those of accounts in **People**, those of messages in **General**, those of each plugin in **Plugins**. The search of the administration is the shortest way: it finds a setting by its name, its help or its key.
+The settings of the campus are in **Administration**, a page for each part of Kampus, in the tab of what it is about: **Course settings** in **Courses**, **Account and access settings** in **People**, **Notification and message settings** in **General**, those of each plugin in **Plugins**. The search of the administration is the shortest way: it finds a setting by its name, its help or its key.
 
 The settings of a course are in the **Settings** tab of the course, those of a category in the **Settings** tab of its page, and those of a way of joining or signing in, in **People › Access methods**.
 

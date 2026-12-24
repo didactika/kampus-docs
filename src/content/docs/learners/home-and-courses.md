@@ -36,7 +36,7 @@ It is made of **widgets**, and you can make it yours:
 3. The bar over each widget pins it in its place, opens its configuration and removes it. Some texts are written on the widget itself.
 4. Turn Edit mode off. Everything was saved as you did it.
 
-What you change is only yours. **Reset** brings back the home of the campus. A widget with a lock was placed by the campus, and stays where it is.
+What you change is only yours. **Restore the original widgets** brings back the home of the campus, after asking you. A widget with a lock was placed by the campus, and stays where it is.
 
 ## My courses
 

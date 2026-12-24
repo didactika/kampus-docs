@@ -34,7 +34,7 @@ Está hecho de **widgets**, y puedes hacerlo tuyo:
 3. La barra sobre cada widget lo fija en su sitio, abre su configuración y lo elimina. Algunos textos se escriben sobre el propio widget.
 4. Desactiva el modo de edición. Todo se ha ido guardando.
 
-Lo que cambias es solo tuyo. **Restablecer** devuelve el inicio del campus. Un widget con un candado lo colocó el campus, y se queda donde está.
+Lo que cambias es solo tuyo. **Restaurar los widgets originales** devuelve el inicio del campus, después de preguntarte. Un widget con un candado lo colocó el campus, y se queda donde está.
 
 ## Mis cursos
 
