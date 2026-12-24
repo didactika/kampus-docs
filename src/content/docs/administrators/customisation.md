@@ -39,7 +39,7 @@ With `customise.flag.manage` you turn features on or off in a scope. Turning one
 | --- | --- | --- |
 | `courses.groups` | Yes | Nobody can create groups in the courses below; existing groups stay |
 
-A course or a section can turn a feature back on, unless a scope above locks it off.
+A course or a section can turn a feature back on, unless a scope above locks it off. **Use the default**, beside a feature you have set, removes your choice, and the feature is again as it comes by default.
 
 ## Custom fields on courses
 
@@ -149,7 +149,7 @@ Each time a rule reacts, Kampus records it: succeeded, failed with the reason, o
 
 A package copies customisation from one scope to another, or to another campus. With `customise.package.manage` you export what a scope sets itself, of the kinds you choose: terms, flags, fields (without their values), layouts, menus, the theme and rules. What the scope takes from above is not exported.
 
-Importing goes in two steps. First Kampus reads the package and checks every item against the scope it goes into: that the parts of Kampus there declare it, that nothing above locks it, and that you hold the permission of each kind. It shows the differences, what it adds and what it changes, with the value before. Nothing changes until you apply it; then everything is written at once, or nothing is, and the history shows it as one change. A package is applied once.
+Importing goes in two steps. First Kampus reads the package and checks every item against the scope it goes into: that the parts of Kampus there declare it, that nothing above locks it, and that you hold the permission of each kind. What needs something this campus does not have, such as a part of Kampus or a menu, is listed with what it is missing, and the rest can be applied without it. It shows the differences, what it adds and what it changes, with the value before. Nothing changes until you apply it; then everything is written at once, or nothing is, and the history shows it as one change. A package is applied once.
 
 An import adds and changes, it never removes. A field keeps its type: a field of the same code with another type is refused. Rules are matched by name, and you become their owner. A rule parameter that names a record, such as a group, keeps naming that record: check rules after importing them into another course.
 
