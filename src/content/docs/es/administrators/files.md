@@ -1,6 +1,6 @@
 ---
 title: Ficheros y cuotas
-description: Cómo se guardan los ficheros, quién los lee, y cómo limitar el espacio que puede usar un campus, un curso o una persona.
+description: Cómo se guardan los ficheros, quién los lee, y cómo limitar el espacio que puede usar un campus, un curso o una persona y lo que los cursos muestran de otros sitios.
 sidebar:
   order: 5
 ---
@@ -12,6 +12,17 @@ Disponible desde 0.1.0.
 Cada fichero pertenece a algo: una foto de perfil a una persona, y más adelante el material de una actividad o una entrega a las suyas. Quien puede ver ese algo puede leer su fichero, y nadie más; un fichero que nadie adjuntó a nada en un día se elimina. El mismo contenido se guarda una sola vez, lo usen cuantos ficheros lo usen, y el contenido que ya no usa ningún fichero se borra a los siete días.
 
 Cuando el operador configura un antivirus, cada subida se escanea antes de guardarse, y el contenido infectado se rechaza con `files.infected`; nunca se guarda. Las imágenes tienen miniaturas de 256 píxeles por lado como mucho, hechas una sola vez en segundo plano y guardadas junto al original, que nunca cambia. Los enlaces a los ficheros duran cinco minutos. El contenido que podría ejecutarse en un navegador, como HTML o SVG, solo se descarga, nunca se abre dentro de Kampus.
+
+## Lo que los cursos envían y muestran
+
+Dos ajustes del campus dicen hasta dónde llegan los materiales de sus cursos:
+
+| Ajuste | Qué hace |
+| --- | --- |
+| Carpeta más grande que se descarga de una vez | Hasta qué tamaño se puede descargar una carpeta entera, en megabytes: 500 al principio. Con 0, ninguna carpeta se ofrece entera. Sus ficheros siempre se pueden abrir uno a uno |
+| Sitios que se muestran dentro de una página | Los sitios que un enlace puede mostrar dentro de la página de un curso, uno por línea, como `video.example.org`; con `*.example.org`, todos los que estén bajo ese nombre. Al principio está vacío, así que todos los enlaces se abren aparte |
+
+Un sitio que se muestra dentro de una página parece una parte de tu campus, así que añade solo aquellos en los que confías. Lo que haga con los datos de quien lo visita sigue sus propias normas.
 
 ## Cuotas
 
@@ -26,4 +37,5 @@ Un fichero cuenta desde que se adjunta a lo que lo posee hasta que se elimina. C
 
 | Permiso | Qué permite | Roles por defecto |
 | --- | --- | --- |
-| `files.quota.manage` | Fijar las cuotas de lugares y personas | Administradores, Gestor |
+| `files.quota.manage` | Fijar las cuotas de lugares y personas, y la carpeta más grande que se descarga de una vez | Administradores, Gestor |
+| `activity_link.sites.manage` | Elegir los sitios que los enlaces pueden mostrar dentro de una página | Administradores |

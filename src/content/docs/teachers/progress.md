@@ -2,7 +2,7 @@
 title: Progress
 description: What each activity asks of learners, how Kampus tracks it, and how to decide a state yourself.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 <!-- covers: configureCourseProgress, setProgressException -->
