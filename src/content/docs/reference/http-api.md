@@ -20,8 +20,9 @@ Scopes, principals, roles, grants, overrides and permission checks.
 | `GET /access/roles/{role}`<br/>A role with its values | — | 200 `RoleView` |
 | `PUT /access/roles/{role}/permissions/{permission}`<br/>Set the value a role gives a permission; null takes it away | `JSON` | 200 `RoleView` |
 | `PUT /access/roles/{role}/second-factor`<br/>Whether whoever holds a role must sign in with a second factor | `JSON` | 200 `RoleView` |
+| `GET /access/scopes/{scope}/abilities`<br/>What the caller may do in a scope: the permissions a check there would allow | — | 200 `PermissionInfo[]` |
 | `GET /access/scopes/{scope}/explain`<br/>Why a principal may or may not use a permission in a scope (query `principal` and `permission`) | — | 200 `Decision` |
-| `GET /access/scopes/{scope}/grants`<br/>The roles granted in a scope itself, newest first | — | 200 `GrantView[]` |
+| `GET /access/scopes/{scope}/grants`<br/>The roles granted in a scope itself, newest first, a thousand at most (query `role`, `limit`, `after`) | — | 200 `GrantView[]` |
 | `POST /access/scopes/{scope}/grants`<br/>Grant a role to a principal in a scope | `JSON` | 201 `Identified` |
 | `GET /access/scopes/{scope}/overrides`<br/>The values a scope gives permissions for roles, in place of theirs | — | 200 `OverrideView[]` |
 | `PUT /access/scopes/{scope}/overrides/{role}/{permission}`<br/>Override the value of a permission for a role in a scope and below; null takes the override away | `JSON` | 204 — |
@@ -70,11 +71,12 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | `POST /identity/auth/recovery/needs`<br/>What completing a recovery needs besides its link | `JSON` | 200 `RecoveryNeeds` |
 | `POST /identity/auth/second-factor`<br/>Complete a sign-in with a second factor | `JSON` | 200 `SignInAnswer` |
 | `POST /identity/auth/second-factor/email-code`<br/>Send a code by email for a pending sign-in | `JSON` | 202 — |
+| `POST /identity/auth/second-factor/setup`<br/>A new secret for the first authenticator app of a pending sign-in that needs one, confirmed with the proof `enrol_totp` | `JSON` | 200 `TotpSetup` |
 | `POST /identity/auth/sign-in`<br/>Sign in with a credential; a second factor may follow | `JSON` | 200 `SignInAnswer` |
 | `POST /identity/auth/sign-out`<br/>Close the session of the cookie | — | 204 — |
 | `POST /identity/auth/sign-up`<br/>Sign up with an email; the answer is the same whether it has an account | `JSON` | 202 — |
 | `POST /identity/auth/step-up`<br/>Prove the password again to raise the session for sensitive changes | `JSON` | 200 `SteppedUp` |
-| `GET /identity/campuses/{campus}/accounts`<br/>The accounts of a campus, newest first, a page at a time (query `q`, `status`, `kind`, `limit`, `after`) | — | 200 `Page` |
+| `GET /identity/campuses/{campus}/accounts`<br/>The accounts of a campus, newest first, a page at a time (query `q`, `status`, `kind`, `ids`, `limit`, `after`); deleted ones only with `status=deleted` | — | 200 `Page` |
 | `POST /identity/campuses/{campus}/accounts`<br/>Invite a person to a campus, or create them active with a password chosen for them | `JSON` | 201 `Identified2` |
 | `GET /identity/campuses/{campus}/accounts/by-reference/{system}/{external_id}`<br/>The account a system knows by an identifier in a campus | — | 200 `Account` |
 | `POST /identity/campuses/{campus}/accounts/transitions`<br/>Suspend, reactivate or delete several accounts of a campus, each on its own | `JSON` | 200 `Outcome[]` |
@@ -106,7 +108,7 @@ Uploads, de-duplicated storage and permission-checked serving of files.
 
 | Operation | Takes | Answers |
 | --- | --- | --- |
-| `GET /files/content/{id}`<br/>The content behind a signed link | — | 200 `application/octet-stream` |
+| `GET /files/content/{id}`<br/>The content behind a signed link; with Range, 206 and the part asked for | — | 200 `application/octet-stream` |
 | `GET /files/files/{id}`<br/>A file the caller may read | — | 200 `File` |
 | `GET /files/files/{id}/conversions/{kind}`<br/>A conversion of a file, such as its thumbnail; 202 while it is queued | — | 200 `Conversion` |
 | `POST /files/files/{id}/url`<br/>A signed link that reads the file for a few minutes | — | 200 `SignedUrl` |
@@ -115,8 +117,9 @@ Uploads, de-duplicated storage and permission-checked serving of files.
 | `GET /files/scopes/{scope}/quota`<br/>How much the files of a scope may take, and take | — | 200 `Quota` |
 | `PUT /files/scopes/{scope}/quota`<br/>Set the limit of a scope; no limit with null | `JSON` | 200 `Quota` |
 | `POST /files/uploads`<br/>Open an upload into an area of a scope | `JSON` | 201 `Upload` |
+| `GET /files/uploads/{id}`<br/>An upload of the caller, with how much of its content arrived | — | 200 `Upload` |
 | `POST /files/uploads/{id}`<br/>Complete an upload into a file | — | 201 `File` |
-| `PUT /files/uploads/{id}`<br/>Send the content of an open upload | `application/octet-stream` | 200 `Upload` |
+| `PUT /files/uploads/{id}`<br/>Send the content of an open upload, or with Content-Range the part that goes on where the upload is | `application/octet-stream` | 200 `Upload` |
 
 ## `customise`
 
@@ -190,12 +193,13 @@ Profiles, preferences and system groups.
 | `PATCH /users/me/preferences`<br/>Set some preferences of the caller; null clears one | `JSON` | 204 — |
 | `GET /users/me/profile`<br/>The profile of the caller, with its version as ETag | — | 200 `Profile` |
 | `PUT /users/me/profile`<br/>Replace the profile of the caller | `JSON` | 200 `Profile` |
+| `GET /users/scopes/{scope}/roles/{role}/members`<br/>The people who hold a role in a scope, with their names, the last to receive it first, a page at a time (query `limit`, `after`) | — | 200 `Page5` |
 | `GET /users/scopes/{scope}/system-groups`<br/>The system groups of a scope, by name, with how many people each holds | — | 200 `GroupSummary[]` |
 | `POST /users/scopes/{scope}/system-groups`<br/>Create a system group in a scope | `JSON` | 201 `Identified4` |
 | `PUT /users/scopes/{scope}/system-groups/by-reference/{system}/{external_id}`<br/>The group a system knows by an identifier; 201 when it was created in the scope | `JSON` | 200 `Identified4` |
 | `GET /users/system-groups/{id}`<br/>A system group | — | 200 `SystemGroup` |
 | `POST /users/system-groups/{id}/apply-rule`<br/>Apply the rule of a group to its members now | — | 200 `Applied2` |
-| `GET /users/system-groups/{id}/members`<br/>The members of a system group | — | 200 `Member2[]` |
+| `GET /users/system-groups/{id}/members`<br/>The members of a system group | — | 200 `Member[]` |
 | `DELETE /users/system-groups/{id}/members/{account}`<br/>Remove a member | — | 204 — |
 | `PUT /users/system-groups/{id}/members/{account}`<br/>Add a member by hand | — | 204 — |
 | `GET /users/system-groups/{id}/references`<br/>The identifiers systems give a group | — | 200 `ExternalReference[]` |
@@ -250,7 +254,7 @@ Categories, courses, sections, groups and group sets.
 | `DELETE /courses/groups/{id}`<br/>Delete a group | — | 204 — |
 | `GET /courses/groups/{id}`<br/>A group the caller sees, with its version as ETag | — | 200 `Group` |
 | `PUT /courses/groups/{id}`<br/>Replace a group | `JSON` | 200 `Group` |
-| `GET /courses/groups/{id}/members`<br/>The members of a group with their origin | — | 200 `Member[]` |
+| `GET /courses/groups/{id}/members`<br/>The members of a group with their names and their origin; deleted accounts are left out | — | 200 `NamedMember[]` |
 | `POST /courses/groups/{id}/members`<br/>Add a participant to a group by hand | `JSON` | 204 — |
 | `DELETE /courses/groups/{id}/members/{account}`<br/>Remove a manual membership | — | 204 — |
 | `DELETE /courses/saved-searches/{id}`<br/>Delete a saved search | — | 204 — |
@@ -273,10 +277,11 @@ Method instances, enrolments and requests to join.
 | --- | --- | --- |
 | `GET /enrol/campuses/{campus}/enrolments/by-reference/{system}/{external_id}`<br/>The enrolment a system knows by an identifier in a campus | — | 200 `Enrolment` |
 | `GET /enrol/courses/{id}/door`<br/>What the caller finds at the door of a course: whether they are in, what they must do first and the ways in they may take | — | 200 `Door` |
-| `GET /enrol/courses/{id}/enrolment-instances`<br/>The enrolment instances of a course | — | 200 `Instance[]` |
+| `GET /enrol/courses/{id}/enrolment-instances`<br/>The enrolment instances of a course, each with how many people are enrolled through it | — | 200 `CountedInstance[]` |
 | `POST /enrol/courses/{id}/enrolment-instances`<br/>Add an enrolment instance to a course | `JSON` | 201 `Instance` |
 | `GET /enrol/courses/{id}/enrolment-requests`<br/>The pending enrolment requests of a course | — | 200 `NamedRequest[]` |
-| `GET /enrol/courses/{id}/participants`<br/>The enrolments of a course (query `active`) | — | 200 `Participant[]` |
+| `GET /enrol/courses/{id}/participants`<br/>The enrolments of a course in the order they were made (query `active`, `limit` up to 500, `after`); the `Link` header leads to the next ones | — | 200 `Participant[]` |
+| `GET /enrol/courses/{id}/people`<br/>A page of the enrolments of a course by name (query `search`, `active`, `limit`, `after`) | — | 200 `People` |
 | `DELETE /enrol/enrolment-instances/{id}`<br/>Delete an enrolment instance with its enrolments | — | 204 — |
 | `GET /enrol/enrolment-instances/{id}`<br/>An enrolment instance, with its version as ETag | — | 200 `Instance` |
 | `PUT /enrol/enrolment-instances/{id}`<br/>Replace the settings of an enrolment instance | `JSON` | 200 `Instance` |
@@ -321,6 +326,7 @@ Course modules: activities and materials placed in the sections of a course.
 | `PUT /activities/course-modules/{id}/references/{system}`<br/>Give a course module the identifier a system uses for it | `JSON` | 200 `ExternalReference[]` |
 | `POST /activities/course-modules/{id}/restore`<br/>Restore a course module from the recycle bin | — | 200 `Module` |
 | `GET /activities/courses/{id}/bin`<br/>The recycle bin of a course | — | 200 `BinItem[]` |
+| `GET /activities/courses/{id}/course-modules`<br/>The course modules of a course, section by section, as the caller may see them | — | 200 `Module[]` |
 | `DELETE /activities/exceptions/{id}`<br/>Remove an exception | — | 204 — |
 | `GET /activities/sections/{id}/conditions`<br/>The access conditions of a section | — | 200 `JSON` |
 | `PUT /activities/sections/{id}/conditions`<br/>Replace the access conditions of a section; null removes them | `JSON` | 200 `JSON` |
@@ -337,17 +343,18 @@ Academic records: the grade records of a course, their categories and the grades
 | --- | --- | --- |
 | `GET /records/courses/{id}/exports`<br/>The exports of grades of a course | — | 200 `Export[]` |
 | `POST /records/courses/{id}/exports`<br/>Ask for an export of the grades of a course | `JSON` | 202 `Export` |
-| `GET /records/courses/{id}/grader-report`<br/>A page of the grader report of a course (query `limit`, `after`) | — | 200 `Report` |
+| `GET /records/courses/{id}/grader-report`<br/>A page of the grader report of a course, by name (query `search`, `active`, `limit`, `after`) | — | 200 `Report` |
 | `GET /records/courses/{id}/grades/{account}`<br/>The grades of a person in a course | — | 200 `Grade[]` |
 | `GET /records/courses/{id}/letters`<br/>The letters that apply to a course, if any | — | 200 `JSON` |
 | `GET /records/courses/{id}/my-grades`<br/>The grades of the caller in a course | — | 200 `Grade[]` |
-| `GET /records/courses/{id}/records`<br/>The tree of categories and grade records of a course | — | 200 `Tree` |
+| `GET /records/courses/{id}/records`<br/>The categories and grade records of a course, with the scales and letters they use and how grades are shown | — | 200 `Tree` |
 | `POST /records/courses/{id}/records/categories`<br/>Add a category to the records of a course | `JSON` | 201 `Category2` |
 | `POST /records/courses/{id}/records/items`<br/>Add a grade record to a course | `JSON` | 201 `Record` |
 | `GET /records/courses/{id}/scales`<br/>The scales a course may use | — | 200 `Scale[]` |
 | `GET /records/exports/{id}`<br/>An export of grades | — | 200 `Export` |
 | `DELETE /records/record-categories/{id}`<br/>Delete a category of records | — | 204 — |
 | `PUT /records/record-categories/{id}`<br/>Replace a category of records | `JSON` | 200 `Category2` |
+| `POST /records/record-categories/{id}/move`<br/>Move a category of records, with everything in it, under another and/or to another place | `JSON` | 200 `Category2` |
 | `DELETE /records/records/{id}`<br/>Delete a grade record | — | 204 — |
 | `GET /records/records/{id}`<br/>A grade record, with its version as ETag | — | 200 `Record` |
 | `PUT /records/records/{id}`<br/>Replace a grade record | `JSON` | 200 `Record` |
@@ -366,10 +373,13 @@ Academic records: the grade records of a course, their categories and the grades
 | `PUT /records/records/{id}/grades/{account}/override`<br/>Override the grade of a person | `JSON` | 200 `GradeChange` |
 | `DELETE /records/records/{id}/lock`<br/>Unlock a grade record | — | 200 `Record` |
 | `PUT /records/records/{id}/lock`<br/>Lock a grade record against changes | — | 200 `Record` |
+| `POST /records/records/{id}/move`<br/>Move a grade record to another category and/or place | `JSON` | 200 `Record` |
+| `DELETE /records/scopes/{id}/letters`<br/>Remove the letters of a scope, so those of the scope above apply | — | 204 — |
 | `GET /records/scopes/{id}/letters`<br/>The letters defined in a scope, if any | — | 200 `JSON` |
 | `POST /records/scopes/{id}/letters`<br/>Define the letters of a scope | `JSON` | 201 `LetterSet` |
 | `GET /records/scopes/{id}/scales`<br/>The scales defined in a scope | — | 200 `Scale[]` |
 | `POST /records/scopes/{id}/scales`<br/>Define a scale in a scope | `JSON` | 201 `Scale` |
+| `DELETE /records/scopes/{id}/scales/{code}`<br/>Stop offering a scale a scope defines; what is graded with it keeps it | — | 204 — |
 
 ## `progress`
 
@@ -398,7 +408,7 @@ Progress: whether a person has done what a course module asks, derived from rule
 | `GET /progress/courses/{id}/my-progress`<br/>Where the caller stands in every course module of a course | — | 200 `ActivityState[]` |
 | `GET /progress/courses/{id}/prerequisites`<br/>The courses that must be complete before a course | — | 200 `Prerequisites` |
 | `PUT /progress/courses/{id}/prerequisites`<br/>Replace the prerequisites of a course | `JSON` | 200 `Prerequisites` |
-| `GET /progress/courses/{id}/progress-report`<br/>A page of the progress report of a course (query `limit`, `after`) | — | 200 `ProgressReport` |
+| `GET /progress/courses/{id}/progress-report`<br/>A page of the progress report of a course, by name (query `search`, `active`, `completed`, `limit`, `after`) | — | 200 `ProgressReport` |
 | `GET /progress/courses/{id}/rules`<br/>What each course module of a course requires to be complete | — | 200 `ModuleRules[]` |
 | `GET /progress/courses/{id}/states/{account}`<br/>Where a person stands in every course module of a course | — | 200 `ActivityState[]` |
 | `PUT /progress/criteria/{id}/approvals/{account}`<br/>Approve a person on a criterion that needs a person | — | 204 — |

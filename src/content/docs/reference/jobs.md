@@ -32,7 +32,6 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `identity.purge` | Remove expired one-time tokens and sessions, and sign-in attempts past their retention | 3 | `0 3 * * *` UTC |
-| `identity.run_deletions` | Delete the accounts whose grace period ended, leaving their tombstones | 5 | `15 * * * *` UTC |
 | `identity.deliver_notice` | Deliver a notice to the owner of an account, such as an invitation | 6 | on demand |
 
 ## `files`
@@ -42,7 +41,8 @@ Uploads, de-duplicated storage and permission-checked serving of files.
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `files.convert` | Make a conversion of some content, such as a thumbnail | 5 | on demand |
-| `files.purge` | Remove expired uploads, files nobody attached, and content past its time in the trash | 3 | `20 * * * *` UTC |
+| `files.purge` | Remove expired uploads, files without an owner, and content past its time in the trash | 3 | `20 * * * *` UTC |
+| `files.sweep` | Find the content of the store no record knows, and put it in the trash | 3 | `40 2 * * 0` UTC |
 
 ## `customise`
 
@@ -51,6 +51,7 @@ Terminology, feature flags, custom fields, layouts, menus and themes resolved th
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `customise.apply_template` | Discard the own arrangements of the pages a page template reaches | 5 | on demand |
+| `customise.purge` | Remove the runs of rules and the imports of packages past their retention | 3 | `15 4 * * *` UTC |
 
 ## `courses`
 
@@ -67,7 +68,9 @@ Method instances, enrolments and requests to join.
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `enrol.sync` | Bring the enrolments of every system group instance in step with its group | 5 | `*/15 * * * *` UTC |
+| `enrol.sync_instance` | Bring the enrolments of one system group instance in step with its group | 5 | on demand |
 | `enrol.run_expiry` | Apply the expiry rule to the enrolments whose end has passed | 5 | `5 * * * *` UTC |
+| `enrol.purge_attempts` | Delete the old attempts with self-enrolment keys | 3 | `15 4 * * *` UTC |
 
 ## `activities`
 
@@ -104,7 +107,9 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `notify.deliver` | Send the notifications of email and push whose time came | 3 | `* * * * *` UTC |
+| `notify.announce_message` | Notify the members of a conversation of a new message | 5 | on demand |
 | `notify.message_purge` | Purge the messages every member deleted and those older than their campus keeps | 3 | `40 3 * * *` UTC |
+| `notify.notification_purge` | Remove the notifications older than their campus keeps, with their deliveries | 3 | `10 4 * * *` UTC |
 
 ## `calendar`
 

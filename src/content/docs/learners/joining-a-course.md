@@ -28,7 +28,9 @@ Open a course you do not take part in yet. If it lets you enrol yourself, its pa
 | **Someone approves each request** | Choose **Ask to join**, and write a message for whoever decides if you want. You take part once it is approved |
 | **No places left**, or a date when it opens | You cannot join that way for now |
 
-It also says how long the enrolment lasts, when it has an end. If the course asks you to complete others first, it lists the ones you are missing. If it shows no way to join, only its teachers can enrol you.
+It also says how long the enrolment lasts, when it has an end. If the course asks you to complete others first, it lists the ones you are missing. If it offers no way to join, only its teachers can enrol you.
+
+Some courses are open to guests: you can read their content without enrolling, and the page says that you are reading as a guest. To hand something in, be graded or keep your progress you have to join.
 
 If a key is wrong, Kampus only says so, without hints; after five wrong keys in an hour you have to wait before trying again.
 

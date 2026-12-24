@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+<!-- covers: buildPlugin -->
+
 Kampus is made of **components**. Each has a name, a version, a maturity and the releases of Kampus it works with, and the server checks all of them before it starts. There are three kinds:
 
 | Component | What it is | Examples |

@@ -9,6 +9,15 @@ sidebar:
 
 People choose the channels of each type in their notification preferences; a **required** type cannot be turned off.
 
+## `enrol`
+
+Method instances, enrolments and requests to join.
+
+| Type | What it tells | Channels | Required |
+| --- | --- | --- | --- |
+| `enrol.request_approved` | Your request to join a course was approved | `inbox`, `email` | no |
+| `enrol.request_rejected` | Your request to join a course was rejected | `inbox`, `email` | no |
+
 ## `records`
 
 Academic records: the grade records of a course, their categories and the grades people get.
