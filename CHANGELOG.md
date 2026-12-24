@@ -6,6 +6,7 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- New guides of surveys: for teachers, the questions, those asked only to some, answers without names, the results and the reminders; for learners, how to answer one and what is kept of them, in English and Spanish.
 - New guides of choices: for teachers, how one is prepared, who chose what and how to answer for others; for learners, how to answer one, in English and Spanish.
 - New guide for teachers of folders, links and labels, and how a file is offered; those of learners and administrators tell how a folder is taken whole, how a link opens and which sites a campus lets in its pages, in English and Spanish. Starting an activity again is told with its button.
 - For plugin developers: a type of activity says what its tables hold, files among them, and Kampus copies them, starts them again and takes them to another campus. The poll of the tutorial does so.
