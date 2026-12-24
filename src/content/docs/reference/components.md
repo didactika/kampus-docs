@@ -296,7 +296,7 @@ Moves something of a list one place up or down, beside dragging it, so the keybo
 
 ### Pager
 
-The pages of a list, under it, as Didactika's lists have them: how many items per page on one side, from the sizes the list offers (12, 24, 48 and 96 unless it says others), only those smaller than the list, and All when the list has at most 500 items, chosen only on purpose; and on the other the range shown and the previous and next arrows. With 5, 10 and 200 offered and 10 items, the choice is 5 or All; when only one choice is left, none is shown.
+The pages of a list, under it, as Didactika's lists have them: how many items per page on one side, from the sizes the list offers (12, 24, 48 and 96 unless it says others), only those smaller than the list, and All when the list has at most 500 items, chosen only on purpose; and on the other the range shown and the previous and next arrows. With 5, 10 and 200 offered and 10 items, the choice is 5 or All; when only one choice is left, none is shown. Of a list read by a cursor, whose length nobody counts, it says how many are known and whether more follow.
 
 ```tsx
 <Pager total={62} page={0} size={12} … />
@@ -304,7 +304,8 @@ The pages of a list, under it, as Didactika's lists have them: how many items pe
 
 | Prop | Type | Required | What it is |
 | --- | --- | --- | --- |
-| `total` | `number` | yes | How many items the list has. |
+| `total` | `number` | yes | How many items the list has, or is known to have when `more` follow. |
+| `more` | `boolean` | no | Whether more items follow those known, how many nobody says: there is a next page, and no All. |
 | `page` | `number` | yes | The page shown, from 0. |
 | `size` | `number` | yes | The items per page; 0 is the whole list. |
 | `onPage` | `(page: number) => void` | yes | Changes the page. |
@@ -312,7 +313,7 @@ The pages of a list, under it, as Didactika's lists have them: how many items pe
 | `preferred` | `number` | no | A size the list prefers, offered beside the usual ones. |
 | `sizes` | `number[]` | no | The sizes the list offers; 12, 24, 48 and 96 unless it says others. |
 | `allUpTo` | `number` | no | The largest list "All" is offered for: 500 unless it says another, such as what a server gives at once. |
-| `labels` | `{ perPage: string; all: string; previous: string; next: string; /** The range, as "1–12 of 62". */ range: (from: number, to: number, total: number) => string; }` | yes | The words of the pager. |
+| `labels` | `{ perPage: string; all: string; previous: string; next: string; /** The range, as "1–12 of 62", or "1–12 of more than 12" when more follow. */ range: (from: number, to: number, total: number, more: boolean) => string; }` | yes | The words of the pager. |
 
 ### PillSelect
 
