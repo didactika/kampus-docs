@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde 0.1.0.
 
-Un plugin añade algo al campus: un widget para las páginas, unas páginas propias, un tipo de actividad. **Administración › Plugins › Todos los plugins** los muestra todos:
+Un plugin añade algo al campus: un widget para las páginas, unas páginas propias, un tipo de actividad. **Administración › Plugins › Todos los plugins** los muestra todos, por tipo:
 
 | Origen | Qué es |
 | --- | --- |
