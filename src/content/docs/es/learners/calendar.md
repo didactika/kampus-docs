@@ -2,7 +2,7 @@
 title: Calendario
 description: Ver lo que ocurre en tus cursos, llevar tus propias entradas y tener tu calendario en el móvil.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 Disponible desde 0.1.0.

@@ -2,7 +2,7 @@
 title: People, settings and rules of your course
 description: Giving roles in your course, changing what a role may do there, seeing the course as a learner, its settings, its rules and its history.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 <!-- covers: grantRole, overridePermission, viewAsRole, changeSetting, createRule, reviewAuditLog -->

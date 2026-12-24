@@ -2,7 +2,7 @@
 title: Your data
 description: Asking for a copy of the personal data the campus keeps about you, or for the deletion of your account, and the policies you accept.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 <!-- covers: exportMyData -->

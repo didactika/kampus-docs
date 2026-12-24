@@ -2,7 +2,7 @@
 title: Messages
 description: Writing to other people, in pairs, in groups and in the groups of your courses.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 <!-- covers: sendMessage -->

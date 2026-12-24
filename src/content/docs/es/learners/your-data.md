@@ -2,7 +2,7 @@
 title: Tus datos
 description: Pedir una copia de los datos personales que el campus guarda sobre ti, o la eliminación de tu cuenta, y las políticas que aceptas.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 Disponible desde la 0.1.0.
