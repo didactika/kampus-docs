@@ -46,6 +46,7 @@ use kampus_db::Database;
 use kampus_module::ServiceContext;
 use kampus_progress::Progress;
 use sqlx::Row;
+use uuid::Uuid;
 
 use crate::module::NAME;
 use crate::permissions::{VIEW_RESULT, VOTE};
@@ -205,13 +206,14 @@ impl Polls {
         }
         let mut tx = self.db.begin().await?;
         sqlx::query(sql(format!(
-            "insert into {} (course_module_id, account_id, choice) values ($1, $2, $3)
+            "insert into {} (id, course_module_id, account_id, choice) values ($4, $1, $2, $3)
              on conflict (course_module_id, account_id) do update set choice = excluded.choice, voted_at = now()",
             self.table("vote")
         )))
         .bind(id.as_uuid())
         .bind(account.as_uuid())
         .bind(choice)
+        .bind(Uuid::now_v7())
         .execute(&mut *tx)
         .await
         .map_err(kampus_db::classify)?;

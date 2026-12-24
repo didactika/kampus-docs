@@ -28,7 +28,7 @@ Course modules: activities and materials placed in the sections of a course.
 | Type | What it is | Kind | Supports | Settings |
 | --- | --- | --- | --- | --- |
 | `activities.page` | A page of text | material | `copy` | `content`: text up to 100000 characters |
-| `activities.file` | A file to download | material | `copy`, `files` | — |
+| `activities.file` | A file to download | material | `copy`, `files` | `display`: one of `page`, `download` (default `page`) |
 
 ### Access conditions
 
@@ -57,3 +57,33 @@ Progress: whether a person has done what a course module asks, derived from rule
 | Condition | What it asks |
 | --- | --- |
 | `progress.state` | Another course module of the course is done, not done, passed or failed |
+
+## `activity_folder`
+
+Files kept together in folders.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activity_folder` | Files kept together in folders | material | `copy` | `about`: text up to 20000 characters<br/>`expanded`: yes or no (default `true`)<br/>`archive`: yes or no (default `true`) |
+
+## `activity_label`
+
+A text among the activities of a course.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activity_label` | A text among the activities of a course | material | `copy`, `inline` | `content`: text up to 20000 characters |
+
+## `activity_link`
+
+A link to another site.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activity_link` | A link to another site | material | `copy` | `address`: text up to 2000 characters<br/>`opens`: one of `new_tab`, `same_tab`, `inside` (default `new_tab`)<br/>`about`: text up to 20000 characters |

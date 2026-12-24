@@ -148,7 +148,7 @@ Uploads, de-duplicated storage and permission-checked serving of files.
 | `GET /files/content/{id}`<br/>The content behind a signed link; with Range, 206 and the part asked for | — | 200 `application/octet-stream` |
 | `GET /files/files/{id}`<br/>A file the caller may read | — | 200 `File` |
 | `GET /files/files/{id}/conversions/{kind}`<br/>A conversion of a file, such as its thumbnail; 202 while it is queued | — | 200 `Conversion` |
-| `POST /files/files/{id}/url`<br/>A signed link that reads the file for a few minutes | — | 200 `SignedUrl` |
+| `POST /files/files/{id}/url`<br/>A signed link that reads the file for a few minutes; with `download=true`, one that always saves it | — | 200 `SignedUrl` |
 | `POST /files/links`<br/>Signed links to several files at once, such as those of a text; those the caller may not read are left out | `JSON` | 200 `LinkedFile[]` |
 | `GET /files/people/{id}/quota`<br/>How much the files of a person may take, and take | — | 200 `Quota` |
 | `PUT /files/people/{id}/quota`<br/>Set the limit of a person; no limit with null | `JSON` | 200 `Quota` |
@@ -260,6 +260,7 @@ Categories, courses, sections, groups and group sets.
 | `GET /courses/campuses/{campus}/categories`<br/>Categories under a parent (query `parent`, the top when absent), as the caller sees them | — | 200 `Category[]` |
 | `POST /courses/campuses/{campus}/categories`<br/>Create a category under a parent and at a place | `JSON` | 201 `Category` |
 | `PUT /courses/campuses/{campus}/categories/by-reference/{system}/{external_id}`<br/>Update the category a system knows by an identifier; 201 when it was created last under its parent | `JSON` | 200 `Category` |
+| `GET /courses/campuses/{campus}/my-courses`<br/>A page of the courses of a campus the caller takes part in, with how many each view holds: query `q` (every word, ignoring case and accents), `view` (`all`, `in_progress`, `future`, `past`, `starred` or `put_away`; one put away is only in the last), `sort` (`name` or `newest`), `locale` (the reader's language), `limit` and `after` | — | 200 `MyCourses` |
 | `GET /courses/campuses/{campus}/saved-searches`<br/>The saved searches of the catalogue of a campus, in their order | — | 200 `SavedSearch[]` |
 | `POST /courses/campuses/{campus}/saved-searches`<br/>Add a saved search to the catalogue of a campus, after its others | `JSON` | 201 `SavedSearch` |
 | `PUT /courses/campuses/{campus}/saved-searches/order`<br/>Put the saved searches of a campus in a new order, naming each once | `JSON` | 200 `SavedSearch[]` |
@@ -287,6 +288,7 @@ Categories, courses, sections, groups and group sets.
 | `GET /courses/courses/{id}/groups`<br/>The groups of a course the caller may see | — | 200 `Group[]` |
 | `POST /courses/courses/{id}/groups`<br/>Create a group, optionally limited to a section | `JSON` | 201 `Group` |
 | `POST /courses/courses/{id}/move`<br/>Move a course to another category and/or another place | `JSON` | 200 `Course` |
+| `PUT /courses/courses/{id}/my-mark`<br/>Star a course the caller takes part in, or put it away in their own lists; nobody else sees it | `JSON` | 200 `CourseMark` |
 | `GET /courses/courses/{id}/sections`<br/>The sections of a course the caller sees, depth first | — | 200 `Section[]` |
 | `POST /courses/courses/{id}/sections`<br/>Add a section under a parent and at a place among its siblings | `JSON` | 201 `Section` |
 | `PUT /courses/courses/{id}/state`<br/>Publish, take back to draft, archive, unarchive or schedule deletion | `JSON` | 200 `Course` |
@@ -398,6 +400,7 @@ Academic records: the grade records of a course, their categories and the grades
 | `POST /records/courses/{id}/records/items`<br/>Add a grade record to a course | `JSON` | 201 `Record` |
 | `GET /records/courses/{id}/scales`<br/>The scales a course may use | — | 200 `Scale[]` |
 | `GET /records/exports/{id}`<br/>An export of grades | — | 200 `Export` |
+| `GET /records/my-courses`<br/>The total of the caller in each of some courses: query `course`, once for each, up to a hundred; one without a total, or whose grades the caller may not see, is left out | — | 200 `CourseTotal[]` |
 | `DELETE /records/record-categories/{id}`<br/>Delete a category of records | — | 204 — |
 | `PUT /records/record-categories/{id}`<br/>Replace a category of records | `JSON` | 200 `RecordCategory` |
 | `POST /records/record-categories/{id}/move`<br/>Move a category of records, with everything in it, under another and/or to another place | `JSON` | 200 `RecordCategory` |
@@ -458,6 +461,7 @@ Progress: whether a person has done what a course module asks, derived from rule
 | `GET /progress/courses/{id}/rules`<br/>What each course module of a course requires to be complete | — | 200 `ModuleRules[]` |
 | `GET /progress/courses/{id}/states/{account}`<br/>Where a person stands in every course module of a course | — | 200 `ActivityState[]` |
 | `PUT /progress/criteria/{id}/approvals/{account}`<br/>Approve a person on a criterion that needs a person | — | 204 — |
+| `GET /progress/my-courses`<br/>How far the caller has gone through each of some courses: query `course`, once for each, up to a hundred; one where progress does not follow the caller is left out | — | 200 `CourseAdvance[]` |
 
 ## `notify`
 
@@ -566,3 +570,24 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | `DELETE /plugins/publishers/{publisher}`<br/>Trust a publisher no more; its plugins go on | — | 204 — |
 | `POST /plugins/widgets/{widget}/actions/{action}`<br/>Run an action of what a widget shows at its place on a page | `JSON` | 200 `PluginActed` |
 | `GET /plugins/widgets/{widget}/view`<br/>What a widget shows at its place on a page (query `page`, `scope`, `x`, `y`, `language`, `time_zone`) | — | 200 `PluginShown` |
+
+## `activity_folder`
+
+Files kept together in folders.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /activity_folder/folders/{id}`<br/>A folder as the caller finds it, by its course module: its files and folders by path | — | 200 `ActivityFolderFolder` |
+| `GET /activity_folder/folders/{id}/archive`<br/>The whole folder in a ZIP file, when it is offered | — | 200 `application/zip` |
+| `POST /activity_folder/folders/{id}/entries`<br/>Add a file sent to `activity_folder.files`, numbered when its name is taken, or a folder | `JSON` | 201 `ActivityFolderEntry` |
+| `DELETE /activity_folder/folders/{id}/entries/{entry}`<br/>Delete a file, or a folder with everything inside | — | 204 — |
+| `PUT /activity_folder/folders/{id}/entries/{entry}`<br/>Give a file or a folder another path, with everything inside | `JSON` | 204 — |
+
+## `activity_link`
+
+A link to another site.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /activity_link/links/{id}`<br/>A link as the caller finds it, by its course module: its address, its site and how it opens | — | 200 `ActivityLinkLink` |
+| `GET /activity_link/links/{id}/frame`<br/>The page that shows a link inside that of its activity, for a site the campus allows | — | 200 `text/html` |

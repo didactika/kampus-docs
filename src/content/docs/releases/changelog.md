@@ -11,6 +11,10 @@ All notable changes to Kampus are recorded here, following [Keep a Changelog](ht
 
 ### Changed
 
+- Web client: the bar has Home, My courses, Catalogue and Administration. Messages and notifications are icons with how much is not read, and are no longer entries as well; the calendar and the grades of every course are in the menu of the account. The menu a campus arranged stays as it is, and one kept as it came gives way to the new places (upgrade step `customise/15`).
+- Web client: a person has their courses apart from the catalogue (`/my-courses`): in progress, upcoming, past, starred or hidden, searched, in order, as cards or as a list, each with how far they have gone. A page of their grades (`/my-grades`) has the total of each course (`GET /api/v1/courses/campuses/{campus}/my-courses`, `PUT /api/v1/courses/courses/{id}/my-mark`, `GET /api/v1/progress/my-courses`, `GET /api/v1/records/my-courses`; upgrade step `courses/6`).
+- The home a campus has until it arranges its own shows the courses of the person and the dates ahead instead of the catalogue, and its welcome tells the courses they have in progress, their dates ahead and what they have not read: the widget `widget_my_courses` is new, and `widget_upcoming` can be placed on the home.
+- The inbox tells how many conversations hold a message not read (`unread_conversations` of `GET /api/v1/notify/inbox`). For developers of plugins: `useUnread` gives it as `conversations`, and `CourseCard`, `CourseProgress`, `myCourses` and `datesAhead` are part of the host API.
 - Web client: an activity stays inside the frame of its course and has tabs of its own: what it shows, the pages its type adds, its settings on one page (what it is, who may open it and what completes it) and, under More, its permissions, its exceptions when it has dates or limits, and the grades given in it. For developers of modules: the pages come from `activityPlaces`, and the codes `settings`, `permissions`, `exceptions` and `history` are the client's.
 - Web client: the pages of a course use the room of a wide window, and its index, its name and its tabs start at one edge. An activity that asks for nothing shows the icon of its type in the index, and a section keeps its number while it is edited.
 - For developers of modules and plugins: a type of activity declares what it does at each moment of the life of a course module (created, changed, copied, started again, deleted, exported and imported), always in the transaction of the change, and the grades it gives, whose records follow the title and the settings of the course module. A module that keeps something about any course module has the same moments (`course_modules` of `Module`). An `ActivityTypeDeclaration` takes what it does not name from `EMPTY`, and an activity plugin runs the kit of tests of `crates/activity`.
@@ -236,6 +240,9 @@ All notable changes to Kampus are recorded here, following [Keep a Changelog](ht
 
 ### Fixed
 
+- Web client: what the API answers at an address, such as a download, was asked for as soon as its button was seen.
+- Web client: the content of a course with many activities was cut at the height of its widget, with a second bar to scroll.
+- A grade and a state a teacher decides are announced only to whoever takes part in the course as a learner at that moment. Whoever ran the course and had a grade in it, such as one given to try an activity, was told of it.
 - Web client: a task that repeats at an hour of another time zone than that of the reader says which one, UTC too.
 - What a person asks for of their data holds what others did to them, such as giving them a role, and not only what the log keeps about their account.
 - Web client: the groups of the participants of a course fit a narrow window in every language: their buttons go one under another where there is no room.
@@ -320,6 +327,13 @@ All notable changes to Kampus are recorded here, following [Keep a Changelog](ht
 
 ### Added
 
+- Folders: files kept together in folders of any depth, added, renamed, moved and deleted where they are read by whoever has `activity_folder.files.manage`, and downloaded whole in a ZIP that keeps the folders, unless the teacher does not offer it or it weighs more than the campus sends at once (`activity_folder.archive_max_mb`).
+- Links: an address of another site, of mail or of a telephone, that opens in a new tab, in the same one or inside the page, for the sites the campus names (`activity_link.embed_sites`, with the permission `activity_link.sites.manage`; none from the start).
+- Labels: a text with pictures and media among the activities of a course, read in its content without a page of its own. For developers of plugins: any type is shown so with the feature `inline`.
+- A file of a course is shown in its page, PDF too, or only offered to download, as its teacher chooses.
+- Web client: an activity is started again from its menu, which says before what is lost and what stays.
+- For developers of modules: `Files::contents_among` and `Files::rename_in`, for a module that keeps files; `POST /api/v1/files/files/{id}/url?download=true` gives a link that saves the file whatever it is; `Activities::readable_by` says whether somebody may read what is inside a course module; and `ModuleChange` tells the scope of the course module.
+- For developers of plugins: a type of activity says which area the files of its tables are of (`Holds::File`), and each copy has its own. Only the columns it declares leave with an export.
 - For developers of plugins: the engine of the plugins that are installed on a running campus (`kampus-plugin-host`). It reads their manifest (`kampus-plugin.toml`), refuses a component that asks for what it was not granted, and runs each call in an instance of its own with limits on computation, memory, time and calls; the interfaces a plugin reaches the campus through are in `crates/plugin-host/wit/kampus.wit`, and a campus in memory runs them in the tests of a plugin. Nothing is installed with it yet.
 - For developers of plugins: `moodle2kampus analyse <folder or zip>` reads a Moodle plugin without running anything of it and says, as text or as JSON, what it is, the role of each of its files, its functions, classes and callbacks, and every use of its platform with its place and what it is in Kampus ([design](https://github.com/didactika/kampus/blob/release/0.1.0/docs/03-design/moodle2kampus/README.md)).
 - For developers of plugins: `moodle2kampus` translates what a Moodle plugin declares without a person: tables with real foreign keys and their later steps, permissions, operations, texts, events, listeners, jobs, settings, notifications, caches, personal data and views. It writes them as a native plugin, a crate that compiles as it is, or as an installable one, and tells what is not the same as it was ([design](https://github.com/didactika/kampus/blob/release/0.1.0/docs/03-design/moodle2kampus/declarations.md)).

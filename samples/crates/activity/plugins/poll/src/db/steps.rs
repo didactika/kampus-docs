@@ -47,12 +47,14 @@ pub const STEPS: &[Step] = &[Step {
     changes: &[Change::CreateTable(Table {
         name: "vote",
         columns: &[
+            Column::new("id", Type::Uuid),
             Column::new("course_module_id", Type::Uuid),
             Column::new("account_id", Type::Uuid),
             Column::new("choice", Type::Varchar(200)),
             Column::new("voted_at", Type::Timestamptz).default(ColumnDefault::Now),
         ],
-        primary_key: &["course_module_id", "account_id"],
+        primary_key: &["id"],
+        unique: &[&["course_module_id", "account_id"]],
         foreign_keys: &[
             ForeignKey {
                 columns: &["course_module_id"],
