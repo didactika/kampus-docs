@@ -16,6 +16,7 @@ Available since 0.1.0.
 | **Permissions** | [Roles and permissions](/administrators/roles-and-permissions/), and checking why a person may do something or not |
 | **Settings** | [How each part of Kampus behaves](/administrators/settings-and-activity/), a page for each one |
 | **Appearance** | [Theme, menus, page templates, catalogue, terminology, languages, features and custom fields](/administrators/customisation/) |
+| **Plugins** | [What extends the campus](/administrators/plugins/): install a plugin, update it, disable it or remove it |
 | **Communication** | [What people are told, and with which words](/administrators/notifications/) |
 | **Privacy** | [Requests about personal data, legal holds and retention](/administrators/deletion-and-holds/), and [policies](/administrators/policies/) |
 | **Automation** | [Rules and packages](/administrators/customisation/#rules) |

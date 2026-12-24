@@ -260,6 +260,7 @@ Categories, courses, sections, groups and group sets.
 | `GET /courses/campuses/{campus}/categories`<br/>Categories under a parent (query `parent`, the top when absent), as the caller sees them | — | 200 `Category[]` |
 | `POST /courses/campuses/{campus}/categories`<br/>Create a category under a parent and at a place | `JSON` | 201 `Category` |
 | `PUT /courses/campuses/{campus}/categories/by-reference/{system}/{external_id}`<br/>Update the category a system knows by an identifier; 201 when it was created last under its parent | `JSON` | 200 `Category` |
+| `GET /courses/campuses/{campus}/my-courses`<br/>A page of the courses of a campus the caller takes part in, with how many each view holds: query `q` (every word, ignoring case and accents), `view` (`all`, `in_progress`, `future`, `past`, `starred` or `put_away`; one put away is only in the last), `sort` (`name` or `newest`), `locale` (the reader's language), `limit` and `after` | — | 200 `MyCourses` |
 | `GET /courses/campuses/{campus}/saved-searches`<br/>The saved searches of the catalogue of a campus, in their order | — | 200 `SavedSearch[]` |
 | `POST /courses/campuses/{campus}/saved-searches`<br/>Add a saved search to the catalogue of a campus, after its others | `JSON` | 201 `SavedSearch` |
 | `PUT /courses/campuses/{campus}/saved-searches/order`<br/>Put the saved searches of a campus in a new order, naming each once | `JSON` | 200 `SavedSearch[]` |
@@ -287,6 +288,7 @@ Categories, courses, sections, groups and group sets.
 | `GET /courses/courses/{id}/groups`<br/>The groups of a course the caller may see | — | 200 `Group[]` |
 | `POST /courses/courses/{id}/groups`<br/>Create a group, optionally limited to a section | `JSON` | 201 `Group` |
 | `POST /courses/courses/{id}/move`<br/>Move a course to another category and/or another place | `JSON` | 200 `Course` |
+| `PUT /courses/courses/{id}/my-mark`<br/>Star a course the caller takes part in, or put it away in their own lists; nobody else sees it | `JSON` | 200 `CourseMark` |
 | `GET /courses/courses/{id}/sections`<br/>The sections of a course the caller sees, depth first | — | 200 `Section[]` |
 | `POST /courses/courses/{id}/sections`<br/>Add a section under a parent and at a place among its siblings | `JSON` | 201 `Section` |
 | `PUT /courses/courses/{id}/state`<br/>Publish, take back to draft, archive, unarchive or schedule deletion | `JSON` | 200 `Course` |
@@ -398,6 +400,7 @@ Academic records: the grade records of a course, their categories and the grades
 | `POST /records/courses/{id}/records/items`<br/>Add a grade record to a course | `JSON` | 201 `Record` |
 | `GET /records/courses/{id}/scales`<br/>The scales a course may use | — | 200 `Scale[]` |
 | `GET /records/exports/{id}`<br/>An export of grades | — | 200 `Export` |
+| `GET /records/my-courses`<br/>The total of the caller in each of some courses: query `course`, once for each, up to a hundred; one without a total, or whose grades the caller may not see, is left out | — | 200 `CourseTotal[]` |
 | `DELETE /records/record-categories/{id}`<br/>Delete a category of records | — | 204 — |
 | `PUT /records/record-categories/{id}`<br/>Replace a category of records | `JSON` | 200 `RecordCategory` |
 | `POST /records/record-categories/{id}/move`<br/>Move a category of records, with everything in it, under another and/or to another place | `JSON` | 200 `RecordCategory` |
@@ -458,6 +461,7 @@ Progress: whether a person has done what a course module asks, derived from rule
 | `GET /progress/courses/{id}/rules`<br/>What each course module of a course requires to be complete | — | 200 `ModuleRules[]` |
 | `GET /progress/courses/{id}/states/{account}`<br/>Where a person stands in every course module of a course | — | 200 `ActivityState[]` |
 | `PUT /progress/criteria/{id}/approvals/{account}`<br/>Approve a person on a criterion that needs a person | — | 204 — |
+| `GET /progress/my-courses`<br/>How far the caller has gone through each of some courses: query `course`, once for each, up to a hundred; one where progress does not follow the caller is left out | — | 200 `CourseAdvance[]` |
 
 ## `notify`
 

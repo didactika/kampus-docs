@@ -26,6 +26,7 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Added
 
+- A guide of plugins for administrators: whose plugins the campus accepts, installing one from a file, what it asks to do and its risk, updating it, disabling it, and removing it with what it keeps, in English and Spanish.
 - Plugin types: activities, with the page they have in the client, and local plugins. A tutorial builds a poll, with its complete plugin in `samples/`.
 - Reference pages of what modules declare and had no page: widgets, outlines, kinds of page, menus, types of activity, access conditions, rules of progress, actions of rules, adapters with their options, file areas, personal data and commands.
 - A guide of grading for administrators: scales, letters and how grades are shown.

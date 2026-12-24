@@ -140,7 +140,7 @@ Categories, courses, sections, groups and group sets.
 
 | Handler | What it keeps, and why |
 | --- | --- |
-| `courses.groups` | The groups of courses the person is in, the courses they own and the searches they saved for others |
+| `courses.groups` | The groups of courses the person is in, the courses they own, the marks they put on their courses and the searches they saved for others |
 
 ## `enrol`
 
