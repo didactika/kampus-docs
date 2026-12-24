@@ -1,6 +1,7 @@
 {
   "widget_bookmarks.about": "Enlaces que el usuario guarda para más tarde",
   "widget_bookmarks.bookmark.keep_own.permission": "Guardar marcadores",
+  "widget_bookmarks.bookmarks.data": "Enlaces guardados para más tarde, con sus recordatorios",
   "widget_bookmarks.empty": "Todavía no hay enlaces.",
   "widget_bookmarks.error": "No se ha podido guardar el cambio. Inténtelo de nuevo.",
   "widget_bookmarks.error.kept": "Este enlace ya está guardado.",

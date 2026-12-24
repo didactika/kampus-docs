@@ -1,6 +1,7 @@
 {
   "widget_bookmarks.about": "Links the user keeps for later",
   "widget_bookmarks.bookmark.keep_own.permission": "Keep bookmarks",
+  "widget_bookmarks.bookmarks.data": "Links kept for later, with their reminders",
   "widget_bookmarks.empty": "There are no links yet.",
   "widget_bookmarks.error": "The change could not be saved. Try again.",
   "widget_bookmarks.error.kept": "This link is already kept.",

@@ -11,6 +11,7 @@
   "activity_poll.vote": "Vote",
   "activity_poll.vote.permission": "Vote in polls",
   "activity_poll.voted": "The vote has been registered.",
+  "activity_poll.votes.data": "Votes in the polls of the courses",
   "activity_poll.votes.one": "{n} vote",
   "activity_poll.votes.other": "{n} votes"
 }

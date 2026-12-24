@@ -80,6 +80,13 @@ impl Shared {
             .as_ref()
             .ok_or_else(|| Error::internal("activity_poll.service_missing"))
     }
+
+    /// The accounts, which know what an API token carries.
+    fn identity(&self) -> Result<&Identity> {
+        self.identity
+            .as_ref()
+            .ok_or_else(|| Error::internal("activity_poll.service_missing"))
+    }
 }
 
 /// The routes of this plugin.
@@ -101,10 +108,8 @@ async fn read(
     Extension(caller): Extension<Caller>,
     Path(module): Path<String>,
 ) -> ApiResult<Json<Poll>> {
-    let poll = shared
-        .polls()?
-        .poll(&caller.actor, id(&module)?, &shared.context)
-        .await?;
+    let actor = caller.acting(shared.identity()?, VOTE, caller.campus).await?;
+    let poll = shared.polls()?.poll(actor, id(&module)?, &shared.context).await?;
     Ok(Json(poll))
 }
 
@@ -115,11 +120,7 @@ async fn vote(
     Path(module): Path<String>,
     Body(vote): Body<Vote>,
 ) -> ApiResult<Json<Poll>> {
-    let identity = shared
-        .identity
-        .as_ref()
-        .ok_or_else(|| Error::internal("activity_poll.service_missing"))?;
-    let actor = caller.acting(identity, VOTE, caller.campus).await?;
+    let actor = caller.acting(shared.identity()?, VOTE, caller.campus).await?;
     let poll = shared
         .polls()?
         .vote(actor, id(&module)?, &vote.choice, &shared.context)

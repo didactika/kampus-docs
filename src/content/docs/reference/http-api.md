@@ -71,11 +71,12 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | `POST /identity/auth/recovery/needs`<br/>What completing a recovery needs besides its link | `JSON` | 200 `RecoveryNeeds` |
 | `POST /identity/auth/second-factor`<br/>Complete a sign-in with a second factor | `JSON` | 200 `SignInAnswer` |
 | `POST /identity/auth/second-factor/email-code`<br/>Send a code by email for a pending sign-in | `JSON` | 202 — |
+| `POST /identity/auth/second-factor/setup`<br/>A new secret for the first authenticator app of a pending sign-in that needs one, confirmed with the proof `enrol_totp` | `JSON` | 200 `TotpSetup` |
 | `POST /identity/auth/sign-in`<br/>Sign in with a credential; a second factor may follow | `JSON` | 200 `SignInAnswer` |
 | `POST /identity/auth/sign-out`<br/>Close the session of the cookie | — | 204 — |
 | `POST /identity/auth/sign-up`<br/>Sign up with an email; the answer is the same whether it has an account | `JSON` | 202 — |
 | `POST /identity/auth/step-up`<br/>Prove the password again to raise the session for sensitive changes | `JSON` | 200 `SteppedUp` |
-| `GET /identity/campuses/{campus}/accounts`<br/>The accounts of a campus, newest first, a page at a time (query `q`, `status`, `kind`, `limit`, `after`) | — | 200 `PageOfAccount` |
+| `GET /identity/campuses/{campus}/accounts`<br/>The accounts of a campus, newest first, a page at a time (query `q`, `status`, `kind`, `ids`, `limit`, `after`); deleted ones only with `status=deleted` | — | 200 `PageOfAccount` |
 | `POST /identity/campuses/{campus}/accounts`<br/>Invite a person to a campus, or create them active with a password chosen for them | `JSON` | 201 `IdentifiedPrincipalId` |
 | `GET /identity/campuses/{campus}/accounts/by-reference/{system}/{external_id}`<br/>The account a system knows by an identifier in a campus | — | 200 `Account` |
 | `POST /identity/campuses/{campus}/accounts/transitions`<br/>Suspend, reactivate or delete several accounts of a campus, each on its own | `JSON` | 200 `Outcome[]` |
@@ -192,6 +193,7 @@ Profiles, preferences and system groups.
 | `PATCH /users/me/preferences`<br/>Set some preferences of the caller; null clears one | `JSON` | 204 — |
 | `GET /users/me/profile`<br/>The profile of the caller, with its version as ETag | — | 200 `Profile` |
 | `PUT /users/me/profile`<br/>Replace the profile of the caller | `JSON` | 200 `Profile` |
+| `GET /users/scopes/{scope}/roles/{role}/members`<br/>The people who hold a role in a scope, with their names, the last to receive it first, a page at a time (query `limit`, `after`) | — | 200 `PageOfRoleMember` |
 | `GET /users/scopes/{scope}/system-groups`<br/>The system groups of a scope, by name, with how many people each holds | — | 200 `GroupSummary[]` |
 | `POST /users/scopes/{scope}/system-groups`<br/>Create a system group in a scope | `JSON` | 201 `IdentifiedGroupId` |
 | `PUT /users/scopes/{scope}/system-groups/by-reference/{system}/{external_id}`<br/>The group a system knows by an identifier; 201 when it was created in the scope | `JSON` | 200 `IdentifiedGroupId` |

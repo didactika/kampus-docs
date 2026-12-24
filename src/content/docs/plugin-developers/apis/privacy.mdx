@@ -22,9 +22,11 @@ What does not: settings, content made by the campus, counts without people.
 | Field | Meaning |
 | --- | --- |
 | `code` | The category of data, `<component>.<what>`. The campus sets how long it keeps each one |
-| `purpose` | Why it is kept. **The person reads it**: write it for them |
+| `purpose` | Why it is kept, in English. The person reads it when there is no text in their language |
 | `export` | A copy, as JSON by table |
 | `erase` | Deletes it, or says what is kept and why. Returns a report |
+
+The person and whoever attends their request see the name of each category in their language: write it in `web/strings` as `<code>.data`, for example `"widget_bookmarks.bookmarks.data": "Links kept for later, with their reminders"`. A test of the server fails when a category has no text in English, or when a component that keeps the id of an account declares no handler.
 
 Several categories, several handlers: what is kept for different reasons may last a different time.
 

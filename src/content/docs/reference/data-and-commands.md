@@ -13,6 +13,12 @@ What each component keeps, and what the operator can run. A **privacy handler** 
 
 Events with their outbox, listeners and the audit log.
 
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `events.actions` | What the person did and what was done to their account that the audit log records |
+
 ### Commands
 
 | Command | What it does |
@@ -38,9 +44,25 @@ Durable job queue and schedules.
 | `kampus-server tasks schedule <job> <cron> <time-zone> [on-or-off]` | Change the rule of a schedule, or turn it on or off |
 | `kampus-server tasks run <job>` | Run a scheduled job now, outside its rule |
 
+## `access`
+
+Scopes, principals, roles, grants, overrides and permission checks.
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `access.roles` | The roles the person holds and where, and what they changed in the access of others |
+
 ## `settings`
 
 Typed settings resolved through the scope tree.
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `settings.changes` | The settings the person changed, and when |
 
 ### Commands
 
@@ -68,6 +90,16 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | --- | --- |
 | `kampus-server identity purge` | Remove expired one-time tokens and sessions, and sign-in attempts past their retention |
 
+## `files`
+
+Uploads, de-duplicated storage and permission-checked serving of files.
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `files.uploads` | The files the person uploaded and the room they take |
+
 ## `customise`
 
 Terminology, feature flags, custom fields, layouts, menus and themes resolved through the scope tree.
@@ -77,6 +109,12 @@ Terminology, feature flags, custom fields, layouts, menus and themes resolved th
 | Area | What it holds | Largest file | Types | Permission to upload |
 | --- | --- | --- | --- | --- |
 | `customise.brand` | The logo and the mark of a scope | 1 MB | `image/png`, `image/jpeg`, `image/webp` | `customise.theme.manage` |
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `customise.pages` | The pages the person arranged for themselves, and where the campus names them in its customisation |
 
 ## `users`
 
@@ -93,6 +131,16 @@ Profiles, preferences and system groups.
 | Handler | What it keeps, and why |
 | --- | --- |
 | `users.profile` | The name, picture, language and preferences of the person, and the system groups they are in |
+
+## `courses`
+
+Categories, courses, sections, groups and group sets.
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `courses.groups` | The groups of courses the person is in, the courses they own and the searches they saved for others |
 
 ## `enrol`
 
@@ -120,6 +168,12 @@ Course modules: activities and materials placed in the sections of a course.
 | Area | What it holds | Largest file | Types | Permission to upload |
 | --- | --- | --- | --- | --- |
 | `activities.material` | The file of a material | 100 MB | `*/*` | `activities.module.manage` |
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `activities.exceptions` | The dates, time and attempts agreed with the person for some course modules, and why |
 
 ## `records`
 
