@@ -26,7 +26,9 @@ Abre un curso en el que aún no participas. Si te deja matricularte, su página 
 | **Cada solicitud se aprueba** | Elige **Solicitar plaza** y escribe, si quieres, un mensaje para quien decide. Participas en cuanto la aprueban |
 | **Sin plazas**, o una fecha en la que se abre | Por ahora no puedes entrar de esa forma |
 
-También dice cuánto dura la matrícula, si tiene fin. Si el curso pide que completes otros antes, muestra los que te faltan. Si no muestra ninguna forma de inscribirse, solo puede matricularte su profesorado.
+También dice cuánto dura la matrícula, si tiene fin. Si el curso pide que completes otros antes, muestra los que te faltan. Si no ofrece ninguna forma de inscribirse, solo puede matricularte su profesorado.
+
+Algunos cursos están abiertos a invitados: puedes leer su contenido sin matricularte, y la página te dice que lo consultas como persona invitada. Para entregar algo, recibir calificaciones o guardar tu progreso tienes que inscribirte.
 
 Si una clave es incorrecta, Kampus solo lo dice, sin pistas; tras cinco claves incorrectas en una hora tienes que esperar antes de volver a intentarlo.
 

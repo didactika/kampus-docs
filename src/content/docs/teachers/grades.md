@@ -42,7 +42,7 @@ When you delete a category, its records move first to the category above, with t
 
 ## Setting grades
 
-In **Grader report**, choose a cell and write the grade: Enter keeps it and Escape leaves it as it was. In a record that grades with a scale, you choose one of its words. **Find a person** narrows a long list.
+In **Grader report**, choose a cell and write the grade: Enter keeps it and Escape leaves it as it was. In a record that grades with a scale, you choose one of its words. **Find a person** looks for a name in the whole course, and **Who to show** chooses between those **Taking part**, which is the usual, those **No longer taking part** and **Everyone**. A long list comes in pages. The address of the page keeps what you chose, so you can save it or share it.
 
 An application can set the grades of several people at once through the API: up to 500 in one go, all or none. Sending the same grade again changes nothing, so an import can be repeated safely. Every change is kept as an entry with where it came from (the activity, you, an import), who made it and when, and **History**, in the menu of the cell, is that list of entries.
 

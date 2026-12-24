@@ -40,7 +40,7 @@ Al eliminar una categoría, sus registros pasan antes a la categoría superior, 
 
 ## Poner notas
 
-En **Calificador**, elige una celda y escribe la nota: Intro la guarda y Escape la deja como estaba. En un registro que califica con una escala, eliges una de sus palabras. **Buscar a una persona** acorta una lista larga.
+En **Calificador**, elige una celda y escribe la nota: Intro la guarda y Escape la deja como estaba. En un registro que califica con una escala, eliges una de sus palabras. **Buscar a una persona** busca un nombre en todo el curso, y **A quién mostrar** elige entre quienes **Participan**, que es lo habitual, quienes **Ya no participan** y **Todas las personas**. Una lista larga viene en páginas. La dirección de la página conserva lo que elegiste, así que puedes guardarla o compartirla.
 
 Una aplicación puede poner las notas de varias personas a la vez mediante la API: hasta 500 de una vez, todas o ninguna. Enviar de nuevo la misma nota no cambia nada, así que una importación se puede repetir sin riesgo. Cada cambio se guarda como una entrada con su origen (la actividad, tú, una importación), quién lo hizo y cuándo, y **Historial**, en el menú de la celda, es esa lista de entradas.
 
