@@ -274,11 +274,14 @@ async function shoot(language, browser) {
   const t = (key) => texts[key] ?? key;
   const admin = await signIn(env.KAMPUS_E2E_USER, env.KAMPUS_E2E_PASSWORD);
   const { campus } = await admin.call('GET', '/identity/me');
+  const { installed } = await admin.call('GET', '/customise/languages');
+  if (!installed.includes(language)) throw new Error(`the campus has no ${language} installed`);
   await takeAway(admin, campus);
   try {
     const people = await makePeople(admin, campus);
     const roles = await admin.call('GET', `/access/scopes/${campus}/roles`);
-    await admin.call('POST', `/access/scopes/${campus}/grants`, { principal: people.manager.id, role: roles.find((one) => one.short_name === 'campus_administrator').id });
+    const role = (name) => roles.find((one) => one.short_name === name).id;
+    await admin.call('POST', `/access/scopes/${campus}/grants`, { principal: people.manager.id, role: role('campus_administrator') });
     const course = await fillCourse(admin, campus, people, words);
     await grade(admin, course, people, words);
     const [own] = await people.nora.call('GET', `/access/scopes/${campus}/abilities`);
@@ -327,6 +330,16 @@ async function shoot(language, browser) {
         },
       ],
       ['grading', 'manager', '/admin/courses/grading'],
+      ['role', 'manager', `/admin/roles/${role('teacher')}`],
+      [
+        'activity-log',
+        'manager',
+        `/admin/system/activity?person=${people.manager.id}`,
+        async () => {
+          for (const one of ['iris', 'omar']) await people.manager.call('POST', `/access/scopes/${course.scope}/grants`, { principal: people[one].id, role: role('non_editing_teacher') });
+        },
+      ],
+      ['schedules', 'manager', '/admin/system/schedules'],
       [
         'mail-preview',
         'manager',

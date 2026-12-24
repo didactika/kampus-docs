@@ -56,7 +56,7 @@ Your preferences, such as how often you receive summaries, belong to the parts o
 
 ## Language and help
 
-Kampus speaks the language of your profile; until you choose one, it uses the language of your browser when the campus offers it. Dates and numbers follow your language and your time zone. On every screen, the help icon of the bar opens the guide that explains it, when your campus links its handbook.
+Kampus speaks the language of your profile; until you choose one, it uses the language of your browser when the campus offers it. A course given in a language shows its pages in that one; what is around them stays in yours. Dates and numbers follow your language and your time zone. On every screen, the help icon of the bar opens the guide that explains it, when your campus links its handbook.
 
 ## Changing your email
 

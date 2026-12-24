@@ -19,6 +19,7 @@ Available since 0.1.0.
 | **Communication** | [What people are told, and with which words](/administrators/notifications/) |
 | **Privacy** | [Requests about personal data, legal holds and retention](/administrators/deletion-and-holds/), and [policies](/administrators/policies/) |
 | **Automation** | [Rules and packages](/administrators/customisation/#rules) |
+| **System** | [The activity log, background and scheduled tasks, and what could not be done](/administrators/settings-and-activity/#activity-log) |
 
 You see only what you may change. If an area is missing, your roles do not reach it.
 
@@ -34,7 +35,3 @@ The **search** finds pages by their name, and settings by their name, their help
 ## Languages
 
 In **Appearance › Languages** you install those that the site offers, and choose the one for whoever has not chosen any. Each says how much of it is translated; what is missing is shown in English.
-
-## What has no page yet
-
-Background tasks, deliveries and the audit log are in the API and in the [commands of the operator](/operators/). See [settings and activity](/administrators/settings-and-activity/).

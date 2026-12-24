@@ -21,13 +21,17 @@ Whoever runs the platform sets the languages of every campus in the same page, a
 
 ## The words of your campus
 
-Kampus calls things by their usual names: course, category, section. With `customise.term.manage` you rename them, per language, with a singular and a plural: a faculty can call its courses "subjects" while another keeps "courses". A language you do not rename keeps the declared word, and removing your word brings back the one from above.
+Kampus calls things by their usual names: course, category, section. With `customise.term.manage` you rename them, per language, with a singular and a plural: a faculty can call its courses "subjects" while another keeps "courses". Every page then says your word: its titles, its buttons and its messages. A language you do not rename keeps the declared word, and removing your word brings back the one from above.
 
 | Term | English | Spanish |
 | --- | --- | --- |
 | `courses.category` | category / categories | categoría / categorías |
 | `courses.course` | course / courses | curso / cursos |
 | `courses.section` | section / sections | sección / secciones |
+
+In the languages whose words have a gender, such as Spanish, choose the one of yours, so that what goes with it agrees: *Asignatura creada*, and not *Asignatura creado*. If you leave it empty, your word takes the gender of the one it replaces.
+
+The emails and the notifications keep the usual name for now.
 
 Lock a word to keep it in every scope below: renaming it there is refused until you unlock it.
 
@@ -39,7 +43,7 @@ With `customise.flag.manage` you turn features on or off in a scope. Turning one
 | --- | --- | --- |
 | `courses.groups` | Yes | Nobody can create groups in the courses below; existing groups stay |
 
-A course or a section can turn a feature back on, unless a scope above locks it off.
+A course or a section can turn a feature back on, unless a scope above locks it off. **Use the default**, beside a feature you have set, removes your choice, and the feature is again as it comes by default.
 
 ## Custom fields on courses
 
@@ -149,7 +153,7 @@ Each time a rule reacts, Kampus records it: succeeded, failed with the reason, o
 
 A package copies customisation from one scope to another, or to another campus. With `customise.package.manage` you export what a scope sets itself, of the kinds you choose: terms, flags, fields (without their values), layouts, menus, the theme and rules. What the scope takes from above is not exported.
 
-Importing goes in two steps. First Kampus reads the package and checks every item against the scope it goes into: that the parts of Kampus there declare it, that nothing above locks it, and that you hold the permission of each kind. It shows the differences, what it adds and what it changes, with the value before. Nothing changes until you apply it; then everything is written at once, or nothing is, and the history shows it as one change. A package is applied once.
+Importing goes in two steps. First Kampus reads the package and checks every item against the scope it goes into: that the parts of Kampus there declare it, that nothing above locks it, and that you hold the permission of each kind. What needs something this campus does not have, such as a part of Kampus or a menu, is listed with what it is missing, and the rest can be applied without it. It shows the differences, what it adds and what it changes, with the value before. Nothing changes until you apply it; then everything is written at once, or nothing is, and the history shows it as one change. A package is applied once.
 
 An import adds and changes, it never removes. A field keeps its type: a field of the same code with another type is refused. Rules are matched by name, and you become their owner. A rule parameter that names a record, such as a group, keeps naming that record: check rules after importing them into another course.
 

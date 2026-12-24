@@ -9,7 +9,7 @@ Disponible desde 0.1.0.
 
 ## Prepararlo
 
-Un curso nuevo es un borrador con una sección sin título, y tú, que lo creaste, eres su propietario y profesor. Dale un nombre corto, único en el campus, un nombre completo y, si quieres, un código, un resumen, fechas y un idioma. El formato (temas por defecto) solo decide cómo se presenta el curso: cambiarlo conserva todas las secciones.
+Un curso nuevo es un borrador con una sección sin título, y tú, que lo creaste, eres su propietario y profesor. Dale un nombre corto, único en el campus, un nombre completo y, si quieres, un código, un resumen, fechas y un idioma. El formato (temas por defecto) solo decide cómo se presenta el curso: cambiarlo conserva todas las secciones. Si das un idioma al curso, todo el mundo lee sus páginas en él, sea cual sea el suyo; la barra, los menús y el pie de la página siguen en el idioma de cada persona.
 
 Si alguien cambió el curso mientras lo editabas, Kampus te pide recargar en lugar de sobrescribir su cambio.
 

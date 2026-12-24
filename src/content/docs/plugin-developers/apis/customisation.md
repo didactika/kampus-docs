@@ -21,15 +21,15 @@ Declare a term only for the nouns of your plugin that a campus may want to call 
 pub const TERMS: &[TermDeclaration] = &[TermDeclaration {
     code: "widget_mentoring.session",
     forms: &[
-        TermForms { language: "en", singular: "session", plural: "sessions" },
-        TermForms { language: "es", singular: "sesión", plural: "sesiones" },
+        TermForms { language: "en", singular: "session", plural: "sessions", gender: None },
+        TermForms { language: "es", singular: "sesión", plural: "sesiones", gender: Some(Gender::Feminine) },
     ],
 }];
 ```
 
-The first language is used for those you do not write.
+The first language is used for those you do not write. `gender` is for the languages where the words around it agree with it, such as Spanish or German; it is `None` in the others.
 
-In the client, [`requestTerms` and `useTerms`](/plugin-developers/client/translation/#the-words-of-the-campus) give the same words.
+In the client, a text [names the term](/plugin-developers/client/translation/#the-words-of-the-campus) and people read the word of their campus.
 
 ## Features
 

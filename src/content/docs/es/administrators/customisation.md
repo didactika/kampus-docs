@@ -19,13 +19,17 @@ Quien administra la plataforma fija en la misma página los idiomas de todos los
 
 ## Las palabras de tu campus
 
-Kampus llama a las cosas por su nombre habitual: curso, categoría, sección. Con `customise.term.manage` las renombras, por idioma, con singular y plural: una facultad puede llamar «asignaturas» a sus cursos mientras otra sigue con «cursos». Un idioma que no renombras conserva la palabra declarada, y quitar tu palabra recupera la de arriba.
+Kampus llama a las cosas por su nombre habitual: curso, categoría, sección. Con `customise.term.manage` las renombras, por idioma, con singular y plural: una facultad puede llamar «asignaturas» a sus cursos mientras otra sigue con «cursos». Todas las páginas dicen entonces tu palabra: sus títulos, sus botones y sus mensajes. Un idioma que no renombras conserva la palabra declarada, y quitar tu palabra recupera la de arriba.
 
 | Término | Inglés | Español |
 | --- | --- | --- |
 | `courses.category` | category / categories | categoría / categorías |
 | `courses.course` | course / courses | curso / cursos |
 | `courses.section` | section / sections | sección / secciones |
+
+En los idiomas cuyas palabras tienen género, como el español, elige el de la tuya, para que concuerde lo que la acompaña: *Asignatura creada*, y no *Asignatura creado*. Si lo dejas vacío, tu palabra toma el género de la que sustituye.
+
+Los correos y las notificaciones conservan por ahora el nombre habitual.
 
 Bloquea una palabra para mantenerla en todos los ámbitos de debajo: renombrarla ahí se rechaza hasta que la desbloquees.
 
@@ -37,7 +41,7 @@ Con `customise.flag.manage` activas o desactivas funciones en un ámbito. Desact
 | --- | --- | --- |
 | `courses.groups` | Sí | Nadie puede crear grupos en los cursos de debajo; los grupos existentes se mantienen |
 
-Un curso o una sección pueden reactivar una función, salvo que un ámbito superior la bloquee desactivada.
+Un curso o una sección pueden reactivar una función, salvo que un ámbito superior la bloquee desactivada. **Usar el valor predeterminado**, junto a una función que hayas fijado, quita lo que elegiste, y la función vuelve a estar como viene de forma predeterminada.
 
 ## Campos personalizados de los cursos
 
@@ -147,7 +151,7 @@ Cada vez que una regla reacciona, Kampus lo registra: con éxito, fallida con el
 
 Un paquete copia personalización de un ámbito a otro, o a otro campus. Con `customise.package.manage` exportas lo que un ámbito fija por sí mismo, de los tipos que elijas: términos, funciones, campos (sin sus valores), disposiciones, menús, el tema y las reglas. Lo que el ámbito toma de arriba no se exporta.
 
-Importar va en dos pasos. Primero Kampus lee el paquete y comprueba cada elemento contra el ámbito de destino: que las partes de Kampus de ahí lo declaran, que nada de arriba lo bloquea y que tienes el permiso de cada tipo. Muestra las diferencias, lo que añade y lo que cambia, con el valor anterior. Nada cambia hasta que lo aplicas; entonces se escribe todo a la vez, o nada, y el historial lo muestra como un solo cambio. Un paquete se aplica una vez.
+Importar va en dos pasos. Primero Kampus lee el paquete y comprueba cada elemento contra el ámbito de destino: que las partes de Kampus de ahí lo declaran, que nada de arriba lo bloquea y que tienes el permiso de cada tipo. Lo que necesita algo que este campus no tiene, como una parte de Kampus o un menú, se enumera con lo que le falta, y el resto se puede aplicar sin ello. Muestra las diferencias, lo que añade y lo que cambia, con el valor anterior. Nada cambia hasta que lo aplicas; entonces se escribe todo a la vez, o nada, y el historial lo muestra como un solo cambio. Un paquete se aplica una vez.
 
 Una importación añade y cambia, nunca quita. Un campo conserva su tipo: un campo del mismo código con otro tipo se rechaza. Las reglas se emparejan por nombre, y pasas a ser su propietario. Un parámetro de regla que nombra un registro, como un grupo, sigue nombrando ese registro: revisa las reglas después de importarlas en otro curso.
 

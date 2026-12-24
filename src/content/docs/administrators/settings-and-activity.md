@@ -1,6 +1,6 @@
 ---
 title: Settings and activity of the campus
-description: Changing the settings of the campus, following its background tasks and deliveries, and reading its audit log.
+description: Changing the settings of the campus, reading its activity log, following its background tasks and doing again what failed.
 sidebar:
   order: 9
 ---
@@ -25,14 +25,37 @@ What you change waits in a bar at the foot until you **save** it. Each setting s
 
 If you may set the whole platform, choose the level at the head of the page. The operator can also change settings with [commands](/operators/#settings).
 
+## Activity log
+
+**Administration › System › Activity log** tells what happened in the campus: who did what, when and where, such as giving a role, removing an enrolment, overriding a grade or archiving a course. A category and a course have their own in the **Activity** tab of their page.
+
+![The activity log of what one person did, with its filters and, in each entry, who did it, to whom and which role was given](../../../assets/guides/en/activity-log.png)
+
+Filter it by the person who did it or whom it is about, by what happened and by dates. The filters stay in the address of the page, so you can send it to a colleague who may read the same.
+
+Whoever has `events.audit.view` reads the log of the places they manage; what happened elsewhere is left out. Nobody can change an entry, and entries are kept for two years.
+
 ## Background tasks
 
-Work that does not happen while someone waits, such as deleting accounts whose grace period ended or keeping system group enrolments in step, runs as **jobs**. Scheduled jobs run on their own; you can see the latest jobs and their state, retry one that failed and change a schedule (see [background jobs](/operators/#background-jobs) and the [jobs reference](/reference/jobs/)).
+Work that does not happen while someone waits, such as sending messages, preparing files or recalculating grades, is done apart from the pages. **Administration › System › Background tasks** shows it, the newest first, with the state of each task and every attempt.
 
-## Deliveries
+- **Repeat** does again a task that failed.
+- **Cancel** keeps a waiting task from being done. One in progress stops at its next step, and what it has already done stays.
 
-Parts of Kampus tell each other what changed through events. A delivery that keeps failing is retried with a growing wait and, after eight attempts, waits for you as **dead**; the events after it go on. Once you have fixed what made it fail, run the dead deliveries again (see [events and the audit log](/operators/#events-and-the-audit-log)).
+**Scheduled tasks** lists what repeats, such as deleting the accounts whose time to come back has ended. Each one says when it is done next. You can:
 
-## Audit log
+- **Change** when it is done: every few minutes, every hour, every day, every week or with a rule of your own, and in which time zone;
+- turn it off: until it is on again, or done by hand, nobody does that work;
+- **Do it now**, without changing when it repeats.
 
-Significant changes, such as giving a role, removing an enrolment, overriding a grade or archiving a course, are written in the audit log with who made them, when and what changed. Nobody can change an entry, and entries are kept for two years. Managers read the entries of the places they manage.
+![The tasks that repeat, with how often each one is done, when it was last done and when it will be next](../../../assets/guides/en/schedules.png)
+
+These tasks are of the whole installation, so only a person who administers every campus opens these pages, with `tasks.job.manage`. The [jobs reference](/reference/jobs/) lists every task, and the operator has the same with [commands](/operators/#background-jobs).
+
+## What could not be done
+
+When something happens in the campus, other parts of Kampus react: they notify, calculate or bring other data up to date. A reaction that fails is tried again with a growing wait and, after eight attempts, waits for you in **Administration › System › What could not be done**. The rest goes on meanwhile.
+
+Fix first what made it fail, such as a mail server that did not answer, and then press **Try again** on one of them or **Try all again**. The technical detail of each one is there for whoever has to find the cause.
+
+It needs `events.delivery.manage` in every campus. The first page of the administration warns you when a task or a reaction failed. See also [events and the audit log](/operators/#events-and-the-audit-log) for the operator.

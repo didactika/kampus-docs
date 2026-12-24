@@ -19,6 +19,7 @@ Disponible desde 0.1.0.
 | **Comunicación** | [Qué se comunica a las personas, y con qué palabras](/es/administrators/notifications/) |
 | **Privacidad** | [Solicitudes sobre datos personales, retenciones legales y conservación](/es/administrators/deletion-and-holds/), y [políticas](/es/administrators/policies/) |
 | **Automatización** | [Reglas y paquetes](/es/administrators/customisation/#reglas) |
+| **Sistema** | [El registro de actividad, las tareas en segundo plano y programadas, y lo que no se pudo realizar](/es/administrators/settings-and-activity/#registro-de-actividad) |
 
 Solo ves lo que puedes cambiar. Si falta un área, tus roles no llegan a ella.
 
@@ -34,7 +35,3 @@ El **buscador** encuentra páginas por su nombre, y ajustes por su nombre, su ay
 ## Idiomas
 
 En **Apariencia › Idiomas** instalas los que ofrece el sitio, y eliges el de quien no ha elegido ninguno. Cada uno dice cuánto está traducido; lo que falta se muestra en inglés.
-
-## Lo que aún no tiene página
-
-Las tareas en segundo plano, las entregas y el registro de auditoría están en la API y en las [órdenes del operador](/operators/). Mira [ajustes y actividad](/es/administrators/settings-and-activity/).

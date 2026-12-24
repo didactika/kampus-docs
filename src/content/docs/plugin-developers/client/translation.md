@@ -74,13 +74,28 @@ If any other is missing, people see the `summary` of the declaration, in English
 
 ## The words of the campus
 
-A campus may call a course a *module*, or a section a *week* ([terms](/reference/features-and-terms/)). When you name one of those things, ask for its word:
+A campus may call a course a *subject*, or a section a *week* ([terms](/reference/features-and-terms/)). So a text never writes one of those nouns: it names the term, and people read the word of their campus, or of the course in its pages.
+
+| In the text | English | Spanish | With *asignatura* |
+| --- | --- | --- | --- |
+| `{courses.course}` | course | curso | asignatura |
+| `{Courses.course:many}` | Courses | Cursos | Asignaturas |
+| `Create {courses.course:a}` | Create a course | | |
+| `Volver {courses.course:al}` | | Volver al curso | Volver a la asignatura |
+| `{Courses.course} cread{courses.course:o}.` | | Curso creado. | Asignatura creada. |
+
+- A capital at the start of the name gives a capital at the start of the word, and `:many` gives the word for several.
+- What goes with the word agrees with it: `:a` is "a" or "an"; `:al` is "al" or "a la". Each language has the forms its sentences need, in its own texts, as `grammar.<form>`. Use those there are before adding one.
+- The terms are those that Kampus and its plugins declare. For a noun of your plugin, [declare yours](/plugin-developers/apis/customisation/#words) and write its usual word in your texts, as `<code>.term.one`, `<code>.term.many` and, where words have a gender, `<code>.term.gender`.
+- The emails and the notifications that the server writes name no term: write the plain word there.
+
+When a component needs the word on its own, it asks for it:
 
 ```tsx
 const term = await requestTerms(course.scope);   // on the server
 const term = useTerms(course.scope);             // in the browser
 
-t("widget_example.in", { section: term("courses.section").singular })
+term("courses.section").singular
 ```
 
 ## How to write
