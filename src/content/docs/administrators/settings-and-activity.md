@@ -29,6 +29,8 @@ If you may set the whole platform, choose the level at the head of the page. The
 
 **Administration › System › Activity log** tells what happened in the campus: who did what, when and where, such as giving a role, removing an enrolment, overriding a grade or archiving a course. A category and a course have their own in the **Activity** tab of their page.
 
+![The activity log of what one person did, with its filters and, in each entry, who did it, to whom and which role was given](../../../assets/guides/en/activity-log.png)
+
 Filter it by the person who did it or whom it is about, by what happened and by dates. The filters stay in the address of the page, so you can send it to a colleague who may read the same.
 
 Whoever has `events.audit.view` reads the log of the places they manage; what happened elsewhere is left out. Nobody can change an entry, and entries are kept for two years.
@@ -45,6 +47,8 @@ Work that does not happen while someone waits, such as sending messages, prepari
 - **Change** when it is done: every few minutes, every hour, every day, every week or with a rule of your own, and in which time zone;
 - turn it off: until it is on again, or done by hand, nobody does that work;
 - **Do it now**, without changing when it repeats.
+
+![The tasks that repeat, with how often each one is done, when it was last done and when it will be next](../../../assets/guides/en/schedules.png)
 
 These tasks are of the whole installation, so only a person who administers every campus opens these pages, with `tasks.job.manage`. The [jobs reference](/reference/jobs/) lists every task, and the operator has the same with [commands](/operators/#background-jobs).
 

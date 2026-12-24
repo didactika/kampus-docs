@@ -27,6 +27,8 @@ Si puedes ajustar toda la plataforma, elige el nivel en la cabecera de la págin
 
 **Administración › Sistema › Registro de actividad** cuenta lo que ha ocurrido en el campus: quién hizo qué, cuándo y dónde, como dar un rol, quitar una matrícula, sobrescribir una calificación o archivar un curso. Una categoría y un curso tienen el suyo en la pestaña **Actividad** de su página.
 
+![El registro de actividad de lo que hizo una persona, con sus filtros y, en cada anotación, quién lo hizo, a quién y qué rol se dio](../../../../assets/guides/es/activity-log.png)
+
 Fíltralo por la persona que lo hizo o a la que se refiere, por lo que ocurrió y por fechas. Los filtros quedan en la dirección de la página, así que puedes enviarla a un compañero que pueda leer lo mismo.
 
 Quien tiene `events.audit.view` lee el registro de los lugares que gestiona; lo que ocurrió en otros se omite. Nadie puede cambiar una anotación, y se conservan dos años.
@@ -43,6 +45,8 @@ El trabajo que no ocurre mientras alguien espera, como enviar mensajes, preparar
 - **Cambiar** cuándo se hace: cada pocos minutos, cada hora, todos los días, todas las semanas o con una regla propia, y en qué zona horaria;
 - desactivarla: hasta que se active de nuevo, o se haga a mano, nadie hace ese trabajo;
 - **Realizar ahora**, sin cambiar cuándo se repite.
+
+![Las tareas que se repiten, con cada cuánto se hacen, cuándo se hicieron por última vez y cuándo será la próxima](../../../../assets/guides/es/schedules.png)
 
 Estas tareas son de toda la instalación, así que solo abre estas páginas quien administra todos los campus, con `tasks.job.manage`. La [referencia de trabajos](/reference/jobs/) enumera todas las tareas, y el operador tiene lo mismo con [órdenes](/operators/#background-jobs).
 

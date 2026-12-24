@@ -43,6 +43,8 @@ With `access.role.manage` you make the roles your campus needs. In **Administrat
 
 The page of the new role opens. There you change its permissions and, in **Use of the role**, its name, where it is assigned and which roles it may assign, change or see a place as. What you change waits in a bar at the foot until you save it, all at once. If somebody else saved the same role meanwhile, Kampus shows you the role as it is now, so neither of you overwrites the other.
 
+![The page of the role of teacher, with its name, where it is assigned and the roles it may assign](../../../assets/guides/en/role.png)
+
 **Compare with its template** lists the permissions that differ, with the value of each side. **Use the values of the template** gives the role those values; its name, its places and the roles it may deal with stay as they are.
 
 **Delete the role** is offered for the roles you created. A role that somebody holds, or that a course uses to enrol people or to approve them, cannot be deleted: take it back, or change it in the course, first. The default roles cannot be deleted.

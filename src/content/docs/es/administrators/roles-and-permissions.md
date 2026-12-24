@@ -41,6 +41,8 @@ Con `access.role.manage` creas los roles que necesita tu campus. En **Administra
 
 Se abre la página del rol nuevo. Ahí cambias sus permisos y, en **Uso del rol**, su nombre, dónde se asigna y qué roles puede asignar, cambiar o adoptar para ver un lugar. Lo que cambias espera en una barra al pie hasta que lo guardas, todo a la vez. Si otra persona guardó el mismo rol entretanto, Kampus te lo muestra como está ahora, así que ninguna de las dos pisa lo de la otra.
 
+![La página del rol de profesor, con su nombre, dónde se asigna y los roles que puede asignar](../../../../assets/guides/es/role.png)
+
 **Comparar con su plantilla** enumera los permisos que difieren, con el valor de cada lado. **Usar los valores de la plantilla** da al rol esos valores; su nombre, sus lugares y los roles con los que puede tratar se quedan como están.
 
 **Eliminar el rol** se ofrece en los roles que creaste. No se puede eliminar un rol que alguien tiene, o que un curso usa para matricular a personas o para aprobarlas: retíralo antes, o cámbialo en el curso. Los roles por defecto no se pueden eliminar.
