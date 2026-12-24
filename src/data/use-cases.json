@@ -501,7 +501,7 @@
       "actors": [
         "Campus administrator"
       ],
-      "availableSince": null
+      "availableSince": "0.1.0"
     },
     {
       "id": "UC-050",
@@ -511,7 +511,7 @@
       "actors": [
         "Campus administrator"
       ],
-      "availableSince": null
+      "availableSince": "0.1.0"
     },
     {
       "id": "UC-051",
@@ -625,6 +625,46 @@
       "goal": "Use the same activity with other people, without what those before did",
       "actors": [
         "Teacher"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-062",
+      "name": "manageFolder",
+      "title": "Keep the files of a folder",
+      "goal": "Give the course many files in order, without an activity for each",
+      "actors": [
+        "Teacher"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-063",
+      "name": "readFolder",
+      "title": "Read a folder, or take it whole",
+      "goal": "Open one file, or have them all at once",
+      "actors": [
+        "Student"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-064",
+      "name": "openLink",
+      "title": "Open a link of a course",
+      "goal": "Reach what the course recommends elsewhere",
+      "actors": [
+        "Student"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-065",
+      "name": "allowEmbeddedSites",
+      "title": "Choose the sites links may show inside a page",
+      "goal": "Let courses show the sites the campus trusts, and no other",
+      "actors": [
+        "Campus administrator"
       ],
       "availableSince": "0.1.0"
     }

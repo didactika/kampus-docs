@@ -128,3 +128,11 @@ Privacy: exports of personal data answered by each module, and the policies of a
 | `privacy.run` | Ask each module for its part of the pending privacy requests | 5 | `*/5 * * * *` UTC |
 | `privacy.expire` | Forget the exported data whose time ended | 3 | `15 4 * * *` UTC |
 | `privacy.retain` | Purge the data of deleted accounts whose retention period ended | 3 | `30 3 * * *` UTC |
+
+## `plugins`
+
+Plugins: packages installed on a running campus, what they were granted and how they do.
+
+| Job | What it does | Attempts | Schedule |
+| --- | --- | --- | --- |
+| `plugins.purge` | Forget the failures of plugins that are old | 3 | `20 3 * * *` UTC |

@@ -100,7 +100,7 @@ The summary and dates of the course.
 
 | Widget | What it shows | Sizes | Settings |
 | --- | --- | --- | --- |
-| `widget_course_summary`<br/>on every page | The summary and dates of the course | `courses.course`: 4×4 | — |
+| `widget_course_summary`<br/>once in a page | The summary and dates of the course | `courses.course`: 4×4 | — |
 
 ## `widget_notifications`
 

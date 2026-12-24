@@ -243,3 +243,23 @@ Privacy: exports of personal data answered by each module, and the policies of a
 | Handler | What it keeps, and why |
 | --- | --- |
 | `privacy.acceptances` | Which version of each policy the person accepted, and when |
+
+## `plugins`
+
+Plugins: packages installed on a running campus, what they were granted and how they do.
+
+### File areas
+
+| Area | What it holds | Largest file | Types | Permission to upload |
+| --- | --- | --- | --- | --- |
+| `plugins.files` | Files kept by plugins | 1 MB | `image/png`, `image/jpeg`, `image/gif`, `image/webp`, `application/pdf`, `application/json`, `text/plain`, `text/csv`, `application/octet-stream` | `plugins.manage` |
+
+## `activity_folder`
+
+Files kept together in folders.
+
+### File areas
+
+| Area | What it holds | Largest file | Types | Permission to upload |
+| --- | --- | --- | --- | --- |
+| `activity_folder.files` | The files of a folder | 100 MB | `*/*` | `activity_folder.files.manage` |

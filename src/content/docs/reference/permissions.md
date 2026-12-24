@@ -195,3 +195,27 @@ Privacy: exports of personal data answered by each module, and the policies of a
 | `privacy.hold.manage` | write | `personal_data` | campus | `campus_administrator`, `platform_administrator` |
 | `privacy.retention.manage` | write | `data_loss` | campus | `campus_administrator`, `platform_administrator` |
 | `privacy.policy.manage` | write | `configuration` | campus | `campus_administrator`, `platform_administrator` |
+
+## `plugins`
+
+Plugins: packages installed on a running campus, what they were granted and how they do.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `plugins.manage` | write | `configuration`, `personal_data`, `data_loss` | campus | `campus_administrator`, `platform_administrator` |
+
+## `activity_folder`
+
+Files kept together in folders.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_folder.files.manage` | write | `data_loss` | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
+
+## `activity_link`
+
+A link to another site.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_link.sites.manage` | write | `configuration` | campus | `campus_administrator`, `platform_administrator` |
