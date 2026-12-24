@@ -1,6 +1,6 @@
 ---
 title: Activities and materials
-description: Adding pages and files to your course, placing and moving them, and getting back what you delete.
+description: Adding activities and materials to your course, placing and moving them, and getting back what you delete.
 sidebar:
   order: 3
 ---
@@ -24,16 +24,21 @@ What you change is saved at once, and the page of the course shows it.
 
 ## Adding content
 
-Each section of your course holds **course modules**: the activities people do and the materials they read. You add one by choosing its type, giving it a title and placing it in a section, first, last or next to another. Kampus provides two materials today:
+Each section of your course holds **course modules**: the activities people do and the materials they read. You add one by choosing its type, giving it a title and placing it in a section, first, last or next to another. Kampus brings these:
 
 | Type | What it is |
 | --- | --- |
 | Page | A page of text, with headings, lists, tables, links, pictures, sound, video and files |
-| File | A file to download, such as a syllabus or slides |
+| File | A file to read in the page or to download, such as a syllabus or slides |
+| Folder | Files kept together, to open one by one or download at once |
+| Link | An address of another site, of mail or of a telephone |
+| Label | A text among the activities, read in the content of the course |
+
+[Folders, links and labels](/teachers/materials/) has what is particular to each.
 
 To put a picture or a file in a page, press its button in the bar of the editor, or drop it or paste it where you want it. A picture shows in its place, and any other file as a link with its name. Describe each picture when the editor asks for it, for those who do not see it. Whoever may open the page may open what is inside, and nobody else.
 
-Other parts of Kampus add more types, such as quizzes or assignments, and they appear in the same list.
+Plugins add more types, and they appear in the same list.
 
 For each course module you choose whether it is **shown**, **hidden** or **shown only for a while**, and whether it is listed on the course page. A hidden module, or one in a hidden section, is not seen by learners; you still see it, marked as hidden. The file of a material can be read by exactly the people who can see the material.
 
@@ -43,7 +48,7 @@ You can edit a course module at any time; if someone else changed it meanwhile, 
 
 ## Starting an activity again
 
-An activity can start again, for another class or after a trial. What people did in it goes: what they handed in, their grades and their progress. What you prepared stays: its settings, its files, its conditions and the exceptions you granted. If a grade of it is locked, nothing is taken away and you are told. This is done through the API of the campus for now; the button of the editor comes later.
+An activity can start again, for another class or after a trial. What people did in it goes: what they handed in, their grades and their progress. What you prepared stays: its settings, its files, its conditions and the exceptions you granted. If a grade of it is locked, nothing is taken away and you are told. Choose **Start again** in the menu of the activity: before doing it, Kampus says what goes and what stays.
 
 ## The recycle bin
 

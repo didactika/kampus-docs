@@ -148,7 +148,7 @@ Uploads, de-duplicated storage and permission-checked serving of files.
 | `GET /files/content/{id}`<br/>The content behind a signed link; with Range, 206 and the part asked for | — | 200 `application/octet-stream` |
 | `GET /files/files/{id}`<br/>A file the caller may read | — | 200 `File` |
 | `GET /files/files/{id}/conversions/{kind}`<br/>A conversion of a file, such as its thumbnail; 202 while it is queued | — | 200 `Conversion` |
-| `POST /files/files/{id}/url`<br/>A signed link that reads the file for a few minutes | — | 200 `SignedUrl` |
+| `POST /files/files/{id}/url`<br/>A signed link that reads the file for a few minutes; with `download=true`, one that always saves it | — | 200 `SignedUrl` |
 | `POST /files/links`<br/>Signed links to several files at once, such as those of a text; those the caller may not read are left out | `JSON` | 200 `LinkedFile[]` |
 | `GET /files/people/{id}/quota`<br/>How much the files of a person may take, and take | — | 200 `Quota` |
 | `PUT /files/people/{id}/quota`<br/>Set the limit of a person; no limit with null | `JSON` | 200 `Quota` |
@@ -570,3 +570,24 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | `DELETE /plugins/publishers/{publisher}`<br/>Trust a publisher no more; its plugins go on | — | 204 — |
 | `POST /plugins/widgets/{widget}/actions/{action}`<br/>Run an action of what a widget shows at its place on a page | `JSON` | 200 `PluginActed` |
 | `GET /plugins/widgets/{widget}/view`<br/>What a widget shows at its place on a page (query `page`, `scope`, `x`, `y`, `language`, `time_zone`) | — | 200 `PluginShown` |
+
+## `activity_folder`
+
+Files kept together in folders.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /activity_folder/folders/{id}`<br/>A folder as the caller finds it, by its course module: its files and folders by path | — | 200 `ActivityFolderFolder` |
+| `GET /activity_folder/folders/{id}/archive`<br/>The whole folder in a ZIP file, when it is offered | — | 200 `application/zip` |
+| `POST /activity_folder/folders/{id}/entries`<br/>Add a file sent to `activity_folder.files`, numbered when its name is taken, or a folder | `JSON` | 201 `ActivityFolderEntry` |
+| `DELETE /activity_folder/folders/{id}/entries/{entry}`<br/>Delete a file, or a folder with everything inside | — | 204 — |
+| `PUT /activity_folder/folders/{id}/entries/{entry}`<br/>Give a file or a folder another path, with everything inside | `JSON` | 204 — |
+
+## `activity_link`
+
+A link to another site.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /activity_link/links/{id}`<br/>A link as the caller finds it, by its course module: its address, its site and how it opens | — | 200 `ActivityLinkLink` |
+| `GET /activity_link/links/{id}/frame`<br/>The page that shows a link inside that of its activity, for a site the campus allows | — | 200 `text/html` |

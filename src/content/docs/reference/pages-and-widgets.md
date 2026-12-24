@@ -70,7 +70,7 @@ The sections of the course the reader sees.
 
 | Widget | What it shows | Sizes | Settings |
 | --- | --- | --- | --- |
-| `widget_course_content`<br/>on every page | The sections of the course the reader sees | `courses.course`: 8×10 | `collapsed`: yes or no (default `false`) |
+| `widget_course_content`<br/>on every page | The sections of the course the reader sees | `courses.course`: 8×10, as tall as its content | `collapsed`: yes or no (default `false`) |
 
 ## `widget_course_grades`
 
