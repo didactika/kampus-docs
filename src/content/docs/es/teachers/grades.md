@@ -2,7 +2,7 @@
 title: Calificaciones
 description: Organizar los registros de calificación del curso, poner notas, sobrescribirlas y bloquearlas, y qué ve el alumnado.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 Disponible desde 0.1.0.

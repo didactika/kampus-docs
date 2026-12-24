@@ -66,7 +66,7 @@ End the declaration with `..ActivityTypeDeclaration::EMPTY`: it gives what you d
 | `GRADING` | It has records in the grade book, and *graded* and *passed* complete it |
 | `GROUPS` | A teacher chooses how groups work: none, separate or visible |
 | `FILES` | It has the file of a material |
-| `INLINE` | It is shown in the content of the course, and has no page |
+| `INLINE` | Its first setting of kind `Content` is shown in the content of the course, and it has no page |
 
 ### Settings
 
@@ -102,14 +102,39 @@ What your type keeps in its settings needs nothing: Kampus copies it, takes it o
 | `copied` | One was copied | Copies what the teacher prepared, never what people did |
 | `reset` | A teacher starts it again | Deletes what people did |
 | `deleted` | It is about to be removed for good | What a foreign key does not reach |
-| `export` | It is taken to another course or campus | Gives its data as JSON, with what people did only when `people` is true |
+| `export` | It is taken to another course or campus | Gives what teachers prepared as JSON |
 | `import` | It is brought in | Makes the rows from that JSON |
+| `people` | After those two, when the people go too | Two functions, `export` and `import`, that give and bring in what people did, a part at a time |
 
 Each one receives the connection of the transaction, `conn`. Do everything on it: if you answer an error, the whole change is undone, and nobody is left with half a copy.
 
 In an export, people, groups, files and other course modules are named by their identifiers. On the way in, ask `identities` what each one is in the new place. What is not there did not come, so leave it out. `format` is the version of your JSON: raise it when an older version of your plugin could not read it, and Kampus refuses what is too new.
 
-The tutorial has [the three hooks of a poll](/plugin-developers/tutorials/activity/#6-the-life-of-a-poll).
+### Tables of its own
+
+You seldom write those hooks. Say which tables go with a course module and what their columns hold, in a `KeptRows` of `kampus_activity::rows`, and name its functions in the declaration: `copied: Some(|copy| KEPT.copied(copy))`, the same for `created`, `updated`, `reset`, `export` and `import`, and `people` with `export_people` and `import_people`. The tutorial has [the one of a poll](/plugin-developers/tutorials/activity/#6-the-life-of-a-poll).
+
+| Part | What it says |
+| --- | --- |
+| `by` | The column with the course module, or with the row of another table that has it |
+| `people` | Whether its rows are what people did. Those stay out of a copy and go away when the activity starts again |
+| `columns` | What each column holds. One you do not name goes nowhere, neither to a copy nor to an export |
+| `instance` | The table with one row for each course module, if you have one, and what in it follows the title and the settings |
+
+| A column | Holds |
+| --- | --- |
+| `KeptColumn::value("text")` | Something that is the same anywhere |
+| `Holds::Decimal` | A number that has to stay exact |
+| `Holds::Row("card")` | A row of another of your tables, which has another identifier in the new place |
+| `Holds::Known(Identities::ACCOUNT)` | A person, a group or a course module |
+| `Holds::File(AREA)` | A file of one of your areas. A copy has a file of its own |
+| `Holds::Content("question")` | The text of a teacher, with the files inside it. Its place is `question:<id of the row>`, the one you give to `Activities::keep_content_in` |
+| `Holds::Author` | Whoever wrote it. Where they are not, it is whoever brings it in |
+| `Holds::Course`, `Holds::Campus` | The course; something that only this campus has, such as a role |
+
+Each table needs a primary key `id` with an identifier. A row that needs something that did not come is left out, with those that need it. With `.optional()` the row stays and forgets it.
+
+Write a hook yourself only for what this does not cover, such as a limit that an export could pass, and call these from it.
 
 ## The page of an activity
 
@@ -184,6 +209,8 @@ An activity tells the rest of Kampus what happens in it. Your service calls:
 | A person submitted | `Progress::notify_submission_in(conn, module, account)`, in the transaction that keeps it; `withdraw_submission_in` when they take it back ([progress](/plugin-developers/apis/progress/)) |
 | People have grades | `Records::submit_activity_grades_in(conn, …)`, many at once ([grades](/plugin-developers/apis/grades/)) |
 | Somebody looks at the work of others | `Activities::reviewed(actor, permission, …)`, which says of whom: everybody, or those of their groups when groups are separate |
+| It shows a list of its people | `Roster::page(…)` of `kampus_activity::people`, [below](#the-people-of-an-activity) |
+| A teacher does it for many people at once | `Progress::set_submitted_in(conn, module, &accounts, true)` |
 | It needs the dates of somebody else | `Activities::effective_values(module, account)` |
 
 :::caution
@@ -191,6 +218,21 @@ Your routes are public like any other. The page hides your view from whoever may
 :::
 
 A table of yours that belongs to a course module points to `activities.course_module` with a foreign key and `Cascade`.
+
+### The people of an activity
+
+Who handed in, who is missing, what each one chose: every type ends up with that list, and a course may have twenty thousand people. A `Roster` gives it by name and in pages, once you say which permission lets somebody look at the work of others and which one is needed to take part:
+
+```rust
+const ROSTER: Roster = Roster { review: VIEW_ANSWERS, take_part: ANSWER };
+
+let took: Vec<Uuid> = self.who_answered(id).await?;
+let page = ROSTER.page(actor, (&opened, &took), &asked, &page, services).await?;
+```
+
+`Asked` holds what is searched: some words of the name, a group, and those who took part or those who did not. The page brings the people with the name they show, whether they are still in the course, how many are expected and how many took part. Whoever looks sees only the people whose work they may see, so there is nothing to filter afterwards. `ROSTER.missing(…)` gives everybody who has not taken part, and `Notify::notify_people(type_code, (campus, &people), &payload, cause)` tells them all the same in one statement, once for each cause. Do it from a job, not while somebody waits.
+
+In the client, `usePagedRead` shows it [a page at a time](/plugin-developers/client/data/#long-lists). To give the list as a file, write each line with `kampus_common::text::csv::line`, which quotes what a spreadsheet would misread.
 
 ## The list of the activities
 
@@ -249,6 +291,8 @@ keeps_the_contract(&Subject {
 })
 .await;
 ```
+
+If the teacher does something beyond the settings, such as adding files, tell it in `prepare`. The kit uses `kampus-files`, `kampus-courses`, `kampus-events` and `kampus-server`, which go in the `[dev-dependencies]` of your crate.
 
 It checks that only the course reads it, that hidden and restricted ones are closed in your routes too, that seeing it as a learner changes nothing, that a person receives their data and it is erased, and that it is copied, started again, deleted and taken to another course whole.
 

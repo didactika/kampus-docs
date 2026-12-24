@@ -1,6 +1,6 @@
 ---
 title: Actividades y materiales
-description: Añadir páginas y ficheros a tu curso, colocarlos y moverlos, y recuperar lo que borras.
+description: Añadir actividades y materiales a tu curso, colocarlos y moverlos, y recuperar lo que borras.
 sidebar:
   order: 3
 ---
@@ -28,16 +28,21 @@ En la actividad, **Más** tiene sus **Permisos**, sus [**Excepciones**](#excepci
 
 ## Añadir contenido
 
-Cada sección de tu curso contiene **módulos de curso**: las actividades que la gente hace y los materiales que lee. Añades uno eligiendo su tipo, dándole un título y colocándolo en una sección, el primero, el último o junto a otro. Hoy Kampus ofrece dos materiales:
+Cada sección de tu curso contiene **módulos de curso**: las actividades que la gente hace y los materiales que lee. Añades uno eligiendo su tipo, dándole un título y colocándolo en una sección, el primero, el último o junto a otro. Kampus trae estos:
 
 | Tipo | Qué es |
 | --- | --- |
 | Página | Una página de texto, con títulos, listas, tablas, enlaces, imágenes, sonido, vídeo y ficheros |
-| Fichero | Un fichero para descargar, como un programa o unas diapositivas |
+| Fichero | Un fichero para leer en la página o para descargar, como un programa o unas diapositivas |
+| Carpeta | Ficheros reunidos, para abrirlos uno a uno o descargarlos de una vez |
+| Enlace | Una dirección de otro sitio, de correo o de teléfono |
+| Etiqueta | Un texto entre las actividades, que se lee en el contenido del curso |
+
+[Carpetas, enlaces y etiquetas](/es/teachers/materials/) explica lo particular de cada uno.
 
 Para poner una imagen o un fichero en una página, pulsa su botón en la barra del editor, o arrástralo o pégalo donde lo quieras. Una imagen se ve en su sitio, y cualquier otro fichero como un enlace con su nombre. Describe cada imagen cuando el editor lo pida, para quien no la ve. Quien puede abrir la página puede abrir lo que tiene dentro, y nadie más.
 
-Otras partes de Kampus añaden más tipos, como cuestionarios o tareas, y aparecen en la misma lista.
+Los plugins añaden más tipos, y aparecen en la misma lista.
 
 De cada módulo de curso eliges si está **visible**, **oculto** o **visible solo un tiempo**, y si aparece en la página del curso. Un módulo oculto, o en una sección oculta, no lo ven los alumnos; tú lo sigues viendo, marcado como oculto. El fichero de un material lo puede leer exactamente quien puede ver el material.
 
@@ -47,7 +52,7 @@ Puedes editar un módulo de curso cuando quieras; si otra persona lo cambió mie
 
 ## Empezar de nuevo una actividad
 
-Una actividad puede empezar de nuevo, para otro grupo o después de una prueba. Lo que hizo la gente se va: lo que entregaron, sus notas y su progreso. Lo que preparaste se queda: los ajustes, los ficheros, las condiciones y las excepciones que concediste. Si una nota suya está bloqueada, no se quita nada y se te avisa. Por ahora se hace a través de la API del campus; su botón llegará más adelante.
+Una actividad puede empezar de nuevo, para otro grupo o después de una prueba. Lo que hizo la gente se va: lo que entregaron, sus notas y su progreso. Lo que preparaste se queda: los ajustes, los ficheros, las condiciones y las excepciones que concediste. Si una nota suya está bloqueada, no se quita nada y se te avisa. Elige **Empezar de nuevo** en el menú de la actividad: antes de hacerlo, Kampus dice qué se va y qué se queda.
 
 ## La papelera
 

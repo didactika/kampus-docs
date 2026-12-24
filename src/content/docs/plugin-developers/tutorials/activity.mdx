@@ -45,7 +45,7 @@ That is already enough for a teacher to add a poll. The dialog of the course edi
 
 ## 4. The votes
 
-One row for each person in each poll. The primary key says so, and no code has to check it:
+One row for each person in each poll. The table says so with `unique`, and no code has to check it:
 
 <Sample file="crates/activity/plugins/poll/src/db/steps.rs" from="/// The upgrade steps of this plugin." />
 
@@ -66,13 +66,15 @@ The first line of each is the one to copy in every activity. Before it reads or 
 
 ## 6. The life of a poll
 
-A teacher copies the poll, starts it again for another class, or takes the course to another campus. Kampus does it with the settings; the votes are yours, so the declaration names three functions:
+A teacher copies the poll, starts it again for another class, or takes the course to another campus. Kampus does it with the settings; the votes are yours, so say what each column of theirs holds, and the `hooks` of the declaration do the rest:
 
-<Sample file="crates/activity/plugins/poll/src/service/life.rs" from="/// Takes the votes of a poll away" />
+<Sample file="crates/activity/plugins/poll/src/service/life.rs" from="/// The votes, which are" />
 
-- They work on `conn`, the connection of the change. If one fails, nothing happened.
-- There is no `copied`: what people did never goes with a copy.
-- `import` asks `identities` who each person is in the new place. The vote of somebody who did not come is left out.
+- `people: true` says that the votes are what people did. They stay out of a copy, and go away when the poll starts again.
+- `Holds::Known(Identities::ACCOUNT)` says that the column is a person. In another campus it is who they are there, and the vote of somebody who did not come is left out.
+- Everything happens in the transaction of the change. If a part fails, nothing happened.
+
+There is more a table can hold in [the tables of a type](/plugin-developers/types/activity/#tables-of-its-own).
 
 ## 7. The view
 

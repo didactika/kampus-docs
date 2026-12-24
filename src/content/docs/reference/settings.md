@@ -98,3 +98,19 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | Setting | What it does | Accepts | Levels | Permission | Restart |
 | --- | --- | --- | --- | --- | --- |
 | `plugins.allow_unsigned` | Take packages nobody signed, for whoever develops plugins; nothing says who made them | yes or no (default `false`) | `platform`, `campus` | `plugins.manage` | no |
+
+## `activity_folder`
+
+Files kept together in folders.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `activity_folder.archive_max_mb` | The largest folder downloaded in one file, in megabytes; with 0, none is | a whole number from 0 to 10000 (default `500`) | `platform`, `campus` | `files.quota.manage` | no |
+
+## `activity_link`
+
+A link to another site.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `activity_link.embed_sites` | The sites a link may show inside the page, one per line; *.example.org is any subdomain | text up to 5000 characters | `platform`, `campus` | `activity_link.sites.manage` | no |
