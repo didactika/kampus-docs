@@ -94,6 +94,34 @@ const { data, reading, failure, again } = useRead<Schema<"Agenda">>(open ? `/cal
 
 With `null` nothing is read. When the address changes it reads again, and an answer that arrives late never replaces a newer one. `usePolling` repeats a question while the page is in sight.
 
+### Long lists
+
+A list of people may have twenty thousand. The server reads the first page with the view, and the browser the others as they are asked for:
+
+```ts
+// answers.ts, for both: where the pages are, and what is asked when nobody asks anything.
+import { listAddress } from "@kampus/web/host/lists";
+
+export const EVERYBODY = { q: "", show: "all" };
+export const answersAddress = (module: string, { q }: Record<keyof typeof EVERYBODY, string>) =>
+  listAddress(`/activity_poll/polls/${module}/people`, { search: q });
+```
+
+```tsx
+// In the server component.
+const address = answersAddress(module.id, askedOf(EVERYBODY, asked))(TABLE_SIZE);
+return <Answers module={module.id} people={{ address, page: await serverApi<Answers>(address) }} />;
+
+// In the client component.
+const [asked, ask] = useAddress(EVERYBODY);
+const { page, reading, failure, again, pager } = usePagedRead(answersAddress(module, { ...asked, q: useSettled(asked.q) }), people);
+```
+
+- What the route answers has `items`, `next` (the cursor of the page that follows) and, when it knows it, `total`.
+- `useAddress` keeps the search and the filters in the address of the page, so the view can be shared and is there when the person comes back.
+- `useSettled` waits until who types stops, so a search is one request and not one for each letter.
+- Draw `pager` under the list, and `<Failure error={failure} onRetry={again} />` over it when there is one.
+
 ## When the API refuses
 
 Every error has the [same shape](/plugin-developers/apis/errors/#what-a-client-receives): `code`, `params`, `fields` and `request_id`.

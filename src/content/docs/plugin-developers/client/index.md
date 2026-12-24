@@ -12,6 +12,7 @@ The web client is a [Next.js](https://nextjs.org) application in React and TypeS
 | --- | --- |
 | `@kampus/web/host` | The host, **on the server**: reading the API, settings, language, parts of the pages |
 | `@kampus/web/host/client` | The host, **in the browser**: changing data, uploads, forms, language, editable texts |
+| `@kampus/web/host/lists` | Where the pages of a [long list](/plugin-developers/client/data/#long-lists) are read, in both |
 | `@kampus/ui` | The [design system](/plugin-developers/client/design-system/) |
 | `@kampus/sdk` | The types of the API |
 | `@mui/material/…` | MUI, with the look of the campus |
