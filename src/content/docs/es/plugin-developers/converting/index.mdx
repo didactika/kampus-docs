@@ -1,0 +1,108 @@
+---
+title: Convertir un plugin
+description: Convierte un plugin de Moodle en un plugin de Kampus con moodle2kampus, y lee en su informe lo que queda por hacer.
+sidebar:
+  label: La conversión y su informe
+  order: 1
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+`moodle2kampus` lee un plugin de Moodle y escribe uno de Kampus. Lo que un plugin declara (sus tablas, permisos, ajustes, textos, eventos, tareas y servicios) se traduce entero. De su código, escribe las funciones cuyos pasos tienen un equivalente seguro en Kampus. El resto queda para una persona, con el material para hacerlo, y un informe dice qué es y cuánto puede costar.
+
+Nunca ejecuta nada del plugin, y no necesita ningún sitio de Moodle.
+
+Antes de empezar, ten [Kampus en marcha desde su código](/plugin-developers/start/environment/). Las órdenes de esta página se ejecutan en la raíz de esa copia. La carpeta `dist/` se usa para el plugin y para lo que se convierte, porque Git no la mira.
+
+## Mira primero el plugin
+
+Pon la carpeta o el zip del plugin en `dist/` y pregunta qué es:
+
+```bash
+docker compose run --rm rust cargo run -q -p moodle2kampus -- analyse dist/loans.zip
+```
+
+Dice su tipo, sus archivos, sus funciones y cada cosa que usa de Moodle, con lo que es en Kampus. No escribe nada. Es un buen momento para decidir si conviene convertirlo, o si la [personalización](/es/administrators/customisation/) o un [tipo que ya existe](/plugin-developers/types/) hace lo que la gente necesita.
+
+| En Moodle | Se convierte en |
+| --- | --- |
+| Actividad (`mod`) | Una [actividad](/plugin-developers/types/activity/) |
+| Bloque (`block`) | Un [widget](/plugin-developers/types/widget/) |
+| Formato de curso (`format`) | Un [formato](/plugin-developers/types/outline/) (*outline*) |
+| Plugin local (`local`) | Un [plugin local](/plugin-developers/types/local/) |
+| Cualquier otro | Un plugin local con sus declaraciones y sus funciones. El informe dice qué no tiene su tipo en Kampus |
+
+## Elige qué clase de plugin quieres
+
+| | Nativo | Instalable |
+| --- | --- | --- |
+| Cómo llega a un campus | Quien opera el campus lo compila con él | Un administrador sube un archivo |
+| Tipos | Actividad, widget, formato y local | Widget y local |
+| Qué se convierte | Las declaraciones y las funciones | Las declaraciones |
+| Qué puede hacer | Todo lo que puede un módulo de Kampus | Solo lo que pide su paquete y acepta el administrador |
+| Elígelo cuando | Operas el campus, o el plugin hace mucho | El plugin es pequeño y es para campus que no operas |
+
+A un plugin nativo le queda menos por hacer. Si dudas, empieza por él.
+
+## Conviértelo
+
+<Steps>
+
+1. Ejecuta la conversión. Para un plugin instalable, añade `--installable --publisher org.example.workshop`, con tu propio dominio escrito al revés.
+
+   ```bash
+   docker compose run --rm rust cargo run -q -p moodle2kampus -- \
+     convert dist/loans.zip --out dist/loans
+   ```
+
+2. Abre `dist/loans/report/report.html` en un navegador.
+
+</Steps>
+
+| Carpeta | Qué tiene |
+| --- | --- |
+| `plugin/` | El plugin convertido |
+| `report/` | El informe: como página, como Markdown para una *pull request* y como JSON |
+| `views/` | Las vistas que aún no tienen sitio en el plugin |
+| `work/` | En un plugin nativo, un paquete por cada función que espera a alguien |
+
+Una carpeta que ya tiene un plugin convertido no se vuelve a escribir, porque puedes haber trabajado en él. Para repetir una conversión, elige otra carpeta.
+
+Si el plugin ya está en uso y sus tablas están en el campus, convierte su versión nueva con `--from <versión>`, con la versión que tiene el campus: cada versión posterior será un paso de actualización propio.
+
+## Lee el informe
+
+Empieza con unas líneas para quien decide sobre el plugin, sin una palabra de código: si se puede usar, qué está listo, qué pierde la gente y qué tiene que hacer un desarrollador. El resto es para ti. El informe está en inglés, y estas son sus partes:
+
+| Parte | Cómo se usa |
+| --- | --- |
+| **What is left** (lo que queda) | Las horas de cada clase de trabajo. Salen de los mismos pesos sencillos para todos los plugins: sirven para comparar plugins y para ver avanzar uno, y no son una promesa |
+| **To do** (por hacer) | Lo que el plugin necesita antes de que alguien lo use. Cada línea tiene su archivo y su línea en el original |
+| **To check** (por comprobar) | Lo que se convirtió con un cambio, como una fecha que era cero y ahora está vacía. Lee cada una con el original al lado |
+| **Left out** (lo que se deja) | Lo que Kampus no necesita, y por qué |
+| **What the platform did for it** (lo que hacía la plataforma) | Lo que el plugin usaba de Moodle y no tiene un equivalente directo |
+| **Functions** (funciones) | Cada función, si está escrita, empezada o por escribir, y por qué se detuvo el conversor |
+| **Files** (archivos) | Cada archivo del original y en qué se ha convertido |
+
+Los datos que la gente escribió en Moodle no se traen. Para cada tabla con una clave ajena nueva, el informe da la consulta que lista las filas que la romperían, para el día en que los traigas.
+
+## Qué detiene una función
+
+El conversor solo escribe entera una función cuando cada paso tiene un equivalente seguro. Si no, conserva el principio, mientras no cambie nada, y se detiene. Esa función responde que no está escrita, y nada más falla. Los motivos habituales:
+
+| Motivo | Qué hacer |
+| --- | --- |
+| Pregunta a la base de datos con una consulta propia | Escribe la consulta sobre las tablas del plugin. Lo que unía de otros módulos se pide a esos módulos |
+| Usa una tabla de Moodle | Pídelo al módulo al que pertenecen esos datos, por su servicio. Mira las [API del servidor](/plugin-developers/apis/) |
+| Da un registro que no tiene tipo | Declara una estructura con sus campos y devuélvela |
+| Usa algo que guarda su objeto | Convierte la clase en una estructura con sus funciones |
+| Escribe en la página o usa la sesión | Lo muestra el [cliente](/plugin-developers/client/), con los datos de una operación |
+
+## La licencia
+
+El plugin convertido procede del original: conserva su licencia y los nombres de sus autores, y cada archivo dice que se ha convertido. Los plugins de Moodle se distribuyen con la GNU General Public License. Comprueba que su versión es compatible con la [licencia de Kampus](/plugin-developers/life/distributing/#the-licence) antes de distribuirlo.
+
+## Después
+
+- [Terminar lo que queda](/es/plugin-developers/converting/finishing/)
+- [Llevarlo a un campus](/es/plugin-developers/converting/to-a-campus/)
