@@ -58,7 +58,7 @@ const sharp = from('sharp');
 const base = env.KAMPUS_E2E_URL ?? 'http://localhost:3000';
 const api = env.KAMPUS_E2E_API ?? `${base}/api/v1`;
 const code = env.KAMPUS_GUIDES_COURSE ?? 'HUM122';
-/** The names the course had, kept until they are given back. */
+/** The names and the dates the course had, kept until they are given back. */
 const journal = path.resolve(import.meta.dirname, '../.guide-screenshots.json');
 const output = path.resolve(import.meta.dirname, '../src/assets/guides');
 const [only, ...names] = process.argv.slice(2);
@@ -82,6 +82,7 @@ const WORDS = {
     deletion: 'I have finished my studies and no longer use the campus.',
     policy: ['Terms of use', 'You use your account yourself and do not share its password.', 'What you write on the campus is respectful of others.'],
     token: 'Timetable of the department',
+    dates: ['Oral exam', 'Visit to the observatory'],
   },
   es: {
     course: ['Filosofía de la ciencia', 'Cómo funciona la ciencia, qué hace buena una explicación y por qué cambian las teorías.'],
@@ -99,6 +100,7 @@ const WORDS = {
     deletion: 'He terminado mis estudios y ya no uso el campus.',
     policy: ['Términos de uso', 'Usas tu cuenta en persona y no compartes su contraseña.', 'Lo que escribes en el campus respeta a los demás.'],
     token: 'Horario del departamento',
+    dates: ['Examen oral', 'Visita al observatorio'],
   },
 };
 
@@ -158,7 +160,14 @@ async function courseToFill(admin, campus) {
   return admin.call('GET', `/courses/courses/${id}`);
 }
 
-/** Takes away the invented people, whose data is erased, and everything the course holds, and gives it its names back. */
+/** The moment some days from now, on the hour. */
+const inDays = (days, hour = 10) => {
+  const moment = new Date(Date.now() + days * 86_400_000);
+  moment.setUTCHours(hour, 0, 0, 0);
+  return moment.toISOString();
+};
+
+/** Takes away the invented people, whose data is erased, and everything the course holds, and gives it its names and dates back. */
 async function takeAway(admin, campus) {
   const usernames = PEOPLE.map(([, given, family]) => usernameOf(given, family));
   const invented = async () => (await admin.call('GET', `/identity/campuses/${campus}/accounts?q=example.org&limit=100`)).items.filter((one) => usernames.includes(one.username) && one.email === `${one.username}@example.org`);
@@ -182,6 +191,8 @@ async function takeAway(admin, campus) {
   for (const record of records.filter((one) => one.kind === 'manual')) await admin.remove(`/records/records/${record.id}`);
   for (const scale of await admin.call('GET', `/records/scopes/${scope}/scales`)) if (scale.scope === scope) await admin.call('DELETE', `/records/scopes/${scope}/scales/${encodeURIComponent(scale.code)}`);
   await admin.call('DELETE', `/records/scopes/${scope}/letters`, undefined, { loose: true });
+  const dates = await admin.call('GET', `/calendar/courses/${id}/calendar?from=${inDays(-1)}&to=${inDays(30)}`);
+  for (const { entry } of dates.filter((one) => one.entry && one.scope === scope)) await admin.remove(`/calendar/entries/${entry}`);
   const sections = await admin.call('GET', `/courses/courses/${id}/sections`);
   for (const [at, section] of sections.entries()) {
     for (const module of await admin.call('GET', `/activities/sections/${section.id}/course-modules`)) {
@@ -197,8 +208,8 @@ async function takeAway(admin, campus) {
   }
 }
 
-/** Gives a course a name and a summary, and leaves the rest as it is. */
-function rename(admin, { id, version, short_name, code, layout, starts_at, ends_at, visibility, language_code }, full_name, summary) {
+/** Gives a course a name, a summary and dates, and leaves the rest as it is. */
+function rename(admin, { id, version, short_name, code, layout, visibility, language_code }, full_name, summary, starts_at, ends_at) {
   return admin.call('PUT', `/courses/courses/${id}`, { short_name, code, layout, starts_at, ends_at, visibility, language_code, full_name, summary }, { version });
 }
 
@@ -215,12 +226,13 @@ async function makePeople(admin, campus) {
   return people;
 }
 
-/** Fills the course: its names, sections, pages, ways in, groups, grades and progress. */
+/** Fills the course, which is in progress: its names, dates, sections, pages, ways in, groups, grades and progress. */
 async function fillCourse(admin, campus, people, words) {
   const known = await courseToFill(admin, campus);
   const { id } = known;
-  fs.writeFileSync(journal, JSON.stringify([known.full_name, known.summary]));
-  await rename(admin, known, ...words.course);
+  fs.writeFileSync(journal, JSON.stringify([known.full_name, known.summary, known.starts_at, known.ends_at]));
+  await rename(admin, known, ...words.course, inDays(-60, 0), inDays(60, 0));
+  for (const [at, title] of words.dates.entries()) await admin.call('POST', '/calendar/entries', { scope: known.scope, title, starts_at: inDays(5 + 7 * at), ends_at: inDays(5 + 7 * at, 12) });
 
   const [first] = await admin.call('GET', `/courses/courses/${id}/sections`);
   await admin.call('PUT', `/courses/sections/${first.id}`, { title: words.sections[0], summary: null, visibility: first.visibility }, { version: first.version });
@@ -294,17 +306,19 @@ async function shoot(language, browser) {
     const shots = [
       ['sign-in', null, '/sign-in'],
       ['home', 'nora', '/'],
+      ['my-courses', 'nora', '/my-courses'],
       ['catalogue', 'nora', '/courses'],
       ['course', 'nora', at],
       ['joining-a-course', 'omar', at],
       ['account-access', 'nora', '/account?tab=access'],
       ['account-privacy', 'nora', '/account?tab=privacy'],
-      ['course-content', 'teacher', `${at}/content`],
+      ['course-content', 'teacher', `${at}/content`, null, (page) => button(page, t('builder.actions.of').replace('{name}', words.modules[0][1])).click()],
       ['participants', 'teacher', `${at}/participants`],
       ['ways-in', 'teacher', `${at}/participants?tab=methods`, () => people.omar.call('POST', `/enrol/enrolment-instances/${course.asking}/self`, { message: words.message })],
       ['grader-report', 'teacher', `${at}/grades`],
       ['scales-and-letters', 'teacher', `${at}/grades?tab=scales`],
       ['progress', 'teacher', `${at}/progress`],
+      ['administration', 'manager', '/admin'],
       ['accounts', 'manager', '/admin/people?q=example.org'],
       [
         'deletion-request',

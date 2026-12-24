@@ -6,6 +6,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- The guides follow the way through the client: the bar, My courses, the tabs and the index of a course, the edit mode on the page of the course, the settings of an activity in the activity and the administration in tabs, in English and Spanish.
+- For plugin developers: the pages of its own of a type of activity, and what the host gives of the courses and the dates of a person.
 - New guide for teachers of folders, links and labels, and how a file is offered; those of learners and administrators tell how a folder is taken whole, how a link opens and which sites a campus lets in its pages, in English and Spanish. Starting an activity again is told with its button.
 - For plugin developers: a type of activity says what its tables hold, files among them, and Kampus copies them, starts them again and takes them to another campus. The poll of the tutorial does so.
 - For plugin developers: what a type of activity does at each moment of the life of a course module, the grades it declares, the text of a teacher with files, lists in its settings, the list of the activities of a course and the kit that tests it all. The poll of the tutorial starts again and goes to another course with its votes.

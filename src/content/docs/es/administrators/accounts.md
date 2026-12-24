@@ -11,7 +11,7 @@ Disponible desde 0.1.0.
 
 ![La lista de cuentas, con la búsqueda, los filtros por estado y tipo, y los botones para invitar y crear una cuenta](../../../../assets/guides/es/accounts.png)
 
-- **Invitar** envía un correo con un enlace para elegir la contraseña.
+- **Invitar a una persona** envía un correo con un enlace para elegir la contraseña.
 - **Crear cuenta** crea una que está activa al momento, con la contraseña que elijas.
 - El menú de al lado tiene **Invitar a varias personas**, desde una lista o un archivo, y **Crear una cuenta de servicio**.
 

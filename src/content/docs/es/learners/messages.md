@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde 0.1.0.
 
-**Mensajes**, en la barra principal, reúne tus conversaciones: a un lado la lista, primero las que tienen actividad más reciente y con cuántos mensajes no has leído, y junto a ella la que elijas. En un móvil ves una cosa cada vez.
+**Mensajes** se abre con su icono de la barra, que dice cuántas conversaciones no has leído. Reúne tus conversaciones: a un lado la lista, primero las que tienen actividad más reciente y con cuántos mensajes no has leído, y junto a ella la que elijas. En un móvil ves una cosa cada vez.
 
 ## Empezar una
 

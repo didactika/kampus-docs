@@ -11,7 +11,7 @@ Available since 0.1.0.
 
 ## Where it is
 
-On the page of your course, **Grades** has four tabs:
+The **Grades** tab of your course has four parts:
 
 | Tab | What you do there |
 | --- | --- |

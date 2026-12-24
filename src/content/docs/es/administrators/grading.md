@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde 0.1.0.
 
-**Administración › Cursos › Calificación** guarda aquello con lo que califican todos los cursos del campus. Un curso puede definir lo suyo en **Calificaciones › Escalas y letras**, una página que funciona igual; gana lo que se fija más cerca del curso. Necesitas `records.manage` en el campus.
+**Administración › Calificaciones › Calificación** guarda aquello con lo que califican todos los cursos del campus. Un curso puede definir lo suyo en **Calificaciones › Escalas y letras**, una página que funciona igual; gana lo que se fija más cerca del curso. Necesitas `records.manage` en el campus.
 
 ![La página de calificación, con cómo se muestran las calificaciones, sus decimales y las escalas](../../../../assets/guides/es/grading.png)
 

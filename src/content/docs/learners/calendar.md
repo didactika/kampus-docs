@@ -9,7 +9,7 @@ sidebar:
 
 Available since 0.1.0.
 
-**Calendar**, in the main bar, shows together your own entries and the calendars you follow: that of the campus, those of its categories and those of your courses.
+**Calendar**, in the menu of your account, shows together your own entries and the calendars you follow: that of the campus, those of its categories and those of your courses.
 
 ## Looking at it
 
@@ -19,7 +19,7 @@ With **Calendars shown** you hide the ones you do not need now. Each calendar ha
 
 From an activity you see when it **opens**, when it is **due**, when it **closes** and the last day for late work. If your teacher gave you an extension, the dates you see are yours. Hours are shown in the time zone of your device.
 
-Each course also has a calendar of its own, from its page.
+Each course also has a calendar of its own, in **More › Calendar**, and your home tells the next dates of all of them.
 
 ## Your own entries
 

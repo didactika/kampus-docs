@@ -15,7 +15,7 @@ Una política es un texto que tu campus pide aceptar: los términos de uso, el a
 
 ![El diálogo de una política nueva, con su título y su texto](../../../../assets/guides/es/policy.png)
 
-**Administración › Privacidad › Políticas** muestra las políticas en la versión que se acepta ahora, y el día en que se publicó.
+**Administración › General › Políticas** muestra las políticas en la versión que se acepta ahora, y el día en que se publicó.
 
 - **Nueva política** pide un título y un texto. Kampus forma su código a partir del título.
 - **Nueva versión**, junto a una política, parte del texto que se acepta ahora, para que lo cambies.

@@ -23,7 +23,7 @@ The web client is a [Next.js](https://nextjs.org) application in React and TypeS
 The repository check refuses any other import. The reason is freedom: what is inside the client can change in any release, and what is in the host is a promise. If you need something else from the client, [propose it for the host](/plugin-developers/contributing/kampus/).
 
 :::note[Status]
-A plugin renders where its type says: a widget on a page of widgets, an outline in the content of a course, an activity in its page. It cannot add pages, menu entries or tabs to the client.
+A plugin renders where its type says: a widget on a page of widgets, an outline in the content of a course, an activity in its page, with [tabs of its own](/plugin-developers/types/activity/#pages-of-its-own) beside it. It cannot add other pages, menu entries or tabs to the client.
 :::
 
 ## Server and browser
@@ -58,6 +58,8 @@ index.ts ──► AgendaWidget.tsx        server: reads the API, chooses what t
 | `requestTerms(scope)` | The [words of the campus](/plugin-developers/client/translation/#the-words-of-the-campus) |
 | `listSizes()` | The page sizes that the campus offers in its lists |
 | `catalogueCount(…)`, `searchCatalogue(…)` | The size of the catalogue, and a search in it with facets and pages |
+| `myCourses(campus, { view }, language, limit)`, `myCoursesCounts(campus, language)` | The courses the person takes part in, with how far they have gone in each, and how many they have in progress, upcoming, past, starred and hidden |
+| `datesAhead(days)` | What the person has in the coming days, across everything they follow |
 
 They remember their answer during the request, so calling them from several widgets costs one read.
 
@@ -83,7 +85,7 @@ They remember their answer during the request, so calling them from several widg
 
 ### Types
 
-`WidgetPlugin`, `WidgetProps`, `WidgetSize`, `PageContext`, `OutlinePlugin`, `OutlineProps`, `ActivityPlugin`, `ActivityProps`, `CatalogueCount`, `Showing`, `Terms`, `TermForms`, `Inbox`.
+`WidgetPlugin`, `WidgetProps`, `WidgetSize`, `PageContext`, `OutlinePlugin`, `OutlineProps`, `ActivityPlugin`, `ActivityProps`, `ActivityPage`, `ActivityPageProps`, `CatalogueCount`, `OwnCourses`, `DatesAhead`, `Showing`, `Terms`, `TermForms`, `Inbox`.
 
 ## The host in the browser
 
@@ -104,6 +106,8 @@ They remember their answer during the request, so calling them from several widg
 | `useTerms(scope)` | The words of the campus | [Translation](/plugin-developers/client/translation/#the-words-of-the-campus) |
 | `EmptyState`, `translated` | As on the server | |
 | `NotificationRow`, `useUnread` | A notification as in the inbox, and how many are not read | |
+| `CourseCard`, `CourseProgress` | A course as a card, and how far the person has gone in it | |
+| `activityHref(course, module, page)` | The address of an activity, or of a page of its own | [Activities](/plugin-developers/types/activity/#pages-of-its-own) |
 
 ## Packages of your own
 

@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde 0.1.0.
 
-**Calendario**, en la barra principal, muestra juntas tus propias entradas y los calendarios que sigues: el del campus, los de sus categorías y los de tus cursos.
+**Calendario**, en el menú de tu cuenta, muestra juntas tus propias entradas y los calendarios que sigues: el del campus, los de sus categorías y los de tus cursos.
 
 ## Consultarlo
 
@@ -17,7 +17,7 @@ Con **Calendarios mostrados** ocultas los que no necesitas ahora. Cada calendari
 
 De una actividad ves cuándo **se abre**, la fecha de **entrega**, cuándo **se cierra** y el último día para entregas tardías. Si el profesorado te concedió una prórroga, las fechas que ves son las tuyas. Las horas se muestran en la zona horaria de tu dispositivo.
 
-Cada curso tiene además su propio calendario, desde su página.
+Cada curso tiene además su propio calendario, en **Más › Calendario**, y tu inicio dice las próximas fechas de todos.
 
 ## Tus propias entradas
 
