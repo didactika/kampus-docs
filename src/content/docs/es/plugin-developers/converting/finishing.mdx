@@ -1,0 +1,123 @@
+---
+title: Terminar un plugin convertido
+description: Compila el plugin convertido, escribe las funciones que esperan, a mano o con un asistente, y demuestra que hace lo que hacía el original.
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Un plugin nativo convertido compila tal como está. Queda escribir las funciones que esperan, hacer sus pantallas y comprobar lo que ha cambiado. Esta página sigue con el plugin `loans` de la [anterior](/es/plugin-developers/converting/).
+
+## Ponlo donde se compila
+
+<Steps>
+
+1. Copia el plugin a la carpeta de su tipo y dale un repositorio propio. Así, las comprobaciones de Kampus respetan la licencia y los autores que están escritos en cada archivo.
+
+   ```bash
+   cp -r dist/loans/plugin crates/local/plugins/loans
+   git -C crates/local/plugins/loans init
+   ```
+
+2. Regístralo.
+
+   ```bash
+   docker compose -f tools/docs-check/compose.yaml run --rm repo --fix
+   ```
+
+3. Compílalo y ejecuta sus pruebas.
+
+   ```bash
+   docker compose run --rm rust cargo test -p kampus-local-loans
+   ```
+
+4. Guarda esta primera versión, para que se pueda leer cada cambio posterior.
+
+   ```bash
+   git -C crates/local/plugins/loans add -A
+   git -C crates/local/plugins/loans commit -m "feat: the plugin as it was converted"
+   ```
+
+</Steps>
+
+Si la primera compilación falla antes de que cambies nada, es un fallo del conversor. [Cuéntanoslo](/plugin-developers/contributing/kampus/) con el mensaje del compilador.
+
+## Mira qué espera
+
+```bash
+docker compose run --rm rust cargo run -q -p moodle2kampus -- \
+  finish crates/local/plugins/loans --work dist/loans/work
+```
+
+```text
+2 of 8 functions are finished.
+- manager::overdue: it asks the database with a statement of its own
+- manager::states: it gives a record that has no type
+```
+
+Lo que espera se lee del propio plugin: cuando escribes una función, sale de la lista.
+
+## Escribe una función a mano
+
+Cada función que espera tiene en dos sitios lo que necesitas:
+
+- **Su documentación**, en el plugin: qué hace, qué queda paso a paso y la línea del original donde se detuvo el conversor.
+- **Su paquete**, en `work/<archivo>/<función>.json`: el código original, las pruebas del original que la llamaban, las tablas con sus nombres antiguos y nuevos, qué es en Kampus cada cosa de Moodle, las funciones que puede llamar y las pruebas que se esperan.
+
+<Steps>
+
+1. Escribe la función y quita la llamada a `waiting`.
+2. Escribe en su documentación lo que hace, en lugar de lo que quedaba.
+3. Escribe al menos una prueba. Empieza por las que lista el paquete.
+4. Ejecuta las pruebas de nuevo.
+
+</Steps>
+
+Reglas que ahorran tiempo:
+
+- Pide el permiso en la función, y no donde se la llama.
+- Los cambios que van juntos van en una transacción, con el evento que los cuenta.
+- Nunca leas las tablas de otro módulo: pregunta a su servicio.
+- Lo que el original hacía con una página o un formulario lo hace ahora una operación. Mira [HTTP](/plugin-developers/apis/http/).
+
+## Escríbelas con un asistente
+
+Si usas un programa que escribe código, `finish` puede darle los paquetes y quedarse solo con lo que pasa las comprobaciones:
+
+```bash
+moodle2kampus finish crates/local/plugins/loans --work dist/loans/work \
+  --assistant '<orden>'
+```
+
+La orden es cualquier programa que lea un paquete de su entrada estándar y responda un [diff unificado](https://www.gnu.org/software/diffutils/manual/html_node/Unified-Format.html). Kampus no conoce ninguno ni necesita cuenta en ninguno: lo que conecta el tuyo es un guion pequeño.
+
+Para cada función, la respuesta tiene que compilar sin avisos, pasar todas las pruebas, traer una nueva y no silenciar ninguna comprobación. Si algo falla, el plugin vuelve a como estaba y se pregunta otra vez al asistente, con el motivo. Cuando se acaban los intentos, la función sigue esperando, y su última respuesta queda junto a su paquete, en `<función>.refused.txt`.
+
+| Opción | Para qué sirve |
+| --- | --- |
+| `--only manager::overdue` | Una sola función. Empieza así, para ver cómo lo hace tu asistente |
+| `--check '<orden>'` | Lo que una respuesta tiene que pasar, en lugar del formato, Clippy y las pruebas |
+| `--attempts 3`, `--limit 1800` | Cuántas veces se intenta cada función, y cuántos segundos puede tardar una orden |
+
+:::caution
+Las comprobaciones compilan y ejecutan lo que responde el asistente. Hazlo en un contenedor sin credenciales, y confirma antes el plugin en Git. Los paquetes llevan el código del original: decide si se puede enviar a un servicio de fuera. Y lee cada función antes de que alguien la use: las comprobaciones dicen que hace lo que piden sus pruebas, no que sus pruebas pidan lo suficiente.
+:::
+
+## Haz sus pantallas
+
+El conversor convierte las plantillas del original en vistas, en `views/`. Una vista muestra sus datos; lo que responde a un clic lo escribes tú. Ponlas en la carpeta `web/` del plugin, como dice [su tipo](/plugin-developers/types/), y mira [la parte del cliente](/plugin-developers/client/).
+
+Un plugin local de Moodle solía tener páginas. En Kampus, uno nativo no tiene un sitio propio en una página: piensa dónde lo necesita la gente, y hazlo un widget o una actividad si lo miran cada día.
+
+## Antes de que alguien lo use
+
+- Has mirado cada línea de **To do** y **To check** del informe.
+- `finish` dice que nada espera.
+- Las pruebas del original tienen su equivalente en el plugin.
+- Has seguido las listas de [seguridad](/plugin-developers/quality/security/), [rendimiento](/plugin-developers/quality/performance/) y [accesibilidad](/plugin-developers/quality/accessibility/).
+- Alguien que usaba el original ha usado este.
+
+## Después
+
+[Llevarlo a un campus](/es/plugin-developers/converting/to-a-campus/).
