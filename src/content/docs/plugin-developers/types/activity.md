@@ -207,7 +207,7 @@ let took: Vec<Uuid> = self.who_answered(id).await?;
 let page = ROSTER.page(actor, (&opened, &took), &asked, &page, services).await?;
 ```
 
-`Asked` holds what is searched: some words of the name, a group, and those who took part or those who did not. The page brings the people with the name they show, whether they are still in the course, how many are expected and how many took part. Whoever looks sees only the people whose work they may see, so there is nothing to filter afterwards. `ROSTER.missing(…)` gives everybody who has not taken part, to write to them.
+`Asked` holds what is searched: some words of the name, a group, and those who took part or those who did not. The page brings the people with the name they show, whether they are still in the course, how many are expected and how many took part. Whoever looks sees only the people whose work they may see, so there is nothing to filter afterwards. `ROSTER.missing(…)` gives everybody who has not taken part, and `Notify::notify_people(type_code, (campus, &people), &payload, cause)` tells them all the same in one statement, once for each cause. Do it from a job, not while somebody waits.
 
 In the client, `usePagedRead` shows it [a page at a time](/plugin-developers/client/data/#long-lists). To give the list as a file, write each line with `kampus_common::text::csv::line`, which quotes what a spreadsheet would misread.
 
