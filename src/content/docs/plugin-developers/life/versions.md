@@ -66,17 +66,21 @@ Until 1.0 there is no such promise. Read the changelog of each version before wi
 
 ### When the descriptor grows
 
-`Module` has a field for each kind of contribution, and all are written. When a version of Kampus adds one, the compiler says which one is missing:
+`Module` has a field for each kind of contribution, and a version of Kampus may add one. End your descriptor with `..Module::EMPTY` and it takes the new ones empty:
 
-```text
-error[E0063]: missing field `outlines` in initializer of `Module`
+```rust
+pub const MODULE: Module = Module {
+    name: NAME,
+    manifest: kampus_common::manifest!(),
+    summary: "The next dates of a person",
+    widgets: crate::settings::customise::WIDGETS,
+    ..Module::EMPTY
+};
 ```
-
-Add it empty (`outlines: &[],`) and you are done. It also means that a plugin compiled for the previous version **does not compile** with the new one until you add it, so this is one more reason for the limit in the range.
 
 ## Trying a new version
 
-1. Take the new release of Kampus, with your plugin in its place.
+1. Take the new release of Kampus, with your plugin in its place. In your repository, name its branch or its tag in the dependencies.
 2. `repo --fix`, and correct what it says.
 3. Run the [tests](/plugin-developers/quality/testing/#before-publishing), and build the client.
 4. Upgrade a **copy** of an installation with data, and look at it.

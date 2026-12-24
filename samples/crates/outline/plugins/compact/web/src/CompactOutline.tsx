@@ -32,8 +32,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // ------------------------------------------------------------------------------
 
-/** Every activity of the course in one table: its section, its title and how far the reader is with it. */
+/** Every activity of the course in one table: its section, its title, which leads to its page, and how far the reader is with it. */
 
+import Link from "@mui/material/Link";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -41,6 +42,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
+import NextLink from "next/link";
 
 import { StatusBadge } from "@kampus/ui";
 import { isDone, requestI18n, type OutlineProps } from "@kampus/web/host";
@@ -48,6 +50,7 @@ import { isDone, requestI18n, type OutlineProps } from "@kampus/web/host";
 /** `sections` and `modules` go together: the activities of a section are at its position in `modules`. */
 export async function CompactOutline({ course }: OutlineProps) {
   const { t } = await requestI18n();
+  const tracked = new Set(course.tracked);
   const states = new Map(course.progress.map((p) => [p.course_module, p.state as string]));
   const rows = course.sections.flatMap((section, at) => (course.modules[at] ?? []).map((module) => ({ section: section.title ?? t("outline_compact.untitled", { position: at + 1 }), module })));
   if (rows.length === 0) return <Typography color="text.secondary">{t("outline_compact.empty")}</Typography>;
@@ -67,10 +70,12 @@ export async function CompactOutline({ course }: OutlineProps) {
             return (
               <TableRow key={module.id}>
                 <TableCell>{section}</TableCell>
-                <TableCell>{module.title}</TableCell>
                 <TableCell>
-                  <StatusBadge tone={done ? "success" : "neutral"} label={t(done ? "outline_compact.done" : "outline_compact.pending")} />
+                  <Link component={NextLink} href={`/courses/${course.course.id}/activities/${module.id}`}>
+                    {module.title}
+                  </Link>
                 </TableCell>
+                <TableCell>{tracked.has(module.id) ? <StatusBadge tone={done ? "success" : "neutral"} label={t(done ? "outline_compact.done" : "outline_compact.pending")} /> : null}</TableCell>
               </TableRow>
             );
           })}

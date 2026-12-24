@@ -15,6 +15,10 @@ These pages are generated from the declarations of the modules of the version yo
 | [Events](/reference/events/) | Every event, its fields and whether it is audited |
 | [Notifications](/reference/notifications/) | Every type of notification and its channels |
 | [Jobs](/reference/jobs/) | Every background job and its schedule |
+| [Pages, widgets and outlines](/reference/pages-and-widgets/) | Every widget with its sizes and settings, the outlines, the kinds of page and the menus |
+| [Activities, conditions and rules](/reference/activities-and-rules/) | Every type of activity, access condition, rule of progress and action of a rule |
+| [Adapters](/reference/adapters/) | Every adapter, the addresses it serves and its options |
+| [Files, privacy and commands](/reference/data-and-commands/) | Every file area, the personal data each component keeps, and the commands of the server |
 | [HTTP API](/reference/http-api/) | Every operation of the HTTP API, with what it takes and answers |
 | [Design system components](/reference/components/) | Every component and pattern of `@kampus/ui` with its props |
 | [Icons](/reference/icons/) | Every icon, drawn, by its name |

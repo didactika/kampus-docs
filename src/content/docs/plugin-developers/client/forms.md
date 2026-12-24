@@ -57,10 +57,49 @@ The [panel of the tutorial](/plugin-developers/tutorials/plugin-with-data/#11-th
 1. A real `<form>` with `onSubmit`, so that the Enter key works.
 2. `noValidate`: the errors are yours, in the language of the campus, and not those of the browser.
 3. Send, with the button `busy`. The **server** validates; checking also before is a courtesy, not a defence.
-4. If fields fail, the error goes under each. If something else fails, a toast.
+4. [`useAction`](/plugin-developers/client/data/#changing-in-the-browser) runs it: what is wrong with each field is in `problems`, and anything else is told in a toast.
 5. If it went well, say it, and leave the form ready for the next one or close it.
 
 What the person wrote is **never** lost because of an error.
+
+## In a dialog
+
+`FormDialog` is the form in a dialog of all Kampus: its title, its fields, *Cancel* and the button that sends it. It is not sent twice, and does not close while it is being sent.
+
+```tsx
+<FormDialog
+  open={open}
+  title={t("widget_example.new")}
+  submit={t("widget_example.create")}
+  busy={busy}
+  ready={title !== ""}
+  onSubmit={create}
+  onClose={close}
+>
+  <TextField label={t("widget_example.title")} value={title} onChange={(event) => setTitle(event.target.value)} />
+</FormDialog>
+```
+
+## Files
+
+Declare a [file area](/plugin-developers/apis/files/) and let `UploadField` do the rest. People drop files on it or choose them, and each shows its progress. When the connection is lost it goes on from where it was, and one that fails says why.
+
+```tsx
+<UploadField
+  area="widget_example.photo"
+  scope={campus}
+  label={t("widget_example.photos")}
+  accept="image/*"
+  multiple
+  onUploaded={(file) => run(() => attach(file.id))}
+/>
+```
+
+`onUploaded` gives the file once it is complete, with its `id`. A file nobody attaches is removed after a while, so send that identifier to your API at once, and [attach it](/plugin-developers/apis/files/) there.
+
+To send one without the field, `uploadFile(file, { area, scope }, onProgress)` answers `{ done, abort }`.
+
+To show it, `<FileThumbnail file={id} name={name} />` draws its miniature, and `await signedUrl(id)` gives a link that reads it for a few minutes. Ask for it when the person opens the file, and never keep it.
 
 ## Changes that wait
 
@@ -128,7 +167,7 @@ registerEditorExtension({
 ```
 
 :::note[Status]
-The button appears only on the pages that load the code of your plugin. The editor extensions of Tiptap cannot be imported by a plugin yet, so for now a button can combine what the editor already knows.
+The button appears only on the pages that load the code of your plugin, and it combines what the editor already knows: a format of your own would be removed by the server, which keeps only [its own](/plugin-developers/apis/texts/#rich-text).
 :::
 
 ## Settings of the plugin

@@ -23,10 +23,6 @@ This tutorial builds **Bookmarks**: people keep links for later, see them in a w
 
 Read [your first plugin](/plugin-developers/start/first-plugin/) and [a widget with data](/plugin-developers/tutorials/widget/) before. The complete plugin, with its tests, is in [`samples/`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/crates/widget/plugins/bookmarks).
 
-:::caution[Status]
-A plugin with a service of its own needs **one small change in Kampus** today: the server composes the services by hand, so the plugin has to be added in [step 10](#10-give-the-service-to-the-server). Widgets, outlines and adapters without data of their own need no change.
-:::
-
 ## 1. The crate
 
 Create `crates/widget/plugins/bookmarks` as in the first plugin. This time the crate uses core modules:
@@ -115,54 +111,36 @@ A job can stop halfway and run again, so it must do **nothing twice**. Here each
 
 A person can ask for a copy of their data and for its erasure. Kampus asks every handler of the build, yours included. A plugin that keeps personal data and declares no handler leaves the campus breaking its promise.
 
-## 10. Give the service to the server
+## 10. The service in the process
 
-In `crates/server/src/wiring/services.rs`, build the service with the others and add it to the context, from where routes, jobs and handlers take it:
+Routes, jobs and handlers find the service in the context of the process. `register`, in `src/service/mod.rs`, builds it from what the core gives and adds it. Kampus calls it when the process starts:
 
-```rust
-/// The service of the bookmarks plugin.
-fn bookmarks(
-    db: &Database,
-    access: &Access,
-    settings: &Settings,
-    events: &Events,
-) -> kampus_widget_bookmarks::Bookmarks {
-    kampus_widget_bookmarks::Bookmarks::new(db.clone(), access.clone(), settings.clone(), events.clone())
-}
-```
+<Sample file="crates/widget/plugins/bookmarks/src/service/mod.rs" from="/// Adds the bookmarks to the services" to="^}" />
 
-```rust
-// In Services::build, after `let events = …`
-let bookmarks = bookmarks(&parts.db, &access, &settings, &events);
-
-// In the ServiceContext, before `.with(HttpSettings { … })`
-.with(bookmarks)
-```
-
-Now the descriptor can name everything:
+Now the descriptor can name everything. `..Module::EMPTY` leaves out what this plugin does not use:
 
 <Sample file="crates/widget/plugins/bookmarks/src/module.rs" from="/// The plugin as the server reads it." />
 
 ## 11. The screen
 
-The server half changed the API, so write its description down and give the client its types:
+The server half changed the API, so register the plugin, write the description of the API down and let the client make its types from it:
 
 ```bash
 docker compose -f tools/docs-check/compose.yaml run --rm repo --fix --author "Your Name <you@example.org>"
-docker compose run --rm -e KAMPUS_UPDATE_OPENAPI=1 -e KAMPUS_UPDATE_REFERENCE=1 rust \
-  sh -c "cargo test -p kampus-server the_web_client_knows && cargo test -p kampus-server reference"
-docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm install && npm run generate -w @kampus/sdk"
+docker compose run --rm rust sh -c "cargo run -q -p kampus-server -- openapi > web/sdk/openapi.json"
+docker compose run --rm rust sh -c "cargo run -q -p kampus-server -- reference > docs/03-design/reference.json"
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim sh -c "npm install && npm run check -w @kampus/web"
 ```
 
-`Schema<"Bookmark">` exists from now on. The server component reads the first page, and a client component keeps and removes links:
+`Schema<"WidgetBookmarksBookmark">` exists from now on: the types of a plugin carry its name in front. The server component reads the first page, and a client component keeps and removes links:
 
 <Sample file="crates/widget/plugins/bookmarks/web/src/BookmarksWidget.tsx" />
 <Sample file="crates/widget/plugins/bookmarks/web/src/api.ts" />
 <Sample file="crates/widget/plugins/bookmarks/web/src/BookmarksPanel.tsx" />
 
-- Every change sends `X-Kampus: 1`. The API refuses a change with a session and without that header, which is what stops another site from acting for the person.
-- The answer of the API decides what the form says. The codes and the names of the fields are stable, so each one has its text in `strings/`.
-- `useToast` tells the result of an action; an error in a field shows under the field.
+- `browserApi` sends the session of the person, and the header without which a change is refused.
+- `useAction` runs each change: the button is busy meanwhile, the result is told in a toast, and what is wrong with each field is in `problems`, to show it under the field.
+- The codes of the API are stable, so the two refusals a person can do something about have their own words, in `strings/`. The rest is told by Kampus.
 
 ## 12. The tests
 

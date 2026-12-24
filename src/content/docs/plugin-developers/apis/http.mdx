@@ -57,6 +57,19 @@ A handler reads the request, calls **one** method of the service and answers. If
 | `caller.acting(identity, permission, scope).await?` | The actor, if the API token of the request also carries that permission. Use it in every route that needs one |
 | `caller.session()?` | The session; a token has none. For what only a person in a browser may do |
 
+An API token never does more than it carries: every permission check of the request asks for that too, in your service and in those you call. What **no permission guards**, because it is what a person has as themselves, would then be open to any token. Close it with the layer of access, in the group of those routes:
+
+```rust
+use axum::middleware::from_fn;
+use kampus_access::http::person_only;
+
+Router::new()
+    .route("/me/draft", get(my_draft))
+    .route_layer(from_fn(person_only))
+```
+
+A token gets `access.token_personal` there. A test of the server asks every route of the build with a token that carries nothing, and fails when one answers more than a visitor would get.
+
 The server already checked the session or the token, and that a change made with a cookie carries the header `X-Kampus`. You do not handle cookies.
 
 ### Reading the request
@@ -91,7 +104,8 @@ Every list that can grow has pages:
 
 ```rust
 let page = PageRequest::new(listing.limit, listing.after.as_deref())?;
-Ok(Json(shared.bookmarks()?.list(&caller.actor, &page).await?))
+let actor = caller.acting(shared.identity()?, KEEP_OWN, caller.campus).await?;
+Ok(Json(shared.bookmarks()?.list(actor, &page).await?))
 ```
 
 `Page<T>` is `{ "items": […], "next": "…" }`. `next` is an opaque cursor that you build from the last row with `Cursor::from_bytes`, and it is `null` on the last page. A cursor does not skip or repeat rows when somebody adds one meanwhile, which an offset does. The tutorial has [a complete list](/plugin-developers/tutorials/plugin-with-data/#6-the-service).
@@ -110,17 +124,24 @@ Ok(Json(shared.bookmarks()?.list(&caller.actor, &page).await?))
 
 From this and the doc comments of your types the server writes `/api/v1/openapi.json`, and the client gets its TypeScript types. A test fails when a route has no operation or an operation no route.
 
-After a change of the API, write the snapshots again:
+After a change of the API, write its description again. The client makes its types from it:
 
 ```bash
-docker compose run --rm -e KAMPUS_UPDATE_OPENAPI=1 -e KAMPUS_UPDATE_REFERENCE=1 rust \
-  sh -c "cargo test -p kampus-server the_web_client_knows && cargo test -p kampus-server reference"
-docker run --rm -v "$PWD:/repo" -w /repo node:24-slim npm run generate -w @kampus/sdk
+docker compose run --rm rust sh -c "cargo run -q -p kampus-server -- openapi > web/sdk/openapi.json"
+docker compose run --rm rust sh -c "cargo run -q -p kampus-server -- reference > docs/03-design/reference.json"
+docker run --rm -v "$PWD:/repo" -w /repo node:24-slim npm run check -w @kampus/web
 ```
 
-:::caution[Names of types]
-The names of the schemas of the whole build share one space. Give your types names of their own (`Bookmark`, not `Item`), since two types with one name become `Item` and `Item2`. A generic type such as `Page<Bookmark>` gets a number that depends on the other modules (`Page4`), so in the client write its shape yourself, as [the tutorial does](/plugin-developers/tutorials/plugin-with-data/#11-the-screen).
-:::
+### Names of types
+
+The description of the API names your types with the name of the plugin in front, so they never meet those of the core or of another plugin:
+
+| In Rust, in `widget_bookmarks` | In the client |
+| --- | --- |
+| `Bookmark` | `Schema<"WidgetBookmarksBookmark">` |
+| `Page<Bookmark>` | `Schema<"WidgetBookmarksPageOfBookmark">` |
+
+The types of the core that you answer with keep their own name.
 
 ## Files and long work
 

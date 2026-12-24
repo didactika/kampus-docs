@@ -25,7 +25,7 @@ It lives in `src/settings/courses.rs` and has three fields:
 
 <Sample file="crates/outline/plugins/compact/src/settings/courses.rs" />
 
-In `src/module.rs`, `outlines` holds it and `widgets` stays empty: the conformance rules refuse an outline that also offers a widget.
+In `src/module.rs`, `outlines` holds it: the conformance rules refuse an outline that also offers a widget.
 
 <Sample file="crates/outline/plugins/compact/tests/unit/conformance.rs" />
 
@@ -38,7 +38,7 @@ The page of the course already read everything (sections, activities, progress, 
 
 - `course.modules[at]` holds the activities of `course.sections[at]`: the two lists go together by position.
 - A section may have no title; give it one in your texts.
-- `isDone` says whether a state counts as done.
+- Only the activities in `course.tracked` ask for something to be done, so only they have a state to show. `isDone` says whether a state counts as done.
 
 ## 4. Try it
 

@@ -1,0 +1,17 @@
+{
+  "activity_poll.about": "A question with options, each person votes once",
+  "activity_poll.change": "Change the vote",
+  "activity_poll.choice.gone": "That option is no longer in the poll. Open the page again.",
+  "activity_poll.empty": "This poll has no question yet.",
+  "activity_poll.name": "Poll",
+  "activity_poll.setting.options": "Options",
+  "activity_poll.setting.options.hint": "One option per line.",
+  "activity_poll.setting.question": "Question",
+  "activity_poll.view_result.permission": "See the result of a poll without voting",
+  "activity_poll.vote": "Vote",
+  "activity_poll.vote.permission": "Vote in polls",
+  "activity_poll.voted": "The vote has been registered.",
+  "activity_poll.votes.data": "Votes in the polls of the courses",
+  "activity_poll.votes.one": "{n} vote",
+  "activity_poll.votes.other": "{n} votes"
+}

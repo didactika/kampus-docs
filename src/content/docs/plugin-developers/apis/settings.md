@@ -39,14 +39,12 @@ Its texts, in `strings/`:
 
 | Key | What it is |
 | --- | --- |
-| `widget_bookmarks.limit` | Its name |
-| `widget_bookmarks.limit.hint` | The help under the name, optional |
-| `widget_bookmarks.mode.compact` | The name of the option `compact` of the setting `mode` |
+| `widget_bookmarks.setting.limit` | Its name |
+| `widget_bookmarks.setting.limit.hint` | The help under the name, optional |
+| `widget_bookmarks.choice.mode.compact` | The name of the option `compact` of the setting `mode` |
 | `widget_bookmarks.group.general` | The title of the group; "General" without it |
 
-:::note[Status]
-The name of a component in the administration comes from the texts of the client (`admin.module.<name>`), which a plugin cannot add. The page of the settings of a plugin shows that key as its title until this changes.
-:::
+The page itself has the name of the plugin, `widget_bookmarks.name`.
 
 ## Reading
 

@@ -33,20 +33,37 @@
 // ------------------------------------------------------------------------------
 
 //! The mail adapter for a folder: `folder:///var/spool/kampus` writes each message there as a file ending in `.eml`,
-//! for another program to send or a developer to read. The sender comes from the `from` option.
+//! for another program to send or a developer to read. The sender comes from the `from` option, and `extension` gives
+//! the files another ending.
 
 mod store;
 
 use std::sync::Arc;
 
+use kampus_common::adapter::{AdapterOption, OptionKind};
 use kampus_mail::Mailer;
 
 pub use store::Folder;
 
 /// The registration of this adapter.
-pub const ADAPTER: kampus_mail::Adapter = kampus_mail::Adapter {
-    manifest: kampus_common::manifest!(),
-    name: "folder",
-    schemes: &["folder"],
-    open: |settings| Box::pin(async move { Ok(Arc::new(Folder::open(&settings)?) as Arc<dyn Mailer>) }),
-};
+pub const ADAPTER: kampus_mail::Adapter =
+    kampus_mail::Adapter::new(kampus_common::manifest!(), &["folder"], |settings| {
+        Box::pin(async move { Ok(Arc::new(Folder::open(&settings)?) as Arc<dyn Mailer>) })
+    })
+    .with_options(OPTIONS);
+
+/// The options of this adapter, besides its address: `mail.from` and `mail.extension` in the configuration file,
+/// `KAMPUS_MAIL_FROM` and `KAMPUS_MAIL_EXTENSION` in the environment.
+const OPTIONS: &[AdapterOption] = &[
+    AdapterOption::new(
+        "from",
+        OptionKind::Text,
+        "The sender of every message: Kampus <no-reply@example.org>",
+    )
+    .required(),
+    AdapterOption::new(
+        "extension",
+        OptionKind::Text,
+        "The ending of the files, eml unless it is said",
+    ),
+];

@@ -31,8 +31,9 @@ Las personas participan en tu curso mediante sus formas de acceso. **Añadir una
 - **Matriculadas a mano**: matriculas tú a las personas, una o muchas a la vez; Kampus te dice qué pasó con cada una.
 - **Se matriculan ellas mismas**: la página del curso se la ofrece a quien aún no participa. Puede pedir una clave, esperar tu aprobación, o las dos cosas.
 - **Miembros de un grupo del sistema**: los miembros de un grupo de tu campus, como una promoción. Kampus matricula a quien entra en el grupo y quita a quien sale; no los matriculas ni los quitas a mano. **Sincronizar** lo hace al momento.
+- **Abierto a invitados**: las personas leen el curso sin matricularse. Mira [más abajo](#invitados).
 
-Cada una tiene un nombre, que leen las personas, y da un rol (estudiante, por ejemplo). También puede tener:
+Cada una tiene un nombre, que leen las personas, y, salvo la de invitados, da un rol (estudiante, por ejemplo). También puede tener:
 
 | Campo | Qué hace |
 | --- | --- |
@@ -50,12 +51,18 @@ Solo puedes añadir una forma de acceso que dé un rol que tú puedas dar: un pr
 
 **Claves**, junto a una forma de acceso en la que las personas se matriculan ellas mismas, fija la clave de todo el curso y una para cada grupo. Quien escribe la clave de un grupo entra en el curso y en ese grupo. Una clave nueva sustituye a la anterior y no se vuelve a mostrar, así que apúntala antes de guardarla.
 
+### Invitados
+
+Con **Abierto a invitados**, quien puede ver el curso lee su contenido sin matricularse, desde la fecha y hasta la fecha que fijes si quieres. Los invitados solo leen: no pueden entregar nada, no pertenecen a ningún grupo y no aparecen en ninguna lista, calificación ni informe. Si el curso permite además que las personas se matriculen ellas mismas, su página se lo sigue ofreciendo.
+
+Desactívala, o elimínala, y el curso vuelve a ser solo para quienes participan. Lo que puede ver quien no ha iniciado sesión lo decide quien administra el campus, en [métodos de acceso](/es/administrators/accounts/#formas-de-unirse-y-de-entrar).
+
 ## Gestionar matrículas
 
 Usa **Suspender** con una matrícula y **Activar** después: mientras está suspendida la persona no participa y pierde el rol, y no se borra nada. **Editar** cambia su inicio y su fin, y **Dar de baja** la quita. Quitar una matrícula nunca borra las calificaciones ni el progreso de la persona, y solo retira lo que esa matrícula dio: un rol dado a mano, o por otra matrícula, se queda.
 
 ## Grupos
 
-En **Grupos**, elige **Crear un grupo** y arrastra personas sobre él, o usa **Añadir un participante**. **Crear un conjunto de grupos** reúne varios para organizar una actividad, como los equipos de un proyecto. Solo las personas que participan en el curso pueden estar en sus grupos. [Tu curso](/es/teachers/your-course/#grupos) explica quién ve cada uno.
+En **Grupos**, elige **Crear un grupo** y arrastra personas sobre él, o elige **Añadir personas** en el grupo: búscalas por su nombre, marca todas las que necesites y añádelas juntas. Un grupo con muchos miembros muestra los primeros, y **Mostrar** los demás. **Crear un conjunto de grupos** reúne varios para organizar una actividad, como los equipos de un proyecto. Solo las personas que participan en el curso pueden estar en sus grupos. [Tu curso](/es/teachers/your-course/#grupos) explica quién ve cada uno.
 
 Mientras haya participantes en un curso publicado no puede volver a borrador.

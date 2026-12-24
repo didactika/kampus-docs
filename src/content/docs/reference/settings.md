@@ -33,6 +33,15 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | `identity.throttle_lock_after` | Failed sign-ins after which sign-in locks | a whole number from 1 to 1000 (default `10`) | `platform`, `campus` | `identity.policy.manage` | no |
 | `identity.throttle_lock_minutes` | How long a sign-in lock lasts, in minutes | a whole number from 1 to 1440 (default `15`) | `platform`, `campus` | `identity.policy.manage` | no |
 
+## `files`
+
+Uploads, de-duplicated storage and permission-checked serving of files.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `files.pending_files` | How many files a person may have sent and not used yet, each for a day at most | a whole number from 1 to 100000 (default `200`) | `platform`, `campus` | `files.quota.manage` | no |
+| `files.pending_megabytes` | How many megabytes a person may have sent and not used yet; two files of the largest size an area accepts always fit | a whole number from 1 to 1048576 (default `2048`) | `platform`, `campus` | `files.quota.manage` | no |
+
 ## `customise`
 
 Terminology, feature flags, custom fields, layouts, menus and themes resolved through the scope tree.
@@ -51,9 +60,18 @@ Categories, courses, sections, groups and group sets.
 | Setting | What it does | Accepts | Levels | Permission | Restart |
 | --- | --- | --- | --- | --- | --- |
 | `courses.group_mode` | Whether people work in groups: none, separate (each group on its own) or visible | one of `none`, `separate`, `visible` (default `none`) | `course`, `section`, `activity` | `courses.groups.manage` | no |
-| `courses.outline` | How the content of a course presents its sections and activities: an installed outline plugin | text up to undefined characters (default `outline_sections`) | `platform`, `campus`, `category`, `course` | `courses.course.update` | no |
+| `courses.outline` | How the content of a course presents its sections and activities: an installed outline plugin | an installed plugin of the type `outline` (default `outline_sections`) | `platform`, `campus`, `category`, `course` | `courses.course.update` | no |
 | `courses.catalogue_view` | How the catalogue lays its courses out: as a grid of cards or as a list | one of `grid`, `list` (default `grid`) | `platform`, `tenant`, `campus`, `category` | `courses.category.manage` | no |
 | `courses.catalogue_size` | How many courses a page of the catalogue holds when the reader chooses none | a whole number from 1 to 500 (default `12`) | `platform`, `tenant`, `campus`, `category` | `courses.category.manage` | no |
+
+## `records`
+
+Academic records: the grade records of a course, their categories and the grades people get.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `records.display` | How grades are shown: as points, percentages or letters | one of `points`, `percentage`, `letter` (default `points`) | `campus`, `category`, `course` | `records.manage` | no |
+| `records.decimals` | How many decimals the numbers of grades show | a whole number from 0 to 5 (default `2`) | `campus`, `category`, `course` | `records.manage` | no |
 
 ## `progress`
 
@@ -71,3 +89,4 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | --- | --- | --- | --- | --- | --- |
 | `notify.messaging` | Who may write to whom: people who take part in a course together, anyone of the campus, or nobody | one of `course`, `campus`, `nobody` (default `course`) | `campus` | `notify.defaults.manage` | no |
 | `notify.message_retention_days` | How many days messages are kept before they are removed; 0 keeps them until every member deletes them | a whole number from 0 to 3650 (default `0`) | `campus` | `notify.defaults.manage` | no |
+| `notify.notification_retention_days` | How many days notifications are kept before they are removed, read or not; 0 keeps them | a whole number from 0 to 3650 (default `365`) | `platform`, `campus` | `notify.defaults.manage` | no |

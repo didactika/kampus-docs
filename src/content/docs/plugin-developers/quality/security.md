@@ -11,8 +11,10 @@ A plugin runs **inside** the server, with the same access as the core. Nothing i
 
 - [ ] Every operation of the service that reads or changes something **checks a permission**, or limits itself to what belongs to the actor.
 - [ ] The check is in the **scope where it happens**: that of the course, not that of the campus.
+- [ ] What is inside a course is given only to who [enters it](/plugin-developers/apis/courses/#reading), not to everybody who sees it in the catalogue.
 - [ ] Methods without an actor (`course(id)`, `submit_activity_grade`) are preceded by a check of yours.
 - [ ] A route with a permission uses `caller.acting(…)`, so that an API token does not do more than it carries.
+- [ ] A route that no permission guards, for what a person has as themselves, is [closed to tokens](/plugin-developers/apis/http/#who-calls).
 - [ ] A **list** filters by permission in its query. Nothing is hidden only in the client.
 - [ ] What may not be known answers `not_found`, and with the same answer when it does not exist.
 - [ ] There is a test with **another person** for each thing that belongs to somebody.

@@ -17,7 +17,7 @@ You need to read some Rust and some TypeScript with React. You need no knowledge
 
 <CardGrid>
   <LinkCard title="Your first plugin" description="A widget of your own on the home of a campus, in about half an hour." href="/plugin-developers/start/first-plugin/" />
-  <LinkCard title="Tutorials" description="A widget with settings, translations and tests; a plugin with tables, routes and jobs; an adapter; an outline." href="/plugin-developers/tutorials/widget/" />
+  <LinkCard title="Tutorials" description="A widget with settings, translations and tests; a plugin with tables, routes and jobs; an outline; an activity; an adapter." href="/plugin-developers/tutorials/widget/" />
   <LinkCard title="Plugin types" description="What each type is for, its contract, its limits and its checklist." href="/plugin-developers/types/" />
   <LinkCard title="Server APIs" description="Permissions, settings, database, events, jobs, notifications, files, courses, grades and the rest." href="/plugin-developers/apis/" />
   <LinkCard title="Client side" description="What a plugin may use in the browser: the host package, the design system, themes, icons, texts." href="/plugin-developers/client/" />
@@ -32,12 +32,12 @@ This guide describes version 0.1.0, which is an **alpha**: the interfaces plugin
 
 | | Today |
 | --- | --- |
-| Plugin types you can build | [Widgets](/plugin-developers/types/widget/), [outlines](/plugin-developers/types/outline/) and the adapters of [storage](/plugin-developers/types/storage/), [cache](/plugin-developers/types/cache/), [mail](/plugin-developers/types/mail/), [push](/plugin-developers/types/push/) and [malware scanning](/plugin-developers/types/scan/) |
+| Plugin types you can build | [Widgets](/plugin-developers/types/widget/), [outlines](/plugin-developers/types/outline/), [activities](/plugin-developers/types/activity/), [local plugins](/plugin-developers/types/local/) and the adapters of [storage](/plugin-developers/types/storage/), [cache](/plugin-developers/types/cache/), [mail](/plugin-developers/types/mail/), [push](/plugin-developers/types/push/) and [malware scanning](/plugin-developers/types/scan/) |
 | How a plugin is made | Rust for the server and TypeScript for the client, compiled **with** Kampus |
-| How a plugin is installed | Its folder goes into the source of Kampus, and the server and the client are built again |
+| How a plugin is installed | One command brings it from its Git repository into a copy of Kampus, and the server and the client are built again |
 
 :::note[Status]
-Plugins that install into a running site as signed WebAssembly packages, with capabilities an administrator grants, are designed and not built. So are the `kampus plugin` commands that would scaffold and pack them. Until then a plugin is source code that an operator builds with Kampus; [distributing a plugin](/plugin-developers/life/distributing/) explains how.
+Plugins that install into a running site as signed WebAssembly packages, with capabilities an administrator grants, are designed and not built. So are the `kampus plugin` commands that would scaffold and pack them. Until then a plugin is source code that is built with Kampus; [distributing a plugin](/plugin-developers/life/distributing/) explains how.
 :::
 
 <UseCaseList actors={['Plugin developer']} />

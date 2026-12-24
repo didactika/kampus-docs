@@ -2,7 +2,7 @@
 title: Enrolment methods
 description: How enrolment works today, what a plugin can already do with it, and what is designed.
 sidebar:
-  order: 9
+  order: 20
 ---
 
 A person takes part in a course through an **enrolment**, and each enrolment comes from a **method** configured in that course.

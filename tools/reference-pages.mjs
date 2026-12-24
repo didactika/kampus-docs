@@ -70,7 +70,7 @@ const table = (head, rows) =>
 /**
  * Describes what a setting accepts.
  *
- * @param {{type: string, default: unknown, options?: string[], min?: number, max?: number}} accepts The kind.
+ * @param {{type: string, default: unknown, options?: string[], min?: number, max?: number, of?: string}} accepts The kind.
  * @returns {string} A short description.
  */
 const accepted = (accepts) => {
@@ -81,10 +81,22 @@ const accepted = (accepts) => {
       return `one of ${codes(accepts.options ?? [])} (default \`${accepts.default}\`)`;
     case 'integer':
       return `a whole number from ${accepts.min} to ${accepts.max} (default \`${accepts.default}\`)`;
+    case 'rich_text':
+      return `text with format, up to ${accepts.max} characters of HTML`;
+    case 'plugin':
+      return `an installed plugin of the type \`${accepts.of}\` (default \`${accepts.default}\`)`;
     default:
       return `text up to ${accepts.max} characters${accepts.default ? ` (default \`${accepts.default}\`)` : ''}`;
   }
 };
+
+/**
+ * A size in the largest unit that keeps it whole.
+ *
+ * @param {number} size Bytes.
+ * @returns {string} The text.
+ */
+const bytes = (size) => (size >= 1024 ** 3 && size % 1024 ** 3 === 0 ? `${size / 1024 ** 3} GB` : size >= 1024 ** 2 ? `${Math.round(size / 1024 ** 2)} MB` : `${Math.round(size / 1024)} KB`);
 
 /**
  * One page of the reference: a section per module that declares something of its kind.
@@ -104,6 +116,65 @@ const page = ({ title, description, order, lead }, modules, section, version) =>
   return `---\ntitle: ${title}\ndescription: ${description}\nsidebar:\n  order: ${order}\n---\n\n<!-- Generated from the declarations of Kampus ${version}; do not edit. -->\n\n${lead}\n\n${parts
     .map(([m, body]) => `## \`${m.name}\`\n\n${m.summary}.\n\n${body}`)
     .join('\n\n')}\n`;
+};
+
+/**
+ * What a module declares of a kind; nothing when the snapshot is of a version that did not write it.
+ *
+ * @param {object} module A module of the reference.
+ * @param {string} kind The key of the kind.
+ * @returns {readonly object[]} The declarations.
+ */
+const of = (module, kind) => module[kind] ?? [];
+
+/**
+ * Writes the declared values of something that is configured where it is placed.
+ *
+ * @param {readonly object[]} settings The settings.
+ * @returns {string} A cell with one per line, or a dash.
+ */
+const configured = (settings) => (settings.length === 0 ? '—' : settings.map((s) => `\`${s.key}\`${s.required ? ' (required)' : ''}: ${accepted(s.accepts)}`).join('<br/>'));
+
+/**
+ * One page about several kinds of declaration: in the section of each module, a table for each kind it declares.
+ *
+ * @param {object} about The page, as `page` takes it.
+ * @param {readonly object[]} modules The modules of the reference.
+ * @param {readonly {kind: string, title: string, note?: string, head: readonly string[], row: (declaration: object) => readonly string[]}[]} kinds The kinds, in order.
+ * @param {string} version The version of Kampus.
+ * @returns {string | null} The page, or null when no module declares any of them.
+ */
+const kindsPage = (about, modules, kinds, version) => {
+  if (!modules.some((m) => kinds.some(({ kind }) => of(m, kind).length > 0))) return null;
+  const section = (m) => kinds.filter(({ kind }) => of(m, kind).length > 0).map(({ kind, title, head, row }) => `### ${title}\n\n${table(head, of(m, kind).map(row))}`).join('\n\n') || null;
+  return page(about, modules, section, version);
+};
+
+/**
+ * The size of a widget on a kind of page.
+ *
+ * @param {{page_kind: string, min: number[], default: number[], max: number[], grows?: boolean}} size The size.
+ * @returns {string} The text of the cell.
+ */
+const sized = (size) => {
+  const cells = ([columns, rows]) => `${columns}×${rows}`;
+  const fixed = cells(size.min) === cells(size.max);
+  return `\`${size.page_kind}\`: ${fixed ? cells(size.default) : `${cells(size.min)} to ${cells(size.max)}, ${cells(size.default)} at first`}${size.grows ? ', as tall as its content' : ''}`;
+};
+
+/**
+ * Writes the adapters of the build with the options each takes.
+ *
+ * @param {readonly object[] | undefined} adapters The adapters of the reference.
+ * @param {string} version The version of Kampus.
+ * @returns {string | null} The page, or null when the snapshot has none.
+ */
+const adaptersPage = (adapters, version) => {
+  if (!adapters?.length) return null;
+  const ports = [...new Set(adapters.map((a) => a.port))].sort();
+  const one = (a) => `### \`${a.name}\`\n\n${a.summary}. Serves ${codes(a.schemes.map((s) => `${s}://`))}.${a.options.length ? `\n\n${table(['Option', 'In the environment', 'What it is', 'Kind', 'Required'], a.options.map((o) => [`\`${a.port}.${o.name}\``, `\`KAMPUS_${a.port}_${o.name}\``.toUpperCase(), o.summary.replaceAll('<', '&lt;'), o.kind, o.required ? 'yes' : 'no']))}` : ' It takes no options besides its address.'}`;
+  const parts = ports.map((port) => `## ${port[0].toUpperCase()}${port.slice(1)}\n\nChosen by the address in \`${port}.url\`, or \`KAMPUS_${port.toUpperCase()}_URL\`.\n\n${adapters.filter((a) => a.port === port).map(one).join('\n\n')}`);
+  return `---\ntitle: Adapters\ndescription: Every adapter of Kampus, the addresses it serves and the options it takes in the configuration.\nsidebar:\n  order: 9\n---\n\n<!-- Generated from the declarations of Kampus ${version}; do not edit. -->\n\nAn adapter connects Kampus to a service. The operator chooses one for each port by the scheme of its address; a **secret** never shows in the logs. How to write one is in [the tutorial of adapters](/plugin-developers/tutorials/adapter/).\n\n${parts.join('\n\n')}\n`;
 };
 
 /**
@@ -153,7 +224,7 @@ const operationsPage = (repo, modules, version) => {
     {
       title: 'HTTP API',
       description: 'Every operation of the HTTP API of Kampus, by module, with what it takes and answers.',
-      order: 7,
+      order: 11,
       lead: 'Every path is under `/api/v1`. A server gives the complete description, with every schema, at `/api/v1/openapi.json` (see [the API description](/integrators/api-description/)); the types named here are its schemas, and those of `@kampus/sdk`. How to call it is in [calling the API](/integrators/calling-the-api/), and how a plugin adds routes in [HTTP routes](/plugin-developers/apis/http/).',
     },
     modules,
@@ -193,7 +264,7 @@ const componentsPage = (repo, version) => {
     }
     parts.push(`## ${title}\n\n${found.join('\n\n')}`);
   }
-  return `---\ntitle: Design system components\ndescription: Every component and pattern of @kampus/ui with its props, from their types.\nsidebar:\n  order: 8\n---\n\n<!-- Generated from the types of Kampus ${version}; do not edit. -->\n\nWhat \`@kampus/ui\` exports, for the pages of the client and of plugins. When to use each one is in [the design system](/plugin-developers/client/design-system/). A component that builds on one of MUI also takes the props of that one.\n\n${parts.join('\n\n')}\n`;
+  return `---\ntitle: Design system components\ndescription: Every component and pattern of @kampus/ui with its props, from their types.\nsidebar:\n  order: 12\n---\n\n<!-- Generated from the types of Kampus ${version}; do not edit. -->\n\nWhat \`@kampus/ui\` exports, for the pages of the client and of plugins. When to use each one is in [the design system](/plugin-developers/client/design-system/). A component that builds on one of MUI also takes the props of that one.\n\n${parts.join('\n\n')}\n`;
 };
 
 /**
@@ -208,7 +279,7 @@ const iconsPage = (repo, version) => {
   if (!fs.existsSync(source)) return null;
   const icons = [...fs.readFileSync(source, 'utf8').matchAll(/^ {2}(\w+): '(<svg [^']*)',$/gm)].sort((a, b) => a[1].localeCompare(b[1]));
   const list = icons.map(([, name, svg]) => `<li>${svg.replace('<svg ', '<svg aria-hidden="true" ')}<code>${name}</code></li>`).join('\n');
-  return `---\ntitle: Icons\ndescription: Every icon of the design system, by the name a declaration or a component gives.\nsidebar:\n  order: 9\n---\n\n<!-- Generated from the icons of Kampus ${version}; do not edit. -->\n\nThe ${icons.length} icons of \`@kampus/ui\`, from Material Symbols (rounded). Write their name in \`icon\` of a declaration or in \`<Icon name="…" />\`. How a plugin brings one of its own is in [icons](/plugin-developers/client/icons/).\n\n<ul class="k-icons">\n${list}\n</ul>\n`;
+  return `---\ntitle: Icons\ndescription: Every icon of the design system, by the name a declaration or a component gives.\nsidebar:\n  order: 13\n---\n\n<!-- Generated from the icons of Kampus ${version}; do not edit. -->\n\nThe ${icons.length} icons of \`@kampus/ui\`, from Material Symbols (rounded). Write their name in \`icon\` of a declaration or in \`<Icon name="…" />\`. How a plugin brings one of its own is in [icons](/plugin-developers/client/icons/).\n\n<ul class="k-icons">\n${list}\n</ul>\n`;
 };
 
 /**
@@ -221,7 +292,7 @@ const iconsPage = (repo, version) => {
 export function writeReference(repo, write) {
   const source = path.join(repo, 'docs/03-design/reference.json');
   if (!fs.existsSync(source)) return 0;
-  const { version, modules } = JSON.parse(fs.readFileSync(source, 'utf8'));
+  const { version, modules, adapters } = JSON.parse(fs.readFileSync(source, 'utf8'));
   const dir = path.resolve('src/content/docs/reference');
   fs.mkdirSync(dir, { recursive: true });
   const pages = {
@@ -333,7 +404,64 @@ export function writeReference(repo, write) {
       version,
     ),
   };
-  const optional = { 'http-api.md': operationsPage(repo, modules, version), 'components.md': componentsPage(repo, version), 'icons.md': iconsPage(repo, version) };
+  const pagesOfCampus = kindsPage(
+    {
+      title: 'Pages, widgets and outlines',
+      description: 'The pages arranged with widgets, the widgets with their sizes and settings, the outlines of courses, the menus and the kinds of record with fields.',
+      order: 7,
+      lead: 'What a campus arranges without code (see [customisation](/administrators/customisation/)). A **widget** goes on the kinds of page it names, within its sizes in columns×rows; an **outline** presents the content of a course. How a plugin adds them is in [widgets](/plugin-developers/types/widget/) and [outlines](/plugin-developers/types/outline/).',
+    },
+    modules,
+    [
+      { kind: 'widgets', title: 'Widgets', head: ['Widget', 'What it shows', 'Sizes', 'Settings'], row: (w) => [`\`${w.code}\`${w.required ? '<br/>on every page' : w.single ? '<br/>once in a page' : ''}`, w.summary, w.sizes.map(sized).join('<br/>'), configured(w.settings)] },
+      { kind: 'outlines', title: 'Outlines', head: ['Outline', 'How it presents a course'], row: (o) => [`\`${o.code}\``, o.summary] },
+      { kind: 'page_kinds', title: 'Kinds of page', head: ['Page', 'What it is', 'Grid', 'Arranged by each person'], row: (p) => [`\`${p.code}\``, p.summary, `${p.columns} columns, rows of ${p.row} pixels`, p.personal ? 'yes' : 'no'] },
+      { kind: 'menu_kinds', title: 'Menus', head: ['Menu', 'What it is'], row: (k) => [`\`${k.code}\``, k.summary] },
+      { kind: 'field_kinds', title: 'Records with fields of the campus', head: ['Record', 'What it is'], row: (k) => [`\`${k.code}\``, k.summary] },
+    ],
+    version,
+  );
+  const activities = kindsPage(
+    {
+      title: 'Activities, conditions and rules',
+      description: 'The types of activity with their settings, the kinds of access condition, the rules of progress and the actions of rules.',
+      order: 8,
+      lead: 'What the sections of a course hold, what may be required before a person enters, and what a rule of the campus can do. How a plugin adds a type or a condition is in [activity types](/plugin-developers/types/activity/), and an action in [customisation](/plugin-developers/apis/customisation/#actions-for-rules).',
+    },
+    modules,
+    [
+      { kind: 'activity_types', title: 'Types of activity', head: ['Type', 'What it is', 'Kind', 'Supports', 'Settings'], row: (a) => [`\`${a.code}\``, a.summary, a.kind, codes(a.features), configured(a.settings)] },
+      { kind: 'condition_kinds', title: 'Access conditions', head: ['Condition', 'What it asks'], row: (c) => [`\`${c.code}\``, c.summary] },
+      { kind: 'progress_rules', title: 'Rules of progress', head: ['Rule', 'Of the type', 'What it asks'], row: (r) => [`\`${r.code}\``, `\`${r.activity_type}\``, r.summary] },
+      { kind: 'rule_actions', title: 'Actions of rules', head: ['Action', 'What it does', 'Filled in by whoever writes the rule', 'Fields the event must have', 'Permission'], row: (a) => [`\`${a.code}\``, a.summary, configured(a.params), codes(a.needs), `\`${a.permission}\``] },
+    ],
+    version,
+  );
+  const data = kindsPage(
+    {
+      title: 'Files, privacy and commands',
+      description: 'The areas files are kept in, the personal data each component keeps, the preferences of a person and the commands for the operator.',
+      order: 10,
+      lead: 'What each component keeps, and what the operator can run. A **privacy handler** exports and erases the personal data it names when a person asks for it. How a plugin declares them is in [files](/plugin-developers/apis/files/), [privacy](/plugin-developers/apis/privacy/), [settings](/plugin-developers/apis/settings/#preferences-of-a-person) and [commands](/plugin-developers/apis/commands/).',
+    },
+    modules,
+    [
+      { kind: 'file_areas', title: 'File areas', head: ['Area', 'What it holds', 'Largest file', 'Types', 'Permission to upload'], row: (a) => [`\`${a.code}\``, a.summary, bytes(a.max_size), codes(a.allowed_types), `\`${a.upload_permission}\``] },
+      { kind: 'privacy_handlers', title: 'Personal data', head: ['Handler', 'What it keeps, and why'], row: (h) => [`\`${h.code}\``, h.purpose] },
+      { kind: 'preferences', title: 'Preferences of a person', head: ['Preference', 'What it is', 'Accepts'], row: (p) => [`\`${p.key}\``, p.summary, accepted(p.accepts)] },
+      { kind: 'commands', title: 'Commands', head: ['Command', 'What it does'], row: (c) => [`\`${c.usage}\``, c.summary] },
+    ],
+    version,
+  );
+  const optional = {
+    'pages-and-widgets.md': pagesOfCampus,
+    'activities-and-rules.md': activities,
+    'adapters.md': adaptersPage(adapters, version),
+    'data-and-commands.md': data,
+    'http-api.md': operationsPage(repo, modules, version),
+    'components.md': componentsPage(repo, version),
+    'icons.md': iconsPage(repo, version),
+  };
   for (const [file, text] of Object.entries({ ...pages, ...optional })) if (text) write(path.join(dir, file), text);
   return modules.length;
 }

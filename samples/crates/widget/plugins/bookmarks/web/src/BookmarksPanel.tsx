@@ -48,52 +48,43 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { useId, useState, type FormEvent } from "react";
 
-import { Button, Icon, TextField, useToast } from "@kampus/ui";
-import { EmptyState, useI18n } from "@kampus/web/host/client";
+import { Button, Icon, TextField } from "@kampus/ui";
+import { EmptyState, useAction, useI18n } from "@kampus/web/host/client";
 
-import { Refused, keep, remove, type Bookmark } from "./api";
+import { keep, remove, type Bookmark } from "./api";
 
 /** `<BookmarksPanel first={page.items} />` */
 export function BookmarksPanel({ first }: { readonly first: readonly Bookmark[] }) {
   const { t, day } = useI18n();
-  const toast = useToast();
   const heading = useId();
   const [links, setLinks] = useState(first);
-  const [wrong, setWrong] = useState<readonly string[]>([]);
-  const [busy, setBusy] = useState(false);
+  const { busy, run, problems, forget } = useAction({
+    otherwise: t("widget_bookmarks.error"),
+    words: {
+      "db.unique_violation": t("widget_bookmarks.error.kept"),
+      "widget_bookmarks.limit_reached": t("widget_bookmarks.error.limit"),
+    },
+  });
 
-  /** Says what the API refused: under the fields that fail, or as a message. */
-  function refused(failure: unknown) {
-    const code = failure instanceof Refused ? failure.code : "unknown";
-    if (failure instanceof Refused && failure.fields.length > 0) setWrong(failure.fields);
-    else toast(t(code === "db.unique_violation" || code === "widget_bookmarks.limit_reached" ? `widget_bookmarks.error.${code}` : "widget_bookmarks.error"), "danger");
-  }
-
-  async function add(event: FormEvent<HTMLFormElement>) {
+  function add(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    setBusy(true);
-    setWrong([]);
-    try {
+    void run(async () => {
       const kept = await keep(String(data.get("url")), String(data.get("title")));
       setLinks((current) => [kept, ...current]);
       form.reset();
-    } catch (failure) {
-      refused(failure);
-    } finally {
-      setBusy(false);
-    }
+    });
   }
 
-  async function drop(link: Bookmark) {
-    try {
-      await remove(link.id);
-      setLinks((current) => current.filter((one) => one.id !== link.id));
-      toast(t("widget_bookmarks.removed"), "success");
-    } catch (failure) {
-      refused(failure);
-    }
+  function drop(link: Bookmark) {
+    void run(
+      async () => {
+        await remove(link.id);
+        setLinks((current) => current.filter((one) => one.id !== link.id));
+      },
+      { done: t("widget_bookmarks.removed") },
+    );
   }
 
   return (
@@ -101,10 +92,10 @@ export function BookmarksPanel({ first }: { readonly first: readonly Bookmark[] 
       <Typography id={heading} variant="h4" component="h2" sx={{ px: 2.5, pt: 2 }}>
         {t("widget_bookmarks.name")}
       </Typography>
-      <Box component="form" onSubmit={(event: FormEvent<HTMLFormElement>) => void add(event)} noValidate sx={{ px: 2.5, py: 1.5 }}>
+      <Box component="form" onSubmit={add} noValidate sx={{ px: 2.5, py: 1.5 }}>
         <Stack spacing={1.5}>
-          <TextField name="url" type="url" label={t("widget_bookmarks.url")} error={wrong.includes("url") ? t("widget_bookmarks.url.invalid") : undefined} required />
-          <TextField name="title" label={t("widget_bookmarks.title")} error={wrong.includes("title") ? t("widget_bookmarks.title.invalid") : undefined} required />
+          <TextField name="url" type="url" label={t("widget_bookmarks.url")} error={problems["url"] && t("widget_bookmarks.url.invalid")} onChange={() => forget("url")} required />
+          <TextField name="title" label={t("widget_bookmarks.title")} error={problems["title"] && t("widget_bookmarks.title.invalid")} onChange={() => forget("title")} required />
           <Button type="submit" variant="tonal" icon="add" busy={busy}>
             {t("widget_bookmarks.keep")}
           </Button>
@@ -119,7 +110,7 @@ export function BookmarksPanel({ first }: { readonly first: readonly Bookmark[] 
               key={link.id}
               secondaryAction={
                 <Tooltip title={t("widget_bookmarks.remove")}>
-                  <IconButton edge="end" color="error" aria-label={t("widget_bookmarks.remove.of", { title: link.title })} onClick={() => void drop(link)}>
+                  <IconButton edge="end" color="error" aria-label={t("widget_bookmarks.remove.of", { title: link.title })} onClick={() => drop(link)}>
                     <Icon name="delete" size="small" />
                   </IconButton>
                 </Tooltip>

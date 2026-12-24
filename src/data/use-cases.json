@@ -470,7 +470,7 @@
       "actors": [
         "Campus administrator"
       ],
-      "availableSince": null
+      "availableSince": "0.1.0"
     },
     {
       "id": "UC-047",
@@ -521,7 +521,7 @@
       "actors": [
         "Plugin developer"
       ],
-      "availableSince": null
+      "availableSince": "0.1.0"
     },
     {
       "id": "UC-052",

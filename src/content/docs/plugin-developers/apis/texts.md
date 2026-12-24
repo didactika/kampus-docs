@@ -1,11 +1,13 @@
 ---
 title: Texts on the server
-description: Rich text, previews and why the server never writes a message for a person.
+description: Rich text, previews and the few texts the server writes for a person.
 sidebar:
   order: 17
 ---
 
 The server speaks in **codes**, and the client in **languages**. An error, a notification and a setting travel with a stable code; the text is in the `strings/` of the client half, in the language of each reader. So on the server you write English only in the `summary` fields of your declarations, for developers, operators and logs.
+
+The exception is what leaves without the client: mail and push. The server takes their words from the same files, listed in `strings` of the descriptor; see [the texts of a notification](/plugin-developers/apis/notifications/#the-texts).
 
 The texts of the client half are in [texts and translation](/plugin-developers/client/translation/).
 

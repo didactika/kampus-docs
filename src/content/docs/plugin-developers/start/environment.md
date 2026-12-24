@@ -32,10 +32,25 @@ Inside your checkout of Kampus, in the folder of its type:
 ```text
 crates/widget/plugins/<name>/      a widget
 crates/outline/plugins/<name>/     an outline
+crates/activity/plugins/<name>/    an activity
+crates/local/plugins/<name>/       a local plugin
 crates/<port>/adapters/<name>/     an adapter
 ```
 
-Work on a branch of your own. The folder of your plugin can be a Git repository of its own, which is also how you [distribute it](/plugin-developers/life/distributing/).
+Work on a branch of your own.
+
+### A repository of your own
+
+If the plugin has [its own repository](/plugin-developers/life/distributing/), clone it in that folder and work there:
+
+```bash
+git clone git@example.org:campus/kampus-widget-agenda.git crates/widget/plugins/agenda
+docker compose -f tools/docs-check/compose.yaml run --rm repo --fix
+```
+
+The checks take it as a plugin of another repository: its `.git`, its `LICENSE` and its `CHANGELOG.md` are welcome, and its headers are your business. Commit and push from that folder; Kampus does not see it as its own.
+
+To begin one, copy a plugin of the same type and change its names. The [samples](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples) of this guide are a good start.
 
 ## Everyday commands
 
@@ -83,7 +98,7 @@ Then open `http://localhost:3100`. The registries of plugins and texts are writt
 | `the module registry is out of date` | A plugin folder was added or removed; run the repository check with `--fix` |
 | The image of the server fails with `cannot update the lock file … because --locked was passed` | Images build with `--locked`. Run any `cargo` command in the toolbox first, such as `cargo test -p <your crate>`, which writes the plugin into `Cargo.lock`, and commit that file |
 | `npm ci` fails with *package.json and package-lock.json are not in sync* | Run `npm install` once and commit `package-lock.json` |
-| The repository check complains of files in `web/.next` | A build of the client was made in the checkout. Delete `web/.next` and `web/next-env.d.ts` before running the check |
+| `the server does not compile with it` when adding a plugin | The plugin is for another release of Kampus, or is broken. Nothing was changed; the lines below say what the compiler found |
 | `cargo` builds everything again each time | Two checkouts share one build volume. Give each its own Compose project name (`docker compose -p <name>`) |
 
 ## Next

@@ -84,6 +84,8 @@ Categories, courses, sections, groups and group sets.
 | --- | --- | --- | --- | --- |
 | `courses.category.manage` | write | `configuration`, `data_loss` | category | `campus_administrator`, `manager`, `platform_administrator` |
 | `courses.course.create` | write | — | category | `campus_administrator`, `course_creator`, `manager`, `platform_administrator` |
+| `courses.course.view` | read | — | section | `campus_administrator`, `learner`, `manager`, `mentor`, `non_editing_teacher`, `platform_administrator`, `section_leader`, `teacher` |
+| `courses.guest.view` | read | — | course | `authenticated_user`, `campus_administrator`, `manager`, `platform_administrator` |
 | `courses.course.update` | write | — | course | `campus_administrator`, `manager`, `platform_administrator`, `teacher` |
 | `courses.course.archive` | write | — | course | `campus_administrator`, `manager`, `platform_administrator`, `teacher` |
 | `courses.course.delete` | write | `data_loss` | course | `campus_administrator`, `manager`, `platform_administrator` |

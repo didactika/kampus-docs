@@ -1,0 +1,17 @@
+{
+  "activity_poll.about": "Una pregunta con opciones en la que cada persona vota una vez",
+  "activity_poll.change": "Cambiar el voto",
+  "activity_poll.choice.gone": "Esa opción ya no está en la encuesta. Abra de nuevo la página.",
+  "activity_poll.empty": "Esta encuesta todavía no tiene pregunta.",
+  "activity_poll.name": "Encuesta",
+  "activity_poll.setting.options": "Opciones",
+  "activity_poll.setting.options.hint": "Una opción por línea.",
+  "activity_poll.setting.question": "Pregunta",
+  "activity_poll.view_result.permission": "Ver el resultado de una encuesta sin votar",
+  "activity_poll.vote": "Votar",
+  "activity_poll.vote.permission": "Votar en encuestas",
+  "activity_poll.voted": "El voto se ha registrado.",
+  "activity_poll.votes.data": "Votos en las encuestas de los cursos",
+  "activity_poll.votes.one": "{n} voto",
+  "activity_poll.votes.other": "{n} votos"
+}

@@ -91,7 +91,6 @@ pub(crate) async fn world() -> World {
     let ports = Ports::for_tests(files.path().to_str().unwrap()).await.unwrap();
     let courier = Arc::new(MemoryCourier::default());
     let services = Services::build(Parts {
-        storage: ports.storage.clone(),
         password_cost: Some(PasswordCost {
             memory_kib: 64,
             iterations: 1,
@@ -99,11 +98,13 @@ pub(crate) async fn world() -> World {
         }),
         ..Parts::new(
             db.clone(),
+            &ports,
             "http://kampus.test".to_owned(),
             SecretKey::generate().unwrap(),
             courier.clone(),
         )
-    });
+    })
+    .unwrap();
     let platform = services.access.create_platform().await.unwrap();
     let campus = services
         .access

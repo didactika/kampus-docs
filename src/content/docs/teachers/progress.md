@@ -20,6 +20,8 @@ What each activity asks is set in the activity, in the [editor of the content](/
 
 ![The progress of a course, with the state of each person in the course and in each activity](../../../assets/guides/en/progress.png)
 
+In **Report**, **Find a person** looks for a name in the whole course, **Who to show** chooses between those **Taking part**, those **No longer taking part** and **Everyone**, and **Show** leaves only those who **Completed the course** or are **Still in progress**. A long report comes in pages, and the address of the page keeps what you chose.
+
 ## What an activity asks
 
 For each course module you choose what a learner must do for it to count as done, in any combination:

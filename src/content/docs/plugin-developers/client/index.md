@@ -11,17 +11,18 @@ The web client is a [Next.js](https://nextjs.org) application in React and TypeS
 | Import | What it is |
 | --- | --- |
 | `@kampus/web/host` | The host, **on the server**: reading the API, settings, language, parts of the pages |
-| `@kampus/web/host/client` | The host, **in the browser**: language, editable texts, empty states |
+| `@kampus/web/host/client` | The host, **in the browser**: changing data, uploads, forms, language, editable texts |
 | `@kampus/ui` | The [design system](/plugin-developers/client/design-system/) |
 | `@kampus/sdk` | The types of the API |
 | `@mui/material/…` | MUI, with the look of the campus |
 | `react`, `next/link`, `next/image` | |
 | `./…` | Your own files |
+| What your `package.json` lists in `dependencies` | [Packages of your own](#packages-of-your-own) |
 
 The repository check refuses any other import. The reason is freedom: what is inside the client can change in any release, and what is in the host is a promise. If you need something else from the client, [propose it for the host](/plugin-developers/contributing/kampus/).
 
 :::note[Status]
-A plugin cannot bring npm dependencies of its own yet, nor add pages, menu entries or tabs to the client. It renders where its type says.
+A plugin renders where its type says: a widget on a page of widgets, an outline in the content of a course, an activity in its page. It cannot add pages, menu entries or tabs to the client.
 :::
 
 ## Server and browser
@@ -38,6 +39,7 @@ index.ts ──► AgendaWidget.tsx        server: reads the API, chooses what t
 - Read on the server and pass **plain data** as props: text, numbers, lists. Functions and classes do not cross.
 - Keep client components small. Everything they import is downloaded by every person who opens the page.
 - A client component may use the *types* of `@kampus/web/host` (`import type`), and never its functions.
+- A server component takes from a file marked `"use client"` only its components and types. A constant or a function that both need goes in a third file, without the mark.
 - What it draws the first time must be the same in both places. `Date.now()`, `Math.random()` or `window` while rendering make them differ, and React complains in the console.
 
 ## The host on the server
@@ -46,12 +48,15 @@ index.ts ──► AgendaWidget.tsx        server: reads the API, chooses what t
 
 | Export | Use |
 | --- | --- |
-| `optional<T>(path, fallback)` | Reads the API as the person of the request; the fallback when they may not or it does not exist |
+| `serverApi<T>(path)` | Reads the API as the person of the request. A refusal is an `ApiError` |
+| `optional<T>(path, fallback)` | The same, with a fallback for when they may not or it does not exist |
+| `ApiError` | What a refusal is: `status`, `code`, `params` and `fields` |
 | `currentAccount()` | The account that is signed in, or `null` |
+| `currentName()` | The name to greet that person by, or an empty text |
 | `requestI18n()` | The language: `t`, `date`, `day`, `relative`, `number`, `language`, `direction` |
+| `requestTerms(scope)` | The [words of the campus](/plugin-developers/client/translation/#the-words-of-the-campus) |
 | `listSizes()` | The page sizes that the campus offers in its lists |
-| `catalogueOf(campus)` | The categories and courses of the campus |
-| `searchCatalogue(campus, params, language)` | A search in the catalogue, with facets and pages |
+| `catalogueCount(…)`, `searchCatalogue(…)` | The size of the catalogue, and a search in it with facets and pages |
 
 They remember their answer during the request, so calling them from several widgets costs one read.
 
@@ -66,24 +71,60 @@ They remember their answer during the request, so calling them from several widg
 
 ### Parts of the pages
 
-`CourseCatalogue`, `CourseOutline`, `ProgressCard`, `GradesCard`, `CalendarCard` and `SummaryCard` are the pieces the widgets and the outline of Kampus are made of. `isDone(state)` says whether a state of progress counts as done, and `DAYS_AHEAD` how many days of dates the page of a course reads.
+| Export | Use |
+| --- | --- |
+| `CourseCatalogue`, `CourseOutline`, `ProgressCard`, `GradesCard`, `CalendarCard`, `SummaryCard` | The pieces the widgets and the outline of Kampus are made of |
+| `EmptyState` | What a place shows when it has nothing |
+| `gradeText(t, number, grade, record, showing)` | A grade as its course shows it: a number, a letter, an item of a scale |
+| `isDone(state)` | Whether a state of progress counts as done |
+| `advanceOf(modules, progress, tracked)` | How many of some activities are done, of those that count: `{ done, total }` |
+| `DAYS_AHEAD` | How many days of dates the page of a course reads |
 
 ### Types
 
-`WidgetPlugin`, `WidgetProps`, `WidgetSize`, `PageContext`, `OutlinePlugin`, `OutlineProps`, `Inbox`.
+`WidgetPlugin`, `WidgetProps`, `WidgetSize`, `PageContext`, `OutlinePlugin`, `OutlineProps`, `ActivityPlugin`, `ActivityProps`, `CatalogueCount`, `Showing`, `Terms`, `TermForms`, `Inbox`.
 
 ## The host in the browser
 
-| Export | Use |
-| --- | --- |
-| `useI18n()` | The language, as `requestI18n`, and also `languages` and `calendarDay` |
-| `EditableText`, `EditableRichText` | A setting shown, and written in place while the page is arranged. Also in the server host |
-| `RichText` | Shows rich text that the server cleaned |
-| `RichTextEditor` | The rich editor, for a form |
-| `registerEditorExtension` | Adds a button to the rich editor |
-| `EmptyState` | What a place shows when it has nothing |
-| `NotificationRow` | A notification, as in the inbox |
-| `translated` | As on the server |
+| Export | Use | More |
+| --- | --- | --- |
+| `browserApi<T>(path, { method, body, headers })` | Asks the API, with the session | [Data](/plugin-developers/client/data/#changing-in-the-browser) |
+| `versioned(version)` | The header that refuses a change over someone else's | [Data](/plugin-developers/client/data/#two-people-at-the-same-time) |
+| `useAction(ending)` | Runs what a button does: busy, the result in a toast, the errors of each field | [Data](/plugin-developers/client/data/#changing-in-the-browser) |
+| `useRead(address)` | Reads what shows after the page is drawn | [Data](/plugin-developers/client/data/#reading-in-the-browser) |
+| `usePolling(ask, milliseconds)` | Asks again every so often, less when it fails | |
+| `explain`, `fieldProblems`, `ApiError`, `Cancelled` | The words of a failure, when `useAction` is not enough | [Data](/plugin-developers/client/data/#when-the-api-refuses) |
+| `FormDialog` | A form in a dialog | [Forms](/plugin-developers/client/forms/#in-a-dialog) |
+| `UploadField`, `uploadFile`, `uploadWords`, `sizeText` | Adding files | [Forms](/plugin-developers/client/forms/#files) |
+| `signedUrl`, `FileThumbnail` | Showing them | [Forms](/plugin-developers/client/forms/#files) |
+| `EditableText`, `EditableRichText` | A setting shown, and written in place while the page is arranged. Also in the server host | [Forms](/plugin-developers/client/forms/#texts-edited-in-place) |
+| `RichText`, `RichTextEditor`, `registerEditorExtension` | Text with format: shown, written, and a button of yours | [Forms](/plugin-developers/client/forms/#rich-text) |
+| `useI18n()` | The language, as `requestI18n`, and also `languages` and `calendarDay` | [Translation](/plugin-developers/client/translation/) |
+| `useTerms(scope)` | The words of the campus | [Translation](/plugin-developers/client/translation/#the-words-of-the-campus) |
+| `EmptyState`, `translated` | As on the server | |
+| `NotificationRow`, `useUnread` | A notification as in the inbox, and how many are not read | |
+
+## Packages of your own
+
+A plugin may bring npm packages. List each in `dependencies` of `web/package.json`, with an exact version, and import it:
+
+```json
+"dependencies": {
+  "qrcode-generator": "1.4.4"
+},
+"peerDependencies": {
+  "@kampus/sdk": "*",
+  "@kampus/ui": "*",
+  "@kampus/web": "*",
+  "@mui/material": "*",
+  "react": "*"
+}
+```
+
+- What Kampus already has goes in `peerDependencies`: React, Next, MUI, Emotion and the packages of Kampus. Two copies of one of them on a page do not know each other, and the check refuses it.
+- A package used in a client component is downloaded by whoever opens the page. The build has a [budget](/plugin-developers/quality/performance/) and says when a page passes it. Load a heavy one only when it is needed, with `lazy(() => import("./Chart"))`.
+- It is code that runs with the session of the person. Look at who maintains it, at its licence and at what it brings with it.
+- It cannot call other servers from the browser: the security policy of the page blocks it.
 
 ## In this chapter
 

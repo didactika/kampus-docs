@@ -114,7 +114,8 @@ async fn list(
     Query(listing): Query<Listing>,
 ) -> ApiResult<Json<Page<Bookmark>>> {
     let page = PageRequest::new(listing.limit, listing.after.as_deref())?;
-    Ok(Json(shared.bookmarks()?.list(&caller.actor, &page).await?))
+    let actor = caller.acting(shared.identity()?, KEEP_OWN, caller.campus).await?;
+    Ok(Json(shared.bookmarks()?.list(actor, &page).await?))
 }
 
 /// Keeps a link for the caller.

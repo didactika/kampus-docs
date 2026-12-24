@@ -17,6 +17,24 @@ Events with their outbox, listeners and the audit log.
 | --- | --- | --- | --- | --- | --- |
 | `events.any` | 1 | Any event: a listener of it receives every event; it is never published | — | — | no |
 
+## `access`
+
+Scopes, principals, roles, grants, overrides and permission checks.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `access.scope_created` | 1 | A scope was made | `scope`, `kind`, `parent` | — | no |
+| `access.scope_moved` | 1 | A scope moved under another one, with everything below it | `scope`, `from`, `parent` | — | no |
+| `access.scope_frozen` | 1 | A scope was frozen or open again | `scope`, `frozen` | — | yes |
+| `access.scope_deleted` | 1 | A scope was deleted with the grants and overrides in it and below it | `scope`, `kind` | — | no |
+| `access.grant_created` | 1 | A role was granted to someone in a scope, until the moment it says if it ends | `grant`, `role`, `scope`, `principal`, `module`, `valid_from`, `valid_until` | `principal` | yes |
+| `access.grant_removed` | 1 | A role was taken from someone in a scope | `grant`, `role`, `scope`, `principal`, `module` | `principal` | yes |
+| `access.override_changed` | 1 | The value of a permission for a role changed in a scope | `scope`, `role`, `permission`, `before`, `value` | — | yes |
+| `access.role_created` | 1 | A role was made from a template | `role`, `template` | — | yes |
+| `access.role_updated` | 1 | A role changed: its permissions, whom it may act on or the second factor it asks for | `role`, `what` | — | yes |
+| `access.view_as_started` | 1 | Someone began to see a scope as a role | `session`, `scope`, `role` | — | yes |
+| `access.view_as_ended` | 1 | Someone stopped seeing a scope as a role | `session`, `scope`, `role` | — | yes |
+
 ## `settings`
 
 Typed settings resolved through the scope tree.
@@ -24,6 +42,28 @@ Typed settings resolved through the scope tree.
 | Event | Version | What happened | Fields | Personal fields | Audited |
 | --- | --- | --- | --- | --- | --- |
 | `settings.changed` | 1 | A setting changed in a scope | `key`, `scope` | — | yes |
+
+## `identity`
+
+Accounts, credentials, sign-in, second factors, sessions and API tokens.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `identity.account_created` | 1 | An account was made without an invitation, in the status it says | `account`, `kind`, `status` | `account` | yes |
+| `identity.account_invited` | 1 | A person was invited to the campus | `account` | `account` | yes |
+| `identity.account_confirmed` | 1 | An account became active for the first time | `account` | `account` | yes |
+| `identity.account_suspended` | 1 | An account was suspended and its sessions and tokens ended | `account` | `account` | yes |
+| `identity.account_reactivated` | 1 | A suspended account is active again | `account` | `account` | yes |
+| `identity.account_deletion_scheduled` | 1 | An account will be deleted when its grace period ends | `account`, `due_at` | `account` | yes |
+| `identity.account_deletion_cancelled` | 1 | The scheduled deletion of an account was cancelled | `account` | `account` | yes |
+| `identity.account_deleted` | 1 | An account was deleted and only its tombstone stays | `account` | `account` | yes |
+| `identity.signed_in` | 1 | A person signed in, with a second factor or without it | `account`, `second_factor` | `account` | yes |
+| `identity.sign_in_failed` | 1 | Someone did not prove who they are, at the step it says | `account`, `step` | `account` | yes |
+| `identity.second_factor_added` | 1 | A person added a second factor | `account`, `factor`, `kind` | `account` | yes |
+| `identity.second_factor_removed` | 1 | A person removed a second factor | `account`, `factor` | `account` | yes |
+| `identity.recovery_used` | 1 | A person set a new password with a recovery link | `account` | `account` | yes |
+| `identity.token_created` | 1 | An API token was made for an account | `account`, `token`, `expires_at` | `account` | yes |
+| `identity.token_revoked` | 1 | An API token was revoked | `account`, `token` | `account` | yes |
 
 ## `files`
 
@@ -52,6 +92,7 @@ Profiles, preferences and system groups.
 | Event | Version | What happened | Fields | Personal fields | Audited |
 | --- | --- | --- | --- | --- | --- |
 | `users.system_group_members_changed` | 1 | The members of a system group changed | `group` | — | no |
+| `users.profile_updated` | 1 | The profile of a person changed: which fields, `picture` among them, without their values | `account`, `fields` | `account` | yes |
 
 ## `courses`
 
@@ -72,6 +113,8 @@ Method instances, enrolments and requests to join.
 | `enrol.enrolment_created` | 1 | Someone was enrolled in a course | `enrolment`, `course`, `account`, `instance` | — | no |
 | `enrol.enrolment_updated` | 1 | The status or period of an enrolment changed | `enrolment`, `course`, `account`, `status` | — | no |
 | `enrol.enrolment_removed` | 1 | An enrolment was removed | `enrolment`, `course`, `account` | — | yes |
+| `enrol.request_created` | 1 | Someone asked to join a course | `request`, `course`, `account` | `account` | no |
+| `enrol.request_decided` | 1 | A request to join a course was approved or rejected | `request`, `course`, `account`, `approved` | `account` | yes |
 
 ## `activities`
 
@@ -124,6 +167,7 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | Event | Version | What happened | Fields | Personal fields | Audited |
 | --- | --- | --- | --- | --- | --- |
 | `notify.delivered` | 1 | A notification was delivered to the inbox of a person | `notification`, `type`, `recipient` | `recipient` | no |
+| `notify.delivery_dead` | 1 | The delivery of a notification by email or push was given up | `notification`, `type`, `recipient`, `channel`, `error` | `recipient` | no |
 
 ## `calendar`
 

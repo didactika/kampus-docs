@@ -49,7 +49,8 @@ A `Seq Scan` on a table that grows, or many more rows read than returned, is an 
 - [ ] Reads that do not depend on each other go together, with `Promise.all`.
 - [ ] Client components are small, and receive only the data they show, not the whole answer.
 - [ ] Pictures have their measures, so the page does not jump when they arrive.
-- [ ] Nothing asks the API every few seconds.
+- [ ] Nothing asks the API every few seconds. If it must, `usePolling` stops while nobody looks and slows down when it fails.
+- [ ] A heavy package is loaded when it is needed, with `lazy`. `npm run budget -w @kampus/web`, after a build, says what each page downloads.
 
 ## Memory
 

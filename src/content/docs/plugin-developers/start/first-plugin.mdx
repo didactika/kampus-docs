@@ -71,7 +71,7 @@ Kampus files start with a comment that says their licence and author. You do not
 
     Pages are grids of 12 columns with rows of 72 pixels. This widget goes on the home (`customise.dashboard`) and on the page of a course (`courses.course`), between 3×2 and 12×4 cells. Both settings are **translatable**: each holds one text per language. `text` is **required**, so the widget is never left empty.
 
-4. **The descriptor.** It gathers what the plugin adds. Motto adds only a widget, so nearly every list is empty.
+4. **The descriptor.** It gathers what the plugin adds. Motto adds only a widget; `..Module::EMPTY` leaves out the rest.
 
     <Sample file="crates/widget/plugins/motto/src/module.rs" />
 
