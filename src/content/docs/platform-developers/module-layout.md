@@ -23,32 +23,20 @@ pub const MODULE: Module = Module {
     steps: crate::db::STEPS,
     permissions: crate::permissions::PERMISSIONS,
     templates: crate::permissions::TEMPLATES,
-    plugin_types: &[],
     commands: crate::commands::COMMANDS,
     preferences: crate::settings::PREFERENCES,
     settings: crate::settings::SETTINGS,
-    terms: &[],
-    flags: &[],
-    field_kinds: &[],
-    page_kinds: &[],
-    widgets: &[],
-    outlines: &[],
-    menu_kinds: &[],
-    rule_actions: &[],
-    file_areas: &[],
-    activity_types: &[],
-    notification_types: &[],
-    privacy_handlers: &[],
-    condition_kinds: &[],
-    progress_rules: &[],
     events: crate::events::EVENTS,
     listeners: crate::observers::LISTENERS,
     jobs: crate::jobs::JOBS,
     schedules: crate::jobs::SCHEDULES,
     routes: Some(crate::http::routes),
     operations: crate::http::OPERATIONS,
+    ..Module::EMPTY
 };
 ```
+
+`..Module::EMPTY` stands for everything the module does not declare, so a new kind of contribution does not touch the modules that do not use it.
 
 At start-up the server applies the pending upgrade steps of every module, synchronises their permissions, and merges the values each module gives to every role template. It also synchronises settings, events, jobs, widgets, file areas and the rest of what they declare, retiring what no module declares any more, and serves their [routes](#routes).
 
@@ -432,7 +420,7 @@ Foundation, port, adapter and server crates follow the same principle: `src/` ho
 | `port` | `lib.rs` | `port/` (the trait and its types), `registry/` (`Adapter` and `open`), `conformance/` (the suite every adapter passes) | `adapters/` |
 | `adapter` | `lib.rs` with `ADAPTER` | `store/` (the implementation) | `assets/`, `version.toml` |
 | `type` | `lib.rs` with `TYPE`, the prefix of its plugins | `declaration/` (the vocabulary of its plugins), `conformance/` (the rules they keep) | `plugins/`, `web/`, `assets/`, `version.toml` |
-| `server` | `lib.rs`, `main.rs` | `commands/`, `config/`, `http/`, `wiring/` (the generated registries and the composition) | `adapters.toml`, `modules.toml` |
+| `server` | `lib.rs`, `main.rs` | `commands/`, `config/`, `http/`, `wiring/` (the generated registries and the composition) | — |
 | `module` | `lib.rs`, `module.rs` | `db/`, `permissions/`, and the folders above | `web/`, `lang/`, `assets/`, `version.toml` |
 
 The crates of the repository today:
@@ -442,7 +430,7 @@ The crates of the repository today:
 | `kampus-common` | `adapter/` (settings of adapters), `clock/` (instants and clocks), `error/` (the error model), `id/` (typed identifiers), `page/` (pagination), `request/` (request context), `text/` (the format of rich text), `component/` (manifests and their checks), `platform/` (the release) |
 | `kampus-db` | `connection/` (pool, prefix, error classes), `schema/` (the neutral schema), `upgrade/` (steps and the runner), `lint/` (the schema linter), `references/` (identifiers of other systems) |
 | `kampus-module` | `descriptor/` (`Module` and every declaration), `permission/`, `context/` (`ServiceContext`), `http/` (what routes share) |
-| `kampus-widget`, `kampus-outline` | `declaration/`, `conformance/`; their plugins in `plugins/` |
+| `kampus-widget`, `kampus-outline`, `kampus-activity`, `kampus-local` | `declaration/`, `conformance/`; their plugins in `plugins/` |
 | `kampus-storage`, `kampus-cache`, `kampus-mail`, `kampus-push`, `kampus-scan` | `port/`, `registry/`, `conformance/`; the cache adds `layered/` |
 | `kampus-server` | `commands/` (serve, upgrade, check), `config/`, `http/`, `wiring/` |
 

@@ -35,7 +35,7 @@ Mail adapter of Kampus for SMTP servers, in the clear, with STARTTLS or over TLS
 
 | Option | In the environment | What it is | Kind | Required |
 | --- | --- | --- | --- | --- |
-| `mail.from` | `KAMPUS_MAIL_FROM` | The sender of every message: Kampus <no-reply@example.org> | text | yes |
+| `mail.from` | `KAMPUS_MAIL_FROM` | The sender of every message: Kampus &lt;no-reply@example.org> | text | yes |
 | `mail.username` | `KAMPUS_MAIL_USERNAME` | The account to sign in to the mail server with | text | no |
 | `mail.password` | `KAMPUS_MAIL_PASSWORD` | The password of that account | secret | no |
 

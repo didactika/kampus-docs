@@ -7,6 +7,8 @@
   "widget_bookmarks.error.limit": "Se ha alcanzado el límite de enlaces. Quite uno para guardar otro.",
   "widget_bookmarks.keep": "Guardar",
   "widget_bookmarks.name": "Marcadores",
+  "widget_bookmarks.reminder.mail": "Pidió que se le recordara un enlace que guarda. Abra el campus para verlo.",
+  "widget_bookmarks.reminder.notification": "Recordatorio de un marcador",
   "widget_bookmarks.remove": "Quitar",
   "widget_bookmarks.remove.of": "Quitar {title}",
   "widget_bookmarks.removed": "Enlace quitado",

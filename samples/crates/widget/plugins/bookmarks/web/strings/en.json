@@ -7,6 +7,8 @@
   "widget_bookmarks.error.limit": "The limit of links has been reached. Remove one to keep another.",
   "widget_bookmarks.keep": "Keep",
   "widget_bookmarks.name": "Bookmarks",
+  "widget_bookmarks.reminder.mail": "You asked to be reminded of a link you keep. Open the campus to see it.",
+  "widget_bookmarks.reminder.notification": "Reminder of a bookmark",
   "widget_bookmarks.remove": "Remove",
   "widget_bookmarks.remove.of": "Remove {title}",
   "widget_bookmarks.removed": "Link removed",
