@@ -30,6 +30,10 @@ Scopes, principals, roles, grants, overrides and permission checks.
 | `GET /access/scopes/{scope}/permissions`<br/>Every declared permission, with what it can expose and the lowest scope where it means something | — | 200 `PermissionInfo[]` |
 | `GET /access/scopes/{scope}/roles`<br/>The roles of the campus of a scope, with their values | — | 200 `RoleView[]` |
 | `POST /access/scopes/{scope}/roles`<br/>Create a role in a campus from a template | `JSON` | 201 `RoleView` |
+| `DELETE /access/scopes/{scope}/view-as`<br/>Stop seeing a scope as a role | — | 204 — |
+| `GET /access/scopes/{scope}/view-as`<br/>The roles the caller may see a scope as; none for whoever may not | — | 200 `ViewAsRole[]` |
+| `POST /access/scopes/{scope}/view-as`<br/>See a scope and everything below it as a role: the session of the browser only reads, and only what the role reads there, until it leaves, an hour goes by or it ends | `JSON` | 201 `ViewAs` |
+| `GET /access/view-as`<br/>What the session of the browser sees as another role now; not found when it sees nothing so | — | 200 `ViewAs` |
 
 ## `settings`
 
@@ -54,6 +58,8 @@ Accounts, credentials, sign-in, second factors, sessions and API tokens.
 | `GET /identity/accounts/{id}/references`<br/>The identifiers systems give an account | — | 200 `ExternalReference[]` |
 | `DELETE /identity/accounts/{id}/references/{system}`<br/>Remove the identifier a system gave an account | — | 204 — |
 | `PUT /identity/accounts/{id}/references/{system}`<br/>Give an account the identifier a system uses for it | `JSON` | 200 `ExternalReference[]` |
+| `DELETE /identity/accounts/{id}/second-factors`<br/>Take every second factor and recovery code of another person away; their sessions end | — | 204 — |
+| `GET /identity/accounts/{id}/second-factors`<br/>The second factors of an account, oldest first | — | 200 `SecondFactor[]` |
 | `DELETE /identity/accounts/{id}/sessions`<br/>Sign an account out everywhere | — | 200 `Ended` |
 | `GET /identity/accounts/{id}/sessions`<br/>The open sessions of an account, newest first | — | 200 `SessionSummary[]` |
 | `DELETE /identity/accounts/{id}/sessions/{session}`<br/>End one session of an account | — | 204 — |
@@ -260,6 +266,7 @@ Categories, courses, sections, groups and group sets.
 | `DELETE /courses/saved-searches/{id}`<br/>Delete a saved search | — | 204 — |
 | `GET /courses/saved-searches/{id}`<br/>A saved search, with its version as ETag | — | 200 `SavedSearch` |
 | `PUT /courses/saved-searches/{id}`<br/>Replace a saved search | `JSON` | 200 `SavedSearch` |
+| `GET /courses/scopes/{scope}`<br/>The course or the category of a scope, by its name, for whoever sees it or looks at it as another role | — | 200 `NamedPlace` |
 | `DELETE /courses/sections/{id}`<br/>Delete a section with the sections in it, recoverably | — | 204 — |
 | `GET /courses/sections/{id}`<br/>A section the caller sees, with its version as ETag | — | 200 `Section` |
 | `PUT /courses/sections/{id}`<br/>Replace the title, summary and visibility of a section | `JSON` | 200 `Section` |
