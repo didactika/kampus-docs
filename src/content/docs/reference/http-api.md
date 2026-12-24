@@ -542,3 +542,27 @@ Privacy: exports of personal data answered by each module, and the policies of a
 | `GET /privacy/requests/{id}/package`<br/>The package of a finished export | — | 200 `JSON` |
 | `GET /privacy/retention`<br/>How long each category of personal data is kept | — | 200 `Retention[]` |
 | `PUT /privacy/retention/{category}`<br/>Set how long a category of personal data is kept | `JSON` | 200 `Retention[]` |
+
+## `plugins`
+
+Plugins: packages installed on a running campus, what they were granted and how they do.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /plugins/installations`<br/>The plugins of the campus, those it was built with and those installed, by name, a page at a time (query `limit`, `after`) | — | 200 `PageOfPluginInfo` |
+| `DELETE /plugins/installations/{component}`<br/>Remove a plugin with everything it keeps; the query `confirm` repeats its name | — | 204 — |
+| `GET /plugins/installations/{component}`<br/>A plugin with what it was granted, what it keeps and the version that waits | — | 200 `PluginDetail` |
+| `DELETE /plugins/installations/{component}/enabled`<br/>Stop a plugin; its data stays | — | 200 `PluginDetail` |
+| `PUT /plugins/installations/{component}/enabled`<br/>Have a plugin run again | — | 200 `PluginDetail` |
+| `GET /plugins/installations/{component}/failures`<br/>The failures of a plugin of the last days, the last one first, a page at a time (query `limit`, `after`) | — | 200 `PageOfRecorded` |
+| `PUT /plugins/installations/{component}/grant`<br/>Grant what the version that waits asks for, which installs it or upgrades the plugin | `JSON` | 200 `PluginDetail` |
+| `DELETE /plugins/installations/{component}/waiting`<br/>Turn down the version that waits | — | 204 — |
+| `GET /plugins/names/{language}`<br/>The names and the icons of the installed plugins, with those of their settings, permissions, events and pages | — | 200 `PluginNames` |
+| `POST /plugins/packages`<br/>Take a package: it is checked, and waits until what it asks for is granted | `application/octet-stream` | 201 `PluginDetail` |
+| `GET /plugins/pages/{plugin}/{page}`<br/>What a page of a plugin shows (query `path`, what follows it in its address, `query`, `language`, `time_zone`) | — | 200 `PluginShown` |
+| `POST /plugins/pages/{plugin}/{page}/actions/{action}`<br/>Run an action of what a page of a plugin shows | `JSON` | 200 `PluginActed` |
+| `GET /plugins/publishers`<br/>The publishers whose signature is trusted | — | 200 `Publisher[]` |
+| `POST /plugins/publishers`<br/>Trust a publisher | `JSON` | 201 `Publisher` |
+| `DELETE /plugins/publishers/{publisher}`<br/>Trust a publisher no more; its plugins go on | — | 204 — |
+| `POST /plugins/widgets/{widget}/actions/{action}`<br/>Run an action of what a widget shows at its place on a page | `JSON` | 200 `PluginActed` |
+| `GET /plugins/widgets/{widget}/view`<br/>What a widget shows at its place on a page (query `page`, `scope`, `x`, `y`, `language`, `time_zone`) | — | 200 `PluginShown` |

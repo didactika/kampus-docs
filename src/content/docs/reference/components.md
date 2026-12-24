@@ -394,7 +394,7 @@ What holds something wider or taller than its place, such as a table: it scrolls
 | Prop | Type | Required | What it is |
 | --- | --- | --- | --- |
 | `label` | `string` | yes | What it holds, for assistive technology. |
-| `tall` | `boolean` | no | Whether it also scrolls down, at the height of most of the screen, so a sticky head stays in sight. |
+| `tall` | `boolean \| number` | no | Whether it also scrolls down, at the height of most of the screen or of some pixels, so a sticky head stays in sight. |
 | `framed` | `boolean` | no | Whether it is drawn as a card; without it, it has no edge of its own. |
 | `busy` | `boolean` | no | Whether what it holds is about to change, such as while another page of a list is read: it shows faded. |
 | `children` | `ReactNode` | yes |  |
@@ -410,8 +410,10 @@ A section of a page in a card: its title, what it is for, its actions, and its c
 | Prop | Type | Required | What it is |
 | --- | --- | --- | --- |
 | `title` | `ReactNode` | yes | Its title. |
+| `label` | `string` | no | Its name for assistive technology, when its title holds more than a text, such as a way to change it. |
 | `lead` | `ReactNode` | no | What it is for, under its title. |
 | `icon` | `string` | no | An icon by its title. |
+| `leading` | `ReactNode` | no | What goes by its title instead of an icon, such as its number. |
 | `actions` | `ReactNode` | no | Its actions, by its title. |
 | `dense` | `boolean` | no | Whether it is dense, as a card at the side of a page. |
 | `children` | `ReactNode` | no |  |

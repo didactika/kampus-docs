@@ -42,3 +42,11 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | Type | What it tells | Channels | Required |
 | --- | --- | --- | --- |
 | `notify.message_received` | You received a message | `inbox`, `push` | no |
+
+## `plugins`
+
+Plugins: packages installed on a running campus, what they were granted and how they do.
+
+| Type | What it tells | Channels | Required |
+| --- | --- | --- | --- |
+| `plugins.disabled_by_failures` | A plugin was disabled because it kept failing | `inbox`, `email` | no |

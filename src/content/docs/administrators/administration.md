@@ -15,7 +15,7 @@ Available since 0.1.0.
 | **People** | [Accounts](/administrators/accounts/) and system groups; the ways of joining and signing in; [roles and permissions](/administrators/roles-and-permissions/), and checking why a person may do something or not |
 | **Courses** | [Categories and courses](/administrators/categories-and-courses/), the [catalogue and custom fields](/administrators/customisation/), and how courses work |
 | **Grades** | [Scales, letters and how grades are shown](/administrators/grading/) |
-| **Plugins** | The settings of the plugins that are installed, when they have any |
+| **Plugins** | [What extends the campus](/administrators/plugins/): install a plugin, update it, disable it or remove it; and the settings of those that have any |
 | **Appearance** | [Theme, menus and page templates](/administrators/customisation/) |
 | **System** | [Background and scheduled tasks, and what could not be done](/administrators/settings-and-activity/#background-tasks), and the settings of the platform |
 | **Reports** | [The activity log](/administrators/settings-and-activity/#activity-log) |

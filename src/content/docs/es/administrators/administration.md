@@ -15,7 +15,7 @@ Disponible desde 0.1.0.
 | **Personas** | [Cuentas](/es/administrators/accounts/) y grupos del sistema; las formas de registrarse e iniciar sesión; [roles y permisos](/es/administrators/roles-and-permissions/), y comprobar por qué una persona puede hacer algo o no |
 | **Cursos** | [Categorías y cursos](/es/administrators/categories-and-courses/), el [catálogo y los campos personalizados](/es/administrators/customisation/), y cómo funcionan los cursos |
 | **Calificaciones** | [Escalas, letras y cómo se muestran las calificaciones](/es/administrators/grading/) |
-| **Plugins** | Los ajustes de los plugins instalados, cuando tienen alguno |
+| **Plugins** | [Lo que amplía el campus](/es/administrators/plugins/): instalar un plugin, actualizarlo, deshabilitarlo o quitarlo; y los ajustes de los que tienen alguno |
 | **Apariencia** | [Tema, menús y plantillas de página](/es/administrators/customisation/) |
 | **Sistema** | [Tareas en segundo plano y programadas, y lo que no se pudo realizar](/es/administrators/settings-and-activity/#tareas-en-segundo-plano), y los ajustes de la plataforma |
 | **Informes** | [El registro de actividad](/es/administrators/settings-and-activity/#registro-de-actividad) |
