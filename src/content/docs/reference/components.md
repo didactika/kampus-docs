@@ -277,6 +277,23 @@ The toolbar of a list, as Didactika's lists have it: a search that applies while
 | `view` | `ReactNode` | no | Controls of the view, such as the order and the layout. |
 | `actions` | `ReactNode` | no | The actions of the page. |
 
+### NavTabs
+
+The pages of one thing (a course, an activity, an area of the administration) as tabs that stay on every one of them. They are links, so each opens in a window of its own and the page open is told as such. The tabs that do not fit go, from the last one, into a menu at the end, after which come the pages always kept there because they are rarely used; the page open never hides: it takes the place of the last tab that fits.
+
+```tsx
+<NavTabs label="Physics" tabs={[{ id: "grades", label: "Grades", href: "…" }]} moreLabel="More" current="grades" />
+```
+
+| Prop | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `label` | `string` | yes | What the pages are of, for assistive technology. |
+| `tabs` | `NavTab[]` | yes | The pages, the most used first. |
+| `more` | `NavTab[]` | no | The pages rarely used, always in the menu at the end. |
+| `moreLabel` | `string` | yes | The name of that menu. |
+| `current` | `string` | no | The page open, among the tabs or in the menu. |
+| `dense` | `boolean` | no | Smaller, for the tabs of something inside something else that has its own. |
+
 ### OrderButtons
 
 Moves something of a list one place up or down, beside dragging it, so the keyboard and a touch screen do it too. The arrow that leads nowhere is disabled, never hidden.

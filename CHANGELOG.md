@@ -6,6 +6,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- For plugin developers: what a type of activity does at each moment of the life of a course module, the grades it declares, the text of a teacher with files, lists in its settings, the list of the activities of a course and the kit that tests it all. The poll of the tutorial starts again and goes to another course with its votes.
+- The guide of activities tells how pictures and files go in a page, what a copy takes with it and what starting an activity again does, in English and Spanish.
 - The guides tell how a course or a category is seen as another role, and how the second factors somebody lost are taken away, in English and Spanish.
 - For plugin developers, a page tells what a plugin does so that a course seen as another role shows what that role sees and changes nothing.
 - The guide of plugin developers follows what a plugin can do now: its own service from the context, the cache, `Module::EMPTY`, changing data, forms and uploads with the host of the client, npm packages and icons of its own, the words of a campus, the options an adapter declares, and uninstalling, which removes its files.

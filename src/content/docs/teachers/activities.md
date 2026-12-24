@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-<!-- covers: addActivity, restrictAccess, grantException, copyActivity, deleteActivity -->
+<!-- covers: addActivity, restrictAccess, grantException, copyActivity, deleteActivity, resetActivity -->
 
 Available since 0.1.0.
 
@@ -28,8 +28,10 @@ Each section of your course holds **course modules**: the activities people do a
 
 | Type | What it is |
 | --- | --- |
-| Page | A page of text, with bold and italic, lists, quotes and links |
+| Page | A page of text, with headings, lists, tables, links, pictures, sound, video and files |
 | File | A file to download, such as a syllabus or slides |
+
+To put a picture or a file in a page, press its button in the bar of the editor, or drop it or paste it where you want it. A picture shows in its place, and any other file as a link with its name. Describe each picture when the editor asks for it, for those who do not see it. Whoever may open the page may open what is inside, and nobody else.
 
 Other parts of Kampus add more types, such as quizzes or assignments, and they appear in the same list.
 
@@ -37,7 +39,11 @@ For each course module you choose whether it is **shown**, **hidden** or **shown
 
 ## Changing, moving and copying
 
-You can edit a course module at any time; if someone else changed it meanwhile, Kampus tells you instead of overwriting their work. Move a module to another place in its section, or to another section of the same course; copy it to any section, and a copied file material gets its own copy of the file without using more space for the same content.
+You can edit a course module at any time; if someone else changed it meanwhile, Kampus tells you instead of overwriting their work. Move a module to another place in its section, or to another section of the same course; copy it to any section, and the copy takes the settings, the files, the permissions you gave in it, its records in the grade book and what completes it, and nothing of what people did. Its files do not use more space.
+
+## Starting an activity again
+
+An activity can start again, for another class or after a trial. What people did in it goes: what they handed in, their grades and their progress. What you prepared stays: its settings, its files, its conditions and the exceptions you granted. If a grade of it is locked, nothing is taken away and you are told. This is done through the API of the campus for now; the button of the editor comes later.
 
 ## The recycle bin
 

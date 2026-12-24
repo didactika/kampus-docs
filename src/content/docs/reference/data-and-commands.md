@@ -168,6 +168,7 @@ Course modules: activities and materials placed in the sections of a course.
 | Area | What it holds | Largest file | Types | Permission to upload |
 | --- | --- | --- | --- | --- |
 | `activities.material` | The file of a material | 100 MB | `*/*` | `activities.module.manage` |
+| `activities.content` | The pictures and files inside the text of an activity or a material | 100 MB | `*/*` | `activities.module.manage` |
 
 ### Personal data
 

@@ -617,6 +617,16 @@
         "Authenticated user"
       ],
       "availableSince": null
+    },
+    {
+      "id": "UC-061",
+      "name": "resetActivity",
+      "title": "Start an activity again",
+      "goal": "Use the same activity with other people, without what those before did",
+      "actors": [
+        "Teacher"
+      ],
+      "availableSince": "0.1.0"
     }
   ]
 }

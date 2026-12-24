@@ -63,6 +63,8 @@ uuid.workspace = true
 
 [dev-dependencies]
 http-body-util.workspace = true
+kampus-courses = { path = "../../../courses" }
+kampus-events = { path = "../../../events" }
 kampus-server = { path = "../../../server" }
 tempfile.workspace = true
 tokio.workspace = true

@@ -40,5 +40,9 @@
     reason = "a failing test stops on the first error"
 )]
 
+#[path = "../../../../tests/support/mod.rs"]
+mod support;
+
+mod contract;
 mod polls;
 mod world;
