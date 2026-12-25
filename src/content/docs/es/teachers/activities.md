@@ -37,8 +37,9 @@ Cada sección de tu curso contiene **módulos de curso**: las actividades que la
 | Carpeta | Ficheros reunidos, para abrirlos uno a uno o descargarlos de una vez |
 | Enlace | Una dirección de otro sitio, de correo o de teléfono |
 | Etiqueta | Un texto entre las actividades, que se lee en el contenido del curso |
+| Tarea | Un trabajo que se entrega en archivos o como texto, y que tú calificas |
 
-[Carpetas, enlaces y etiquetas](/es/teachers/materials/) explica lo particular de cada uno.
+[Carpetas, enlaces y etiquetas](/es/teachers/materials/) y [Tareas](/es/teachers/assignments/) explican lo particular de cada uno.
 
 Para poner una imagen o un fichero en una página, pulsa su botón en la barra del editor, o arrástralo o pégalo donde lo quieras. Una imagen se ve en su sitio, y cualquier otro fichero como un enlace con su nombre. Describe cada imagen cuando el editor lo pida, para quien no la ve. Quien puede abrir la página puede abrir lo que tiene dentro, y nadie más.
 

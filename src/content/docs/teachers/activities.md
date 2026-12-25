@@ -39,8 +39,9 @@ Each section of your course holds **course modules**: the activities people do a
 | Folder | Files kept together, to open one by one or download at once |
 | Link | An address of another site, of mail or of a telephone |
 | Label | A text among the activities, read in the content of the course |
+| Assignment | Work that people hand in as files or as a text, and that you grade |
 
-[Folders, links and labels](/teachers/materials/) has what is particular to each.
+[Folders, links and labels](/teachers/materials/) and [Assignments](/teachers/assignments/) have what is particular to each.
 
 To put a picture or a file in a page, press its button in the bar of the editor, or drop it or paste it where you want it. A picture shows in its place, and any other file as a link with its name. Describe each picture when the editor asks for it, for those who do not see it. Whoever may open the page may open what is inside, and nobody else.
 
