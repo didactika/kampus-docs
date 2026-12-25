@@ -699,6 +699,36 @@
       "availableSince": "0.1.0"
     },
     {
+      "id": "UC-069",
+      "name": "answerSurvey",
+      "title": "Answer a survey",
+      "goal": "Say what they think, knowing who will read it",
+      "actors": [
+        "Student"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-070",
+      "name": "writeSurvey",
+      "title": "Write the questions of a survey",
+      "goal": "Ask what they want to know, to those it concerns",
+      "actors": [
+        "Teacher"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-071",
+      "name": "reviewSurvey",
+      "title": "Read the results of a survey",
+      "goal": "Know what the people said, and get those who are missing to say it",
+      "actors": [
+        "Teacher"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
       "id": "UC-080",
       "name": "handInAssignment",
       "title": "Hand in an assignment",

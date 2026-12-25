@@ -2,7 +2,7 @@
 title: Grades
 description: Organising the grade records of your course, setting grades, overriding and locking them, and what learners see.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 <!-- covers: configureRecords, overrideGrade, viewGrades -->
