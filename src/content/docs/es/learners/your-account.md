@@ -2,7 +2,7 @@
 title: Tu cuenta
 description: Registrarte, iniciar sesión y todo lo que guarda Mi cuenta - tu perfil, tu contraseña, los segundos factores, las sesiones, tu correo, las cuentas vinculadas y los tokens de API.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 Disponible desde 0.1.0.

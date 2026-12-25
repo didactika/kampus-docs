@@ -2,7 +2,7 @@
 title: Your data
 description: Asking for a copy of the personal data the campus keeps about you, or for the deletion of your account, and the policies you accept.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 <!-- covers: exportMyData -->
@@ -15,7 +15,7 @@ Everything on this page is in **My account**, in the **Privacy** tab.
 
 ## Asking for a copy
 
-**Ask for a copy** prepares an export of the personal data Kampus keeps about you: your grades and their history, what you have done in your courses, your notifications and your personal calendar entries. Each part of Kampus answers for its own data, so the request has one part per kind of data and is ready when every part is.
+**Ask for a copy** prepares an export of the personal data Kampus keeps about you: your grades and their history, what you have done in your courses, your notifications and your personal calendar events. Each part of Kampus answers for its own data, so the request has one part per kind of data and is ready when every part is.
 
 ## Getting it
 
@@ -40,6 +40,6 @@ Your campus may publish policies, such as its terms of use, and ask you to accep
 
 If you are an administrator yourself, your own request goes ahead at once. You can only have one deletion open at a time, and a rejected one does not stop you from asking again.
 
-When it is approved, each part of Kampus erases what only concerns you, such as your notifications and your personal calendar entries. What belongs to the academic record, your grades and your progress, is kept for the time your campus decides, then deleted for good. It points to your account, which stays as an empty shell with a made-up name instead of yours. Your username, email, password and sessions are erased, and you cannot sign in again.
+When it is approved, each part of Kampus erases what only concerns you, such as your notifications and your personal calendar events. What belongs to the academic record, your grades and your progress, is kept for the time your campus decides, then deleted for good. It points to your account, which stays as an empty shell with a made-up name instead of yours. Your username, email, password and sessions are erased, and you cannot sign in again.
 
 If your campus has a legal reason to keep your data, such as an open investigation, the request waits until that reason ends.

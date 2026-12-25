@@ -1,0 +1,64 @@
+---
+title: Assignments
+description: Asking for a piece of work, reading what people hand in, grading it and giving it back.
+sidebar:
+  order: 5
+---
+
+<!-- covers: gradeAssignment -->
+
+Available since 0.1.0.
+
+Add an assignment as [any other activity](/teachers/activities/#adding-content). Write the **Instructions**, choose **What is handed in** and give it its dates. That is enough for most of them.
+
+## Its settings
+
+| Setting | What it does |
+| --- | --- |
+| What is handed in | Files, a text written in Kampus, or both; and how many files at most |
+| Opens | Before it the instructions are read and nothing is handed in |
+| Due | What comes later is marked as late |
+| Last moment to hand in | After it nothing is taken. Without it, late work is |
+| Highest grade | What it is graded out of. With 0 you only write comments |
+
+Under **More options** are the size and the kinds of the files, the most words, and these three:
+
+- **Keep drafts**: what people save waits until they hand it in, and then no longer changes unless they take it back. Without it, all they save is handed in.
+- **Ask to declare that the work is their own**, with the text of your campus or one of yours.
+- **Grade to pass**, which can also be what [completes the activity](/teachers/progress/).
+
+To give one person or one group more time, use its [exceptions](/teachers/activities/#exceptions-for-a-person-or-a-group).
+
+## Who has handed in
+
+The page of the assignment tells you how many people handed in and how many wait to be graded. The **Submissions** tab has them all by name, with where the work of each stands. Search a name, or show only those who have not handed in, those waiting to be graded or those of a group.
+
+![The submissions of an assignment, with where the work of each person stands and its grade](../../../assets/guides/en/submissions.png)
+
+A draft is said to be there and is not shown until its author can no longer change it.
+
+## Grading
+
+**Grade** opens the first that waits. Its work is on one side, with the files a browser can show open in the page, and on the other its grade, your comments and what has happened to it.
+
+![The work of a person with its text and a file, and beside it the grade and the comments](../../../assets/guides/en/grading-assignment.png)
+
+1. Write the grade and the comments. **Attach files** gives files back with them, such as the work with your notes.
+2. Press **Save and next**, or `Ctrl` + `Enter` from anywhere on the page. The next one opens with the cursor in its grade.
+
+The arrows at the top go to the one before or after, among those of the list you came from. The grade goes to the [gradebook](/teachers/grades/) at once. If somebody else graded the same work, or its author handed in another version while you were reading, Kampus tells you before saving.
+
+You may grade somebody who handed nothing in. Nobody grades their own work.
+
+If the gradebook has the grades hidden, people read neither the grade nor the comments until you show them. Hide them from the beginning if you want everybody to read them at the same time.
+
+## Giving work back
+
+**Give back to go on with it** lets the person change the work and hand it in again, even after the last moment to hand in. Say what is left to do: they read it above their work.
+
+| Permission | What it allows | Default roles |
+| --- | --- | --- |
+| `activity_assignment.submit` | Hand in work | Learner |
+| `activity_assignment.submissions.view` | See the work others handed in | Administrators, Manager, Course creator, Teacher, Non-editing teacher |
+| `activity_assignment.grade` | Grade it and give it back | Administrators, Manager, Course creator, Teacher, Non-editing teacher |
+| `activity_assignment.declaration.manage` | Write the declaration of the campus | Administrators |

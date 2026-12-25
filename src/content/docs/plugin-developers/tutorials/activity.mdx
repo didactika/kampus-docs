@@ -85,6 +85,10 @@ The page of the activity has the title, the dates, the state and the way to the 
 
 It reads on the server, with `serverApi`: whoever got here may see it, so a refusal is a failure, and the page tells it in its place. A poll without a question says that it is empty instead of showing a blank card.
 
+<Sample file="crates/activity/plugins/poll/web/src/lazy.ts" />
+
+The card works in the browser, so it comes apart: whoever opens another activity does not download it.
+
 <Sample file="crates/activity/plugins/poll/web/src/PollCard.tsx" />
 
 - `refresh: true` reads the page again after a vote. The result comes back from the server, and the state of the activity above it changes at the same time.

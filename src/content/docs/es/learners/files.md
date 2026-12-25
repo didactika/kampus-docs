@@ -2,7 +2,7 @@
 title: Archivos
 description: Subir y abrir archivos en Kampus, y por qué se puede rechazar una subida.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 Disponible desde 0.1.0.

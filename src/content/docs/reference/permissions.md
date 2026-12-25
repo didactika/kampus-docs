@@ -134,6 +134,7 @@ Course modules: activities and materials placed in the sections of a course.
 | `activities.exception.manage` | write | — | activity | `campus_administrator`, `manager`, `platform_administrator`, `section_leader`, `teacher` |
 | `activities.conditions.manage` | write | — | activity | `campus_administrator`, `manager`, `platform_administrator`, `section_leader`, `teacher` |
 | `activities.conditions.ignore` | read | — | activity | `campus_administrator`, `manager`, `platform_administrator`, `section_leader`, `teacher` |
+| `activities.visits.view` | read | `personal_data` | course | `campus_administrator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
 
 ## `records`
 
@@ -204,6 +205,27 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | --- | --- | --- | --- | --- |
 | `plugins.manage` | write | `configuration`, `personal_data`, `data_loss` | campus | `campus_administrator`, `platform_administrator` |
 
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_assignment.submit` | write | — | activity | `learner` |
+| `activity_assignment.submissions.view` | read | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_assignment.grade` | write | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_assignment.declaration.manage` | write | — | campus | `campus_administrator`, `platform_administrator` |
+
+## `activity_choice`
+
+A question with options to choose from.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_choice.answer` | write | — | activity | `learner` |
+| `activity_choice.answers.view` | read | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_choice.answers.manage` | write | `personal_data`, `data_loss` | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
+
 ## `activity_folder`
 
 Files kept together in folders.
@@ -219,3 +241,15 @@ A link to another site.
 | Permission | Kind | Risks | Lowest scope | Granted by |
 | --- | --- | --- | --- | --- |
 | `activity_link.sites.manage` | write | `configuration` | campus | `campus_administrator`, `platform_administrator` |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_survey.answer` | write | — | activity | `learner` |
+| `activity_survey.responses.view` | read | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_survey.responses.manage` | write | `data_loss` | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
+| `activity_survey.questions.manage` | write | — | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
+| `activity_survey.templates.manage` | write | — | course | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |

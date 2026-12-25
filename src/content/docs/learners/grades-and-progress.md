@@ -2,7 +2,7 @@
 title: Grades and progress
 description: Where you see your grades and your progress in a course, and why something may not show yet.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 <!-- covers: viewGrades -->

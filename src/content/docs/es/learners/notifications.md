@@ -2,7 +2,7 @@
 title: Notificaciones
 description: Leer lo que Kampus te comunica, elegir cómo te llega y recibirlo en tu móvil o navegador.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 Disponible desde 0.1.0.

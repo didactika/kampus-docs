@@ -2,7 +2,7 @@
 title: Your account
 description: Signing up, signing in, and everything My account holds - your profile, your password, second factors, sessions, your email, linked accounts and API tokens.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 <!-- covers: signUp, signIn, setUpSecondFactor, editProfile, chooseLanguage, openHelp -->

@@ -79,7 +79,7 @@ The kinds are those of every [setting](/plugin-developers/apis/settings/), and t
 - `ValueKind::Decimal` keeps a number with two decimals, such as a grade, and `ValueKind::Instant` a date with its time.
 - The names `opens_at`, `due_at`, `cutoff_at` and `closes_at` are instants, and `time_limit_seconds` and `attempts` whole numbers where 0 is without a limit. They mean what they say to the rest of Kampus: the calendar shows them, a teacher can give a person or a group [others](/plugin-developers/apis/courses/), and the page tells each person their own.
 
-The texts are in `web/strings`: `activity_poll.name` is what a teacher picks, `activity_poll.about` explains it, and each setting has `activity_poll.setting.<key>` and, when it needs one, `activity_poll.setting.<key>.hint`.
+The texts are in `web/strings`: `activity_poll.name` is what a teacher picks, `activity_poll.about` explains it, and each setting has `activity_poll.setting.<key>` and, when it needs one, `activity_poll.setting.<key>.hint`. When a hook refuses a change with the code `activity_poll.votes_kept`, the teacher reads `activity_poll.refused.votes_kept`; if the error names the field `settings.<key>`, also under that setting.
 
 ### Grades
 
@@ -98,7 +98,7 @@ What your type keeps in its settings needs nothing: Kampus copies it, takes it o
 | Hook | When | What yours does |
 | --- | --- | --- |
 | `created` | One was added, by hand, by a copy or by an import | Makes the rows it needs |
-| `updated` | Its title or its settings changed | Follows them |
+| `updated` | Its title or its settings changed | Follows them, or refuses what people did not allow; `before` has the settings as they were |
 | `copied` | One was copied | Copies what the teacher prepared, never what people did |
 | `reset` | A teacher starts it again | Deletes what people did |
 | `deleted` | It is about to be removed for good | What a foreign key does not reach |
@@ -175,7 +175,7 @@ The build of the client finds the folder and writes the registry; there is no li
 | `state` | How far the person is, or `null` when nothing is known |
 | `language` | The language of the reader |
 
-What answers a click is a client component inside it, which asks the routes of your plugin. Draw no title: the page has it.
+What answers a click is a client component inside it, which asks the routes of your plugin. Bring it with `next/dynamic` from a small client file, `lazy.ts`: the page of an activity knows every type of the campus, and this way the code of yours comes only where it is shown. The check of the repository asks for it. Draw no title: the page has it.
 
 ## Pages of its own
 

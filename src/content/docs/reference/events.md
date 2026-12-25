@@ -229,3 +229,23 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | `plugins.failed` | 1 | A plugin failed several times in a row and was disabled | `plugin`, `component`, `version`, `kind`, `during` | — | yes |
 | `plugins.publisher_added` | 1 | A publisher is trusted | `publisher`, `name` | — | yes |
 | `plugins.publisher_removed` | 1 | A publisher is trusted no more | `publisher`, `name` | — | yes |
+
+## `activity_choice`
+
+A question with options to choose from.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `activity_choice.answered` | 1 | Somebody chose in a choice, or changed what they had chosen | `module`, `course`, `account`, `options` | `account`, `options` | no |
+| `activity_choice.withdrawn` | 1 | What somebody chose in a choice was taken away | `module`, `course`, `account`, `options` | `account`, `options` | no |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `activity_survey.answered` | 1 | Somebody answered a survey, or changed what they had answered | `module`, `course`, `account` | `account` | no |
+| `activity_survey.response_deleted` | 1 | A response of a survey was taken away | `module`, `course`, `response` | — | yes |
+| `activity_survey.questions_changed` | 1 | The questions of a survey changed | `module`, `course`, `version` | — | no |
+| `activity_survey.reminded` | 1 | Those who had not answered a survey were reminded | `module`, `course` | — | yes |

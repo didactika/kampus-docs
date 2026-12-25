@@ -50,3 +50,11 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | Type | What it tells | Channels | Required |
 | --- | --- | --- | --- |
 | `plugins.disabled_by_failures` | A plugin was disabled because it kept failing | `inbox`, `email` | no |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+| Type | What it tells | Channels | Required |
+| --- | --- | --- | --- |
+| `activity_survey.reminder` | A survey waits for your answers | `inbox`, `email` | no |

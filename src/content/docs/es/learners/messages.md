@@ -2,7 +2,7 @@
 title: Mensajes
 description: Escribir a otras personas, entre dos, en grupos y en los grupos de tus cursos.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Disponible desde 0.1.0.
