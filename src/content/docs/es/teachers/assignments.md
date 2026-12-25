@@ -99,5 +99,5 @@ De una calificación nueva avisa el libro de calificaciones, cuando se puede lee
 | `activity_assignment.submit` | Entregar trabajos | Estudiante |
 | `activity_assignment.submissions.view` | Ver lo que entregaron otras personas | Administradores, Gestor, Creador de cursos, Profesor, Profesor sin edición |
 | `activity_assignment.grade` | Calificarlo y devolverlo | Administradores, Gestor, Creador de cursos, Profesor, Profesor sin edición |
-| `activities.exception.manage` | Dar otras fechas a una persona | Administradores, Gestor, Creador de cursos, Profesor |
+| `activities.exception.manage` | Dar otras fechas a una persona | Administradores, Gestor, Profesor, Responsable de sección |
 | `activity_assignment.declaration.manage` | Escribir la declaración del campus | Administradores |

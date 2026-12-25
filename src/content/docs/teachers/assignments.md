@@ -101,5 +101,5 @@ Of a new grade tells the gradebook, once people may read it. If you want to know
 | `activity_assignment.submit` | Hand in work | Learner |
 | `activity_assignment.submissions.view` | See the work others handed in | Administrators, Manager, Course creator, Teacher, Non-editing teacher |
 | `activity_assignment.grade` | Grade it and give it back | Administrators, Manager, Course creator, Teacher, Non-editing teacher |
-| `activities.exception.manage` | Give one person other dates | Administrators, Manager, Course creator, Teacher |
+| `activities.exception.manage` | Give one person other dates | Administrators, Manager, Teacher, Section leader |
 | `activity_assignment.declaration.manage` | Write the declaration of the campus | Administrators |
