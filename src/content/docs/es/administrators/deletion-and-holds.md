@@ -43,3 +43,9 @@ Rechazar una petición no cambia ningún dato, y la persona puede volver a pedir
 ## Cuánto tiempo se conservan los datos
 
 Las notas, el progreso y la prueba de aceptación se conservan después de borrar una cuenta. **Conservación** muestra cada tipo de datos que el campus debe guardar. Con `privacy.retention.manage` escribes durante cuántos días y eliges **Guardar**; si se deja vacío, el dato se conserva sin límite. Cuando pasan esos días desde el borrado, un trabajo diario purga esos datos definitivamente, salvo que una retención legal cubra la cuenta: entonces espera a que esta termine. Cada purga queda auditada y no se repite.
+
+## Quién abrió qué, y durante cuánto tiempo
+
+Kampus conserva cuándo abrió cada persona cada curso y cada actividad, para que quien enseña sepa quién necesita ayuda. Es una línea por día, con la primera hora, la última y cuántas veces, y nada de lo que la persona leyó o hizo. Solo lo ven quienes tienen `activities.visits.view`, en sus propios cursos.
+
+En **Administración › Cursos › Actividades**, **Conservar las visitas durante** dice cuántos días: un año desde el principio, y con 0 se conservan hasta que se borra la cuenta. Un trabajo diario borra las más antiguas; solo queda la última vez que cada persona entró en un curso, mientras siga participando en él. Las visitas van en la copia de sus datos que pide una persona, y al borrar la cuenta se borran todas a la vez. Si tu política de privacidad dice qué conserva el campus, dilo ahí.
