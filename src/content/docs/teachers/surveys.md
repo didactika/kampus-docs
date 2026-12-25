@@ -19,6 +19,8 @@ A new survey has **anonymous responses**. Nobody can tell who gave each one, not
 
 - You see how many people have answered, but not who, and nothing by groups. If answering completes the survey, the progress of the course does show who has done it, never what they answered.
 - Until three people have answered, nobody sees the results, because it would be easy to tell what each one said.
+- After that, new responses come in together, in groups of three. **Results** and **Responses** say how many are waiting. If each one came in alone, whoever reads the results and the progress of the course on the same day could tell whose it is.
+- When the survey closes, by its date or by hand, the one or two that are still waiting come in too, so that no answer is lost. They come in without a third: do not close it by hand to see them sooner, because you could tell whose they are.
 - A response cannot be changed once it is sent.
 
 Turn it off if you need to know who says what. People are told which kind of survey it is before they answer. Once somebody has answered you cannot change it, because it is what they were promised: you would have to [start the survey again](/teachers/activities/#starting-an-activity-again), which deletes the responses.

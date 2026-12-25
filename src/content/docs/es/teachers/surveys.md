@@ -17,6 +17,8 @@ Una encuesta nueva tiene **respuestas anónimas**. Nadie puede saber quién dio 
 
 - Ves cuántas personas han respondido, pero no quiénes, y nada por grupos. Si responder completa la encuesta, el progreso del curso sí muestra quién la ha hecho, nunca lo que respondió.
 - Hasta que no responden tres personas nadie ve los resultados, porque sería fácil saber qué dijo cada una.
+- Después, las respuestas nuevas entran juntas, en grupos de tres. **Resultados** y **Respuestas** dicen cuántas están en espera. Si cada una entrase sola, quien lea los resultados y el progreso del curso el mismo día podría saber de quién es.
+- Al cerrarse la encuesta, por su fecha o a mano, entran también la una o las dos que seguían en espera, para que no se pierda ninguna. Entran sin una tercera: no la cierres a mano para verlas antes, porque podrías saber de quién son.
 - Una respuesta no se puede cambiar una vez enviada.
 
 Desactívalo si necesitas saber quién dice qué. Antes de responder se avisa de qué tipo de encuesta es. Cuando alguien ya ha respondido no puedes cambiarlo, porque es lo que se le prometió: tendrías que [empezar de nuevo la encuesta](/es/teachers/activities/#empezar-de-nuevo-una-actividad), que borra las respuestas.
