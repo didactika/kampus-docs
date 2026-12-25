@@ -15,7 +15,7 @@ La añades como [cualquier otra actividad](/es/teachers/activities/#añadir-cont
 
 Una encuesta nueva tiene **respuestas anónimas**. Nadie puede saber quién dio cada una, ni tú ni quien administra el campus:
 
-- Ves cuántas personas han respondido, pero no quiénes, y nada por grupos.
+- Ves cuántas personas han respondido, pero no quiénes, y nada por grupos. Si responder completa la encuesta, el progreso del curso sí muestra quién la ha hecho, nunca lo que respondió.
 - Hasta que no responden tres personas nadie ve los resultados, porque sería fácil saber qué dijo cada una.
 - Una respuesta no se puede cambiar una vez enviada.
 

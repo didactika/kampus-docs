@@ -17,7 +17,7 @@ You add it as [any other activity](/teachers/activities/#adding-content), decide
 
 A new survey has **anonymous responses**. Nobody can tell who gave each one, not even you or an administrator:
 
-- You see how many people have answered, but not who, and nothing by groups.
+- You see how many people have answered, but not who, and nothing by groups. If answering completes the survey, the progress of the course does show who has done it, never what they answered.
 - Until three people have answered, nobody sees the results, because it would be easy to tell what each one said.
 - A response cannot be changed once it is sent.
 
