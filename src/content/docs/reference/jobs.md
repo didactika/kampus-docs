@@ -120,6 +120,15 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 | --- | --- | --- | --- |
 | `calendar.refresh` | Read again the calendars scopes subscribe to whose time came | 3 | `*/15 * * * *` UTC |
 
+## `reports`
+
+Reports: those the modules offer, read a page at a time and put in a file.
+
+| Job | What it does | Attempts | Schedule |
+| --- | --- | --- | --- |
+| `reports.export` | Write the files of the reports that were asked for | 3 | `*/5 * * * *` UTC |
+| `reports.export_expire` | Remove the files of reports whose week ended | 3 | `15 5 * * *` UTC |
+
 ## `privacy`
 
 Privacy: exports of personal data answered by each module, and the policies of a campus.
