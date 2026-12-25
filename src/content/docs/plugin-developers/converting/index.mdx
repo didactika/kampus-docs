@@ -98,7 +98,12 @@ The converter writes a function whole only when each step has a certain equal. O
 | It uses a table of Moodle | Ask the module that owns that data, through its service. See the [server APIs](/plugin-developers/apis/) |
 | It gives a record that has no type | Declare a structure with its fields, and answer it |
 | It uses something its object keeps | Turn the class into a structure with its functions |
+| It does not know what something holds at that point, or tells no, zero and empty apart | Look at the original, decide what each case means, and write it. In Kampus a value that is not there is told apart from a zero |
 | It writes in the page, or uses the session | The [client](/plugin-developers/client/) shows it, with the data of an operation |
+
+:::caution[Read also the functions that are written]
+**Written** says that the converter had a rule for each step, not that somebody checked the function. It stops whenever it is not certain, and its rules are tested, but no rule knows what your plugin means. Each one is a draft, and its documentation says where it comes from: `A draft of X (line 40 of locallib.php)`. Read it with those lines beside it before anybody uses it. The most delicate ones are those that change data, those with loops, and those that ask whether something is zero, empty or not there.
+:::
 
 ## The licence
 
