@@ -34,7 +34,7 @@ En **Preguntas**, pulsa **Añadir** y elige qué añadir. La pregunta se abre pa
 | Número | Una cantidad, con un valor mínimo y uno máximo si quieres |
 | Respuesta escrita | Una frase, o varias líneas |
 | Sección nueva | Un paso de la encuesta, con su título: lo que sigue se muestra en una página aparte |
-| Texto sin pregunta | Una explicación, con imágenes y ficheros |
+| Texto sin pregunta | Una explicación, con imágenes y archivos |
 
 Elige **Es obligatorio responder** en las preguntas de las que no puedas prescindir. Los botones de cada pregunta la mueven, la duplican o la eliminan. Nada cambia para los demás hasta que pulsas **Guardar**.
 
@@ -55,7 +55,7 @@ El menú **Más acciones** ofrece dos formas:
 - **Guardar como plantilla** conserva las preguntas con un nombre, para este curso, su categoría o todo el campus, según lo que puedas hacer allí. En otra encuesta, **Usar una plantilla** las añade.
 - **Guardar en un archivo** y **Añadir desde un archivo** las llevan a otro campus.
 
-Los ficheros de los textos no viajan con ellas.
+Los archivos de los textos no viajan con ellas.
 
 ## Leer los resultados
 
@@ -63,7 +63,7 @@ La pestaña **Resultados** muestra, de cada pregunta, cuántas personas eligiero
 
 ![Los resultados de una encuesta, con una barra para cada opción y la media de una escala](../../../../assets/guides/es/survey-results.png)
 
-La pestaña **Respuestas** las tiene una a una: en una encuesta con nombre, por persona, con si ha respondido o no. **Exportar** te las da todas en un fichero CSV.
+La pestaña **Respuestas** las tiene una a una: en una encuesta con nombre, por persona, con si ha respondido o no. **Exportar** te las da todas en un archivo CSV.
 
 En los ajustes puedes mostrar los resultados **a quienes han respondido**. Ven los totales y las medias, nunca las respuestas escritas.
 

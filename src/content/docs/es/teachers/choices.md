@@ -11,7 +11,7 @@ Usa una **consulta** para hacer una pregunta con opciones: el día de una sesió
 
 ## Prepararla
 
-- **Pregunta**: lo que preguntas, con imágenes y ficheros si los necesitas.
+- **Pregunta**: lo que preguntas, con imágenes y archivos si los necesitas.
 - **Opciones**: hasta 100. Cada una tiene un texto y sus **plazas**, que son cuántas personas pueden elegirla; con 0 no hay límite. Cuando una opción se completa nadie más puede elegirla, aunque dos personas lo intenten a la vez.
 - **Permitir elegir varias opciones**, y **permitir cambiar la respuesta** o retirarla mientras la consulta esté abierta.
 - **Cuándo se ven los resultados**: nunca, después de responder, cuando se cierre la consulta o siempre. Hasta que no respondan tres personas, los resultados sin nombres no se muestran, para que no se pueda saber qué eligió cada una.
@@ -28,7 +28,7 @@ La página de la consulta muestra cuántas personas eligieron cada opción. **No
 
 ![Una consulta con tres días: cuántas personas eligieron cada uno, cuántas plazas quedan y el botón que dice sus nombres](../../../../assets/guides/es/choice.png)
 
-La pestaña **Respuestas** lista a las personas del curso con lo que eligió cada una y cuándo. Busca por nombre, o con **Filtros** muestra solo a quienes eligieron una opción, a quienes no han respondido o a un grupo. **Exportar** te da la lista completa en un fichero CSV.
+La pestaña **Respuestas** lista a las personas del curso con lo que eligió cada una y cuándo. Busca por nombre, o con **Filtros** muestra solo a quienes eligieron una opción, a quienes no han respondido o a un grupo. **Exportar** te da la lista completa en un archivo CSV.
 
 Si la actividad tiene grupos separados, lees las respuestas de los grupos que puedes ver.
 
@@ -38,5 +38,5 @@ En **Respuestas**, marca hasta 200 personas y pulsa **Responder por ellas** o **
 
 | Permiso | Qué permite | Roles por defecto |
 | --- | --- | --- |
-| `activity_choice.answers.view` | Ver quién eligió qué y llevarse la lista en un fichero | Administradores, Gestor, Creador de cursos, Profesor, Profesor no editor |
+| `activity_choice.answers.view` | Ver quién eligió qué y llevarse la lista en un archivo | Administradores, Gestor, Creador de cursos, Profesor, Profesor no editor |
 | `activity_choice.answers.manage` | Responder por otras personas y retirar sus respuestas | Administradores, Gestor, Creador de cursos, Profesor |

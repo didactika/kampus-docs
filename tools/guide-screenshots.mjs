@@ -83,6 +83,13 @@ const WORDS = {
     policy: ['Terms of use', 'You use your account yourself and do not share its password.', 'What you write on the campus is respectful of others.'],
     token: 'Timetable of the department',
     dates: ['Oral exam', 'Visit to the observatory'],
+    assignment: {
+      title: 'Commentary: a law of nature',
+      about: '<p>Choose a law of nature and explain, in <strong>one page</strong>, what makes it a law and not only something that has always happened.</p><ul><li>Give an example and one that is not.</li><li>Name what you have read.</li></ul>',
+      text: '<p>That every coin in my pocket is made of copper may be true, and nobody would call it a law. That copper leads electricity is one, and the difference is not how many times we have seen it.</p><p>A law tells us also <strong>what would happen</strong>: if this coin were of copper, it would lead electricity. Nothing I know of my pocket says what another coin would be made of if I put it there.</p>',
+      file: ['Readings.txt', 'What I have read\n\n1. The handbook of the course, unit 2.\n2. My notes of the visit to the laboratory.\n'],
+      feedback: '<p>You go to the point, and the example of the coins explains it well. In the next one, answer also who thinks otherwise.</p>',
+    },
   },
   es: {
     course: ['Filosofía de la ciencia', 'Cómo funciona la ciencia, qué hace buena una explicación y por qué cambian las teorías.'],
@@ -101,6 +108,13 @@ const WORDS = {
     policy: ['Términos de uso', 'Usas tu cuenta en persona y no compartes su contraseña.', 'Lo que escribes en el campus respeta a los demás.'],
     token: 'Horario del departamento',
     dates: ['Examen oral', 'Visita al observatorio'],
+    assignment: {
+      title: 'Comentario: una ley de la naturaleza',
+      about: '<p>Elige una ley de la naturaleza y explica, en <strong>una página</strong>, qué la hace una ley y no solo algo que siempre ha ocurrido.</p><ul><li>Da un ejemplo y otro que no lo sea.</li><li>Cita lo que has leído.</li></ul>',
+      text: '<p>Que todas las monedas de mi bolsillo sean de cobre puede ser cierto, y nadie lo llamaría una ley. Que el cobre conduce la electricidad sí lo es, y la diferencia no está en cuántas veces lo hemos visto.</p><p>Una ley dice también <strong>qué ocurriría</strong>: si esta moneda fuera de cobre, conduciría la electricidad. Nada de lo que sé de mi bolsillo dice de qué sería otra moneda si la metiera en él.</p>',
+      file: ['Lecturas.txt', 'Lo que he leído\n\n1. El manual del curso, unidad 2.\n2. Mis notas de la visita al laboratorio.\n'],
+      feedback: '<p>Vas al grano, y el ejemplo de las monedas lo explica bien. En el siguiente, responde también a quien piensa lo contrario.</p>',
+    },
   },
 };
 
@@ -279,6 +293,26 @@ async function grade(admin, course, people, words) {
   }
 }
 
+/** Asks for a piece of work: one learner is preparing it, another waits for a grade and the third has one. */
+async function homework(course, people, words) {
+  const { title, about, text, file, feedback } = words.assignment;
+  const [, section] = await people.teacher.call('GET', `/courses/courses/${course.id}/sections`);
+  const settings = { about, due_at: inDays(6, 21), hand_in: 'both', max_files: 2, max_words: 500, drafts: true, max_grade: 10, pass_grade: 5 };
+  const module = await people.teacher.call('POST', `/activities/sections/${section.id}/course-modules`, { type: 'activity_assignment', title, settings });
+  const works = `/activity_assignment/assignments/${module.id}`;
+  const bytes = Buffer.from(file[1]);
+  for (const who of ['nora', 'tomas', 'iris']) {
+    const { call } = people[who];
+    const upload = await call('POST', '/files/uploads', { area: 'activity_assignment.work', scope: module.scope, name: file[0], size: bytes.length });
+    await call('PUT', `/files/uploads/${upload.id}`, bytes);
+    const { id } = await call('POST', `/files/uploads/${upload.id}`, {});
+    await call('PUT', `${works}/work`, { text, files: [id], declared: false, hand_in: who !== 'nora' }, { version: 0 });
+  }
+  const { version } = await people.teacher.call('GET', `${works}/submissions/${people.iris.id}`);
+  await people.teacher.call('PUT', `${works}/submissions/${people.iris.id}/grade`, { work_version: version, value: '8.5', feedback, files: [] }, { version: 0 });
+  return `/courses/${course.id}/activities/${module.id}`;
+}
+
 /** Makes what a language needs, photographs it and takes it away. */
 async function shoot(language, browser) {
   const words = WORDS[language];
@@ -302,7 +336,10 @@ async function shoot(language, browser) {
 
     const button = (page, name) => page.getByRole('button', { name, exact: true });
     const at = `/courses/${course.id}`;
-    /** Each screenshot: its name, who sees it, its address, and what is done before taking it. */
+    let asked;
+    /** The address of the assignment or of a page of it; the first screenshot that asks makes it. */
+    const assignment = (page = '') => async () => (asked ??= await homework(course, people, words)) + page;
+    /** Each screenshot: its name, who sees it, its address or what gives it, and what is done before taking it. */
     const shots = [
       ['sign-in', null, '/sign-in'],
       ['home', 'nora', '/'],
@@ -366,6 +403,9 @@ async function shoot(language, browser) {
           await mail.evaluate((frame) => (frame.srcdoc = frame.srcdoc.replace(/https?:\/\/localhost(:\d+)?/g, 'https://campus.example.org')));
         },
       ],
+      ['assignment', 'nora', assignment(), null, (page) => page.setViewportSize({ width: 1280, height: 1480 })],
+      ['submissions', 'teacher', assignment('/submissions')],
+      ['grading-assignment', 'teacher', assignment(`/submissions?person=${people.iris.id}`)],
     ];
     fs.mkdirSync(path.join(output, language), { recursive: true });
     for (const [name, who, address, before, act] of shots) {
@@ -384,7 +424,7 @@ async function shoot(language, browser) {
       const page = await context.newPage();
       page.setDefaultTimeout(90_000);
       try {
-        await page.goto(address, { waitUntil: 'networkidle', timeout: 90_000 });
+        await page.goto(typeof address === 'string' ? address : await address(), { waitUntil: 'networkidle', timeout: 90_000 });
         await page.addStyleTag({ content: 'nextjs-portal { display: none }' });
         await act?.(page);
         await page.waitForTimeout(1200);
