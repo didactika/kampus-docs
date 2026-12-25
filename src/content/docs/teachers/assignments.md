@@ -27,8 +27,6 @@ Under **More options** are the size and the kinds of the files, the most words, 
 - **Ask to declare that the work is their own**, with the text of your campus or one of yours.
 - **Grade to pass**, which can also be what [completes the activity](/teachers/progress/).
 
-To give one person or one group more time, use its [exceptions](/teachers/activities/#exceptions-for-a-person-or-a-group).
-
 ## Who has handed in
 
 The page of the assignment tells you how many people handed in and how many wait to be graded. The **Submissions** tab has them all by name, with where the work of each stands. Search a name, or show only those who have not handed in, those who did it late, those waiting to be graded or those of a group. They can also go by when they handed in, the first first.
@@ -76,9 +74,32 @@ A line without a grade changes nothing, and the comments you had written stay.
 
 **Give back to go on with it** lets the person change the work and hand it in again, even after the last moment to hand in. Say what is left to do: they read it above their work.
 
+## More time for one person
+
+Somebody was ill, or their computer broke. You do not have to leave the list: open the menu at the end of the row of that person, or the one beside their name while you read their work.
+
+- **Give other dates** changes when their work is due and until when it is accepted. The rest keep those of the assignment, and you may write why: only whoever can change the dates reads it.
+- **Close handing in** takes nothing else from them from now on. **Open handing in again** undoes it.
+- **Use those of the assignment** takes their own dates away.
+
+Their dates are under their name in the list. They are the [exception](/teachers/activities/#exceptions-for-a-person-or-a-group) of that person, so you find them in **More › Exceptions** too. There you also give more time to a whole group.
+
+![The dates of one person: when their work is due, until when it is accepted and why](../../../assets/guides/en/own-dates.png)
+
+## What each one is told
+
+You do not have to write to tell people that:
+
+- their work was given back, or you said something new of it,
+- they have other dates,
+- less than a day is left and they have not handed in.
+
+Of a new grade tells the gradebook, once people may read it. If you want to know of each piece of work that arrives, turn on **Work handed in to grade** in your [notifications](/learners/notifications/): it comes turned off, as in a large course there are many.
+
 | Permission | What it allows | Default roles |
 | --- | --- | --- |
 | `activity_assignment.submit` | Hand in work | Learner |
 | `activity_assignment.submissions.view` | See the work others handed in | Administrators, Manager, Course creator, Teacher, Non-editing teacher |
 | `activity_assignment.grade` | Grade it and give it back | Administrators, Manager, Course creator, Teacher, Non-editing teacher |
+| `activities.exception.manage` | Give one person other dates | Administrators, Manager, Course creator, Teacher |
 | `activity_assignment.declaration.manage` | Write the declaration of the campus | Administrators |

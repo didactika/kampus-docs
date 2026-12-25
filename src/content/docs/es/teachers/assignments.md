@@ -25,8 +25,6 @@ En **Más opciones** están el tamaño y los tipos de los archivos, el máximo d
 - **Pedir que se declare que el trabajo es propio**, con el texto de tu campus o con uno tuyo.
 - **Calificación para aprobar**, que también puede ser lo que [completa la actividad](/es/teachers/progress/).
 
-Para dar más tiempo a una persona o a un grupo, usa sus [excepciones](/es/teachers/activities/#excepciones-para-una-persona-o-un-grupo).
-
 ## Quién ha entregado
 
 La página de la tarea dice cuántas personas han entregado y cuántos trabajos quedan por calificar. La pestaña **Entregas** las tiene a todas por nombre, con cómo está el trabajo de cada una. Busca un nombre, o muestra solo a quien no ha entregado, a quien entregó con retraso, lo que está por calificar o las personas de un grupo. También se pueden ordenar por el momento en que se entregaron, primero la primera.
@@ -74,9 +72,32 @@ Una fila sin calificación no cambia nada, y los comentarios que habías escrito
 
 **Devolver para que continúe** permite cambiar el trabajo y volver a entregarlo, aunque haya pasado el último momento para entregar. Di qué falta por hacer: se lee encima del trabajo.
 
+## Más tiempo para una persona
+
+Alguien estuvo enfermo, o se le estropeó el ordenador. No hace falta salir de la lista: abre el menú que hay al final de la fila de esa persona, o el que está junto a su nombre mientras lees su trabajo.
+
+- **Dar otras fechas** cambia cuándo tiene que entregar y hasta cuándo se acepta su trabajo. Las demás personas conservan las de la tarea, y puedes escribir el motivo: solo lo lee quien puede cambiar las fechas.
+- **Cerrar la entrega** no le admite nada más desde ese momento. **Volver a abrir la entrega** lo deshace.
+- **Usar las de la tarea** le quita sus fechas propias.
+
+Sus fechas aparecen bajo su nombre en la lista. Son la [excepción](/es/teachers/activities/#excepciones-para-una-persona-o-un-grupo) de esa persona, así que también están en **Más › Excepciones**. Allí das además más tiempo a un grupo entero.
+
+![Las fechas de una persona: cuándo entrega, hasta cuándo se acepta y el motivo](../../../../assets/guides/es/own-dates.png)
+
+## De qué se avisa
+
+No tienes que escribir a nadie para decirle que:
+
+- se le devolvió el trabajo, o has añadido algo a tus comentarios,
+- tiene otras fechas,
+- queda menos de un día y no ha entregado.
+
+De una calificación nueva avisa el libro de calificaciones, cuando se puede leer. Si quieres saber de cada trabajo que llega, activa **Trabajo entregado por calificar** en tus [notificaciones](/es/learners/notifications/): viene desactivado, porque en un curso grande son muchos.
+
 | Permiso | Qué permite | Roles por defecto |
 | --- | --- | --- |
 | `activity_assignment.submit` | Entregar trabajos | Estudiante |
 | `activity_assignment.submissions.view` | Ver lo que entregaron otras personas | Administradores, Gestor, Creador de cursos, Profesor, Profesor sin edición |
 | `activity_assignment.grade` | Calificarlo y devolverlo | Administradores, Gestor, Creador de cursos, Profesor, Profesor sin edición |
+| `activities.exception.manage` | Dar otras fechas a una persona | Administradores, Gestor, Creador de cursos, Profesor |
 | `activity_assignment.declaration.manage` | Escribir la declaración del campus | Administradores |

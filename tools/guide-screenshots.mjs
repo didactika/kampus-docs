@@ -89,6 +89,7 @@ const WORDS = {
       text: '<p>That every coin in my pocket is made of copper may be true, and nobody would call it a law. That copper leads electricity is one, and the difference is not how many times we have seen it.</p><p>A law tells us also <strong>what would happen</strong>: if this coin were of copper, it would lead electricity. Nothing I know of my pocket says what another coin would be made of if I put it there.</p>',
       file: ['Readings.txt', 'What I have read\n\n1. The handbook of the course, unit 2.\n2. My notes of the visit to the laboratory.\n'],
       feedback: '<p>You go to the point, and the example of the coins explains it well. In the next one, answer also who thinks otherwise.</p>',
+      reason: 'Away for a competition until the 12th.',
     },
   },
   es: {
@@ -114,6 +115,7 @@ const WORDS = {
       text: '<p>Que todas las monedas de mi bolsillo sean de cobre puede ser cierto, y nadie lo llamaría una ley. Que el cobre conduce la electricidad sí lo es, y la diferencia no está en cuántas veces lo hemos visto.</p><p>Una ley dice también <strong>qué ocurriría</strong>: si esta moneda fuera de cobre, conduciría la electricidad. Nada de lo que sé de mi bolsillo dice de qué sería otra moneda si la metiera en él.</p>',
       file: ['Lecturas.txt', 'Lo que he leído\n\n1. El manual del curso, unidad 2.\n2. Mis notas de la visita al laboratorio.\n'],
       feedback: '<p>Vas al grano, y el ejemplo de las monedas lo explica bien. En el siguiente, responde también a quien piensa lo contrario.</p>',
+      reason: 'Fuera por una competición hasta el día 12.',
     },
   },
 };
@@ -421,6 +423,17 @@ async function shoot(language, browser) {
           await button(page, t('activity_assignment.quick')).click();
           const grades = page.locator('input[data-quick-grade]');
           for (const [at, grade] of [[1, '7'], [2, language === 'es' ? '9,5' : '9.5']]) await grades.nth(at).fill(grade);
+        },
+      ],
+      [
+        'own-dates',
+        'teacher',
+        assignment('/submissions'),
+        null,
+        async (page) => {
+          await button(page, t('activity_assignment.actions.of').replace('{name}', 'Nora Lind')).click();
+          await page.getByRole('menuitem', { name: t('activity_assignment.dates.change') }).click();
+          await page.locator('[role=dialog] textarea').first().fill(words.assignment.reason);
         },
       ],
       [

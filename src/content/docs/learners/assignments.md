@@ -35,7 +35,7 @@ While there is time and your work has no grade, press **Take back**: it is a dra
 | **Due** | What you hand in later is marked as late |
 | **Last moment to hand in** | After it nothing can be handed in. If there is none, late work is taken |
 
-If your teacher gave you more time, the dates you see are yours. They are also in your [calendar](/learners/calendar/).
+If your teacher gave you more time, the dates you see are yours, and you are told when they change. They are also in your [calendar](/learners/calendar/). If you have not handed in and less than a day is left, Kampus reminds you once.
 
 ## Your grade
 

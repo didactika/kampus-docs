@@ -33,7 +33,7 @@ Mientras haya tiempo y tu trabajo no tenga calificación, pulsa **Retirar la ent
 | **Fecha de entrega** | Lo que entregas después queda marcado con retraso |
 | **Último momento para entregar** | Después no se puede entregar. Si no hay ninguno, se admiten trabajos con retraso |
 
-Si el profesorado te dio más tiempo, las fechas que ves son las tuyas. También están en tu [calendario](/es/learners/calendar/).
+Si el profesorado te dio más tiempo, las fechas que ves son las tuyas, y recibes un aviso cuando cambian. También están en tu [calendario](/es/learners/calendar/). Si no has entregado y queda menos de un día, Kampus te lo recuerda una vez.
 
 ## Tu calificación
 
