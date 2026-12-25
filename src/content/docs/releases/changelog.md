@@ -11,6 +11,8 @@ All notable changes to Kampus are recorded here, following [Keep a Changelog](ht
 
 ### Changed
 
+- Assignments of many people: the list goes by name or by when they handed in, and finds what came late; grades are written in the list, through its pages, and saved together; they go out in a CSV file and come back, showing first what would change and what is wrong; and the work of everybody in the list is downloaded in one ZIP file, a folder for each person (`POST /submissions/grades`, `GET` and `POST /submissions/sheet` and `GET /submissions/archive` of an assignment). A grade that cannot be kept stops no other.
+- For developers of modules: `Files::archive` sends files, folders and texts in one ZIP file made as it is read; `text::csv` of `kampus_common` reads a CSV file as a spreadsheet writes it; and `Users::page_by_place` and the `places` of `Sorted`, in `kampus_activity::people`, put people in an order of their own.
 - Web client: the assignment. Whoever hands in reads first where their work stands, how much time is left and their grade, then what is asked for, and writes, adds files and hands in from one page with one main button, which says what is missing before it is pressed. Whoever teaches has *Submissions*: everybody by name, by group or by where their work stands, and the page where one is read and graded beside its files, seen in place when the browser can, with the grades that were given before; it goes to the one before and after inside the filter, and Ctrl + Enter saves and follows (Alt + Page Up and Page Down move without saving). For developers of plugins: `GET …/submissions/{work}/around` and `Roster::beside` give what is around somebody in a list; the client gives `FileInPlace`, `useDraft`, `useLeaveGuard` and `useGo`, and `UploadField` refuses a file before it is sent and says how many are on their way.
 - The settings of an activity that few people change wait under *More options*: a type names them in `more` of its declaration.
 - Whoever runs a course, or manages the campus, is no longer offered a place in it: a way in is only for who may take one.
@@ -255,7 +257,9 @@ All notable changes to Kampus are recorded here, following [Keep a Changelog](ht
 
 ### Fixed
 
-- Web client: what a person writes in a field while the page is still loading is kept; on a slow connection it was lost once the page was ready.
+- Web client: a grade is written as the language of the page writes it (8,5 in Spanish) wherever it is written: when grading, in the grades of the course and what sets them, and in the settings with decimals. A comma and a point are both taken. For developers of plugins: `DecimalField`, and `decimalOf` to read a number from a text.
+- Web client: what a person writes in a field while the page is still loading is kept; on a slow connection it was lost once the page was ready. The tabs of a category and what a plugin shows no longer blink while their code comes.
+- Grading one after another in a course of many people: who comes before and after was found by comparing each person with all the others once a connection had been used a few times. With 20,000 people it takes about 0.1 s, and no longer 0.8 s.
 - For those who work on Kampus: the tools of the tests of the client have no known faults (`vite` 7.3.8, `jsdom` 29.1.1), and the pipeline looks for advisories in the packages of npm as it did in those of Rust.
 - Web client: a section and the head of its course counted different activities, since a text shown in the content itself was counted only while editing. The ways to the activities around are alike on a narrow screen.
 - Web client: what the API answers at an address, such as a download, was asked for as soon as its button was seen.
