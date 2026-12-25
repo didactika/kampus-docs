@@ -241,3 +241,15 @@ A link to another site.
 | Permission | Kind | Risks | Lowest scope | Granted by |
 | --- | --- | --- | --- | --- |
 | `activity_link.sites.manage` | write | `configuration` | campus | `campus_administrator`, `platform_administrator` |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_survey.answer` | write | — | activity | `learner` |
+| `activity_survey.responses.view` | read | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_survey.responses.manage` | write | `data_loss` | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
+| `activity_survey.questions.manage` | write | — | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
+| `activity_survey.templates.manage` | write | — | course | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |

@@ -137,3 +137,11 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `plugins.purge` | Forget the failures of plugins that are old | 3 | `20 3 * * *` UTC |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+| Job | What it does | Attempts | Schedule |
+| --- | --- | --- | --- |
+| `activity_survey.remind` | Remind those who did not answer a survey | 5 | on demand |

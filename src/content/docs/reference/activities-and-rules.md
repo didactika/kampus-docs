@@ -107,3 +107,13 @@ A link to another site.
 | Type | What it is | Kind | Supports | Settings |
 | --- | --- | --- | --- | --- |
 | `activity_link` | A link to another site | material | `copy` | `address`: text up to 2000 characters<br/>`opens`: one of `new_tab`, `same_tab`, `inside` (default `new_tab`)<br/>`about`: text up to 20000 characters |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activity_survey` | Questions to a group of people, with a name or without one | activity | `copy`, `exceptions`, `submissions`, `groups` | `about`: text up to 20000 characters<br/>`anonymous`: yes or no (default `true`)<br/>`several`: yes or no (default `false`)<br/>`change`: yes or no (default `true`)<br/>`opens_at`: text up to undefined characters<br/>`closes_at`: text up to undefined characters<br/>`results`: yes or no (default `false`)<br/>`thanks`: text up to 20000 characters |

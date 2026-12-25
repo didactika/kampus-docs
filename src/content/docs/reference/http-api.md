@@ -620,3 +620,27 @@ A link to another site.
 | --- | --- | --- |
 | `GET /activity_link/links/{id}`<br/>A link as the caller finds it, by its course module: its address, its site and how it opens | — | 200 `ActivityLinkLink` |
 | `GET /activity_link/links/{id}/frame`<br/>The page that shows a link inside that of its activity, for a site the campus allows | — | 200 `text/html` |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /activity_survey/surveys/{id}`<br/>A survey as the caller finds it, by its course module: its questions, what they wrote or answered and what they may do | — | 200 `ActivitySurveySurvey` |
+| `PUT /activity_survey/surveys/{id}/draft`<br/>Keep what is written so far, without sending it | `JSON` | 204 — |
+| `GET /activity_survey/surveys/{id}/export`<br/>The responses, in a CSV file (query `group`) | — | 200 `text/csv` |
+| `GET /activity_survey/surveys/{id}/participation`<br/>How many people are expected to answer and how many did | — | 200 `ActivitySurveyParticipation` |
+| `GET /activity_survey/surveys/{id}/people`<br/>The people of a survey with names, and whether each answered (query `search`, `group`, `answered`, `limit`, `after`) | — | 200 `ActivitySurveyRespondents` |
+| `GET /activity_survey/surveys/{id}/questions`<br/>The questions as they are taken to another survey: without the files of its notes | — | 200 `ActivitySurveyQuestionSet` |
+| `PUT /activity_survey/surveys/{id}/questions`<br/>Change the questions: those given, in their order, are the ones it has | `JSON` | 200 `ActivitySurveySurvey` |
+| `GET /activity_survey/surveys/{id}/questions/{question}/texts`<br/>What was written to a question, in no order (query `group`, `limit`, `after`) | — | 200 `ActivitySurveyWritings` |
+| `POST /activity_survey/surveys/{id}/reminders`<br/>Remind those who did not answer, at most once a day | — | 204 — |
+| `GET /activity_survey/surveys/{id}/responses`<br/>The responses, each with its answers (query `group`, `account`, `limit`, `after`) | — | 200 `ActivitySurveyResponses` |
+| `POST /activity_survey/surveys/{id}/responses`<br/>Send the answers; where they may be changed, they take the place of those sent before | `JSON` | 200 `ActivitySurveySurvey` |
+| `DELETE /activity_survey/surveys/{id}/responses/{response}`<br/>Take a response away | — | 204 — |
+| `GET /activity_survey/surveys/{id}/results`<br/>What the answers add up to, or why it is not shown (query `group`) | — | 200 `ActivitySurveyResults` |
+| `GET /activity_survey/surveys/{id}/templates`<br/>The questions kept in the course and above it, and where more may be kept | — | 200 `ActivitySurveyTemplates` |
+| `POST /activity_survey/surveys/{id}/templates`<br/>Keep the questions of the survey with a name, to be used again | `JSON` | 204 — |
+| `DELETE /activity_survey/surveys/{id}/templates/{template}`<br/>Delete a template | — | 204 — |
+| `GET /activity_survey/surveys/{id}/templates/{template}`<br/>The questions of a template | — | 200 `ActivitySurveyQuestionSet` |
