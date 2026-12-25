@@ -7,18 +7,24 @@ sidebar:
 
 Disponible desde 0.1.0.
 
-## El editor del contenido
+## Editar el contenido
 
-En la página de tu curso, **Editar el contenido** abre **Contenido del curso**, con todas las secciones y lo que tienen.
+Activa el **Modo de edición** en la barra, en la página de tu curso. El contenido se edita donde se lee: cada sección y cada actividad muestra lo que puedes hacer con ella.
 
-![El contenido de un curso, con sus secciones, sus actividades y los botones para mover, editar, copiar y eliminar cada una](../../../../assets/guides/es/course-content.png)
+![El contenido de un curso en el modo de edición, con sus secciones, sus actividades y el menú de una de ellas](../../../../assets/guides/es/course-content.png)
 
-- **Añadir una sección**, o una dentro de otra. **Añadir una actividad o un material** muestra lo que ofrece tu campus, en actividades y materiales.
-- **Arrastra** para cambiar el orden o llevar algo a otra sección. Los botones de cada elemento lo suben y lo bajan desde el teclado, lo muestran u ocultan, lo copian y lo mueven a la papelera.
-- **Editar** abre lo que es: su título, si los participantes lo ven, su contenido o su archivo, y qué debe hacer una persona para que cuente como hecho.
-- Las condiciones de acceso también se ponen ahí, las de una actividad y las de una sección entera: consulta [más abajo](#restringir-el-acceso).
+- **Añadir una actividad o un material**, al final de cada sección, muestra lo que ofrece tu campus. **Añadir una sección** está al final del curso.
+- **Arrastra** algo por su asa para cambiar el orden, o para llevarlo a otra sección.
+- El **lápiz** junto a un nombre lo cambia en su sitio: Intro lo guarda, y Escape lo deja como estaba.
+- El **menú** de cada sección y actividad tiene lo demás: sus ajustes, subirla, bajarla o moverla a otra sección, ocultarla o mostrarla, duplicarla, sus permisos y eliminarla. Con el teclado lo haces todo desde este menú.
 
-Lo que cambias se guarda al momento, y la página del curso lo muestra.
+Lo que cambias se guarda al momento. El modo de edición sigue activado en tus otros cursos hasta que lo desactives.
+
+## Los ajustes de una actividad
+
+Ábrelos desde su menú, o con la pestaña **Ajustes** cuando estás en la actividad. Tienen su título, si los participantes la ven, su contenido o su archivo, [quién puede abrirla](#restringir-el-acceso) y qué debe hacer una persona para que cuente como hecha. Se guardan juntos.
+
+En la actividad, **Más** tiene sus **Permisos**, sus [**Excepciones**](#excepciones-para-una-persona-o-un-grupo) cuando su tipo tiene fechas o límites, y las **Calificaciones otorgadas** cuando se califica.
 
 ## Añadir contenido
 
@@ -26,35 +32,37 @@ Cada sección de tu curso contiene **módulos de curso**: las actividades que la
 
 | Tipo | Qué es |
 | --- | --- |
-| Página | Una página de texto, con títulos, listas, tablas, enlaces, imágenes, sonido, vídeo y ficheros |
-| Fichero | Un fichero para leer en la página o para descargar, como un programa o unas diapositivas |
-| Carpeta | Ficheros reunidos, para abrirlos uno a uno o descargarlos de una vez |
+| Página | Una página de texto, con títulos, listas, tablas, enlaces, imágenes, sonido, vídeo y archivos |
+| Archivo | Un archivo para leer en la página o para descargar, como un programa o unas diapositivas |
+| Carpeta | Archivos reunidos, para abrirlos uno a uno o descargarlos de una vez |
 | Enlace | Una dirección de otro sitio, de correo o de teléfono |
 | Etiqueta | Un texto entre las actividades, que se lee en el contenido del curso |
+| Tarea | Un trabajo que se entrega en archivos o como texto, y que tú calificas |
+| Consulta | Una pregunta con opciones, con plazas o sin ellas, y quién eligió qué |
 
-[Carpetas, enlaces y etiquetas](/es/teachers/materials/) explica lo particular de cada uno.
+[Carpetas, enlaces y etiquetas](/es/teachers/materials/), [tareas](/es/teachers/assignments/) y [consultas](/es/teachers/choices/) explican lo particular de cada uno.
 
-Para poner una imagen o un fichero en una página, pulsa su botón en la barra del editor, o arrástralo o pégalo donde lo quieras. Una imagen se ve en su sitio, y cualquier otro fichero como un enlace con su nombre. Describe cada imagen cuando el editor lo pida, para quien no la ve. Quien puede abrir la página puede abrir lo que tiene dentro, y nadie más.
+Para poner una imagen o un archivo en una página, pulsa su botón en la barra del editor, o arrástralo o pégalo donde lo quieras. Una imagen se ve en su sitio, y cualquier otro archivo como un enlace con su nombre. Describe cada imagen cuando el editor lo pida, para quien no la ve. Quien puede abrir la página puede abrir lo que tiene dentro, y nadie más.
 
 Los plugins añaden más tipos, y aparecen en la misma lista.
 
-De cada módulo de curso eliges si está **visible**, **oculto** o **visible solo un tiempo**, y si aparece en la página del curso. Un módulo oculto, o en una sección oculta, no lo ven los alumnos; tú lo sigues viendo, marcado como oculto. El fichero de un material lo puede leer exactamente quien puede ver el material.
+De cada módulo de curso eliges si está **visible**, **oculto** o **visible solo un tiempo**, y si aparece en la página del curso. Un módulo oculto, o en una sección oculta, no lo ven los alumnos; tú lo sigues viendo, marcado como oculto. El archivo de un material lo puede leer exactamente quien puede ver el material.
 
 ## Cambiar, mover y copiar
 
-Puedes editar un módulo de curso cuando quieras; si otra persona lo cambió mientras tanto, Kampus te avisa en vez de pisar su trabajo. Mueve un módulo a otro lugar de su sección, o a otra sección del mismo curso; cópialo a cualquier sección, y la copia se lleva los ajustes, los ficheros, los permisos que diste en él, sus notas del libro de calificaciones y lo que lo completa, y nada de lo que hizo la gente. Sus ficheros no ocupan más espacio.
+Puedes editar un módulo de curso cuando quieras; si otra persona lo cambió mientras tanto, Kampus te avisa en vez de pisar su trabajo. Mueve un módulo a otro lugar de su sección, o a otra sección del mismo curso; cópialo a cualquier sección, y la copia se lleva los ajustes, los archivos, los permisos que diste en él, sus notas del libro de calificaciones y lo que lo completa, y nada de lo que hizo la gente. Sus archivos no ocupan más espacio.
 
 ## Empezar de nuevo una actividad
 
-Una actividad puede empezar de nuevo, para otro grupo o después de una prueba. Lo que hizo la gente se va: lo que entregaron, sus notas y su progreso. Lo que preparaste se queda: los ajustes, los ficheros, las condiciones y las excepciones que concediste. Si una nota suya está bloqueada, no se quita nada y se te avisa. Elige **Empezar de nuevo** en el menú de la actividad: antes de hacerlo, Kampus dice qué se va y qué se queda.
+Una actividad puede empezar de nuevo, para otro grupo o después de una prueba. Lo que hizo la gente se va: lo que entregaron, sus notas y su progreso. Lo que preparaste se queda: los ajustes, los archivos, las condiciones y las excepciones que concediste. Si una nota suya está bloqueada, no se quita nada y se te avisa. Elige **Empezar de nuevo** en el menú de la actividad: antes de hacerlo, Kampus dice qué se va y qué se queda.
 
 ## La papelera
 
-Borrar un módulo de curso lo envía a la papelera del curso, donde está 30 días. Desde ahí puedes restaurarlo al lugar donde estaba, mientras su sección siga existiendo. Pasados los 30 días Kampus lo elimina para siempre, con su fichero; si eliminarlo falla, se queda en la papelera con el motivo para que lo veas.
+Borrar un módulo de curso lo envía a la papelera del curso, en **Más › Papelera**, donde está 30 días. Desde ahí puedes restaurarlo al lugar donde estaba, mientras su sección siga existiendo. Pasados los 30 días Kampus lo elimina para siempre, con su archivo; si eliminarlo falla, se queda en la papelera con el motivo para que lo veas.
 
 ## Excepciones para una persona o un grupo
 
-Algunos tipos, como los cuestionarios y las tareas, permiten dar a una persona o a un grupo otra fecha de apertura o de cierre, de entrega o límite, otro tiempo máximo u otro número de intentos, sin cambiar la actividad para el resto. Cada persona o grupo tiene como mucho una excepción por módulo de curso; conceder otra la reemplaza, y puedes añadir un motivo. Kampus decide qué se aplica a alguien en este orden, ajuste por ajuste: su propia excepción, luego la más generosa de las excepciones de los grupos a los que pertenece (la apertura más temprana, el cierre más tardío, el límite mayor) y por último la propia actividad. Un tipo que no admite excepciones, como una página, las rechaza.
+Algunos tipos, como los cuestionarios y las tareas, permiten dar, en **Más › Excepciones** de la actividad, a una persona o a un grupo otra fecha de apertura o de cierre, de entrega o límite, otro tiempo máximo u otro número de intentos, sin cambiar la actividad para el resto. Cada persona o grupo tiene como mucho una excepción por módulo de curso; conceder otra la reemplaza, y puedes añadir un motivo. Kampus decide qué se aplica a alguien en este orden, ajuste por ajuste: su propia excepción, luego la más generosa de las excepciones de los grupos a los que pertenece (la apertura más temprana, el cierre más tardío, el límite mayor) y por último la propia actividad. Un tipo que no admite excepciones, como una página, las rechaza.
 
 ## Restringir el acceso
 

@@ -13,9 +13,17 @@ Available since 0.1.0.
 
 **Administration › Courses › Categories and courses** has the tree of categories beside the courses of the one you choose. **Create** makes a category or a course there. Drag a course or a category onto another category to move it, or use **Move**. With several courses chosen, you publish, archive or move them together.
 
-A category and a course each have their page, with tabs: their details, the roles given there, the permissions that change there, and their settings.
+A category has its page here, with tabs: its details, the roles given there, the permissions that change there, its settings and its activity.
 
-Beside it, [Grading](/administrators/grading/) has the scales and the letters every course can use.
+A course is administered in the course itself, where its teachers work too. Choosing it in the list opens it:
+
+| In the course | What it has |
+| --- | --- |
+| **Settings** | Its details, such as its name, its dates and its category, and the settings that change in it |
+| **More › Roles and permissions** | The roles given there, and the permissions that change there |
+| **More › Activity log** | What happened in it |
+
+In the tab **Grades**, [Grading](/administrators/grading/) has the scales and the letters every course can use.
 
 ## Categories
 

@@ -7,7 +7,7 @@ sidebar:
 
 Disponible desde la 0.1.0.
 
-**Administración › Privacidad** tiene cuatro páginas: **Solicitudes**, [Políticas](/es/administrators/policies/), **Conservación** y **Retenciones legales**.
+**Administración › General** tiene cuatro páginas en **Privacidad**: **Solicitudes**, [Políticas](/es/administrators/policies/), **Conservación** y **Retenciones legales**.
 
 ## Las solicitudes
 
@@ -32,7 +32,7 @@ Con `privacy.request.manage` puedes pedir el borrado de los datos de otra person
 
 ## Qué pasa cuando apruebas
 
-Cada parte de Kampus borra lo que solo afecta a la persona. Se borran las notificaciones y las entradas personales del calendario. Las notas, el progreso y la prueba de qué políticas aceptó se conservan, porque pertenecen al expediente académico; apuntan a la cuenta, que queda como una lápida: sin usuario, correo ni contraseña, y con un nombre inventado. La persona no puede volver a entrar. Todo queda auditado: la petición, quién la aprobó y el borrado.
+Cada parte de Kampus borra lo que solo afecta a la persona. Se borran las notificaciones y los eventos personales del calendario. Las notas, el progreso y la prueba de qué políticas aceptó se conservan, porque pertenecen al expediente académico; apuntan a la cuenta, que queda como una lápida: sin usuario, correo ni contraseña, y con un nombre inventado. La persona no puede volver a entrar. Todo queda auditado: la petición, quién la aprobó y el borrado.
 
 Rechazar una petición no cambia ningún dato, y la persona puede volver a pedirlo.
 

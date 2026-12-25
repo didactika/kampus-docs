@@ -17,7 +17,7 @@ Kampus brings two materials, a page of text (`activities.page`) and a file (`act
 | Copies them, starts them again, deletes them and takes them to another course, in one transaction each | Says what happens then to what it keeps in tables of its own |
 | Keeps the pictures and files a teacher puts in a text | Names the setting of that text |
 | Lists the type in the course editor, and draws a field per setting | Gives the name, the icon and the texts of the settings |
-| Gives the page: the way back, the title, the dates and limits, what a person still needs to enter, the completion, the previous and the next | Draws what is inside: its **view** |
+| Gives the page: the head and the tabs of the course, the index, the title, its settings, the dates and limits, what a person still needs to enter, the completion, the previous and the next | Draws what is inside: its **view** |
 | Notes that the page was opened, and keeps the progress | Says when a person submitted, or met a rule of its own |
 | Keeps the grade book, with a record for each grade your type declares, and the calendar | Sends the grades |
 
@@ -79,7 +79,7 @@ The kinds are those of every [setting](/plugin-developers/apis/settings/), and t
 - `ValueKind::Decimal` keeps a number with two decimals, such as a grade, and `ValueKind::Instant` a date with its time.
 - The names `opens_at`, `due_at`, `cutoff_at` and `closes_at` are instants, and `time_limit_seconds` and `attempts` whole numbers where 0 is without a limit. They mean what they say to the rest of Kampus: the calendar shows them, a teacher can give a person or a group [others](/plugin-developers/apis/courses/), and the page tells each person their own.
 
-The texts are in `web/strings`: `activity_poll.name` is what a teacher picks, `activity_poll.about` explains it, and each setting has `activity_poll.setting.<key>` and, when it needs one, `activity_poll.setting.<key>.hint`.
+The texts are in `web/strings`: `activity_poll.name` is what a teacher picks, `activity_poll.about` explains it, and each setting has `activity_poll.setting.<key>` and, when it needs one, `activity_poll.setting.<key>.hint`. When a hook refuses a change with the code `activity_poll.votes_kept`, the teacher reads `activity_poll.refused.votes_kept`; if the error names the field `settings.<key>`, also under that setting.
 
 ### Grades
 
@@ -98,7 +98,7 @@ What your type keeps in its settings needs nothing: Kampus copies it, takes it o
 | Hook | When | What yours does |
 | --- | --- | --- |
 | `created` | One was added, by hand, by a copy or by an import | Makes the rows it needs |
-| `updated` | Its title or its settings changed | Follows them |
+| `updated` | Its title or its settings changed | Follows them, or refuses what people did not allow; `before` has the settings as they were |
 | `copied` | One was copied | Copies what the teacher prepared, never what people did |
 | `reset` | A teacher starts it again | Deletes what people did |
 | `deleted` | It is about to be removed for good | What a foreign key does not reach |
@@ -140,10 +140,11 @@ Write a hook yourself only for what this does not cover, such as a limit that an
 
 Every activity is at `/courses/{course}/activities/{module}`. The content of the course links there. The page shows, from top to bottom:
 
-1. The way back to the course, and the title with the icon and the name of the type.
-2. The state of the person, and the dates and limits **as they apply to them**, with their exceptions.
-3. Your view.
-4. The previous and the next activity, among those the person may open.
+1. The head and the tabs of the course, with its index at the side.
+2. The title, with the icon and the name of the type, and the tabs of the activity: itself, [your pages](#pages-of-its-own), its settings and, under **More**, its permissions, its exceptions and the grades given. Whoever only has the first sees no tabs.
+3. The state of the person, and the dates and limits **as they apply to them**, with their exceptions.
+4. Your view.
+5. The previous and the next activity, among those the person may open.
 
 You get the rest without writing it:
 
@@ -174,7 +175,29 @@ The build of the client finds the folder and writes the registry; there is no li
 | `state` | How far the person is, or `null` when nothing is known |
 | `language` | The language of the reader |
 
-What answers a click is a client component inside it, which asks the routes of your plugin. Draw no title: the page has it.
+What answers a click is a client component inside it, which asks the routes of your plugin. Bring it with `next/dynamic` from a small client file, `lazy.ts`: the page of an activity knows every type of the campus, and this way the code of yours comes only where it is shown. The check of the repository asks for it. Draw no title: the page has it.
+
+## Pages of its own
+
+What is not for everybody, such as what people handed in or the questions of a quiz, goes in a page of its own beside the view:
+
+```ts
+export const activity: ActivityPlugin = {
+  code: "activity_poll",
+  render: PollView,
+  pages: [{ code: "votes", label: "activity_poll.page.votes", icon: "list", offered: mayReview, render: VotesPage }],
+};
+```
+
+| Field | What it is |
+| --- | --- |
+| `code` | Its part of the address, `/courses/{course}/activities/{module}/votes`: lower case, with dashes. `settings`, `permissions`, `exceptions` and `history` are of Kampus |
+| `label` | The key of its name in your texts, a word or two: the text of the tab and the title of the page |
+| `icon` | Its icon, by name |
+| `offered` | Whether this person is offered it. Who is not finds no tab, and a page that does not exist |
+| `render` | A server component. It receives the same as the view and `asked`, the parameters of the address |
+
+The tabs follow the order you give. Write their links with `activityHref(course.id, module.id, "votes")`. `offered` only decides what is shown: the routes behind the page ask for the permission again.
 
 ## What people do
 
@@ -208,6 +231,20 @@ let page = ROSTER.page(actor, (&opened, &took), &asked, &page, services).await?;
 ```
 
 `Asked` holds what is searched: some words of the name, a group, and those who took part or those who did not. The page brings the people with the name they show, whether they are still in the course, how many are expected and how many took part. Whoever looks sees only the people whose work they may see, so there is nothing to filter afterwards. `ROSTER.missing(…)` gives everybody who has not taken part, and `Notify::notify_people(type_code, (campus, &people), &payload, cause)` tells them all the same in one statement, once for each cause. Do it from a job, not while somebody waits.
+
+With `taking_part` your type also says who took part to the [reports of the course](/teachers/reports/). Without it the report can only say who *opened* the activity, and says it with that word. When what counts is a row of a table of yours, name it:
+
+```rust
+const ANSWERED: TookPart = TookPart { table: "answer", account: "account_id", at: "answered_at", only: None };
+
+taking_part: Some(TakingPartDeclaration {
+    review: VIEW_ANSWERS,
+    take_part: ANSWER,
+    read: |ask| Box::pin(KEPT.took_part(&ANSWERED, ask)),
+}),
+```
+
+`review` and `take_part` are the same two permissions of the `Roster`, so the report says of each person what your page says. `only` keeps the rows with a value in a column, such as the work that was handed in and not the drafts.
 
 In the client, `usePagedRead` shows it [a page at a time](/plugin-developers/client/data/#long-lists). To give the list as a file, write each line with `kampus_common::text::csv::line`, which quotes what a spreadsheet would misread.
 

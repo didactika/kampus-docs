@@ -11,7 +11,7 @@ La personalización cambia Kampus sin código. Todo se fija en un ámbito (la pl
 
 ## Los idiomas de tu campus
 
-**Administración › Apariencia › Idiomas y zona horaria** muestra todos los idiomas para los que Kampus tiene textos, con cuánto está traducido cada uno. Activa los que ofrece tu campus: las personas eligen entre ellos, al pie de cada página y en su cuenta, y en ellos se escriben textos como las notificaciones. Un texto que a un idioma todavía le falta se lee en inglés, que es la base y siempre queda instalado.
+**Administración › General › Idiomas y zona horaria** muestra todos los idiomas para los que Kampus tiene textos, con cuánto está traducido cada uno. Activa los que ofrece tu campus: las personas eligen entre ellos, al pie de cada página y en su cuenta, y en ellos se escriben textos como las notificaciones. Un texto que a un idioma todavía le falta se lee en inglés, que es la base y siempre queda instalado.
 
 El **Idioma predeterminado** es el de quien no ha elegido ninguno y cuyo navegador no solicita ninguno de los instalados. Para desinstalarlo, elige antes otro. Desinstalar un idioma no borra nada: instálalo de nuevo y todo lo escrito en él vuelve.
 
@@ -69,15 +69,17 @@ El inicio y la página de un curso están hechos de **widgets** sobre una cuadr�
 
 | Widget | Muestra | Dónde |
 | --- | --- | --- |
-| Bienvenida | Un saludo con el aspecto del campus y, si tiene altura suficiente, algunas cifras de quien mira | Inicio |
+| Bienvenida | Un saludo con el aspecto del campus y, si tiene altura suficiente, las cifras de quien mira: sus cursos en curso, las próximas fechas y lo que no ha leído | Inicio |
+| Mis cursos | Los cursos en los que participa quien mira, con cuánto lleva de cada uno | Inicio |
 | Catálogo de cursos | Los cursos, con búsqueda y filtros | Inicio |
 | Notificaciones recientes | Las últimas de quien mira | Inicio |
 | Texto | Un título y un texto tuyos, en cada idioma | Ambas |
 | Contenido del curso | Las secciones y actividades. Siempre está | Curso |
 | Resumen del curso | El resumen, las fechas y los propietarios. Siempre está | Curso |
-| Progreso, Calificaciones, Próximas fechas | Los de quien mira en el curso | Curso |
+| Progreso, Calificaciones | Los de quien mira en el curso | Curso |
+| Próximas fechas | En el inicio, las de todo lo que sigue quien mira; en un curso, las suyas | Ambas |
 
-Los plugins instalados añaden más.
+Los plugins instalados añaden más. Un campus que no ha organizado su inicio tiene la bienvenida, las próximas fechas, los cursos de quien mira y sus últimas notificaciones.
 
 Una página sigue la disposición más cercana: la del curso, la de su categoría, la del campus. **Bloquear para los niveles inferiores**, en la barra de un widget, lo coloca en todas las páginas de debajo, donde no se puede mover ni quitar. Cada persona organiza **su propio inicio**, a partir del que se le da.
 
@@ -103,7 +105,7 @@ Quien ha organizado su página la conserva. Para cambiar eso:
 
 ## El catálogo de cursos
 
-En **Administración › Apariencia › Catálogo** decides, por orden:
+En **Administración › Cursos › Catálogo** decides, por orden:
 
 | | |
 | --- | --- |
@@ -116,7 +118,7 @@ Una lista que se deja vacía toma lo que se aplica por encima del campus, y **Us
 
 ## Menús
 
-Los fijas en **Administración › Apariencia › Menús**. La navegación principal (`customise.main`) y los enlaces al pie de cada página (`customise.footer`) son menús que fijas con `customise.menu.manage`. Cada elemento tiene una etiqueta, una ruta del sitio (como `/courses`) o una dirección web, y opcionalmente el permiso que lo muestra; los elementos pueden contener elementos, hasta tres niveles y 100 en total. Cada persona ve solo los elementos que puede ver, y un elemento oculto oculta los de debajo.
+Los fijas en **Administración › Apariencia › Menús**. La navegación principal (`customise.main`) y los enlaces al pie de cada página (`customise.footer`) son menús que fijas con `customise.menu.manage`. Cada elemento tiene una etiqueta, una ruta del sitio (como `/my-courses`) o una dirección web, y opcionalmente el permiso que lo muestra; los elementos pueden contener elementos, hasta tres niveles y 100 en total. Cada persona ve solo los elementos que puede ver, y un elemento oculto oculta los de debajo.
 
 ## Tema
 

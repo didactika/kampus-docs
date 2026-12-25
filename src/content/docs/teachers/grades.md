@@ -2,7 +2,7 @@
 title: Grades
 description: Organising the grade records of your course, setting grades, overriding and locking them, and what learners see.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 <!-- covers: configureRecords, overrideGrade, viewGrades -->
@@ -11,7 +11,7 @@ Available since 0.1.0.
 
 ## Where it is
 
-On the page of your course, **Grades** has four tabs:
+The **Grades** tab of your course has four parts:
 
 | Tab | What you do there |
 | --- | --- |

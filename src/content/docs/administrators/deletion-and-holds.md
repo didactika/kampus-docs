@@ -9,7 +9,7 @@ sidebar:
 
 Available since 0.1.0.
 
-**Administration › Privacy** has four pages: **Requests**, [Policies](/administrators/policies/), **Retention** and **Legal holds**.
+**Administration › General** has four pages under **Privacy**: **Requests**, [Policies](/administrators/policies/), **Retention** and **Legal holds**.
 
 ## The requests
 
@@ -34,7 +34,7 @@ You can ask for the deletion of another person's data with `privacy.request.mana
 
 ## What happens when you approve
 
-Each part of Kampus erases what only concerns the person. Notifications and personal calendar entries are deleted. Grades, progress and the proof of which policies they accepted are kept, because they belong to the academic record; they point to the account, which stays as a tombstone: no username, email or password, and a made-up name. The person cannot sign in again. Everything is audited: the request, who approved it and the erasure.
+Each part of Kampus erases what only concerns the person. Notifications and personal calendar events are deleted. Grades, progress and the proof of which policies they accepted are kept, because they belong to the academic record; they point to the account, which stays as a tombstone: no username, email or password, and a made-up name. The person cannot sign in again. Everything is audited: the request, who approved it and the erasure.
 
 Rejecting a request changes none of the data, and the person may ask again.
 

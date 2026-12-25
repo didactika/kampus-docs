@@ -170,7 +170,7 @@ Terminology, feature flags, custom fields, layouts, menus and themes resolved th
 | `GET /customise/fields/{id}`<br/>A custom field | — | 200 `Field` |
 | `GET /customise/imports/{id}`<br/>An import with its differences | — | 200 `Import` |
 | `POST /customise/imports/{id}/apply`<br/>Apply a previewed import | — | 200 `Import` |
-| `GET /customise/languages`<br/>The languages installed on the site and the one the campus of the request speaks by default | — | 200 `Languages` |
+| `GET /customise/languages`<br/>The languages installed on the site, and the one and the time zone the campus of the request has by default | — | 200 `Languages` |
 | `GET /customise/lists`<br/>The sizes of page lists of the campus of the request offer when they set none of their own | — | 200 `Lists` |
 | `GET /customise/rule-vocabulary`<br/>The events that trigger rules and the actions rules take in this build | — | 200 `RuleVocabulary` |
 | `DELETE /customise/rules/{id}`<br/>Delete a rule | — | 204 — |
@@ -374,7 +374,9 @@ Course modules: activities and materials placed in the sections of a course.
 | `POST /activities/course-modules/{id}/restore`<br/>Restore a course module from the recycle bin | — | 200 `Module` |
 | `GET /activities/courses/{id}/bin`<br/>The recycle bin of a course | — | 200 `BinItem[]` |
 | `GET /activities/courses/{id}/course-modules`<br/>The course modules of a course, section by section, as the caller may see them | — | 200 `Module[]` |
+| `GET /activities/courses/{id}/last-visits`<br/>When each of some people was last in a course: query `account`, once for each, up to a hundred | — | 200 `LastVisits` |
 | `GET /activities/courses/{id}/overview`<br/>What the caller has to do in each course module of a course and, for whoever looks at the work of others, how many handed something in | — | 200 `Overview[]` |
+| `POST /activities/courses/{id}/visits`<br/>Note that the caller opened a course; a guest leaves none | — | 204 — |
 | `DELETE /activities/exceptions/{id}`<br/>Remove an exception | — | 204 — |
 | `GET /activities/sections/{id}/conditions`<br/>The access conditions of a section | — | 200 `JSON` |
 | `PUT /activities/sections/{id}/conditions`<br/>Replace the access conditions of a section; null removes them | `JSON` | 200 `JSON` |
@@ -570,6 +572,34 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | `DELETE /plugins/publishers/{publisher}`<br/>Trust a publisher no more; its plugins go on | — | 204 — |
 | `POST /plugins/widgets/{widget}/actions/{action}`<br/>Run an action of what a widget shows at its place on a page | `JSON` | 200 `PluginActed` |
 | `GET /plugins/widgets/{widget}/view`<br/>What a widget shows at its place on a page (query `page`, `scope`, `x`, `y`, `language`, `time_zone`) | — | 200 `PluginShown` |
+
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /activity_assignment/assignments/{id}`<br/>An assignment as the caller finds it, by its course module: what it asks for, their work and, for whoever looks at the work of others, how everybody stands | — | 200 `ActivityAssignmentAssignment` |
+| `GET /activity_assignment/assignments/{id}/submissions`<br/>The people of an assignment with where the work of each stands, by name (query `search`, `group`, `standing`, `limit`, `after`) | — | 200 `ActivityAssignmentWorkers` |
+| `GET /activity_assignment/assignments/{id}/submissions/{work}`<br/>The work of a person with its grade and what happened to it; a draft they may still change is not shown | — | 200 `ActivityAssignmentReviewing` |
+| `GET /activity_assignment/assignments/{id}/submissions/{work}/around`<br/>What comes before and after the work of a person in the list, to go through it one by one (query `search`, `group`, `standing`) | — | 200 `ActivityAssignmentAround` |
+| `PUT /activity_assignment/assignments/{id}/submissions/{work}/grade`<br/>Grade the work of a person and say something of it, or take the grade away with nothing (`If-Match` with the version of the grade, 0 for the first) | `JSON` | 200 `ActivityAssignmentReviewing` |
+| `POST /activity_assignment/assignments/{id}/submissions/{work}/return`<br/>Give work back to its author, who may go on with it and hand it in again | `JSON` | 200 `ActivityAssignmentReviewing` |
+| `PUT /activity_assignment/assignments/{id}/work`<br/>Save the work of the caller and, when they say so or the assignment has no drafts, hand it in (`If-Match` with the version of their work, 0 for the first) | `JSON` | 200 `ActivityAssignmentAssignment` |
+| `POST /activity_assignment/assignments/{id}/work/take-back`<br/>Take back what the caller handed in, while it is open and nobody graded it | — | 200 `ActivityAssignmentAssignment` |
+
+## `activity_choice`
+
+A question with options to choose from.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /activity_choice/choices/{id}`<br/>A choice as the caller finds it, by its course module: its options, what they chose and the results they may see | — | 200 `ActivityChoiceChoice` |
+| `PUT /activity_choice/choices/{id}/answer`<br/>Choose: the options given take the place of those chosen before, and none takes them back | `JSON` | 200 `ActivityChoiceChoice` |
+| `GET /activity_choice/choices/{id}/export`<br/>Who chose what, in a CSV file | — | 200 `text/csv` |
+| `GET /activity_choice/choices/{id}/options/{option}/people`<br/>Those who chose an option, by name, for whoever may read who they are (query `search`, `limit`, `after`) | — | 200 `ActivityChoiceChoosers` |
+| `GET /activity_choice/choices/{id}/people`<br/>The people of a choice with what each chose, by name (query `search`, `group`, `answered`, `option`, `limit`, `after`) | — | 200 `ActivityChoiceAnswerers` |
+| `PUT /activity_choice/choices/{id}/people/answers`<br/>Choose for up to 200 people, or take away what they chose with no options | `JSON` | 204 — |
 
 ## `activity_folder`
 

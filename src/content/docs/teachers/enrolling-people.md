@@ -11,7 +11,7 @@ Available since 0.1.0.
 
 ## Participants
 
-On the page of your course, **Participants** has everything about who takes part, in four tabs:
+The **Participants** tab of your course has everything about who takes part, in four parts:
 
 ![The participants of a course, with the way each one came in, their status and the button to enrol people](../../../assets/guides/en/participants.png)
 
@@ -19,7 +19,7 @@ On the page of your course, **Participants** has everything about who takes part
 | --- | --- |
 | **People** | See who takes part, with their status, their dates and [when each was last in](#when-each-person-was-last-in). **Enrol people** finds people by name and enrols them, until a date if you want. Choose one or several to **Suspend**, **Activate** or **Take out** |
 | **Ways in** | Add, change and turn off the ways people come into the course |
-| **Requests** | **Approve** or **Reject** those who asked to join. The tab says how many wait |
+| **Requests** | **Approve** or **Reject** those who asked to join. It says how many wait |
 | **Groups** | Create the groups and the sets of groups, and say who belongs to each |
 
 You see only the tabs that your role lets you use.

@@ -1,15 +1,15 @@
 ---
 title: Calendar
-description: Seeing what happens in your courses, keeping your own entries and taking your calendar to your phone.
+description: Seeing what happens in your courses, keeping your own events and taking your calendar to your phone.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 <!-- covers: viewCalendar, subscribeCalendar -->
 
 Available since 0.1.0.
 
-**Calendar**, in the main bar, shows together your own entries and the calendars you follow: that of the campus, those of its categories and those of your courses.
+**Calendar**, in the menu of your account, shows together your own events and the calendars you follow: that of the campus, those of its categories and those of your courses.
 
 ## Looking at it
 
@@ -19,13 +19,13 @@ With **Calendars shown** you hide the ones you do not need now. Each calendar ha
 
 From an activity you see when it **opens**, when it is **due**, when it **closes** and the last day for late work. If your teacher gave you an extension, the dates you see are yours. Hours are shown in the time zone of your device.
 
-Each course also has a calendar of its own, from its page.
+Each course also has a calendar of its own, in **More › Calendar**, and your home tells the next dates of all of them.
 
-## Your own entries
+## Your own events
 
-Press **Add an entry**, or a day. Give it a title, when it starts and ends, or **All day**, and if it repeats: every day, week, month or year, until a date or with no end. In **Calendar** leave **My entries**, and only you will see it. Nobody else can, not even an administrator.
+Press **Add an event**, or a day. Give it a title, when it starts and ends, or **All day**, and if it repeats: every day, week, month or year, until a date or with no end. In **Calendar** leave **My events**, and only you will see it. Nobody else can, not even an administrator.
 
-Open an entry to change it or delete it. If it repeats, choose:
+Open an event to change it or delete it. If it repeats, choose:
 
 | | |
 | --- | --- |
@@ -33,11 +33,11 @@ Open an entry to change it or delete it. If it repeats, choose:
 | **Leave this occurrence out** | That day there is none. You can put it back |
 | **Change every occurrence** | All of them |
 
-An entry that repeats keeps its hour when the clocks change.
+An event that repeats keeps its hour when the clocks change.
 
-## Entries for others
+## Events for others
 
-If you manage the calendar of a course, a category or the campus, you can choose it when you add an entry, and everyone who sees that calendar will see it. Teachers can do it in their courses.
+If you manage the calendar of a course, a category or the campus, you can choose it when you add an event, and everyone who sees that calendar will see it. Teachers can do it in their courses.
 
 ## Your calendar on your phone
 

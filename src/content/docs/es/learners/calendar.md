@@ -1,13 +1,13 @@
 ---
 title: Calendario
-description: Ver lo que ocurre en tus cursos, llevar tus propias entradas y tener tu calendario en el móvil.
+description: Ver lo que ocurre en tus cursos, llevar tus propios eventos y tener tu calendario en el móvil.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 Disponible desde 0.1.0.
 
-**Calendario**, en la barra principal, muestra juntas tus propias entradas y los calendarios que sigues: el del campus, los de sus categorías y los de tus cursos.
+**Calendario**, en el menú de tu cuenta, muestra juntos tus propios eventos y los calendarios que sigues: el del campus, los de sus categorías y los de tus cursos.
 
 ## Consultarlo
 
@@ -17,25 +17,25 @@ Con **Calendarios mostrados** ocultas los que no necesitas ahora. Cada calendari
 
 De una actividad ves cuándo **se abre**, la fecha de **entrega**, cuándo **se cierra** y el último día para entregas tardías. Si el profesorado te concedió una prórroga, las fechas que ves son las tuyas. Las horas se muestran en la zona horaria de tu dispositivo.
 
-Cada curso tiene además su propio calendario, desde su página.
+Cada curso tiene además su propio calendario, en **Más › Calendario**, y tu inicio dice las próximas fechas de todos.
 
-## Tus propias entradas
+## Tus propios eventos
 
-Pulsa **Añadir una entrada**, o un día. Dale un título, cuándo empieza y termina, o **Todo el día**, y si se repite: cada día, semana, mes o año, hasta una fecha o sin fin. En **Calendario** deja **Mis entradas** y solo la verás tú. Nadie más puede verla, ni siquiera una persona administradora.
+Pulsa **Añadir un evento**, o un día. Dale un título, cuándo empieza y termina, o **Todo el día**, y si se repite: cada día, semana, mes o año, hasta una fecha o sin fin. En **Calendario** deja **Mis eventos** y solo lo verás tú. Nadie más puede verlo, ni siquiera una persona administradora.
 
-Abre una entrada para modificarla o eliminarla. Si se repite, elige:
+Abre un evento para modificarlo o eliminarlo. Si se repite, elige:
 
 | | |
 | --- | --- |
 | **Modificar esta repetición** | Solo cambia ese día, como una clase que esta semana pasa al martes |
-| **Omitir esta repetición** | Ese día no la hay. Puedes restablecerla |
+| **Omitir esta repetición** | Ese día no lo hay. Puedes restablecerlo |
 | **Modificar todas las repeticiones** | Todas |
 
-Una entrada que se repite conserva su hora cuando cambia la hora oficial.
+Un evento que se repite conserva su hora cuando cambia la hora oficial.
 
-## Entradas para otras personas
+## Eventos para otras personas
 
-Si gestionas el calendario de un curso, de una categoría o del campus, puedes elegirlo al añadir una entrada, y la verán todas las personas que ven ese calendario. El profesorado puede hacerlo en sus cursos.
+Si gestionas el calendario de un curso, de una categoría o del campus, puedes elegirlo al añadir un evento, y lo verán todas las personas que ven ese calendario. El profesorado puede hacerlo en sus cursos.
 
 ## Tu calendario en el móvil
 

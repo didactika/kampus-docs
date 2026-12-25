@@ -2,14 +2,14 @@
 title: Messages
 description: Writing to other people, in pairs, in groups and in the groups of your courses.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 <!-- covers: sendMessage -->
 
 Available since 0.1.0.
 
-**Messages**, in the main bar, holds your conversations: the list at one side, the most recently active first and with how many messages you have not read, and the one you choose beside it. On a phone you see one thing at a time.
+**Messages** opens from its icon in the bar, which says how many conversations you have not read. It holds your conversations: the list at one side, the most recently active first and with how many messages you have not read, and the one you choose beside it. On a phone you see one thing at a time.
 
 ## Starting one
 

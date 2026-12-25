@@ -2,7 +2,7 @@
 title: Informes
 description: Quién abrió qué, quién no ha entrado, quién participó en una actividad y quién completó el curso, en un archivo si quieres, y cómo escribir a las personas de una lista.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 <!-- covers: readReport, exportReport, writeToReport -->
@@ -26,14 +26,14 @@ Los profesores tienen los dos permisos desde el principio, con o sin permiso de 
 
 ## Encontrar lo que necesitas
 
-![Quién no ha entrado en el curso desde hace una semana, con el botón para escribirles](../../../../assets/guides/es/report-absent.png)
+![Quién ha participado en una tarea y quién no, con el botón para escribirles](../../../../assets/guides/es/report-participation.png)
 
 Encima de cada lista la acotas: por un nombre, por un grupo, por una actividad, entre dos días o por cuántos días han pasado, según permita cada informe. La dirección de la página conserva lo que elegiste, así que puedes guardarla o enviarla a otro profesor, que la lee con sus propios permisos.
 
 Dos cosas que un informe no da por seguras, porque nadie las sabe:
 
 - **Sin datos desde una fecha** significa que Kampus cuenta las visitas desde ese día y no hay ninguna de esa persona. Lo anterior no se sabe.
-- En **Participación en una actividad**, una persona **participó** cuando hizo aquello para lo que es la actividad: en una tarea, cuando la entregó. Algunas actividades, como una página, solo saben quién las abrió, y ahí el informe dice **La ha abierto**.
+- En **Participación en una actividad**, una persona **participó** cuando hizo aquello para lo que es la actividad: en una tarea, cuando la entregó; en una consulta, cuando eligió algo. Algunas actividades, como una página, solo saben quién las abrió, y ahí el informe dice **La ha abierto**.
 
 ## Escribirles
 

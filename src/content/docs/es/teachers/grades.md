@@ -2,14 +2,14 @@
 title: Calificaciones
 description: Organizar los registros de calificación del curso, poner notas, sobrescribirlas y bloquearlas, y qué ve el alumnado.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 Disponible desde 0.1.0.
 
 ## Dónde está
 
-En la página de tu curso, **Calificaciones** tiene cuatro pestañas:
+La pestaña **Calificaciones** de tu curso tiene cuatro partes:
 
 | Pestaña | Qué haces ahí |
 | --- | --- |
@@ -91,7 +91,7 @@ Kampus calcula las fórmulas junto con los totales, después de los registros qu
 
 ## Exportar notas
 
-En **Exportaciones**, **Exportar las calificaciones** pide un fichero con las notas del curso; necesitas `records.export`. A los pocos minutos descargas un fichero CSV con una línea por persona, su nombre y una columna por registro, con lo que puedes ver en ese momento. Solo tú puedes descargarlo, durante una semana; después desaparece y puedes pedirlo otra vez.
+En **Exportaciones**, **Exportar las calificaciones** pide un archivo con las notas del curso; necesitas `records.export`. A los pocos minutos descargas un archivo CSV con una línea por persona, su nombre y una columna por registro, con lo que puedes ver en ese momento. Solo tú puedes descargarlo, durante una semana; después desaparece y puedes pedirlo otra vez.
 
 ## Cuando alguien deja el curso
 

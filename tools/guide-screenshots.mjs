@@ -58,7 +58,7 @@ const sharp = from('sharp');
 const base = env.KAMPUS_E2E_URL ?? 'http://localhost:3000';
 const api = env.KAMPUS_E2E_API ?? `${base}/api/v1`;
 const code = env.KAMPUS_GUIDES_COURSE ?? 'HUM122';
-/** The names the course had, kept until they are given back. */
+/** The names and the dates the course had, kept until they are given back. */
 const journal = path.resolve(import.meta.dirname, '../.guide-screenshots.json');
 const output = path.resolve(import.meta.dirname, '../src/assets/guides');
 const [only, ...names] = process.argv.slice(2);
@@ -82,6 +82,14 @@ const WORDS = {
     deletion: 'I have finished my studies and no longer use the campus.',
     policy: ['Terms of use', 'You use your account yourself and do not share its password.', 'What you write on the campus is respectful of others.'],
     token: 'Timetable of the department',
+    dates: ['Oral exam', 'Visit to the observatory'],
+    assignment: {
+      title: 'Commentary: a law of nature',
+      about: '<p>Choose a law of nature and explain, in <strong>one page</strong>, what makes it a law and not only something that has always happened.</p><ul><li>Give an example and one that is not.</li><li>Name what you have read.</li></ul>',
+      text: '<p>That every coin in my pocket is made of copper may be true, and nobody would call it a law. That copper leads electricity is one, and the difference is not how many times we have seen it.</p><p>A law tells us also <strong>what would happen</strong>: if this coin were of copper, it would lead electricity. Nothing I know of my pocket says what another coin would be made of if I put it there.</p>',
+      file: ['Readings.txt', 'What I have read\n\n1. The handbook of the course, unit 2.\n2. My notes of the visit to the laboratory.\n'],
+      feedback: '<p>You go to the point, and the example of the coins explains it well. In the next one, answer also who thinks otherwise.</p>',
+    },
   },
   es: {
     course: ['Filosofía de la ciencia', 'Cómo funciona la ciencia, qué hace buena una explicación y por qué cambian las teorías.'],
@@ -99,6 +107,14 @@ const WORDS = {
     deletion: 'He terminado mis estudios y ya no uso el campus.',
     policy: ['Términos de uso', 'Usas tu cuenta en persona y no compartes su contraseña.', 'Lo que escribes en el campus respeta a los demás.'],
     token: 'Horario del departamento',
+    dates: ['Examen oral', 'Visita al observatorio'],
+    assignment: {
+      title: 'Comentario: una ley de la naturaleza',
+      about: '<p>Elige una ley de la naturaleza y explica, en <strong>una página</strong>, qué la hace una ley y no solo algo que siempre ha ocurrido.</p><ul><li>Da un ejemplo y otro que no lo sea.</li><li>Cita lo que has leído.</li></ul>',
+      text: '<p>Que todas las monedas de mi bolsillo sean de cobre puede ser cierto, y nadie lo llamaría una ley. Que el cobre conduce la electricidad sí lo es, y la diferencia no está en cuántas veces lo hemos visto.</p><p>Una ley dice también <strong>qué ocurriría</strong>: si esta moneda fuera de cobre, conduciría la electricidad. Nada de lo que sé de mi bolsillo dice de qué sería otra moneda si la metiera en él.</p>',
+      file: ['Lecturas.txt', 'Lo que he leído\n\n1. El manual del curso, unidad 2.\n2. Mis notas de la visita al laboratorio.\n'],
+      feedback: '<p>Vas al grano, y el ejemplo de las monedas lo explica bien. En el siguiente, responde también a quien piensa lo contrario.</p>',
+    },
   },
 };
 
@@ -158,7 +174,14 @@ async function courseToFill(admin, campus) {
   return admin.call('GET', `/courses/courses/${id}`);
 }
 
-/** Takes away the invented people, whose data is erased, and everything the course holds, and gives it its names back. */
+/** The moment some days from now, on the hour. */
+const inDays = (days, hour = 10) => {
+  const moment = new Date(Date.now() + days * 86_400_000);
+  moment.setUTCHours(hour, 0, 0, 0);
+  return moment.toISOString();
+};
+
+/** Takes away the invented people, whose data is erased, and everything the course holds, and gives it its names and dates back. */
 async function takeAway(admin, campus) {
   const usernames = PEOPLE.map(([, given, family]) => usernameOf(given, family));
   const invented = async () => (await admin.call('GET', `/identity/campuses/${campus}/accounts?q=example.org&limit=100`)).items.filter((one) => usernames.includes(one.username) && one.email === `${one.username}@example.org`);
@@ -182,6 +205,8 @@ async function takeAway(admin, campus) {
   for (const record of records.filter((one) => one.kind === 'manual')) await admin.remove(`/records/records/${record.id}`);
   for (const scale of await admin.call('GET', `/records/scopes/${scope}/scales`)) if (scale.scope === scope) await admin.call('DELETE', `/records/scopes/${scope}/scales/${encodeURIComponent(scale.code)}`);
   await admin.call('DELETE', `/records/scopes/${scope}/letters`, undefined, { loose: true });
+  const dates = await admin.call('GET', `/calendar/courses/${id}/calendar?from=${inDays(-1)}&to=${inDays(30)}`);
+  for (const { entry } of dates.filter((one) => one.entry && one.scope === scope)) await admin.remove(`/calendar/entries/${entry}`);
   const sections = await admin.call('GET', `/courses/courses/${id}/sections`);
   for (const [at, section] of sections.entries()) {
     for (const module of await admin.call('GET', `/activities/sections/${section.id}/course-modules`)) {
@@ -197,8 +222,8 @@ async function takeAway(admin, campus) {
   }
 }
 
-/** Gives a course a name and a summary, and leaves the rest as it is. */
-function rename(admin, { id, version, short_name, code, layout, starts_at, ends_at, visibility, language_code }, full_name, summary) {
+/** Gives a course a name, a summary and dates, and leaves the rest as it is. */
+function rename(admin, { id, version, short_name, code, layout, visibility, language_code }, full_name, summary, starts_at, ends_at) {
   return admin.call('PUT', `/courses/courses/${id}`, { short_name, code, layout, starts_at, ends_at, visibility, language_code, full_name, summary }, { version });
 }
 
@@ -215,12 +240,13 @@ async function makePeople(admin, campus) {
   return people;
 }
 
-/** Fills the course: its names, sections, pages, ways in, groups, grades and progress. */
+/** Fills the course, which is in progress: its names, dates, sections, pages, ways in, groups, grades and progress. */
 async function fillCourse(admin, campus, people, words) {
   const known = await courseToFill(admin, campus);
   const { id } = known;
-  fs.writeFileSync(journal, JSON.stringify([known.full_name, known.summary]));
-  await rename(admin, known, ...words.course);
+  fs.writeFileSync(journal, JSON.stringify([known.full_name, known.summary, known.starts_at, known.ends_at]));
+  await rename(admin, known, ...words.course, inDays(-60, 0), inDays(60, 0));
+  for (const [at, title] of words.dates.entries()) await admin.call('POST', '/calendar/entries', { scope: known.scope, title, starts_at: inDays(5 + 7 * at), ends_at: inDays(5 + 7 * at, 12) });
 
   const [first] = await admin.call('GET', `/courses/courses/${id}/sections`);
   await admin.call('PUT', `/courses/sections/${first.id}`, { title: words.sections[0], summary: null, visibility: first.visibility }, { version: first.version });
@@ -267,6 +293,26 @@ async function grade(admin, course, people, words) {
   }
 }
 
+/** Asks for a piece of work: one learner is preparing it, another waits for a grade and the third has one. */
+async function homework(course, people, words) {
+  const { title, about, text, file, feedback } = words.assignment;
+  const [, section] = await people.teacher.call('GET', `/courses/courses/${course.id}/sections`);
+  const settings = { about, due_at: inDays(6, 21), hand_in: 'both', max_files: 2, max_words: 500, drafts: true, max_grade: 10, pass_grade: 5 };
+  const module = await people.teacher.call('POST', `/activities/sections/${section.id}/course-modules`, { type: 'activity_assignment', title, settings });
+  const works = `/activity_assignment/assignments/${module.id}`;
+  const bytes = Buffer.from(file[1]);
+  for (const who of ['nora', 'tomas', 'iris']) {
+    const { call } = people[who];
+    const upload = await call('POST', '/files/uploads', { area: 'activity_assignment.work', scope: module.scope, name: file[0], size: bytes.length });
+    await call('PUT', `/files/uploads/${upload.id}`, bytes);
+    const { id } = await call('POST', `/files/uploads/${upload.id}`, {});
+    await call('PUT', `${works}/work`, { text, files: [id], declared: false, hand_in: who !== 'nora' }, { version: 0 });
+  }
+  const { version } = await people.teacher.call('GET', `${works}/submissions/${people.iris.id}`);
+  await people.teacher.call('PUT', `${works}/submissions/${people.iris.id}/grade`, { work_version: version, value: '8.5', feedback, files: [] }, { version: 0 });
+  return `/courses/${course.id}/activities/${module.id}`;
+}
+
 /** Makes what a language needs, photographs it and takes it away. */
 async function shoot(language, browser) {
   const words = WORDS[language];
@@ -290,21 +336,28 @@ async function shoot(language, browser) {
 
     const button = (page, name) => page.getByRole('button', { name, exact: true });
     const at = `/courses/${course.id}`;
-    /** Each screenshot: its name, who sees it, its address, and what is done before taking it. */
+    let asked;
+    /** The address of the assignment or of a page of it; the first screenshot that asks makes it. */
+    const assignment = (page = '') => async () => (asked ??= await homework(course, people, words)) + page;
+    /** Each screenshot: its name, who sees it, its address or what gives it, and what is done before taking it. */
     const shots = [
       ['sign-in', null, '/sign-in'],
       ['home', 'nora', '/'],
+      ['my-courses', 'nora', '/my-courses'],
       ['catalogue', 'nora', '/courses'],
       ['course', 'nora', at],
       ['joining-a-course', 'omar', at],
       ['account-access', 'nora', '/account?tab=access'],
       ['account-privacy', 'nora', '/account?tab=privacy'],
-      ['course-content', 'teacher', `${at}/content`],
+      ['course-content', 'teacher', `${at}/content`, null, (page) => button(page, t('builder.actions.of').replace('{name}', words.modules[0][1])).click()],
       ['participants', 'teacher', `${at}/participants`],
       ['ways-in', 'teacher', `${at}/participants?tab=methods`, () => people.omar.call('POST', `/enrol/enrolment-instances/${course.asking}/self`, { message: words.message })],
       ['grader-report', 'teacher', `${at}/grades`],
       ['scales-and-letters', 'teacher', `${at}/grades?tab=scales`],
       ['progress', 'teacher', `${at}/progress`],
+      ['course-reports', 'teacher', `${at}/reports`],
+      ['administration', 'manager', '/admin'],
+      ['campus-report', 'manager', '/admin/reports/users.monthly'],
       ['accounts', 'manager', '/admin/people?q=example.org'],
       [
         'deletion-request',
@@ -352,6 +405,10 @@ async function shoot(language, browser) {
           await mail.evaluate((frame) => (frame.srcdoc = frame.srcdoc.replace(/https?:\/\/localhost(:\d+)?/g, 'https://campus.example.org')));
         },
       ],
+      ['assignment', 'nora', assignment(), null, (page) => page.setViewportSize({ width: 1280, height: 1480 })],
+      ['submissions', 'teacher', assignment('/submissions')],
+      ['report-participation', 'teacher', async () => `${at}/reports/progress.participation?activity=${(await assignment()()).split('/').pop()}`],
+      ['grading-assignment', 'teacher', assignment(`/submissions?person=${people.iris.id}`)],
     ];
     fs.mkdirSync(path.join(output, language), { recursive: true });
     for (const [name, who, address, before, act] of shots) {
@@ -370,7 +427,7 @@ async function shoot(language, browser) {
       const page = await context.newPage();
       page.setDefaultTimeout(90_000);
       try {
-        await page.goto(address, { waitUntil: 'networkidle', timeout: 90_000 });
+        await page.goto(typeof address === 'string' ? address : await address(), { waitUntil: 'networkidle', timeout: 90_000 });
         await page.addStyleTag({ content: 'nextjs-portal { display: none }' });
         await act?.(page);
         await page.waitForTimeout(1200);

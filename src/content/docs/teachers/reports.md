@@ -2,7 +2,7 @@
 title: Reports
 description: Who opened what, who has not come in, who took part in an activity and who completed the course, in a file if you want, and how to write to the people of a list.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 <!-- covers: readReport, exportReport, writeToReport -->
@@ -26,14 +26,14 @@ Teachers hold both permissions from the start, with or without editing. In a cou
 
 ## Finding what you need
 
-![Who has not come in to the course for a week, with the button to write to them](../../../assets/guides/en/report-absent.png)
+![Who has taken part in an assignment and who has not, with the button to write to them](../../../assets/guides/en/report-participation.png)
 
 Above each list you narrow it: by a name, by a group, by an activity, between two days or by how many days have gone by, as each report allows. The address of the page keeps what you chose, so you can save it or send it to another teacher, who reads it with their own permissions.
 
 Two things a report never says for certain, because nobody knows them:
 
 - **No data since a date** means that Kampus has counted visits since that day and there is none of this person. What happened before is not known.
-- In **Participation in an activity**, a person **took part** when they did what the activity is for: in an assignment, when they handed it in. Some activities, such as a page, only know who opened them, and there the report says **Opened it**.
+- In **Participation in an activity**, a person **took part** when they did what the activity is for: in an assignment, when they handed it in; in a choice, when they chose something. Some activities, such as a page, only know who opened them, and there the report says **Opened it**.
 
 ## Writing to them
 

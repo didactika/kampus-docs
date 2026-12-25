@@ -9,9 +9,25 @@ sidebar:
 
 Available since 0.1.0.
 
+## Where each thing is
+
+Every page of your course has the same **tabs**:
+
+| Tab | What you do there |
+| --- | --- |
+| **Course** | See it as it is read and, with the edit mode on, [edit its content](/teachers/activities/#editing-the-content) and [arrange its page](#the-page-of-your-course) |
+| **Settings** | Its names, its summary, its dates, its language, and how it works |
+| **Participants** | [Enrol people](/teachers/enrolling-people/), decide requests, and make groups |
+| **Grades** | [Grade](/teachers/grades/), and set how it is graded |
+| **Activities** | See every activity and material by type |
+| **Progress** | [Follow the progress](/teachers/progress/) of everyone |
+| **More** | The calendar, the roles and permissions, the activity log, the recycle bin and **View as** |
+
+You see only the tabs your role lets you use. On a narrow screen, those that do not fit are in **More**.
+
 ## Preparing it
 
-A new course is a draft with one untitled section, and you, its creator, own it and teach it. Give it a short name, unique in the campus, a full name, and optionally a code, a summary, dates and a language. The layout (topics by default) only decides how the course is presented: changing it keeps every section. If you give the course a language, everybody reads its pages in it, whatever their own; the bar, the menus and the foot of the page stay in the language of each person.
+A new course is a draft with one untitled section, and you, its creator, own it and teach it. In **Settings**, give it a short name, unique in the campus, a full name, and optionally a code, a summary, dates and a language. The layout (topics by default) only decides how the course is presented: changing it keeps every section. If you give the course a language, everybody reads its pages in it, whatever their own; the bar, the menus and the foot of the page stay in the language of each person.
 
 When someone changed the course while you were editing it, Kampus asks you to reload instead of overwriting their change.
 
@@ -48,7 +64,7 @@ Sets of groups gather groups of the course, for example the lab groups; a group 
 
 Your campus may call courses, sections or categories by other names, and you can rename them in your own course too, per language: a course can call its sections "weeks". A word your campus locks stays as it is. If groups are turned off where your course is, you cannot create groups, and the existing ones stay.
 
-Your campus may also give courses custom fields, such as credits or a level. Fill them in for your course with `customise.field.edit`, which teachers hold; each value must fit its field (a number, a date, one of its choices…), and clearing it leaves the field empty. Private fields are shown only to people who may see them.
+Your campus may also give courses custom fields, such as credits or a level. Fill them in for your course in **Settings**, with `customise.field.edit`, which teachers hold; each value must fit its field (a number, a date, one of its choices…), and clearing it leaves the field empty. Private fields are shown only to people who may see them.
 
 ## The page of your course
 
@@ -60,6 +76,6 @@ The page of your course is made of widgets on a grid: its content, its summary, 
 - The content and the summary are always there. They can be moved, but not removed.
 - A widget with a lock was placed by your campus or your category, and stays as they left it.
 
-Everyone in the course sees the page as you arrange it. **Reset** goes back to the one of your campus.
+Everyone in the course sees the page as you arrange it. **Restore the original widgets** goes back to the one of your campus: it asks first, and what the course teaches does not change.
 
-**Presentation of the course content** (its sections one under another, or another way your campus has installed) is a setting of the course. The colours come from the theme of your campus.
+**Presentation of the course content** (its sections one under another, or another way your campus has installed) is in **Settings › How it works**. The colours come from the theme of your campus.

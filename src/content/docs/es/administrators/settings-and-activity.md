@@ -9,7 +9,9 @@ Disponible desde 0.1.0.
 
 ## Ajustes
 
-En **Administración › Ajustes** hay una página por cada parte de Kampus, en grupos. El buscador de la administración encuentra un ajuste por su nombre, su ayuda o su clave. Los de una categoría o un curso están en la pestaña **Ajustes** de su página, en **Cursos**, y los de una forma de entrar o de acceder, en **Personas › Métodos de acceso**.
+Los ajustes del campus están en **Administración**, una página por cada parte de Kampus, en la pestaña de aquello de lo que trata: **Ajustes de cursos** en **Cursos**, **Ajustes de cuentas y acceso** en **Personas**, **Ajustes de notificaciones y mensajes** en **General**, los de cada plugin en **Plugins**. El buscador de la administración es el camino más corto: encuentra un ajuste por su nombre, su ayuda o su clave.
+
+Los ajustes de un curso están en la pestaña **Ajustes** del curso, los de una categoría en la pestaña **Ajustes** de su página, y los de una forma de registrarse o de iniciar sesión, en **Personas › Métodos de acceso**.
 
 Un ajuste se pone para el campus, una categoría, un curso o una sección, según permita cada uno. Un lugar toma el valor del más cercano por encima que lo ponga, salvo que uno lo **bloquee**; bloquear un valor en el campus impide que ningún curso lo cambie. La [referencia de ajustes](/reference/settings/) los enumera todos, con lo que aceptan y quién puede cambiarlos.
 
@@ -25,7 +27,7 @@ Si puedes ajustar toda la plataforma, elige el nivel en la cabecera de la págin
 
 ## Registro de actividad
 
-**Administración › Sistema › Registro de actividad** cuenta lo que ha ocurrido en el campus: quién hizo qué, cuándo y dónde, como dar un rol, quitar una matrícula, sobrescribir una calificación o archivar un curso. Una categoría y un curso tienen el suyo en la pestaña **Actividad** de su página.
+**Administración › Informes › Registro de actividad** cuenta lo que ha ocurrido en el campus: quién hizo qué, cuándo y dónde, como dar un rol, quitar una matrícula, sobrescribir una calificación o archivar un curso. Una categoría tiene el suyo en la pestaña **Actividad** de su página, y un curso en **Más › Registro de actividad**.
 
 ![El registro de actividad de lo que hizo una persona, con sus filtros y, en cada anotación, quién lo hizo, a quién y qué rol se dio](../../../../assets/guides/es/activity-log.png)
 
@@ -56,4 +58,4 @@ Cuando ocurre algo en el campus, otras partes de Kampus reaccionan: avisan, calc
 
 Corrige primero lo que la hizo fallar, como un servidor de correo que no respondía, y pulsa después **Volver a intentarlo** en una de ellas o **Volver a intentar todas**. El detalle técnico de cada una está ahí para quien tenga que buscar la causa.
 
-Necesita `events.delivery.manage` en todos los campus. La portada de la administración te avisa cuando falla una tarea o una reacción. Mira también [los eventos y el registro de auditoría](/operators/#events-and-the-audit-log) para el operador.
+Necesita `events.delivery.manage` en todos los campus. La primera pestaña de la administración te avisa cuando falla una tarea o una reacción. Mira también [los eventos y el registro de auditoría](/operators/#events-and-the-audit-log) para el operador.
