@@ -9,7 +9,7 @@ Disponible desde 0.1.0.
 
 ## Dónde está
 
-En la página de tu curso, **Calificaciones** tiene cuatro pestañas:
+La pestaña **Calificaciones** de tu curso tiene cuatro partes:
 
 | Pestaña | Qué haces ahí |
 | --- | --- |

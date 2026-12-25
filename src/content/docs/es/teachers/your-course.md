@@ -7,9 +7,25 @@ sidebar:
 
 Disponible desde 0.1.0.
 
+## Dónde está cada cosa
+
+Todas las páginas de tu curso tienen las mismas **pestañas**:
+
+| Pestaña | Qué haces ahí |
+| --- | --- |
+| **Curso** | Verlo como se lee y, con el modo de edición activado, [editar su contenido](/es/teachers/activities/#editar-el-contenido) y [organizar su página](#la-página-de-tu-curso) |
+| **Ajustes** | Sus nombres, su resumen, sus fechas, su idioma y su funcionamiento |
+| **Participantes** | [Matricular a personas](/es/teachers/enrolling-people/), decidir las solicitudes y hacer grupos |
+| **Calificaciones** | [Calificar](/es/teachers/grades/), y decidir cómo se califica |
+| **Actividades** | Ver todas las actividades y los materiales por tipo |
+| **Progreso** | [Seguir el progreso](/es/teachers/progress/) de todas las personas |
+| **Más** | El calendario, los roles y permisos, el registro de actividad, la papelera y **Ver como** |
+
+Solo ves las pestañas que tu rol te permite usar. En una pantalla estrecha, las que no caben están en **Más**.
+
 ## Prepararlo
 
-Un curso nuevo es un borrador con una sección sin título, y tú, que lo creaste, eres su propietario y profesor. Dale un nombre corto, único en el campus, un nombre completo y, si quieres, un código, un resumen, fechas y un idioma. El formato (temas por defecto) solo decide cómo se presenta el curso: cambiarlo conserva todas las secciones. Si das un idioma al curso, todo el mundo lee sus páginas en él, sea cual sea el suyo; la barra, los menús y el pie de la página siguen en el idioma de cada persona.
+Un curso nuevo es un borrador con una sección sin título, y tú, que lo creaste, eres su propietario y profesor. En **Ajustes**, dale un nombre corto, único en el campus, un nombre completo y, si quieres, un código, un resumen, fechas y un idioma. El formato (temas por defecto) solo decide cómo se presenta el curso: cambiarlo conserva todas las secciones. Si das un idioma al curso, todo el mundo lee sus páginas en él, sea cual sea el suyo; la barra, los menús y el pie de la página siguen en el idioma de cada persona.
 
 Si alguien cambió el curso mientras lo editabas, Kampus te pide recargar en lugar de sobrescribir su cambio.
 
@@ -46,7 +62,7 @@ Los conjuntos de grupos reúnen grupos del curso, por ejemplo los grupos de labo
 
 Tu campus puede llamar a los cursos, las secciones o las categorías con otros nombres, y tú también puedes renombrarlos en tu curso, por idioma: un curso puede llamar «semanas» a sus secciones. Una palabra que tu campus bloquea se queda como está. Si los grupos están desactivados donde está tu curso, no puedes crear grupos, y los que ya existen se mantienen.
 
-Tu campus también puede dar a los cursos campos personalizados, como créditos o un nivel. Rellénalos en tu curso con `customise.field.edit`, que tienen los profesores; cada valor debe encajar en su campo (un número, una fecha, una de sus opciones…), y vaciarlo deja el campo sin valor. Los campos privados solo los ve quien puede verlos.
+Tu campus también puede dar a los cursos campos personalizados, como créditos o un nivel. Rellénalos en tu curso en **Ajustes**, con `customise.field.edit`, que tienen los profesores; cada valor debe encajar en su campo (un número, una fecha, una de sus opciones…), y vaciarlo deja el campo sin valor. Los campos privados solo los ve quien puede verlos.
 
 ## La página de tu curso
 
@@ -58,6 +74,6 @@ La página de tu curso está hecha de widgets sobre una cuadrícula: su contenid
 - El contenido y el resumen están siempre. Se pueden mover, pero no quitar.
 - Un widget con un candado lo colocó tu campus o tu categoría, y se queda como lo dejaron.
 
-Todas las personas del curso ven la página como tú la organizas. **Restablecer** vuelve a la de tu campus.
+Todas las personas del curso ven la página como tú la organizas. **Restaurar los widgets originales** vuelve a la de tu campus: antes te pregunta, y lo que enseña el curso no cambia.
 
-**Presentación del contenido del curso** (sus secciones una debajo de otra, u otra forma que haya instalado tu campus) es un ajuste del curso. Los colores vienen del tema de tu campus.
+**Presentación del contenido del curso** (sus secciones una debajo de otra, u otra forma que haya instalado tu campus) está en **Ajustes › Funcionamiento**. Los colores vienen del tema de tu campus.

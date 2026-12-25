@@ -241,6 +241,18 @@ The cover of an item without an image of its own: a composition of the colour ro
 | `height` | `number` | no | Its height in pixels. |
 | `children` | `ReactNode` | no | What sits over it, such as badges. |
 
+### FactList
+
+What there is to know of something: the name of each fact beside it, or over it on a narrow screen.
+
+```tsx
+<FactList facts={[{ label: "Version", value: "1.2.0" }]} />
+```
+
+| Prop | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `facts` | `(Fact \| false \| null \| undefined)[]` | yes | The facts; what is false is left out. |
+
 ### FilterGroup
 
 One filter of a list: a small title and its values as chips with their counts, any number of them on.
@@ -379,8 +391,9 @@ A list of rows, the same everywhere: each row an icon, what it is, a line about 
 | `icon` | `string` | no | Its icon. |
 | `tone` | `IconTileProps["tone"]` | no | RowProps |
 | `title` | `ReactNode` | yes | What it is. |
+| `status` | `ReactNode` | no | How it stands, at the end of the line of its title. |
 | `meta` | `ReactNode` | no | A line about it. |
-| `actions` | `ReactNode` | no | Its actions, at its end. |
+| `actions` | `ReactNode` | no | Its actions, at its end; assistive technology says what the row is with them, so each only needs its verb. |
 | `marked` | `boolean` | no | Whether it is marked, such as something not read yet. |
 
 ### ScrollRegion

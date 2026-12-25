@@ -13,7 +13,7 @@ Customisation changes Kampus without code. Everything here is set in a scope (th
 
 ## The languages of your campus
 
-**Administration › Appearance › Languages** lists every language Kampus has texts for, with how much of each one is translated. Turn on the ones your campus offers: people choose among them, at the foot of every page and in their account, and texts such as notifications are written in them. A text a language still lacks reads in English, which is the base and always stays installed.
+**Administration › General › Languages** lists every language Kampus has texts for, with how much of each one is translated. Turn on the ones your campus offers: people choose among them, at the foot of every page and in their account, and texts such as notifications are written in them. A text a language still lacks reads in English, which is the base and always stays installed.
 
 **Default language** is the one for whoever has not chosen any and whose browser asks for none of those installed. To uninstall it, choose another one first. Uninstalling a language deletes nothing: install it again and everything written in it is back.
 
@@ -67,15 +67,17 @@ The home and the page of a course are made of **widgets** on a grid of twelve co
 
 | Widget | Shows | Where |
 | --- | --- | --- |
-| Welcome | A greeting with the look of the campus and, when it is tall enough, some figures of the reader | Home |
+| Welcome | A greeting with the look of the campus and, when it is tall enough, the figures of the reader: their courses in progress, the dates ahead and what is unread | Home |
+| My courses | The courses the reader takes part in, with how far they have gone in each | Home |
 | Course catalogue | The courses, with search and filters | Home |
 | Recent notifications | The latest of the reader | Home |
 | Text | A heading and a text of yours, in each language | Both |
 | Course content | The sections and activities. Always there | Course |
 | Course summary | The summary, dates and owners. Always there | Course |
-| Progress, Grades, Upcoming dates | Those of the reader in the course | Course |
+| Progress, Grades | Those of the reader in the course | Course |
+| Upcoming dates | On the home, those of everything the reader follows; in a course, its own | Both |
 
-The plugins that are installed add more.
+The plugins that are installed add more. A campus that has not arranged its home has the welcome, the dates ahead, the courses of the reader and their latest notifications.
 
 A page follows the nearest arrangement: the one of the course, that of its category, that of the campus. **Lock for the levels below**, in the bar of a widget, places it for every page below, where it can be neither moved nor removed. Each person arranges **their own home**, starting from the one they are given.
 
@@ -101,7 +103,7 @@ Whoever has arranged their page keeps it. To change that:
 
 ## The catalogue of courses
 
-In **Administration › Appearance › Catalogue** you decide, in order:
+In **Administration › Courses › Catalogue** you decide, in order:
 
 | | |
 | --- | --- |
@@ -114,7 +116,7 @@ A list left empty takes what applies above the campus, and **Use the configurati
 
 ## Menus
 
-You set them in **Administration › Appearance › Menus**. The main navigation (`customise.main`) and the links at the foot of every page (`customise.footer`) are menus you set with `customise.menu.manage`. Each item has a label, a path of the site (such as `/courses`) or a web address, and optionally the permission that shows it; items can hold items, three levels deep, up to 100 in all. People see only the items they may see, and a hidden item hides the ones under it.
+You set them in **Administration › Appearance › Menus**. The main navigation (`customise.main`) and the links at the foot of every page (`customise.footer`) are menus you set with `customise.menu.manage`. Each item has a label, a path of the site (such as `/my-courses`) or a web address, and optionally the permission that shows it; items can hold items, three levels deep, up to 100 in all. People see only the items they may see, and a hidden item hides the ones under it.
 
 ## Theme
 

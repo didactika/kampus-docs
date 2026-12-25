@@ -17,7 +17,7 @@ Use a **choice** to ask one question with options: the day of a session, the top
 - **Options**: up to 100. Each one has a text and its **places**, which are how many people may choose it; with 0 there is no limit. When an option is full nobody else can choose it, even if two people try at the same moment.
 - **Let people choose several options**, and **let people change their answer** or withdraw it while the choice is open.
 - **When people see the results**: never, after answering, once the choice closes, or always. Until three people have answered, results without names are not shown, so that nobody can tell what each one chose.
-- **Show who chose each option**: everyone who sees the results also sees the names. People are told so before they answer. You always see them.
+- **Show who chose each option**: everyone who sees the results also sees the names. People are told before they answer who will see their name. You always see them. Once somebody has answered it cannot be turned on: take away the answers first. Turning it off is always possible.
 - **Opens** and **Closes**: outside these dates the options are read but nobody answers. For a person or a group with other dates, grant an [exception](/teachers/activities/#exceptions-for-a-person-or-a-group).
 
 You can change the options after people have answered, but not delete one that somebody chose. If you leave fewer places than answers, nobody loses theirs.
@@ -30,7 +30,7 @@ The page of the choice shows how many people chose each option. **Names** tells 
 
 ![A choice with three days: how many people chose each one, how many places are left and the button that tells their names](../../../assets/guides/en/choice.png)
 
-The tab **Answers** lists the people of the course with what each one chose and when. Search by name, or show only those who chose an option or those who have not answered. **Export** gives you the list in a CSV file, with what you are filtering.
+The tab **Answers** lists the people of the course with what each one chose and when. Search by name, or with **Filters** show only those who chose an option, those who have not answered or a group. **Export** gives you the whole list in a CSV file.
 
 If the activity has separate groups, you read the answers of the groups you may see.
 

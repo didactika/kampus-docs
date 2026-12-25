@@ -16,9 +16,7 @@ These types have a place in the design of Kampus and **no contract in the code**
 
 ## Plugins as packages
 
-The design also foresees plugins that an administrator installs in a running site, as signed WebAssembly packages. Each would say which capabilities it needs, an administrator would grant them, and it would run apart from the server with limits on its time and memory. It would bring its own tools to scaffold, test and pack.
-
-The declarations you write today (permissions, settings, events, jobs, routes, schema) are the same ones the design uses for packages. Keeping your logic in a service, away from the framework of the server, is the best preparation.
+Widgets and local plugins can also be [installed on a running campus](/plugin-developers/installable/) from a signed package. The other types cannot yet: activities come next, and a campus that receives a package of another one says that it does not run it.
 
 ## Taking part
 

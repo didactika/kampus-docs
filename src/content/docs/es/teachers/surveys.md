@@ -19,7 +19,7 @@ Una encuesta nueva tiene **respuestas anónimas**. Nadie puede saber quién dio 
 - Hasta que no responden tres personas nadie ve los resultados, porque sería fácil saber qué dijo cada una.
 - Una respuesta no se puede cambiar una vez enviada.
 
-Desactívalo si necesitas saber quién dice qué. Antes de responder se avisa de qué tipo de encuesta es. Cuando alguien ya ha respondido no puedes cambiarlo, porque es lo que se le prometió.
+Desactívalo si necesitas saber quién dice qué. Antes de responder se avisa de qué tipo de encuesta es. Cuando alguien ya ha respondido no puedes cambiarlo, porque es lo que se le prometió: tendrías que [empezar de nuevo la encuesta](/es/teachers/activities/#empezar-de-nuevo-una-actividad), que borra las respuestas.
 
 ## Escribir las preguntas
 
@@ -57,7 +57,7 @@ Los ficheros de los textos no viajan con ellas.
 
 ## Leer los resultados
 
-La pestaña **Resultados** muestra, de cada pregunta, cuántas personas eligieron cada opción, la media y cómo se reparten los números, o las respuestas escritas. En una encuesta con nombre puedes mirar un solo grupo.
+La pestaña **Resultados** muestra, de cada pregunta, cuántas personas eligieron cada opción, la media y cómo se reparten los números, o las respuestas escritas. Si hay pocos números distintos se cuentan uno a uno; si hay muchos, por tramos. En una encuesta con nombre puedes mirar un solo grupo.
 
 ![Los resultados de una encuesta, con una barra para cada opción y la media de una escala](../../../../assets/guides/es/survey-results.png)
 

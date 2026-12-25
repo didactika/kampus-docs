@@ -1,0 +1,97 @@
+---
+title: De la conversión a un campus
+description: Lleva un plugin convertido a un campus, compilado con él o como un paquete que se sube desde la administración.
+sidebar:
+  order: 3
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Un plugin nativo y uno instalable llegan a un campus por caminos distintos. Mira [qué clase quieres](/es/plugin-developers/converting/#elige-qué-clase-de-plugin-quieres).
+
+## Un plugin nativo
+
+Una vez [terminado](/es/plugin-developers/converting/finishing/), es un plugin como cualquier otro:
+
+<Steps>
+
+1. Publica su repositorio, como dice [distribuir un plugin](/plugin-developers/life/distributing/). Su manifiesto se escribió para compilarse dentro de Kampus: cámbialo como explican [los paquetes de Kampus](/plugin-developers/life/distributing/#the-crates-of-kampus).
+2. Quien opera el campus [lo trae](/plugin-developers/life/distributing/#installing-it) con una orden, compila el campus y lo despliega como cualquier actualización.
+3. En **Administración › Plugins** aparece como **Incluido en el campus**.
+
+</Steps>
+
+## Un plugin instalable
+
+Lo que escribe `convert --installable` es lo que declara un paquete, y todavía no un paquete: le falta su componente, que es el código del plugin.
+
+| En `plugin/` | Qué tiene |
+| --- | --- |
+| `kampus-plugin.toml` | El manifiesto: quién es el plugin, qué pide, sus tablas, permisos, ajustes, eventos, tareas y páginas |
+| `strings/` | Sus textos, por idioma |
+
+<Steps>
+
+1. Lee en el informe lo que un plugin instalable hace de otra manera. No tiene operaciones en la API, notificaciones propias ni caché; sus horarios están en UTC.
+2. Comprueba las capacidades del manifiesto. Un administrador lee cada una con su motivo, y las acepta todas o ninguna: pide solo lo que el plugin usa, y di por qué con palabras sencillas.
+3. Empieza un plugin del mismo tipo y nombre, y pon el manifiesto y los textos de la conversión en lugar de los suyos.
+
+   ```bash
+   kampus plugin new local loans
+   cp dist/loans/plugin/kampus-plugin.toml loans/
+   cp dist/loans/plugin/strings/* loans/strings/
+   ```
+
+4. Escribe su código. Los documentos de `dist/loans/views/` son sus vistas: da sus datos a cada una. Lo que hacía cada función del original está en el informe.
+5. Ejecuta sus pruebas.
+
+   ```bash
+   kampus plugin test
+   ```
+
+6. Crea tu clave, una sola vez. Guarda el archivo como una contraseña: quien lo tenga puede publicar en tu nombre. La orden muestra la clave pública, que es la que das a los demás.
+
+   ```bash
+   kampus plugin key ~/publisher.key
+   ```
+
+7. Crea el paquete.
+
+   ```bash
+   kampus plugin pack --key ~/publisher.key
+   ```
+
+</Steps>
+
+:::note[Estado]
+La orden `kampus plugin` llega con el kit para escribir plugins instalables.
+:::
+
+### Súbelo
+
+Esto lo hace quien gestiona los plugins del campus, en **Administración › Plugins**:
+
+<Steps>
+
+1. En **Editores**, **Aceptar un editor**: el nombre del manifiesto y la clave pública, recibidos por un medio de confianza.
+2. **Instalar un plugin**, y soltar el archivo `.kplugin`.
+3. Leer lo que pide hacer y elegir **Aceptar e instalar**.
+
+</Steps>
+
+La [guía de los plugins](/es/administrators/plugins/) explica cada paso. Un campus que es solo para desarrollo puede aceptar paquetes sin firma, con el ajuste **Aceptar paquetes sin firma**.
+
+Si el campus rechaza el paquete, dice por qué, con un detalle para ti: el archivo y lo que no está bien en él.
+
+## Trae los datos
+
+El conversor no trae lo que la gente escribió en Moodle. Si el campus lo necesita, prepáralo antes de que la gente use el plugin:
+
+1. Las cuentas y los cursos tienen que estar antes en Kampus, con su número de Moodle como [referencia externa](/integrators/calling-the-api/#external-references), para saber quién es quién.
+2. Ejecuta las consultas del informe en la base de datos de Moodle: listan las filas que nombran algo que ya no existe. Decide qué hacer con ellas.
+3. Escribe cada fila con sus identificadores nuevos. El informe dice qué cambia por el camino: fechas que eran cero, números que son sí o no, textos que tienen otro formato.
+
+## Después
+
+- [Versiones](/plugin-developers/life/versions/) y [actualizaciones](/plugin-developers/life/upgrades/) de un plugin
+- [Desinstalar](/plugin-developers/life/uninstalling/)

@@ -21,7 +21,7 @@ A new survey has **anonymous responses**. Nobody can tell who gave each one, not
 - Until three people have answered, nobody sees the results, because it would be easy to tell what each one said.
 - A response cannot be changed once it is sent.
 
-Turn it off if you need to know who says what. People are told which kind of survey it is before they answer. Once somebody has answered you cannot change it, because it is what they were promised.
+Turn it off if you need to know who says what. People are told which kind of survey it is before they answer. Once somebody has answered you cannot change it, because it is what they were promised: you would have to [start the survey again](/teachers/activities/#starting-an-activity-again), which deletes the responses.
 
 ## Writing the questions
 
@@ -59,7 +59,7 @@ The files inside the texts do not travel with them.
 
 ## Reading the results
 
-The tab **Results** shows, for each question, how many people chose each option, the mean and how the numbers spread, or the written answers. In a survey with names you can look at one group.
+The tab **Results** shows, for each question, how many people chose each option, the mean and how the numbers spread, or the written answers. A few different numbers are counted one by one; many, by ranges. In a survey with names you can look at one group.
 
 ![The results of a survey, with a bar for each option and the mean of a scale](../../../assets/guides/en/survey-results.png)
 

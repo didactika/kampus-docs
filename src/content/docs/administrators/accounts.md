@@ -13,7 +13,7 @@ Available since 0.1.0.
 
 ![The list of accounts, with the search, the filters by status and kind, and the buttons to invite and to create an account](../../../assets/guides/en/accounts.png)
 
-- **Invite** sends an email with a link to choose a password.
+- **Invite a person** sends an email with a link to choose a password.
 - **Create account** creates one that is active at once, with the password you choose.
 - The menu beside them has **Invite several people**, from a list or a file, and **Create a service account**.
 

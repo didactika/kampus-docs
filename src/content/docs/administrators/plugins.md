@@ -9,7 +9,7 @@ sidebar:
 
 Available since 0.1.0.
 
-A plugin adds something to the campus: a widget for the pages, some pages of its own, a type of activity. **Administration › Plugins** lists all of them:
+A plugin adds something to the campus: a widget for the pages, some pages of its own, a type of activity. **Administration › Plugins › All plugins** lists all of them, by type:
 
 | Origin | What it is |
 | --- | --- |
@@ -33,7 +33,7 @@ An unsigned package is refused. The setting **Accept unsigned packages** changes
 
 ## Install a plugin
 
-1. In **Administration › Plugins**, choose **Install a plugin** and drop its `.kplugin` file, or choose it.
+1. In **Administration › Plugins › All plugins**, choose **Install a plugin** and drop its `.kplugin` file, or choose it.
 2. The campus checks the package before anything of it runs. If it refuses it, it says why, with a detail for whoever makes the plugin.
 3. Read **What it asks to do**. Nothing is installed yet.
 4. Choose **Accept and install**, or **Discard this version**.

@@ -11,7 +11,9 @@ Available since 0.1.0.
 
 ## Settings
 
-In **Administration › Settings** there is a page for each part of Kampus, in groups. The search of the administration finds a setting by its name, its help or its key. Those of a category or a course are in the **Settings** tab of its page, in **Courses**, and those of a way of joining or signing in, in **People › Access methods**.
+The settings of the campus are in **Administration**, a page for each part of Kampus, in the tab of what it is about: **Course settings** in **Courses**, **Account and access settings** in **People**, **Notification and message settings** in **General**, those of each plugin in **Plugins**. The search of the administration is the shortest way: it finds a setting by its name, its help or its key.
+
+The settings of a course are in the **Settings** tab of the course, those of a category in the **Settings** tab of its page, and those of a way of joining or signing in, in **People › Access methods**.
 
 Every part of Kampus declares its settings, which you set for the campus, a category, a course or a section, as each setting allows. A place takes the value of the nearest place above that sets it, unless that place **locks** it; locking a value for the campus keeps every course from changing it. Every change is recorded with the value before and after, and you can go back to the value from above at any time. The [settings reference](/reference/settings/) lists every setting with what it accepts and who may change it.
 
@@ -27,7 +29,7 @@ If you may set the whole platform, choose the level at the head of the page. The
 
 ## Activity log
 
-**Administration › System › Activity log** tells what happened in the campus: who did what, when and where, such as giving a role, removing an enrolment, overriding a grade or archiving a course. A category and a course have their own in the **Activity** tab of their page.
+**Administration › Reports › Activity log** tells what happened in the campus: who did what, when and where, such as giving a role, removing an enrolment, overriding a grade or archiving a course. A category has its own in the **Activity** tab of its page, and a course in **More › Activity log**.
 
 ![The activity log of what one person did, with its filters and, in each entry, who did it, to whom and which role was given](../../../assets/guides/en/activity-log.png)
 
@@ -58,4 +60,4 @@ When something happens in the campus, other parts of Kampus react: they notify, 
 
 Fix first what made it fail, such as a mail server that did not answer, and then press **Try again** on one of them or **Try all again**. The technical detail of each one is there for whoever has to find the cause.
 
-It needs `events.delivery.manage` in every campus. The first page of the administration warns you when a task or a reaction failed. See also [events and the audit log](/operators/#events-and-the-audit-log) for the operator.
+It needs `events.delivery.manage` in every campus. The first tab of the administration warns you when a task or a reaction failed. See also [events and the audit log](/operators/#events-and-the-audit-log) for the operator.

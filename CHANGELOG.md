@@ -7,7 +7,10 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 ### Changed
 
 - New guides of surveys: for teachers, the questions, those asked only to some, answers without names, the results and the reminders; for learners, how to answer one and what is kept of them, in English and Spanish.
+- For plugin developers: what works in the browser of a type of activity comes with `next/dynamic`, as the poll of the tutorial does now; what a type hears when its settings change, and the texts of what it refuses.
 - New guides of choices: for teachers, how one is prepared, who chose what and how to answer for others; for learners, how to answer one, in English and Spanish.
+- The guides follow the way through the client: the bar, My courses, the tabs and the index of a course, the edit mode on the page of the course, the settings of an activity in the activity and the administration in tabs, in English and Spanish.
+- For plugin developers: the pages of its own of a type of activity, and what the host gives of the courses and the dates of a person.
 - New guide for teachers of folders, links and labels, and how a file is offered; those of learners and administrators tell how a folder is taken whole, how a link opens and which sites a campus lets in its pages, in English and Spanish. Starting an activity again is told with its button.
 - For plugin developers: a type of activity says what its tables hold, files among them, and Kampus copies them, starts them again and takes them to another campus. The poll of the tutorial does so.
 - For plugin developers: what a type of activity does at each moment of the life of a course module, the grades it declares, the text of a teacher with files, lists in its settings, the list of the activities of a course and the kit that tests it all. The poll of the tutorial starts again and goes to another course with its votes.
@@ -28,6 +31,8 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Added
 
+- For plugin developers, a chapter of installable plugins in English and Spanish: which kind of plugin to choose, the first one from an empty folder to a campus, a tutorial of a widget and another of a local plugin with their complete plugins in `samples/`, the manifest, views, what a plugin may ask of the campus, tests, signing and publishing, and limits. The reference has the interfaces of installable plugins, generated from the file the campus reads.
+- For plugin developers, how a Moodle plugin is converted with `moodle2kampus`: what it becomes, how its report is read, how the functions it leaves are finished by hand or with an assistant, and how the result gets to a campus, in English and Spanish.
 - A guide of plugins for administrators: whose plugins the campus accepts, installing one from a file, what it asks to do and its risk, updating it, disabling it, and removing it with what it keeps, in English and Spanish.
 - Plugin types: activities, with the page they have in the client, and local plugins. A tutorial builds a poll, with its complete plugin in `samples/`.
 - Reference pages of what modules declare and had no page: widgets, outlines, kinds of page, menus, types of activity, access conditions, rules of progress, actions of rules, adapters with their options, file areas, personal data and commands.

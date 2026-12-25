@@ -1,0 +1,94 @@
+---
+title: A local plugin, piece by piece
+description: Pages of its own, a permission, an event and a job that runs days later.
+sidebar:
+  label: 'Tutorial: a local plugin'
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Sample from '../../../../components/Sample.astro';
+
+A local plugin has **pages** at an address of its own, and can work with nobody looking. This one is a box of suggestions: anyone leaves one, and whoever has the permission reads them. Then it learns to delete each one after some days.
+
+```bash
+kampus plugin new local suggestions --title "Suggestions"
+kampus plugin test local_suggestions
+```
+
+The complete result is in [`samples/installable/local_suggestions`](https://github.com/didactika/kampus-docs/tree/release/0.1.0/samples/installable/local_suggestions).
+
+## The pages
+
+Each page is declared in the manifest:
+
+<Sample file="installable/local_suggestions/kampus-plugin.toml" from='name = "index"' to='^permission = "read"' />
+
+`index` opens at `/local/suggestions`, and `all` at `/local/suggestions/all`. What follows the name of a page in its address arrives in `page.path`, and the query in `page.query("name")`.
+
+The campus opens `all` only for who has the permission `read`, and asks a visitor to sign in. You do not check it again there. An action belongs to its page: who cannot open the page cannot call its actions.
+
+## The permission
+
+<Sample file="installable/local_suggestions/kampus-plugin.toml" from='name = "read"' to="^roles" />
+
+It is named without the name of the plugin; in the campus it is `local_suggestions.read`. `roles` are those that have it from the start, and an administrator changes them afterwards. In the code, `may("local_suggestions.read")` tells whether whoever looks has it, here to show them a link.
+
+## Leaving a suggestion
+
+<Sample file="installable/local_suggestions/src/lib.rs" from="fn leave" to="^}" />
+
+One list of changes keeps the row, tells the campus of it and leaves a job for later. If one cannot be made, none is, so the campus never hears of something that did not happen.
+
+- The **event** is declared in the manifest, and carries identifiers, never what somebody wrote. The [rules](/administrators/customisation/) of a campus can react to it.
+- The answer has a message besides the view. `toast` shows it over the page.
+
+## A list by pages
+
+<Sample file="installable/local_suggestions/src/lib.rs" from="fn list" to="^}" />
+
+- One read gives 500 rows at most, so a list that grows is always read by pages.
+- The names of people are not in your tables. `people::names` asks for all of them **at once**, and answers only those that whoever looks may see. It needs the capability `read:people`, which has a high risk: ask for it only if you show names.
+- When an account is deleted, the campus empties its column `account` where it is `optional`, and deletes the row where it is not. That is why the list knows what to say of a suggestion without an author.
+
+## Delete each one after some days
+
+### Declare it
+
+The job needs its capability, and the days are a setting the administrator changes:
+
+<Sample file="installable/local_suggestions/kampus-plugin.toml" from="[capabilities]" to='^"read:people"' />
+<Sample file="installable/local_suggestions/kampus-plugin.toml" from='name = "kept_days"' to="^summary" />
+
+### Leave it for later
+
+In the list of changes above, `storage::enqueue` leaves the job with the wait in seconds: 30 days at most. What it carries is the identifier, and nothing personal.
+
+For something that repeats, add `schedule = "0 3 * * *"` to the job: minute, hour, day of the month, month and day of the week, in UTC, and never more often than every five minutes.
+
+### Do it
+
+`Plugin` has a function for the jobs:
+
+<Sample file="installable/local_suggestions/src/lib.rs" from="impl Plugin for Suggestions" to="^}" />
+
+A job that fails runs again later, and may run twice. So it does nothing the second time: deleting what is not there is no error.
+
+<Aside title="Nobody looks in a job">
+In a job and in an event there is no person: `signed_in()` refuses, `may` is always false, and there are no names of people to read.
+</Aside>
+
+### Test it
+
+A test does not wait for days. It looks at what the plugin left for later, and runs it:
+
+<Sample file="installable/local_suggestions/tests/plugin.rs" from="fn a_suggestion_is_deleted" />
+
+## See it
+
+Pack it and [install it](/plugin-developers/installable/start/#6-install-it). The page of the plugin in the administration lists its addresses, and its settings. To have it at hand, somebody adds the address to a menu of the campus.
+
+## Next
+
+- [What a plugin may ask of the campus](/plugin-developers/installable/campus/)
+- [Tests](/plugin-developers/installable/testing/)

@@ -9,7 +9,7 @@ Disponible desde 0.1.0.
 
 ## Dónde está
 
-Lo que pide cada actividad se pone en la propia actividad, en el [editor del contenido](/es/teachers/activities/#el-editor-del-contenido). En la página de tu curso, **Progreso** tiene lo demás:
+Lo que pide cada actividad está en [sus ajustes](/es/teachers/activities/#los-ajustes-de-una-actividad). La pestaña **Progreso** de tu curso tiene lo demás:
 
 | Pestaña | Qué haces ahí |
 | --- | --- |
