@@ -175,6 +175,7 @@ Course modules: activities and materials placed in the sections of a course.
 | Handler | What it keeps, and why |
 | --- | --- |
 | `activities.exceptions` | The dates, time and attempts agreed with the person for some course modules, and why |
+| `activities.visits` | When the person opened each course and activity, so their teachers know whether they need help |
 
 ## `records`
 
@@ -253,6 +254,23 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | Area | What it holds | Largest file | Types | Permission to upload |
 | --- | --- | --- | --- | --- |
 | `plugins.files` | Files kept by plugins | 1 MB | `image/png`, `image/jpeg`, `image/gif`, `image/webp`, `application/pdf`, `application/json`, `text/plain`, `text/csv`, `application/octet-stream` | `plugins.manage` |
+
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+### File areas
+
+| Area | What it holds | Largest file | Types | Permission to upload |
+| --- | --- | --- | --- | --- |
+| `activity_assignment.work` | The files people hand in | 500 MB | `*/*` | `activity_assignment.submit` |
+| `activity_assignment.feedback` | The files given back with a grade | 500 MB | `*/*` | `activity_assignment.grade` |
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `activity_assignment.work` | The work the person handed in, to grade it and to show how it was graded |
 
 ## `activity_folder`
 

@@ -391,6 +391,7 @@ A list of rows, the same everywhere: each row an icon, what it is, a line about 
 | `icon` | `string` | no | Its icon. |
 | `tone` | `IconTileProps["tone"]` | no | RowProps |
 | `title` | `ReactNode` | yes | What it is. |
+| `status` | `ReactNode` | no | How it stands, at the end of the line of its title. |
 | `meta` | `ReactNode` | no | A line about it. |
 | `actions` | `ReactNode` | no | Its actions, at its end; assistive technology says what the row is with them, so each only needs its verb. |
 | `marked` | `boolean` | no | Whether it is marked, such as something not read yet. |

@@ -58,6 +58,16 @@ Progress: whether a person has done what a course module asks, derived from rule
 | --- | --- |
 | `progress.state` | Another course module of the course is done, not done, passed or failed |
 
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activity_assignment` | Work people hand in, to be read and graded | activity | `copy`, `exceptions`, `submissions`, `grading`, `groups` | `about`: text up to 100000 characters<br/>`opens_at`: text up to undefined characters<br/>`due_at`: text up to undefined characters<br/>`cutoff_at`: text up to undefined characters<br/>`hand_in`: one of `files`, `text`, `both` (default `files`)<br/>`max_files`: a whole number from 1 to 50 (default `5`)<br/>`max_file_mb`: a whole number from 1 to 500 (default `50`)<br/>`file_kinds`: text up to 200 characters<br/>`max_words`: a whole number from 0 to 100000 (default `0`)<br/>`drafts`: yes or no (default `false`)<br/>`declaration`: yes or no (default `false`)<br/>`declaration_text`: text up to 2000 characters<br/>`max_grade`: text up to 1000 characters (default `100`)<br/>`pass_grade`: text up to 1000 characters |
+
 ## `activity_folder`
 
 Files kept together in folders.
