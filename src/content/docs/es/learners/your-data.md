@@ -2,7 +2,7 @@
 title: Tus datos
 description: Pedir una copia de los datos personales que el campus guarda sobre ti, o la eliminación de tu cuenta, y las políticas que aceptas.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 Disponible desde la 0.1.0.
@@ -17,7 +17,7 @@ Todo lo de esta página está en **Mi cuenta**, en la pestaña **Privacidad**.
 
 ## Recibirla
 
-La solicitud aparece en la lista como **En curso**. A los pocos minutos está **Completada**, y **Descargar** te da un único fichero durante siete días; la lista dice hasta cuándo. Después Kampus olvida el fichero, la solicitud queda **Caducada** y puedes volver a pedirla. Solo tú puedes leer la exportación que pediste. Si una persona administradora pide tus datos en tu nombre, es ella quien lee esa exportación, no tú.
+La solicitud aparece en la lista como **En curso**. A los pocos minutos está **Completada**, y **Descargar** te da un único archivo durante siete días; la lista dice hasta cuándo. Después Kampus olvida el archivo, la solicitud queda **Caducada** y puedes volver a pedirla. Solo tú puedes leer la exportación que pediste. Si una persona administradora pide tus datos en tu nombre, es ella quien lee esa exportación, no tú.
 
 ## Políticas que aceptas
 

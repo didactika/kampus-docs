@@ -2,7 +2,7 @@
 title: Calendar
 description: Seeing what happens in your courses, keeping your own events and taking your calendar to your phone.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 <!-- covers: viewCalendar, subscribeCalendar -->

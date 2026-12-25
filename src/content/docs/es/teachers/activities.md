@@ -32,32 +32,33 @@ Cada sección de tu curso contiene **módulos de curso**: las actividades que la
 
 | Tipo | Qué es |
 | --- | --- |
-| Página | Una página de texto, con títulos, listas, tablas, enlaces, imágenes, sonido, vídeo y ficheros |
-| Fichero | Un fichero para leer en la página o para descargar, como un programa o unas diapositivas |
-| Carpeta | Ficheros reunidos, para abrirlos uno a uno o descargarlos de una vez |
+| Página | Una página de texto, con títulos, listas, tablas, enlaces, imágenes, sonido, vídeo y archivos |
+| Archivo | Un archivo para leer en la página o para descargar, como un programa o unas diapositivas |
+| Carpeta | Archivos reunidos, para abrirlos uno a uno o descargarlos de una vez |
 | Enlace | Una dirección de otro sitio, de correo o de teléfono |
 | Etiqueta | Un texto entre las actividades, que se lee en el contenido del curso |
 | Tarea | Un trabajo que se entrega en archivos o como texto, y que tú calificas |
+| Consulta | Una pregunta con opciones, con plazas o sin ellas, y quién eligió qué |
 
-[Carpetas, enlaces y etiquetas](/es/teachers/materials/) y [Tareas](/es/teachers/assignments/) explican lo particular de cada uno.
+[Carpetas, enlaces y etiquetas](/es/teachers/materials/), [tareas](/es/teachers/assignments/) y [consultas](/es/teachers/choices/) explican lo particular de cada uno.
 
-Para poner una imagen o un fichero en una página, pulsa su botón en la barra del editor, o arrástralo o pégalo donde lo quieras. Una imagen se ve en su sitio, y cualquier otro fichero como un enlace con su nombre. Describe cada imagen cuando el editor lo pida, para quien no la ve. Quien puede abrir la página puede abrir lo que tiene dentro, y nadie más.
+Para poner una imagen o un archivo en una página, pulsa su botón en la barra del editor, o arrástralo o pégalo donde lo quieras. Una imagen se ve en su sitio, y cualquier otro archivo como un enlace con su nombre. Describe cada imagen cuando el editor lo pida, para quien no la ve. Quien puede abrir la página puede abrir lo que tiene dentro, y nadie más.
 
 Los plugins añaden más tipos, y aparecen en la misma lista.
 
-De cada módulo de curso eliges si está **visible**, **oculto** o **visible solo un tiempo**, y si aparece en la página del curso. Un módulo oculto, o en una sección oculta, no lo ven los alumnos; tú lo sigues viendo, marcado como oculto. El fichero de un material lo puede leer exactamente quien puede ver el material.
+De cada módulo de curso eliges si está **visible**, **oculto** o **visible solo un tiempo**, y si aparece en la página del curso. Un módulo oculto, o en una sección oculta, no lo ven los alumnos; tú lo sigues viendo, marcado como oculto. El archivo de un material lo puede leer exactamente quien puede ver el material.
 
 ## Cambiar, mover y copiar
 
-Puedes editar un módulo de curso cuando quieras; si otra persona lo cambió mientras tanto, Kampus te avisa en vez de pisar su trabajo. Mueve un módulo a otro lugar de su sección, o a otra sección del mismo curso; cópialo a cualquier sección, y la copia se lleva los ajustes, los ficheros, los permisos que diste en él, sus notas del libro de calificaciones y lo que lo completa, y nada de lo que hizo la gente. Sus ficheros no ocupan más espacio.
+Puedes editar un módulo de curso cuando quieras; si otra persona lo cambió mientras tanto, Kampus te avisa en vez de pisar su trabajo. Mueve un módulo a otro lugar de su sección, o a otra sección del mismo curso; cópialo a cualquier sección, y la copia se lleva los ajustes, los archivos, los permisos que diste en él, sus notas del libro de calificaciones y lo que lo completa, y nada de lo que hizo la gente. Sus archivos no ocupan más espacio.
 
 ## Empezar de nuevo una actividad
 
-Una actividad puede empezar de nuevo, para otro grupo o después de una prueba. Lo que hizo la gente se va: lo que entregaron, sus notas y su progreso. Lo que preparaste se queda: los ajustes, los ficheros, las condiciones y las excepciones que concediste. Si una nota suya está bloqueada, no se quita nada y se te avisa. Elige **Empezar de nuevo** en el menú de la actividad: antes de hacerlo, Kampus dice qué se va y qué se queda.
+Una actividad puede empezar de nuevo, para otro grupo o después de una prueba. Lo que hizo la gente se va: lo que entregaron, sus notas y su progreso. Lo que preparaste se queda: los ajustes, los archivos, las condiciones y las excepciones que concediste. Si una nota suya está bloqueada, no se quita nada y se te avisa. Elige **Empezar de nuevo** en el menú de la actividad: antes de hacerlo, Kampus dice qué se va y qué se queda.
 
 ## La papelera
 
-Borrar un módulo de curso lo envía a la papelera del curso, en **Más › Papelera**, donde está 30 días. Desde ahí puedes restaurarlo al lugar donde estaba, mientras su sección siga existiendo. Pasados los 30 días Kampus lo elimina para siempre, con su fichero; si eliminarlo falla, se queda en la papelera con el motivo para que lo veas.
+Borrar un módulo de curso lo envía a la papelera del curso, en **Más › Papelera**, donde está 30 días. Desde ahí puedes restaurarlo al lugar donde estaba, mientras su sección siga existiendo. Pasados los 30 días Kampus lo elimina para siempre, con su archivo; si eliminarlo falla, se queda en la papelera con el motivo para que lo veas.
 
 ## Excepciones para una persona o un grupo
 

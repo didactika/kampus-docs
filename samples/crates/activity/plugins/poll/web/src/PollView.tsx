@@ -37,7 +37,7 @@
 import type { Schema } from "@kampus/sdk";
 import { type ActivityProps, EmptyState, requestI18n, serverApi } from "@kampus/web/host";
 
-import { PollCard } from "./PollCard";
+import { PollCard } from "./lazy";
 
 /** Reads the poll as the person sees it; one without its question yet says so. */
 export async function PollView({ module }: ActivityProps) {
