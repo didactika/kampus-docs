@@ -79,6 +79,7 @@ Course modules: activities and materials placed in the sections of a course.
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `activities.purge` | Remove the course modules whose time in the recycle bin ended | 3 | `30 3 * * *` UTC |
+| `activities.purge_visits` | Remove the visits to courses and activities each campus keeps no longer | 3 | `45 3 * * *` UTC |
 
 ## `records`
 
