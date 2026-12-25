@@ -11,11 +11,15 @@ La personalización cambia Kampus sin código. Todo se fija en un ámbito (la pl
 
 ## Los idiomas de tu campus
 
-**Administración › General › Idiomas** muestra todos los idiomas para los que Kampus tiene textos, con cuánto está traducido cada uno. Activa los que ofrece tu campus: las personas eligen entre ellos, al pie de cada página y en su cuenta, y en ellos se escriben textos como las notificaciones. Un texto que a un idioma todavía le falta se lee en inglés, que es la base y siempre queda instalado.
+**Administración › General › Idiomas y zona horaria** muestra todos los idiomas para los que Kampus tiene textos, con cuánto está traducido cada uno. Activa los que ofrece tu campus: las personas eligen entre ellos, al pie de cada página y en su cuenta, y en ellos se escriben textos como las notificaciones. Un texto que a un idioma todavía le falta se lee en inglés, que es la base y siempre queda instalado.
 
 El **Idioma predeterminado** es el de quien no ha elegido ninguno y cuyo navegador no solicita ninguno de los instalados. Para desinstalarlo, elige antes otro. Desinstalar un idioma no borra nada: instálalo de nuevo y todo lo escrito en él vuelve.
 
 Quien administra la plataforma fija en la misma página los idiomas de todos los campus, y puede bloquearlos; entonces el campus los ve sin poder cambiarlos. Los idiomas nuevos llegan con una versión nueva de Kampus.
+
+## La zona horaria de tu campus
+
+En la misma página eliges la **Zona horaria del campus**. Quien no ha elegido una en su perfil lee en ella las fechas y las horas, y lo que se cuenta por días, como las visitas a un curso, usa sus días. Mientras no elijas ninguna, la página lo dice: cada persona ve la hora de su dispositivo y los días se cuentan en UTC. Elígela antes de que empiecen tus cursos, porque las visitas ya contadas conservan el día que tenían. Quien administra la plataforma puede fijarla para todos los campus.
 
 ## Las palabras de tu campus
 

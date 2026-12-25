@@ -15,7 +15,7 @@ La pestaña **Participantes** de tu curso tiene todo sobre quién participa, en 
 
 | Pestaña | Qué haces ahí |
 | --- | --- |
-| **Personas** | Ver quién participa, con su estado y sus fechas. **Matricular personas** las busca por su nombre y las matricula, hasta una fecha si quieres. Elige una o varias para **Suspender**, **Activar** o **Dar de baja** |
+| **Personas** | Ver quién participa, con su estado, sus fechas y [cuándo entró por última vez](#cuándo-entró-cada-persona-por-última-vez). **Matricular personas** las busca por su nombre y las matricula, hasta una fecha si quieres. Elige una o varias para **Suspender**, **Activar** o **Dar de baja** |
 | **Formas de acceso** | Añadir, cambiar y desactivar las formas de entrar en el curso |
 | **Solicitudes** | **Aprobar** o **Rechazar** a quienes pidieron entrar. Dice cuántas esperan |
 | **Grupos** | Crear los grupos y los conjuntos de grupos, y decir quién pertenece a cada uno |
@@ -60,6 +60,12 @@ Desactívala, o elimínala, y el curso vuelve a ser solo para quienes participan
 ## Gestionar matrículas
 
 Usa **Suspender** con una matrícula y **Activar** después: mientras está suspendida la persona no participa y pierde el rol, y no se borra nada. **Editar** cambia su inicio y su fin, y **Dar de baja** la quita. Quitar una matrícula nunca borra las calificaciones ni el progreso de la persona, y solo retira lo que esa matrícula dio: un rol dado a mano, o por otra matrícula, se queda.
+
+## Cuándo entró cada persona por última vez
+
+**Última visita** dice cuándo abrió cada persona el curso, o algo de él, por última vez. Si dice que no hay ninguna registrada desde una fecha, Kampus cuenta las visitas desde ese día y la persona no ha entrado desde entonces; lo anterior no se sabe. Los invitados no dejan visitas.
+
+Lo ves si tienes `activities.visits.view`; los profesores lo tienen desde el principio, con o sin permiso de edición. En un curso con grupos separados ves solo a las personas de tus grupos, salvo que puedas ver todos. Los demás participantes nunca lo ven.
 
 ## Grupos
 

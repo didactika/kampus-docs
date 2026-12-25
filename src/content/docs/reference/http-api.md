@@ -525,6 +525,18 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 | `DELETE /calendar/subscriptions/{id}`<br/>Remove a subscription with its events | — | 204 — |
 | `POST /calendar/subscriptions/{id}/refresh`<br/>Read a subscription again now | — | 200 `Refreshed` |
 
+## `reports`
+
+Reports: those the modules offer, read a page at a time and put in a file.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `GET /reports/scopes/{scope}/exports`<br/>The files the caller asked for in a campus or a course, the latest first | — | 200 `ReportExport[]` |
+| `GET /reports/scopes/{scope}/reports`<br/>The reports the caller may read in a campus or a course, each with what it may be narrowed by and its columns | — | 200 `OfferedReports` |
+| `GET /reports/scopes/{scope}/reports/{code}`<br/>A page of a report as the caller may read it (query `limit`, `after`, and what the report takes among `search`, `from`, `to`, `days`, `group`, `activity` and `show`) | — | 200 `ReportPage` |
+| `POST /reports/scopes/{scope}/reports/{code}/exports`<br/>Ask for a report in a file, written in the background with what the caller may read then | `JSON` | 202 `ReportExport` |
+| `POST /reports/scopes/{scope}/reports/{code}/messages`<br/>Write the same to everybody a report tells of now, each in their own conversation with the caller; whoever they may not write to is left out and counted | `JSON` | 200 `WrittenToMany` |
+
 ## `privacy`
 
 Privacy: exports of personal data answered by each module, and the policies of a campus.

@@ -232,6 +232,20 @@ let page = ROSTER.page(actor, (&opened, &took), &asked, &page, services).await?;
 
 `Asked` holds what is searched: some words of the name, a group, and those who took part or those who did not. The page brings the people with the name they show, whether they are still in the course, how many are expected and how many took part. Whoever looks sees only the people whose work they may see, so there is nothing to filter afterwards. `ROSTER.missing(…)` gives everybody who has not taken part, and `Notify::notify_people(type_code, (campus, &people), &payload, cause)` tells them all the same in one statement, once for each cause. Do it from a job, not while somebody waits.
 
+With `taking_part` your type also says who took part to the [reports of the course](/teachers/reports/). Without it the report can only say who *opened* the activity, and says it with that word. When what counts is a row of a table of yours, name it:
+
+```rust
+const ANSWERED: TookPart = TookPart { table: "answer", account: "account_id", at: "answered_at", only: None };
+
+taking_part: Some(TakingPartDeclaration {
+    review: VIEW_ANSWERS,
+    take_part: ANSWER,
+    read: |ask| Box::pin(KEPT.took_part(&ANSWERED, ask)),
+}),
+```
+
+`review` and `take_part` are the same two permissions of the `Roster`, so the report says of each person what your page says. `only` keeps the rows with a value in a column, such as the work that was handed in and not the drafts.
+
 In the client, `usePagedRead` shows it [a page at a time](/plugin-developers/client/data/#long-lists). To give the list as a file, write each line with `kampus_common::text::csv::line`, which quotes what a spreadsheet would misread.
 
 ## The list of the activities

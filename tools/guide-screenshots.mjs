@@ -361,7 +361,9 @@ async function shoot(language, browser) {
       ['grader-report', 'teacher', `${at}/grades`],
       ['scales-and-letters', 'teacher', `${at}/grades?tab=scales`],
       ['progress', 'teacher', `${at}/progress`],
+      ['course-reports', 'teacher', `${at}/reports`],
       ['administration', 'manager', '/admin'],
+      ['campus-report', 'manager', '/admin/reports/users.monthly'],
       ['accounts', 'manager', '/admin/people?q=example.org'],
       [
         'deletion-request',
@@ -411,6 +413,7 @@ async function shoot(language, browser) {
       ],
       ['assignment', 'nora', assignment(), null, (page) => page.setViewportSize({ width: 1280, height: 1480 })],
       ['submissions', 'teacher', assignment('/submissions')],
+      ['report-participation', 'teacher', async () => `${at}/reports/progress.participation?activity=${(await assignment()()).split('/').pop()}`],
       ['grading-assignment', 'teacher', assignment(`/submissions?person=${people.iris.id}`)],
       [
         'grading-in-the-list',

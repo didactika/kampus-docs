@@ -13,14 +13,14 @@ Available since 0.1.0.
 
 | Tab | What is there |
 | --- | --- |
-| **General** | [Features, languages and terminology](/administrators/customisation/); [what people are told, and with which words](/administrators/notifications/); privacy: [requests, retention and legal holds](/administrators/deletion-and-holds/), and [policies](/administrators/policies/); [rules and packages](/administrators/customisation/#rules) |
+| **General** | [Features, languages, time zone and terminology](/administrators/customisation/); [what people are told, and with which words](/administrators/notifications/); privacy: [requests, retention and legal holds](/administrators/deletion-and-holds/), and [policies](/administrators/policies/); [rules and packages](/administrators/customisation/#rules) |
 | **People** | [Accounts](/administrators/accounts/) and system groups; the ways of joining and signing in; [roles and permissions](/administrators/roles-and-permissions/), and checking why a person may do something or not |
 | **Courses** | [Categories and courses](/administrators/categories-and-courses/), the [catalogue and custom fields](/administrators/customisation/), and how courses work |
 | **Grades** | [Scales, letters and how grades are shown](/administrators/grading/) |
 | **Plugins** | [What extends the campus](/administrators/plugins/): install a plugin, update it, disable it or remove it; and the settings of those that have any |
 | **Appearance** | [Theme, menus and page templates](/administrators/customisation/) |
 | **System** | [Background and scheduled tasks, and what could not be done](/administrators/settings-and-activity/#background-tasks), and the settings of the platform |
-| **Reports** | [The activity log](/administrators/settings-and-activity/#activity-log) |
+| **Reports** | [What the campus tells in figures](/administrators/reports/), and [the activity log](/administrators/settings-and-activity/#activity-log) |
 
 The settings of each part of Kampus are in the tab of what they are about: see [Settings](/administrators/settings-and-activity/). A course is not administered here but [in the course itself](/administrators/categories-and-courses/#where-it-is).
 
@@ -35,6 +35,6 @@ The **search**, over the tabs, finds pages by their name, and settings by their 
 - **What removes something** asks first, and says what is lost.
 - **What comes from above** says so. The value of the platform or of the campus holds until you set yours, unless it is locked.
 
-## Languages
+## Languages and time zone
 
-In **General › Languages** you install those that the site offers, and choose the one for whoever has not chosen any. Each says how much of it is translated; what is missing is shown in English.
+In **General › Languages and time zone** you install those that the site offers, and choose the one for whoever has not chosen any. Each says how much of it is translated; what is missing is shown in English. You also choose [the time zone of the campus](/administrators/customisation/#the-time-zone-of-your-campus).
