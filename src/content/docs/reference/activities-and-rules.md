@@ -68,6 +68,16 @@ Work people hand in, to be read and graded.
 | --- | --- | --- | --- | --- |
 | `activity_assignment` | Work people hand in, to be read and graded | activity | `copy`, `exceptions`, `submissions`, `grading`, `groups` | `about`: text up to 100000 characters<br/>`opens_at`: text up to undefined characters<br/>`due_at`: text up to undefined characters<br/>`cutoff_at`: text up to undefined characters<br/>`hand_in`: one of `files`, `text`, `both` (default `files`)<br/>`max_files`: a whole number from 1 to 50 (default `5`)<br/>`max_file_mb`: a whole number from 1 to 500 (default `50`)<br/>`file_kinds`: text up to 200 characters<br/>`max_words`: a whole number from 0 to 100000 (default `0`)<br/>`drafts`: yes or no (default `false`)<br/>`declaration`: yes or no (default `false`)<br/>`declaration_text`: text up to 2000 characters<br/>`max_grade`: text up to 1000 characters (default `100`)<br/>`pass_grade`: text up to 1000 characters |
 
+## `activity_choice`
+
+A question with options to choose from.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activity_choice` | A question with options to choose from | activity | `copy`, `exceptions`, `submissions`, `groups` | `about`: text up to 20000 characters<br/>`options`: text up to 100 characters (default ``)<br/>`several`: yes or no (default `false`)<br/>`change`: yes or no (default `true`)<br/>`show_left`: yes or no (default `true`)<br/>`opens_at`: text up to undefined characters<br/>`closes_at`: text up to undefined characters<br/>`results`: one of `never`, `after_answering`, `after_closing`, `always` (default `after_answering`)<br/>`named`: yes or no (default `false`) |
+
 ## `activity_folder`
 
 Files kept together in folders.

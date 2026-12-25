@@ -172,7 +172,7 @@ A state or a count, as a small pill tinted with the colour of its state, never w
 
 ### TextField
 
-A text field with its label above it, as Didactika's forms have it, so the label is always read and never covers the value. Its hint and its error sit under it and are tied to the field; an error from the server is shown until the person types. It is a real input, so it takes part in the form around it.
+A text field with its label above it, as Didactika's forms have it, so the label is always read and never covers the value. Its hint and its error sit under it and are tied to the field; an error from the server is shown until the person types. It is a real input, so it takes part in the form around it, and what is written in it before the page is alive is not lost.
 
 ```tsx
 <TextField label="Email" name="email" type="email" required />
@@ -270,7 +270,7 @@ One filter of a list: a small title and its values as chips with their counts, a
 
 ### ListToolbar
 
-The toolbar of a list, as Didactika's lists have it: a search that applies while the person types (after a short pause) and keeps the cursor where it is; right after it, the Filters button with the number of filters on, which opens the filters with a title and a reset; then the controls of the view; and the actions of the page at the end.
+The toolbar of a list, as Didactika's lists have it: a search that applies while the person types (after a short pause, or at once with Enter or on leaving the field) and keeps the cursor where it is; right after it, the Filters button with the number of filters on, which opens the filters with a title and a reset; then the controls of the view; and the actions of the page at the end.
 
 ```tsx
 <ListToolbar search={q} onSearch={setQ} searchLabel="Search courses" filters={…} />

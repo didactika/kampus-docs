@@ -272,6 +272,16 @@ Work people hand in, to be read and graded.
 | --- | --- |
 | `activity_assignment.work` | The work the person handed in, to grade it and to show how it was graded |
 
+## `activity_choice`
+
+A question with options to choose from.
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `activity_choice.answers` | What the person chose, to count it and to give them the place they asked for |
+
 ## `activity_folder`
 
 Files kept together in folders.
