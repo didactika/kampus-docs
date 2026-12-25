@@ -2,7 +2,7 @@
 title: Notifications
 description: Reading what Kampus tells you, choosing how it reaches you, and receiving it on your phone or browser.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 <!-- covers: setNotificationPreferences -->

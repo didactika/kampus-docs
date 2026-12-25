@@ -2,7 +2,7 @@
 title: Calificaciones y progreso
 description: Dónde ves tus calificaciones y tu progreso en un curso, y por qué algo puede no aparecer todavía.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 Disponible desde 0.1.0.

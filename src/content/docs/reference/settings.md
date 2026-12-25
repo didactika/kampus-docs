@@ -52,6 +52,7 @@ Terminology, feature flags, custom fields, layouts, menus and themes resolved th
 | `customise.page_sizes` | The sizes of page lists offer, separated by commas, when they set none of their own | text up to 60 characters (default `12, 24, 48, 96`) | `platform`, `campus` | `customise.layout.manage` | no |
 | `customise.languages` | The languages installed, separated by commas | text up to 500 characters (default `en`) | `platform`, `campus` | `customise.language.manage` | no |
 | `customise.default_language` | The language spoken to whoever has chosen none of the installed ones | text up to 16 characters (default `en`) | `platform`, `campus` | `customise.language.manage` | no |
+| `customise.time_zone` | The time zone of the campus: when its days start, and the one of whoever has chosen none | text up to undefined characters (default `UTC`) | `platform`, `campus` | `customise.language.manage` | no |
 
 ## `courses`
 
@@ -63,6 +64,14 @@ Categories, courses, sections, groups and group sets.
 | `courses.outline` | How the content of a course presents its sections and activities: an installed outline plugin | an installed plugin of the type `outline` (default `outline_sections`) | `platform`, `campus`, `category`, `course` | `courses.course.update` | no |
 | `courses.catalogue_view` | How the catalogue lays its courses out: as a grid of cards or as a list | one of `grid`, `list` (default `grid`) | `platform`, `tenant`, `campus`, `category` | `courses.category.manage` | no |
 | `courses.catalogue_size` | How many courses a page of the catalogue holds when the reader chooses none | a whole number from 1 to 500 (default `12`) | `platform`, `tenant`, `campus`, `category` | `courses.category.manage` | no |
+
+## `activities`
+
+Course modules: activities and materials placed in the sections of a course.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `activities.visit_retention_days` | How many days is kept who opened each course and activity, and when; 0 keeps it | a whole number from 0 to 3650 (default `365`) | `platform`, `campus` | `activities.module.manage` | no |
 
 ## `records`
 
@@ -98,6 +107,14 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | Setting | What it does | Accepts | Levels | Permission | Restart |
 | --- | --- | --- | --- | --- | --- |
 | `plugins.allow_unsigned` | Take packages nobody signed, for whoever develops plugins; nothing says who made them | yes or no (default `false`) | `platform`, `campus` | `plugins.manage` | no |
+
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `activity_assignment.campus_declaration` | What people accept when they declare that the work they hand in is their own | text up to 2000 characters | `platform`, `campus` | `activity_assignment.declaration.manage` | no |
 
 ## `activity_folder`
 

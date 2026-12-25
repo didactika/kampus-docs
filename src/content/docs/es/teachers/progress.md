@@ -2,7 +2,7 @@
 title: Progreso
 description: Qué pide cada actividad, cómo lo sigue Kampus y cómo decidir un estado a mano.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Disponible desde 0.1.0.

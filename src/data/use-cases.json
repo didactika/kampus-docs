@@ -677,6 +677,46 @@
         "Plugin developer"
       ],
       "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-067",
+      "name": "answerChoice",
+      "title": "Answer a choice",
+      "goal": "Say which option they want, or get a place in it",
+      "actors": [
+        "Student"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-068",
+      "name": "reviewChoice",
+      "title": "See who chose what",
+      "goal": "Know what each person chose, and settle what is missing",
+      "actors": [
+        "Teacher"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-080",
+      "name": "handInAssignment",
+      "title": "Hand in an assignment",
+      "goal": "Hand in their work before it is due, and know that it arrived",
+      "actors": [
+        "Student"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-081",
+      "name": "gradeAssignment",
+      "title": "Grade an assignment",
+      "goal": "Read what each person handed in, grade it and tell them how to improve",
+      "actors": [
+        "Teacher"
+      ],
+      "availableSince": "0.1.0"
     }
   ]
 }
