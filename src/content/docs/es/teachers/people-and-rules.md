@@ -2,7 +2,7 @@
 title: Personas, ajustes y reglas de tu curso
 description: Dar roles en tu curso, cambiar lo que un rol puede hacer en él, ver el curso como estudiante, sus ajustes, sus reglas y su historial.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 Disponible desde 0.1.0.
