@@ -42,7 +42,7 @@ En una lista de personas, **Escribirles** envía un mensaje a todas las que est�
 - Cada persona lo recibe de ti en su propia conversación, y puede responderte allí.
 - No se les dice que estaban en una lista, ni en cuál, ni quién más lo recibió. Tenlo en cuenta al escribir el mensaje.
 - Va a quienes están en la lista cuando lo envías. Si alguien no puede recibir mensajes tuyos, se te dice cuántos son, sin sus nombres.
-- Un mensaje llega a 500 personas como máximo, y puedes escribir a 1.000 en una hora.
+- Un mensaje llega a 500 personas como máximo: si la lista tiene más, la página lo dice y el botón espera a que la acotes. Puedes escribir a 1.000 en una hora.
 
 Necesitas `notify.message.many` en el curso. Los profesores y los gestores lo tienen desde el principio.
 

@@ -42,7 +42,7 @@ In a list of people, **Write to them** sends a message to everyone in it, for ex
 - Each person receives it from you in a conversation of their own, and can answer you there.
 - They are not told that they were in a list, nor which one, nor who else received it. Write the message with that in mind.
 - It goes to those who are in the list when you send it. If someone cannot receive messages from you, you are told how many, without their names.
-- A message reaches 500 people at most, and you can write to 1,000 within an hour.
+- A message reaches 500 people at most: when the list has more, the page says so and the button waits until you narrow it. You can write to 1,000 within an hour.
 
 You need `notify.message.many` in the course. Teachers and managers hold it from the start.
 
