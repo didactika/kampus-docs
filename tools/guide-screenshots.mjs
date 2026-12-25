@@ -128,8 +128,14 @@ const PEOPLE = [
   ['omar', 'Omar', 'Haddad'],
 ];
 
-/** The texts of the client in a language, by key. */
-const textsOf = (language) => JSON.parse(fs.readFileSync(path.resolve(env.KAMPUS_REPO_DIR ?? '../kampus', `web/src/i18n/strings/${language}.json`), 'utf8'));
+/** The texts of the client and of its assignments in a language, by key. */
+const textsOf = (language) =>
+  Object.assign(
+    {},
+    ...[`web/src/i18n/strings/${language}.json`, `crates/activity/plugins/assignment/web/strings/${language}.json`].map((file) =>
+      JSON.parse(fs.readFileSync(path.resolve(env.KAMPUS_REPO_DIR ?? '../kampus', file), 'utf8')),
+    ),
+  );
 
 /** The API as somebody signed in; an answer that is not good stops the run unless `loose`, and one that restarts is waited for. */
 async function signIn(name, password) {
@@ -406,6 +412,30 @@ async function shoot(language, browser) {
       ['assignment', 'nora', assignment(), null, (page) => page.setViewportSize({ width: 1280, height: 1480 })],
       ['submissions', 'teacher', assignment('/submissions')],
       ['grading-assignment', 'teacher', assignment(`/submissions?person=${people.iris.id}`)],
+      [
+        'grading-in-the-list',
+        'teacher',
+        assignment('/submissions'),
+        null,
+        async (page) => {
+          await button(page, t('activity_assignment.quick')).click();
+          const grades = page.locator('input[data-quick-grade]');
+          for (const [at, grade] of [[1, '7'], [2, language === 'es' ? '9,5' : '9.5']]) await grades.nth(at).fill(grade);
+        },
+      ],
+      [
+        'grades-sheet',
+        'teacher',
+        assignment('/submissions'),
+        null,
+        async (page) => {
+          await button(page, t('activity_assignment.more')).click();
+          await page.getByRole('menuitem', { name: t('activity_assignment.sheet.in') }).click();
+          const lines = [['iris', '9'], ['nora', '6.5'], ['omar', ''], ['tomas', '7']].map(([who, grade]) => `${people[who].id};${grade}`);
+          await page.locator('[role=dialog] input[type=file]').setInputFiles({ name: 'grades.csv', mimeType: 'text/csv', buffer: Buffer.from(['id;grade', ...lines].join('\n')) });
+          await page.locator('[role=dialog] table').waitFor();
+        },
+      ],
     ];
     fs.mkdirSync(path.join(output, language), { recursive: true });
     for (const [name, who, address, before, act] of shots) {
