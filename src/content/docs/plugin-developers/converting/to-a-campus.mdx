@@ -34,7 +34,7 @@ What `convert --installable` writes is what a package declares, and not yet a pa
 
 1. Read in the report what an installable plugin does another way. It has no operations in the API, no notifications of its own and no cache; its schedules are in UTC.
 2. Check the capabilities in the manifest. An administrator reads each one with its reason, and accepts all or none: ask only for what the plugin uses, and say why in plain words.
-3. Start a plugin of the same type and name, and put the manifest and the texts of the conversion in place of its own.
+3. With the [kit](/plugin-developers/installable/start/), start a plugin of the same type and name, and put the manifest and the texts of the conversion in place of its own.
 
    ```bash
    kampus plugin new local loans
@@ -62,10 +62,6 @@ What `convert --installable` writes is what a package declares, and not yet a pa
    ```
 
 </Steps>
-
-:::note[Status]
-The command `kampus plugin` arrives with the kit to write installable plugins.
-:::
 
 ### Upload it
 

@@ -34,7 +34,7 @@ Lo que escribe `convert --installable` es lo que declara un paquete, y todavía 
 
 1. Lee en el informe lo que un plugin instalable hace de otra manera. No tiene operaciones en la API, notificaciones propias ni caché; sus horarios están en UTC.
 2. Comprueba las capacidades del manifiesto. Un administrador lee cada una con su motivo, y las acepta todas o ninguna: pide solo lo que el plugin usa, y di por qué con palabras sencillas.
-3. Empieza un plugin del mismo tipo y nombre, y pon el manifiesto y los textos de la conversión en lugar de los suyos.
+3. Con el [kit](/es/plugin-developers/installable/start/), empieza un plugin del mismo tipo y nombre, y pon el manifiesto y los textos de la conversión en lugar de los suyos.
 
    ```bash
    kampus plugin new local loans
@@ -62,10 +62,6 @@ Lo que escribe `convert --installable` es lo que declara un paquete, y todavía 
    ```
 
 </Steps>
-
-:::note[Estado]
-La orden `kampus plugin` llega con el kit para escribir plugins instalables.
-:::
 
 ### Súbelo
 

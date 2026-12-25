@@ -6,6 +6,7 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- Converting a plugin: the functions that the converter writes are also to be read against the original, and why some stop, in English and Spanish.
 - The guides follow the way through the client: the bar, My courses, the tabs and the index of a course, the edit mode on the page of the course, the settings of an activity in the activity and the administration in tabs, in English and Spanish.
 - For plugin developers: the pages of its own of a type of activity, and what the host gives of the courses and the dates of a person.
 - New guide for teachers of folders, links and labels, and how a file is offered; those of learners and administrators tell how a folder is taken whole, how a link opens and which sites a campus lets in its pages, in English and Spanish. Starting an activity again is told with its button.
