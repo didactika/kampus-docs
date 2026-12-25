@@ -175,6 +175,7 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | `notify.defaults.manage` | write | `configuration` | campus | `campus_administrator`, `platform_administrator` |
 | `notify.message.attach` | write | `spam` | campus | `authenticated_user`, `campus_administrator`, `platform_administrator` |
 | `notify.message.anyone` | write | `spam` | campus | `campus_administrator`, `platform_administrator` |
+| `notify.message.many` | write | `spam` | course | `campus_administrator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
 
 ## `calendar`
 
@@ -184,6 +185,14 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 | --- | --- | --- | --- | --- |
 | `calendar.view` | read | — | course | `campus_administrator`, `learner`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
 | `calendar.manage` | write | — | course | `campus_administrator`, `manager`, `platform_administrator`, `teacher` |
+
+## `reports`
+
+Reports: those the modules offer, read a page at a time and put in a file.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `reports.export` | read | `personal_data` | course | `campus_administrator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
 
 ## `privacy`
 

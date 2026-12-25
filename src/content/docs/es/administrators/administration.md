@@ -13,14 +13,14 @@ Disponible desde 0.1.0.
 
 | Pestaña | Qué hay |
 | --- | --- |
-| **General** | [Funcionalidades, idiomas y terminología](/es/administrators/customisation/); [qué se comunica a las personas, y con qué palabras](/es/administrators/notifications/); privacidad: [solicitudes, conservación y retenciones legales](/es/administrators/deletion-and-holds/), y [políticas](/es/administrators/policies/); [reglas y paquetes](/es/administrators/customisation/#reglas) |
+| **General** | [Funcionalidades, idiomas, zona horaria y terminología](/es/administrators/customisation/); [qué se comunica a las personas, y con qué palabras](/es/administrators/notifications/); privacidad: [solicitudes, conservación y retenciones legales](/es/administrators/deletion-and-holds/), y [políticas](/es/administrators/policies/); [reglas y paquetes](/es/administrators/customisation/#reglas) |
 | **Personas** | [Cuentas](/es/administrators/accounts/) y grupos del sistema; las formas de registrarse e iniciar sesión; [roles y permisos](/es/administrators/roles-and-permissions/), y comprobar por qué una persona puede hacer algo o no |
 | **Cursos** | [Categorías y cursos](/es/administrators/categories-and-courses/), el [catálogo y los campos personalizados](/es/administrators/customisation/), y cómo funcionan los cursos |
 | **Calificaciones** | [Escalas, letras y cómo se muestran las calificaciones](/es/administrators/grading/) |
 | **Plugins** | [Lo que amplía el campus](/es/administrators/plugins/): instalar un plugin, actualizarlo, deshabilitarlo o quitarlo; y los ajustes de los que tienen alguno |
 | **Apariencia** | [Tema, menús y plantillas de página](/es/administrators/customisation/) |
 | **Sistema** | [Tareas en segundo plano y programadas, y lo que no se pudo realizar](/es/administrators/settings-and-activity/#tareas-en-segundo-plano), y los ajustes de la plataforma |
-| **Informes** | [El registro de actividad](/es/administrators/settings-and-activity/#registro-de-actividad) |
+| **Informes** | [Lo que el campus cuenta en cifras](/es/administrators/reports/), y [el registro de actividad](/es/administrators/settings-and-activity/#registro-de-actividad) |
 
 Los ajustes de cada parte de Kampus están en la pestaña de aquello de lo que tratan: mira [Ajustes](/es/administrators/settings-and-activity/). Un curso no se administra aquí, sino [en el propio curso](/es/administrators/categories-and-courses/#dónde-está).
 
@@ -35,6 +35,6 @@ El **buscador**, sobre las pestañas, encuentra páginas por su nombre, y ajuste
 - **Lo que elimina algo** pregunta antes, y dice qué se pierde.
 - **Lo que viene de arriba** lo dice. El valor de la plataforma o del campus vale hasta que pongas el tuyo, salvo que esté bloqueado.
 
-## Idiomas
+## Idiomas y zona horaria
 
-En **General › Idiomas** instalas los que ofrece el sitio, y eliges el de quien no ha elegido ninguno. Cada uno dice cuánto está traducido; lo que falta se muestra en inglés.
+En **General › Idiomas y zona horaria** instalas los que ofrece el sitio, y eliges el de quien no ha elegido ninguno. Cada uno dice cuánto está traducido; lo que falta se muestra en inglés. También eliges [la zona horaria del campus](/es/administrators/customisation/#la-zona-horaria-de-tu-campus).
