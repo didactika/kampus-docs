@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-<!-- covers: readReport, exportReport -->
+<!-- covers: readReport, exportReport, writeToReport -->
 
 Disponible desde la versión 0.1.0.
 
@@ -28,6 +28,10 @@ Encima de cada lista la acotas: por un nombre, entre dos días o por los días q
 - Una persona **ha estado en el campus** cuando lo usa con su sesión abierta, no solo cuando la inicia. Crear o importar una cuenta no cuenta.
 - De una persona de la que no se registró nada, el informe dice **Sin datos desde** una fecha. No sabe qué pasó antes.
 - Lo que se creó y se borró después sigue contando en el mes en que se creó, y un mes en el que no pasó nada está en la lista.
+
+## Escribirles
+
+Desde **Quién no ha entrado**, **Escribirles** envía un mensaje a todas las personas de la lista, a cada una en su propia conversación y sin decirles en qué lista están. Llega a 500 personas como máximo, así que acota antes una lista más larga. Necesitas `notify.message.many`, que los gestores tienen desde el principio. Lo demás es como [en un curso](/es/teachers/reports/#escribirles).
 
 ## En un archivo
 

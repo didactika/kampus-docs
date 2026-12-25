@@ -39,8 +39,9 @@ Cada sección de tu curso contiene **módulos de curso**: las actividades que la
 | Etiqueta | Un texto entre las actividades, que se lee en el contenido del curso |
 | Tarea | Un trabajo que se entrega en archivos o como texto, y que tú calificas |
 | Consulta | Una pregunta con opciones, con plazas o sin ellas, y quién eligió qué |
+| Encuesta | Varias preguntas, con nombre o sin él, y lo que suman las respuestas |
 
-[Carpetas, enlaces y etiquetas](/es/teachers/materials/), [tareas](/es/teachers/assignments/) y [consultas](/es/teachers/choices/) explican lo particular de cada uno.
+[Carpetas, enlaces y etiquetas](/es/teachers/materials/), [tareas](/es/teachers/assignments/), [consultas](/es/teachers/choices/) y [encuestas](/es/teachers/surveys/) explican lo particular de cada uno.
 
 Para poner una imagen o un archivo en una página, pulsa su botón en la barra del editor, o arrástralo o pégalo donde lo quieras. Una imagen se ve en su sitio, y cualquier otro archivo como un enlace con su nombre. Describe cada imagen cuando el editor lo pida, para quien no la ve. Quien puede abrir la página puede abrir lo que tiene dentro, y nadie más.
 

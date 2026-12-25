@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-<!-- covers: readReport, exportReport -->
+<!-- covers: readReport, exportReport, writeToReport -->
 
 Available since 0.1.0.
 
@@ -28,6 +28,10 @@ You narrow each one over its list: by a name, between two days, or by how many d
 - A person **has been on the campus** when they use it with their session open, not only when they sign in. Creating or importing an account does not count.
 - Of a person of whom nothing was recorded, the report says **No data since** a date. It does not know what happened before.
 - What was made and deleted since still counts in the month it was made, and a month in which nothing happened is in the list.
+
+## Writing to them
+
+From **Who has not signed in**, **Write to them** sends one message to everyone in the list, each in a conversation of their own and without telling them which list they are in. It reaches 500 people at most, so narrow a longer list first. You need `notify.message.many`, which managers hold from the start. The rest is as [in a course](/teachers/reports/#writing-to-them).
 
 ## In a file
 

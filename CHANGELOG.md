@@ -6,6 +6,7 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- New guides of surveys: for teachers, the questions, those asked only to some, answers without names, the results and the reminders; for learners, how to answer one and what is kept of them, in English and Spanish.
 - The Spanish guides call a file *archivo* everywhere, as the client does.
 - Converting a plugin: the functions that the converter writes are also to be read against the original, and why some stop, in English and Spanish.
 - For plugin developers: what works in the browser of a type of activity comes with `next/dynamic`, as the poll of the tutorial does now; what a type hears when its settings change, and the texts of what it refuses.

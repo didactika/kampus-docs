@@ -307,3 +307,13 @@ Files kept together in folders.
 | Area | What it holds | Largest file | Types | Permission to upload |
 | --- | --- | --- | --- | --- |
 | `activity_folder.files` | The files of a folder | 100 MB | `*/*` | `activity_folder.files.manage` |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `activity_survey.responses` | What the person answered with their name and which surveys they took part in, to know what a group thinks and who is missing |

@@ -238,3 +238,14 @@ A question with options to choose from.
 | --- | --- | --- | --- | --- | --- |
 | `activity_choice.answered` | 1 | Somebody chose in a choice, or changed what they had chosen | `module`, `course`, `account`, `options` | `account`, `options` | no |
 | `activity_choice.withdrawn` | 1 | What somebody chose in a choice was taken away | `module`, `course`, `account`, `options` | `account`, `options` | no |
+
+## `activity_survey`
+
+Questions to a group of people, with a name or without one.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `activity_survey.answered` | 1 | Somebody answered a survey, or changed what they had answered | `module`, `course`, `account` | `account` | no |
+| `activity_survey.response_deleted` | 1 | A response of a survey was taken away | `module`, `course`, `response` | — | yes |
+| `activity_survey.questions_changed` | 1 | The questions of a survey changed | `module`, `course`, `version` | — | no |
+| `activity_survey.reminded` | 1 | Those who had not answered a survey were reminded | `module`, `course` | — | yes |
