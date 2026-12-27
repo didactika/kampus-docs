@@ -73,4 +73,10 @@ You see it if you have `activities.visits.view`; teachers have it from the start
 
 In **Groups**, **Create a group** and drag people onto it, or choose **Add people** in the group: find them by name, tick as many as you need and add them together. A group with many members shows the first ones, and **Show all** the rest. **Create a set of groups** gathers several to organise an activity, such as the teams of a project. Only people who take part in the course can be in its groups. [Your course](/teachers/your-course/#groups) explains who sees each one.
 
+The menu of each group and of each set, in its card, changes or deletes it:
+
+- **Change the group** gives it another name, says what it is for, and decides **Who sees the group and its members**: everyone in the course, only its members, each member without the others, or only those who manage the groups. An activity can be done in groups only with those that everyone or their members see.
+- **Delete the group** asks first. Its members stay in the course, and so do their work and their grades. The exceptions they had through the group are deleted with it, and nobody will meet an [access condition](/teachers/activities/#restricting-access) that asks for that group: change those conditions first.
+- **Delete the set** leaves its groups as they are.
+
 While people take part in a published course it cannot go back to draft.

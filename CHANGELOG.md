@@ -6,6 +6,7 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 
 ### Changed
 
+- The guide of enrolling people tells how the groups and the sets of a course are changed and deleted, and what goes with them, in English and Spanish.
 - New guides of surveys: for teachers, the questions, those asked only to some, answers without names, the results and the reminders; for learners, how to answer one and what is kept of them, in English and Spanish.
 - The Spanish guides call a file *archivo* everywhere, as the client does.
 - Converting a plugin: the functions that the converter writes are also to be read against the original, and why some stop, in English and Spanish.
