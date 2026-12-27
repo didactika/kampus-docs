@@ -292,6 +292,8 @@ Categories, courses, sections, groups and group sets.
 | `GET /courses/courses/{id}/sections`<br/>The sections of a course the caller sees, depth first | — | 200 `Section[]` |
 | `POST /courses/courses/{id}/sections`<br/>Add a section under a parent and at a place among its siblings | `JSON` | 201 `Section` |
 | `PUT /courses/courses/{id}/state`<br/>Publish, take back to draft, archive, unarchive or schedule deletion | `JSON` | 200 `Course` |
+| `DELETE /courses/group-sets/{id}`<br/>Delete a group set; its groups stay | — | 204 — |
+| `PUT /courses/group-sets/{id}`<br/>Give a group set another name and code | `JSON` | 200 `GroupSet` |
 | `DELETE /courses/group-sets/{id}/groups/{group}`<br/>Take a group out of a set | — | 204 — |
 | `PUT /courses/group-sets/{id}/groups/{group}`<br/>Put a group of the same course in a set | — | 204 — |
 | `DELETE /courses/groups/{id}`<br/>Delete a group | — | 204 — |
@@ -604,6 +606,7 @@ Work people hand in, to be read and graded.
 | `POST /activity_assignment/assignments/{id}/submissions/sheet`<br/>What a sheet of grades would change, by its columns `id` and `grade`; nothing changes until those grades are given | `JSON` | 200 `ActivityAssignmentPreview` |
 | `GET /activity_assignment/assignments/{id}/submissions/{work}`<br/>The work of a person with its grade and what happened to it; a draft they may still change is not shown | — | 200 `ActivityAssignmentReviewing` |
 | `GET /activity_assignment/assignments/{id}/submissions/{work}/around`<br/>What comes before and after the work of a person in the list, to go through it one by one (query `search`, `group`, `standing`, `order`) | — | 200 `ActivityAssignmentAround` |
+| `PUT /activity_assignment/assignments/{id}/submissions/{work}/dates`<br/>Give a person other dates than the assignment, close it for them, or leave them those of the assignment again (`If-Match` with the version of their dates, 0 without any) | `JSON` | 200 `ActivityAssignmentReviewing` |
 | `PUT /activity_assignment/assignments/{id}/submissions/{work}/grade`<br/>Grade the work of a person and say something of it, or take the grade away with nothing (`If-Match` with the version of the grade, 0 for the first) | `JSON` | 200 `ActivityAssignmentReviewing` |
 | `POST /activity_assignment/assignments/{id}/submissions/{work}/return`<br/>Give work back to its author, who may go on with it and hand it in again | `JSON` | 200 `ActivityAssignmentReviewing` |
 | `PUT /activity_assignment/assignments/{id}/work`<br/>Save the work of the caller and, when they say so or the assignment has no drafts, hand it in (`If-Match` with the version of their work, 0 for the first) | `JSON` | 200 `ActivityAssignmentAssignment` |

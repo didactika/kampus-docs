@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-<!-- covers: readReport, exportReport, writeToReport -->
+<!-- covers: readReport, exportReport, writeToReport, scheduleReport -->
 
 Disponible desde la versión 0.1.0.
 
@@ -38,6 +38,10 @@ Desde **Quién no ha entrado**, **Escribirles** envía un mensaje a todas las pe
 **Exportar** prepara la lista entera, tal como la has acotado, para una hoja de cálculo. Aparece debajo del informe cuando está lista, solo tú puedes descargarla y se elimina al cabo de una semana. Necesitas `reports.export`, que los gestores tienen desde el principio.
 
 Un archivo con personas contiene datos personales: no lo guardes más tiempo del que lo necesites. En Kampus se elimina solo; en tu ordenador, no.
+
+## Cada semana o cada mes
+
+**Enviar por correo** hace que un informe llegue solo cada lunes o el primer día de cada mes, a ti y a quien más pueda leerlo, cada persona con un archivo de lo que puede ver. Cómo funciona, y cómo detenerlo, se cuenta en [los informes de un curso](/es/teachers/reports/#recibirlo-cada-semana-o-cada-mes).
 
 ## Cuánto se conservan las visitas
 

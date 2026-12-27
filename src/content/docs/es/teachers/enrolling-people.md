@@ -71,4 +71,10 @@ Lo ves si tienes `activities.visits.view`; los profesores lo tienen desde el pri
 
 En **Grupos**, elige **Crear un grupo** y arrastra personas sobre él, o elige **Añadir personas** en el grupo: búscalas por su nombre, marca todas las que necesites y añádelas juntas. Un grupo con muchos miembros muestra los primeros, y **Mostrar** los demás. **Crear un conjunto de grupos** reúne varios para organizar una actividad, como los equipos de un proyecto. Solo las personas que participan en el curso pueden estar en sus grupos. [Tu curso](/es/teachers/your-course/#grupos) explica quién ve cada uno.
 
+El menú de cada grupo y de cada conjunto, en su tarjeta, sirve para cambiarlo o eliminarlo:
+
+- **Cambiar el grupo** le da otro nombre, dice para qué es y decide **Quién ve el grupo y a sus miembros**: todas las personas del curso, solo sus miembros, cada miembro sin ver a los demás, o solo quienes gestionan los grupos. Una actividad solo se hace en grupos con los que ven todos o sus miembros.
+- **Eliminar el grupo** pregunta antes. Sus miembros siguen en el curso, con sus trabajos y sus calificaciones. Su conversación, sus eventos del calendario, su clave de acceso y sus excepciones se eliminan con él, y nadie cumplirá una [condición de acceso](/es/teachers/activities/#restringir-el-acceso) que pida ese grupo: cambia antes esas condiciones. Un grupo cuyos miembros hicieron trabajos juntos no se puede eliminar, para que nada de ello se pierda.
+- **Eliminar el conjunto** deja sus grupos como están.
+
 Mientras haya participantes en un curso publicado no puede volver a borrador.

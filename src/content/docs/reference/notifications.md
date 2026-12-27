@@ -61,6 +61,18 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | --- | --- | --- | --- |
 | `plugins.disabled_by_failures` | A plugin was disabled because it kept failing | `inbox`, `email` | no |
 
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+| Type | What it tells | Channels | Required |
+| --- | --- | --- | --- |
+| `activity_assignment.work_handed_in` | Somebody handed in work that you grade | — | no |
+| `activity_assignment.work_returned` | Your work was given back | `inbox`, `email` | no |
+| `activity_assignment.work_commented` | Your work has new comments | `inbox` | no |
+| `activity_assignment.dates_given` | You have other dates in an assignment | `inbox` | no |
+| `activity_assignment.due_soon` | An assignment you have not handed in is due soon | `inbox` | no |
+
 ## `activity_survey`
 
 Questions to a group of people, with a name or without one.

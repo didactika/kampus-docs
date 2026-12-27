@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-<!-- covers: readReport, exportReport, writeToReport -->
+<!-- covers: readReport, exportReport, writeToReport, scheduleReport -->
 
 Available since 0.1.0.
 
@@ -51,6 +51,21 @@ You need `notify.message.many` in the course. Teachers and managers hold it from
 **Export** prepares a file with the whole list as you have narrowed it, to open in a spreadsheet. A long one takes a while: you can leave the page and come back. It appears below, in **Files**, and only you can download it, for a week and while you may still read the report. It holds what you may read at the moment it is written, with the times of the campus.
 
 You need `reports.export`, which teachers and managers hold from the start. You may have five files being prepared at once.
+
+## Receiving it each week or month
+
+**Send by email** has the report arrive on its own. Narrow it as you want it, press the button, say how often and choose who receives it, yourself or others:
+
+![Sending a report each week: how often, and the people who receive it](../../../assets/guides/en/report-schedule.png)
+
+- **Each Monday** it tells of the week before; **on the first of each month**, of the month before. It goes at six in the morning, in the time of the campus.
+- You find only people who may read the report and take it to a file. Up to fifty can receive it.
+- Each one receives a file of their own, with what **they** may see, and an email with the way to it. The email carries no names and no figures, and the file is removed after a week.
+- If someone may no longer read the report, they receive nothing and you are told who. If it is you, it stops.
+
+What you have arranged is under the report, in **Sent by email**, where you change it or stop it. Only you see it, and you can have twenty.
+
+You need `reports.export`.
 
 ## What you cannot do yet
 
