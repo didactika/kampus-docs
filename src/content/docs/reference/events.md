@@ -239,6 +239,18 @@ A question with options to choose from.
 | `activity_choice.answered` | 1 | Somebody chose in a choice, or changed what they had chosen | `module`, `course`, `account`, `options` | `account`, `options` | no |
 | `activity_choice.withdrawn` | 1 | What somebody chose in a choice was taken away | `module`, `course`, `account`, `options` | `account`, `options` | no |
 
+## `activity_forum`
+
+Discussions of the people of a course.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `activity_forum.message_written` | 1 | Somebody wrote a message in a forum | `module`, `course`, `discussion`, `message`, `account` | `account` | no |
+| `activity_forum.message_edited` | 1 | A message of a forum changed | `module`, `course`, `discussion`, `message`, `account` | `account` | yes |
+| `activity_forum.message_deleted` | 1 | A message of a forum was deleted | `module`, `course`, `discussion`, `message`, `account` | `account` | yes |
+| `activity_forum.discussion_deleted` | 1 | A discussion of a forum was deleted with its messages | `module`, `course`, `discussion`, `account` | `account` | yes |
+| `activity_forum.discussion_changed` | 1 | A discussion of a forum was put first, closed or opened again | `module`, `course`, `discussion`, `pinned`, `closed` | — | yes |
+
 ## `activity_survey`
 
 Questions to a group of people, with a name or without one.

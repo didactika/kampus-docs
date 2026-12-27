@@ -729,6 +729,46 @@
       "availableSince": "0.1.0"
     },
     {
+      "id": "UC-072",
+      "name": "readForum",
+      "title": "Read a forum",
+      "goal": "Find what is new and what was said about something",
+      "actors": [
+        "Student"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-073",
+      "name": "startDiscussion",
+      "title": "Start a discussion",
+      "goal": "Ask or tell something to the course, or to a group",
+      "actors": [
+        "Student"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-074",
+      "name": "answerDiscussion",
+      "title": "Answer in a discussion",
+      "goal": "Say something about what others said",
+      "actors": [
+        "Student"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-075",
+      "name": "keepForumInOrder",
+      "title": "Keep a forum in order",
+      "goal": "Have what matters first, and nothing that should not be there",
+      "actors": [
+        "Teacher"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
       "id": "UC-080",
       "name": "handInAssignment",
       "title": "Hand in an assignment",
@@ -775,6 +815,17 @@
       "name": "writeToReport",
       "title": "Write to the people of a report",
       "goal": "Reach at once those who have not come in, or have not handed in their work",
+      "actors": [
+        "Teacher",
+        "Manager"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-103",
+      "name": "scheduleReport",
+      "title": "Send a report by email each week or month",
+      "goal": "Have a report arrive on its own, for oneself and for whoever else follows it",
       "actors": [
         "Teacher",
         "Manager"
