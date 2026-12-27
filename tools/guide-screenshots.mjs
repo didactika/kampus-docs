@@ -128,11 +128,11 @@ const PEOPLE = [
   ['omar', 'Omar', 'Haddad'],
 ];
 
-/** The texts of the client and of its assignments in a language, by key. */
+/** The texts of the client, of its reports and of its assignments in a language, by key. */
 const textsOf = (language) =>
   Object.assign(
     {},
-    ...[`web/src/i18n/strings/${language}.json`, `crates/activity/plugins/assignment/web/strings/${language}.json`].map((file) =>
+    ...[`web/src/i18n/strings/${language}.json`, `crates/reports/web/strings/${language}.json`, `crates/activity/plugins/assignment/web/strings/${language}.json`].map((file) =>
       JSON.parse(fs.readFileSync(path.resolve(env.KAMPUS_REPO_DIR ?? '../kampus', file), 'utf8')),
     ),
   );
@@ -415,6 +415,21 @@ async function shoot(language, browser) {
       ['submissions', 'teacher', assignment('/submissions')],
       ['report-participation', 'teacher', async () => `${at}/reports/progress.participation?activity=${(await assignment()()).split('/').pop()}`],
       ['grading-assignment', 'teacher', assignment(`/submissions?person=${people.iris.id}`)],
+      [
+        'report-schedule',
+        'teacher',
+        `${at}/reports/progress.completion`,
+        null,
+        async (page) => {
+          await button(page, t('reports.schedule')).click();
+          const dialog = page.getByRole('dialog', { name: t('reports.schedule') });
+          for (const { id } of [people.teacher, people.manager]) {
+            const found = dialog.getByRole('list', { name: t('people.found') });
+            const [, given, family] = PEOPLE.find(([key]) => people[key].id === id);
+            await found.getByRole('button', { name: `${given} ${family}` }).click();
+          }
+        },
+      ],
       [
         'grading-in-the-list',
         'teacher',

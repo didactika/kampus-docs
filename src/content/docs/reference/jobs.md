@@ -122,11 +122,12 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 
 ## `reports`
 
-Reports: those the modules offer, read a page at a time and put in a file.
+Reports: those the modules offer, read a page at a time, put in a file and sent by email.
 
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `reports.export` | Write the files of the reports that were asked for | 3 | `*/5 * * * *` UTC |
+| `reports.send` | Begin to send the reports that are due | 3 | `*/15 * * * *` UTC |
 | `reports.export_expire` | Remove the files of reports whose week ended | 3 | `15 5 * * *` UTC |
 
 ## `privacy`
@@ -146,6 +147,14 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | Job | What it does | Attempts | Schedule |
 | --- | --- | --- | --- |
 | `plugins.purge` | Forget the failures of plugins that are old | 3 | `20 3 * * *` UTC |
+
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+| Job | What it does | Attempts | Schedule |
+| --- | --- | --- | --- |
+| `activity_assignment.tell_due_soon` | Tell those who have not handed in an assignment that is due soon | 3 | `20 * * * *` UTC |
 
 ## `activity_survey`
 

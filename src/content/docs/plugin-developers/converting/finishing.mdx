@@ -63,7 +63,7 @@ What waits is read from the plugin itself: when you write a function, it goes ou
 Each function that waits has two places with what you need:
 
 - **Its documentation**, in the plugin: what it does, what is left step by step, and the line of the original where the converter stopped.
-- **Its package**, in `work/<file>/<function>.json`: the original code, the tests of the original that called it, the tables with their old and new names, what each thing of Moodle is in Kampus, the functions it can call and the tests that are expected.
+- **Its package**, in `work/<file>/<function>.json`: the original code with the constants it used and who called it, the tests of the original that called it, the tables, texts, permissions and settings with their old and new names, what each thing of Moodle is in Kampus and how it is called, the functions of the plugin it can call, how a test with a database is written and the tests that are expected.
 
 <Steps>
 
@@ -76,9 +76,14 @@ Each function that waits has two places with what you need:
 
 Rules that save time:
 
+- What Kampus has no equal for is not imitated. Leave it out and say so in the documentation of the function. If nothing is left to do, take the function out with the calls to it: `finish` counts it as done.
 - Ask for the permission in the function, and not where it is called.
 - Changes that go together go in one transaction, with the event that tells them.
 - Never read the tables of another module: ask its service.
+- If you need something more of Kampus, such as its files, add its line to `Cargo.toml` and to `version.toml`. The package lists the lines, in `may_need`.
+- To see how something of Kampus is called, ask the converter by the name of a type or of a function: `moodle2kampus offers Records set_grades`.
+- A secret, such as the password of a server, is not a setting: settings are not encrypted. The package says so where the original read one.
+- What works out a value is tested in `tests/unit`. What reads the database is tested in `tests/integration`, which has a first test with a whole site; the `rust` service of the compose file brings its database.
 - What the original did through a page or a form, an operation does now. See [HTTP](/plugin-developers/apis/http/).
 
 ## Write them with an assistant
@@ -92,7 +97,7 @@ moodle2kampus finish crates/local/plugins/loans --work dist/loans/work \
 
 The command is any program that reads a package from its standard input and answers a [unified diff](https://www.gnu.org/software/diffutils/manual/html_node/Unified-Format.html). Kampus knows none of them and needs no account of any: what connects yours is a small script.
 
-For each function, the answer has to build without warnings, pass every test, bring a new one and silence no check. If something fails, the plugin is put back as it was and the assistant is asked again, with the reason. When the attempts end, the function keeps waiting, and its last answer is beside its package, in `<function>.refused.txt`.
+For each function, the answer has to build without warnings, pass every test, bring a new one and silence no check. It may also take a function out when nothing of it is left to do in Kampus. If something fails, the plugin is put back as it was and the assistant is asked again, with the reason. When the attempts end, the function keeps waiting, and its last answer is beside its package, in `<function>.refused.txt`.
 
 | Option | What it is for |
 | --- | --- |

@@ -7,9 +7,11 @@ All notable changes to the Kampus documentation are recorded here, following [Ke
 ### Changed
 
 - The guides of activities, grades and progress tell what a teacher reads and changes in a course of separate groups, in English and Spanish; and for plugin developers, a miniature is asked for with the type of its file.
+- New guides of forums: for teachers, what each kind is for, groups, limits and how the discussions are kept in order; for learners, how to find what is new, start a discussion and answer, in English and Spanish.
 - The guide of enrolling people tells how the groups and the sets of a course are changed and deleted, and what goes with them, in English and Spanish.
 - New guides of surveys: for teachers, the questions, those asked only to some, answers without names, the results and the reminders; for learners, how to answer one and what is kept of them, in English and Spanish.
 - The Spanish guides call a file *archivo* everywhere, as the client does.
+- Converting a plugin: what the package of a function has, how to ask how something of Kampus is called and what to do with what has no equal, in English and Spanish.
 - Converting a plugin: the functions that the converter writes are also to be read against the original, and why some stop, in English and Spanish.
 - For plugin developers: what works in the browser of a type of activity comes with `next/dynamic`, as the poll of the tutorial does now; what a type hears when its settings change, and the texts of what it refuses.
 - New guides of choices: for teachers, how one is prepared, who chose what and how to answer for others; for learners, how to answer one, in English and Spanish.

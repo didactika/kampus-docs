@@ -188,7 +188,7 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 
 ## `reports`
 
-Reports: those the modules offer, read a page at a time and put in a file.
+Reports: those the modules offer, read a page at a time, put in a file and sent by email.
 
 | Permission | Kind | Risks | Lowest scope | Granted by |
 | --- | --- | --- | --- | --- |
@@ -242,6 +242,20 @@ Files kept together in folders.
 | Permission | Kind | Risks | Lowest scope | Granted by |
 | --- | --- | --- | --- | --- |
 | `activity_folder.files.manage` | write | `data_loss` | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
+
+## `activity_forum`
+
+Discussions of the people of a course.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_forum.discussion.start` | write | — | activity | `campus_administrator`, `course_creator`, `learner`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.discussion.lead` | write | — | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.message.answer` | write | — | activity | `campus_administrator`, `course_creator`, `learner`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.message.answer_privately` | write | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.message.manage` | write | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.discussion.pin` | write | — | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.discussion.close` | write | — | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
 
 ## `activity_link`
 

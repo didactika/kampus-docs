@@ -42,8 +42,9 @@ Each section of your course holds **course modules**: the activities people do a
 | Assignment | Work that people hand in as files or as a text, and that you grade |
 | Choice | A question with options, with or without places, and who chose what |
 | Survey | Several questions, with names or without them, and what the answers add up to |
+| Forum | Discussions in writing, announcements, or questions everybody answers |
 
-[Folders, links and labels](/teachers/materials/), [assignments](/teachers/assignments/), [choices](/teachers/choices/) and [surveys](/teachers/surveys/) have what is particular to each.
+[Folders, links and labels](/teachers/materials/), [assignments](/teachers/assignments/), [choices](/teachers/choices/), [surveys](/teachers/surveys/) and [forums](/teachers/forums/) have what is particular to each.
 
 To put a picture or a file in a page, press its button in the bar of the editor, or drop it or paste it where you want it. A picture shows in its place, and any other file as a link with its name. Describe each picture when the editor asks for it, for those who do not see it. Whoever may open the page may open what is inside, and nobody else.
 

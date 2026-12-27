@@ -88,6 +88,16 @@ Files kept together in folders.
 | --- | --- | --- | --- | --- |
 | `activity_folder` | Files kept together in folders | material | `copy` | `about`: text up to 20000 characters<br/>`expanded`: yes or no (default `true`)<br/>`archive`: yes or no (default `true`) |
 
+## `activity_forum`
+
+Discussions of the people of a course.
+
+### Types of activity
+
+| Type | What it is | Kind | Supports | Settings |
+| --- | --- | --- | --- | --- |
+| `activity_forum` | Discussions, announcements, or questions everybody answers | activity | `copy`, `exceptions`, `submissions`, `groups` | `about`: text up to 100000 characters<br/>`kind`: one of `discussions`, `announcements`, `single`, `questions` (default `discussions`)<br/>`closes_at`: text up to undefined characters<br/>`one_each`: yes or no (default `false`)<br/>`answered_announcements`: yes or no (default `false`)<br/>`max_files`: a whole number from 0 to 20 (default `5`)<br/>`max_file_mb`: a whole number from 1 to 500 (default `50`)<br/>`idle_days`: a whole number from 0 to 365 (default `0`)<br/>`limit_messages`: a whole number from 0 to 1000 (default `0`)<br/>`limit_hours`: a whole number from 1 to 720 (default `24`) |
+
 ## `activity_label`
 
 A text among the activities of a course.

@@ -43,6 +43,16 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | --- | --- | --- | --- |
 | `notify.message_received` | You received a message | `inbox`, `push` | no |
 
+## `reports`
+
+Reports: those the modules offer, read a page at a time, put in a file and sent by email.
+
+| Type | What it tells | Channels | Required |
+| --- | --- | --- | --- |
+| `reports.sent` | A report that is sent to you is ready | `inbox`, `email` | no |
+| `reports.not_sent` | A report you have sent did not reach everybody | `inbox` | no |
+| `reports.stopped` | A report you had sent is no longer sent | `inbox` | no |
+
 ## `plugins`
 
 Plugins: packages installed on a running campus, what they were granted and how they do.
@@ -50,6 +60,18 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | Type | What it tells | Channels | Required |
 | --- | --- | --- | --- |
 | `plugins.disabled_by_failures` | A plugin was disabled because it kept failing | `inbox`, `email` | no |
+
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+| Type | What it tells | Channels | Required |
+| --- | --- | --- | --- |
+| `activity_assignment.work_handed_in` | Somebody handed in work that you grade | — | no |
+| `activity_assignment.work_returned` | Your work was given back | `inbox`, `email` | no |
+| `activity_assignment.work_commented` | Your work has new comments | `inbox` | no |
+| `activity_assignment.dates_given` | You have other dates in an assignment | `inbox` | no |
+| `activity_assignment.due_soon` | An assignment you have not handed in is due soon | `inbox` | no |
 
 ## `activity_survey`
 

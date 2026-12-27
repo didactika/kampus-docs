@@ -231,7 +231,7 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 
 ## `reports`
 
-Reports: those the modules offer, read a page at a time and put in a file.
+Reports: those the modules offer, read a page at a time, put in a file and sent by email.
 
 ### File areas
 
@@ -243,7 +243,7 @@ Reports: those the modules offer, read a page at a time and put in a file.
 
 | Handler | What it keeps, and why |
 | --- | --- |
-| `reports.exports` | The reports a person took to a file, for a week |
+| `reports.exports` | The reports a person took to a file, for a week, and those they have sent or are sent |
 
 ## `privacy`
 
@@ -307,6 +307,22 @@ Files kept together in folders.
 | Area | What it holds | Largest file | Types | Permission to upload |
 | --- | --- | --- | --- | --- |
 | `activity_folder.files` | The files of a folder | 100 MB | `*/*` | `activity_folder.files.manage` |
+
+## `activity_forum`
+
+Discussions of the people of a course.
+
+### File areas
+
+| Area | What it holds | Largest file | Types | Permission to upload |
+| --- | --- | --- | --- | --- |
+| `activity_forum.files` | The files of the messages of a forum | 500 MB | `*/*` | `activity_forum.message.answer` |
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `activity_forum.messages` | What the person wrote in the forums of their courses, and what they have read there |
 
 ## `activity_survey`
 

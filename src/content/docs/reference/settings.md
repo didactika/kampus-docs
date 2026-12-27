@@ -124,6 +124,14 @@ Files kept together in folders.
 | --- | --- | --- | --- | --- | --- |
 | `activity_folder.archive_max_mb` | The largest folder downloaded in one file, in megabytes; with 0, none is | a whole number from 0 to 10000 (default `500`) | `platform`, `campus` | `files.quota.manage` | no |
 
+## `activity_forum`
+
+Discussions of the people of a course.
+
+| Setting | What it does | Accepts | Levels | Permission | Restart |
+| --- | --- | --- | --- | --- | --- |
+| `activity_forum.edit_minutes` | For how many minutes people may change or delete what they wrote in a forum; with 0, never | a whole number from 0 to 10080 (default `30`) | `platform`, `tenant`, `campus`, `category`, `course` | `courses.course.update` | no |
+
 ## `activity_link`
 
 A link to another site.

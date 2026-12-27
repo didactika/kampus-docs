@@ -292,6 +292,8 @@ Categories, courses, sections, groups and group sets.
 | `GET /courses/courses/{id}/sections`<br/>The sections of a course the caller sees, depth first | — | 200 `Section[]` |
 | `POST /courses/courses/{id}/sections`<br/>Add a section under a parent and at a place among its siblings | `JSON` | 201 `Section` |
 | `PUT /courses/courses/{id}/state`<br/>Publish, take back to draft, archive, unarchive or schedule deletion | `JSON` | 200 `Course` |
+| `DELETE /courses/group-sets/{id}`<br/>Delete a group set; its groups stay | — | 204 — |
+| `PUT /courses/group-sets/{id}`<br/>Give a group set another name and code | `JSON` | 200 `GroupSet` |
 | `DELETE /courses/group-sets/{id}/groups/{group}`<br/>Take a group out of a set | — | 204 — |
 | `PUT /courses/group-sets/{id}/groups/{group}`<br/>Put a group of the same course in a set | — | 204 — |
 | `DELETE /courses/groups/{id}`<br/>Delete a group | — | 204 — |
@@ -527,7 +529,7 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 
 ## `reports`
 
-Reports: those the modules offer, read a page at a time and put in a file.
+Reports: those the modules offer, read a page at a time, put in a file and sent by email.
 
 | Operation | Takes | Answers |
 | --- | --- | --- |
@@ -536,6 +538,11 @@ Reports: those the modules offer, read a page at a time and put in a file.
 | `GET /reports/scopes/{scope}/reports/{code}`<br/>A page of a report as the caller may read it (query `limit`, `after`, and what the report takes among `search`, `from`, `to`, `days`, `group`, `activity` and `show`) | — | 200 `ReportPage` |
 | `POST /reports/scopes/{scope}/reports/{code}/exports`<br/>Ask for a report in a file, written in the background with what the caller may read then | `JSON` | 202 `ReportExport` |
 | `POST /reports/scopes/{scope}/reports/{code}/messages`<br/>Write the same to everybody a report tells of now, each in their own conversation with the caller; whoever they may not write to is left out and counted | `JSON` | 200 `WrittenToMany` |
+| `GET /reports/scopes/{scope}/reports/{code}/readers`<br/>Those a report may be sent to, by name, twenty at most (query `search`) | — | 200 `ReportReader[]` |
+| `POST /reports/scopes/{scope}/reports/{code}/schedules`<br/>Have a report sent each week or each month to people who may read it, each with their own rights | `JSON` | 201 `ReportSchedule` |
+| `GET /reports/scopes/{scope}/schedules`<br/>The reports the caller has sent in a campus or a course, the next to be sent first | — | 200 `ReportSchedule[]` |
+| `DELETE /reports/scopes/{scope}/schedules/{schedule}`<br/>Stop sending a report | — | 204 — |
+| `PUT /reports/scopes/{scope}/schedules/{schedule}`<br/>Change how often a report is sent, to whom or what it is narrowed by | `JSON` | 200 `ReportSchedule` |
 
 ## `privacy`
 
@@ -599,6 +606,7 @@ Work people hand in, to be read and graded.
 | `POST /activity_assignment/assignments/{id}/submissions/sheet`<br/>What a sheet of grades would change, by its columns `id` and `grade`; nothing changes until those grades are given | `JSON` | 200 `ActivityAssignmentPreview` |
 | `GET /activity_assignment/assignments/{id}/submissions/{work}`<br/>The work of a person with its grade and what happened to it; a draft they may still change is not shown | — | 200 `ActivityAssignmentReviewing` |
 | `GET /activity_assignment/assignments/{id}/submissions/{work}/around`<br/>What comes before and after the work of a person in the list, to go through it one by one (query `search`, `group`, `standing`, `order`) | — | 200 `ActivityAssignmentAround` |
+| `PUT /activity_assignment/assignments/{id}/submissions/{work}/dates`<br/>Give a person other dates than the assignment, close it for them, or leave them those of the assignment again (`If-Match` with the version of their dates, 0 without any) | `JSON` | 200 `ActivityAssignmentReviewing` |
 | `PUT /activity_assignment/assignments/{id}/submissions/{work}/grade`<br/>Grade the work of a person and say something of it, or take the grade away with nothing (`If-Match` with the version of the grade, 0 for the first) | `JSON` | 200 `ActivityAssignmentReviewing` |
 | `POST /activity_assignment/assignments/{id}/submissions/{work}/return`<br/>Give work back to its author, who may go on with it and hand it in again | `JSON` | 200 `ActivityAssignmentReviewing` |
 | `PUT /activity_assignment/assignments/{id}/work`<br/>Save the work of the caller and, when they say so or the assignment has no drafts, hand it in (`If-Match` with the version of their work, 0 for the first) | `JSON` | 200 `ActivityAssignmentAssignment` |
@@ -628,6 +636,25 @@ Files kept together in folders.
 | `POST /activity_folder/folders/{id}/entries`<br/>Add a file sent to `activity_folder.files`, numbered when its name is taken, or a folder | `JSON` | 201 `ActivityFolderEntry` |
 | `DELETE /activity_folder/folders/{id}/entries/{entry}`<br/>Delete a file, or a folder with everything inside | — | 204 — |
 | `PUT /activity_folder/folders/{id}/entries/{entry}`<br/>Give a file or a folder another path, with everything inside | `JSON` | 204 — |
+
+## `activity_forum`
+
+Discussions of the people of a course.
+
+| Operation | Takes | Answers |
+| --- | --- | --- |
+| `PATCH /activity_forum/discussions/{id}`<br/>Put a discussion before the others or back among them, and close it or open it again | `JSON` | 200 `ActivityForumDiscussion` |
+| `GET /activity_forum/discussions/{id}/messages`<br/>The messages of a discussion, each followed by its answers (query `limit` and one of `after`, `before`, `message` for the page with one, or `unread` for the page with the first the caller has not read) | — | 200 `ActivityForumMessages` |
+| `POST /activity_forum/discussions/{id}/messages`<br/>Answer in a discussion, to a message or to the one that starts it; the same `key` again writes nothing new | `JSON` | 201 `ActivityForumMessage` |
+| `POST /activity_forum/discussions/{id}/reading`<br/>Note what of a discussion was shown to the caller | `JSON` | 204 — |
+| `GET /activity_forum/forums/{id}`<br/>A forum as the caller finds it, by its course module: whether they may start a discussion and for whom, and in how many there is something they have not read | — | 200 `ActivityForumForum` |
+| `GET /activity_forum/forums/{id}/discussions`<br/>The discussions of a forum, those that go first and then by their last message (query `group`, `unread`, `limit`, `after`) | — | 200 `ActivityForumDiscussions` |
+| `POST /activity_forum/forums/{id}/discussions`<br/>Start a discussion, or one for each of some groups; the same `key` again writes nothing new | `JSON` | 201 `JSON[]` |
+| `POST /activity_forum/forums/{id}/reading`<br/>Note that the caller has read everything of a forum | — | 204 — |
+| `GET /activity_forum/forums/{id}/search`<br/>The latest messages with every word of a search, up to fifty, among those the caller reads (query `search`) | — | 200 `ActivityForumFound[]` |
+| `DELETE /activity_forum/messages/{id}`<br/>Delete a message, which leaves its place when it has answers; with the one that starts a discussion, all of it | — | 204 — |
+| `PUT /activity_forum/messages/{id}`<br/>Change a message, and the title of the discussion with the one that starts it (`If-Match` with its version) | `JSON` | 200 `ActivityForumMessage` |
+| `GET /activity_forum/messages/{id}/versions`<br/>What a message was before each change, the latest first, for whoever keeps the forum in order (query `limit`, `after`) | — | 200 `ActivityForumVersions` |
 
 ## `activity_link`
 

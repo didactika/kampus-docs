@@ -145,7 +145,7 @@ Course modules: activities and materials placed in the sections of a course.
 | `activities.module_restored` | 1 | A course module came back from the recycle bin | `module`, `section`, `type` | — | no |
 | `activities.module_reset` | 1 | What people did in a course module was taken away, to start again | `module`, `section`, `type` | — | yes |
 | `activities.module_purged` | 1 | A course module was removed for good | `module`, `section`, `type` | — | no |
-| `activities.exception_changed` | 1 | An exception of a course module was granted, changed or removed | `module`, `section`, `type` | — | no |
+| `activities.exception_changed` | 1 | An exception of a course module for a person or a group was granted, changed or removed | `module`, `section`, `type`, `account`, `group` | `account` | no |
 | `activities.conditions_changed` | 1 | The access conditions of a course module or a section changed | `module`, `section` | — | yes |
 
 ## `records`
@@ -230,6 +230,16 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | `plugins.publisher_added` | 1 | A publisher is trusted | `publisher`, `name` | — | yes |
 | `plugins.publisher_removed` | 1 | A publisher is trusted no more | `publisher`, `name` | — | yes |
 
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `activity_assignment.handed_in` | 1 | Somebody handed in their work in an assignment | `module`, `course`, `account` | `account` | no |
+| `activity_assignment.returned` | 1 | The work of somebody was given back to go on with it | `module`, `course`, `account` | `account` | no |
+| `activity_assignment.commented` | 1 | Something new was said of the work of somebody, whose grade stays as it was | `module`, `course`, `account` | `account` | no |
+
 ## `activity_choice`
 
 A question with options to choose from.
@@ -238,6 +248,18 @@ A question with options to choose from.
 | --- | --- | --- | --- | --- | --- |
 | `activity_choice.answered` | 1 | Somebody chose in a choice, or changed what they had chosen | `module`, `course`, `account`, `options` | `account`, `options` | no |
 | `activity_choice.withdrawn` | 1 | What somebody chose in a choice was taken away | `module`, `course`, `account`, `options` | `account`, `options` | no |
+
+## `activity_forum`
+
+Discussions of the people of a course.
+
+| Event | Version | What happened | Fields | Personal fields | Audited |
+| --- | --- | --- | --- | --- | --- |
+| `activity_forum.message_written` | 1 | Somebody wrote a message in a forum | `module`, `course`, `discussion`, `message`, `account` | `account` | no |
+| `activity_forum.message_edited` | 1 | A message of a forum changed | `module`, `course`, `discussion`, `message`, `account` | `account` | yes |
+| `activity_forum.message_deleted` | 1 | A message of a forum was deleted | `module`, `course`, `discussion`, `message`, `account` | `account` | yes |
+| `activity_forum.discussion_deleted` | 1 | A discussion of a forum was deleted with its messages | `module`, `course`, `discussion`, `account` | `account` | yes |
+| `activity_forum.discussion_changed` | 1 | A discussion of a forum was put first, closed or opened again | `module`, `course`, `discussion`, `pinned`, `closed` | — | yes |
 
 ## `activity_survey`
 
