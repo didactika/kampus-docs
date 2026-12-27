@@ -780,6 +780,17 @@
         "Manager"
       ],
       "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-103",
+      "name": "scheduleReport",
+      "title": "Send a report by email each week or month",
+      "goal": "Have a report arrive on its own, for oneself and for whoever else follows it",
+      "actors": [
+        "Teacher",
+        "Manager"
+      ],
+      "availableSince": "0.1.0"
     }
   ]
 }

@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-<!-- covers: readReport, exportReport, writeToReport -->
+<!-- covers: readReport, exportReport, writeToReport, scheduleReport -->
 
 Available since 0.1.0.
 
@@ -38,6 +38,10 @@ From **Who has not signed in**, **Write to them** sends one message to everyone 
 **Export** prepares the whole list, as you have narrowed it, for a spreadsheet. It appears below the report when it is ready, only you can download it, and it is removed after a week. You need `reports.export`, which managers hold from the start.
 
 A file with people in it is personal data: keep it no longer than you need it. In Kampus it goes on its own; on your computer it does not.
+
+## Each week or month
+
+**Send by email** has a report arrive on its own each Monday or on the first of each month, to you and to whoever else may read it, each with a file of what they may see. How it works, and how to stop it, is told in [the reports of a course](/teachers/reports/#receiving-it-each-week-or-month).
 
 ## How long visits are kept
 

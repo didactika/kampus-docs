@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-<!-- covers: readReport, exportReport, writeToReport -->
+<!-- covers: readReport, exportReport, writeToReport, scheduleReport -->
 
 Disponible desde la 0.1.0.
 
@@ -51,6 +51,21 @@ Necesitas `notify.message.many` en el curso. Los profesores y los gestores lo ti
 **Exportar** prepara un archivo con toda la lista, tal como la has acotado, para abrirlo en una hoja de cálculo. Uno largo tarda un poco: puedes salir de la página y volver. Aparece debajo, en **Archivos**, y solo tú puedes descargarlo, durante una semana y mientras puedas leer el informe. Contiene lo que puedes leer en el momento en que se escribe, con las horas del campus.
 
 Necesitas `reports.export`, que los profesores y los gestores tienen desde el principio. Puedes tener cinco archivos preparándose a la vez.
+
+## Recibirlo cada semana o cada mes
+
+**Enviar por correo** hace que el informe llegue solo. Acótalo como lo quieres, pulsa el botón, di cada cuánto y elige quién lo recibe, tú u otras personas:
+
+![Enviar un informe cada semana: cada cuánto y las personas que lo reciben](../../../../assets/guides/es/report-schedule.png)
+
+- **Cada lunes** cuenta la semana anterior; **el primer día de cada mes**, el mes anterior. Sale a las seis de la mañana, con la hora del campus.
+- Solo encuentras a personas que pueden leer el informe y llevarlo a un archivo. Pueden recibirlo hasta cincuenta.
+- Cada una recibe un archivo propio, con lo que **ella** puede ver, y un correo que lleva hasta él. El correo no contiene nombres ni cifras, y el archivo se elimina al cabo de una semana.
+- Si alguien ya no puede leer el informe, no recibe nada y se te dice quién. Si eres tú, deja de enviarse.
+
+Lo que has dejado preparado está debajo del informe, en **Enviado por correo**, donde lo cambias o lo detienes. Solo lo ves tú, y puedes tener veinte.
+
+Necesitas `reports.export`.
 
 ## Lo que todavía no puedes hacer
 

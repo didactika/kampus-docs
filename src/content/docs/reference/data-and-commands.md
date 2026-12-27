@@ -231,7 +231,7 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 
 ## `reports`
 
-Reports: those the modules offer, read a page at a time and put in a file.
+Reports: those the modules offer, read a page at a time, put in a file and sent by email.
 
 ### File areas
 
@@ -243,7 +243,7 @@ Reports: those the modules offer, read a page at a time and put in a file.
 
 | Handler | What it keeps, and why |
 | --- | --- |
-| `reports.exports` | The reports a person took to a file, for a week |
+| `reports.exports` | The reports a person took to a file, for a week, and those they have sent or are sent |
 
 ## `privacy`
 
