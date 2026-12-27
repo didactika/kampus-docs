@@ -76,7 +76,7 @@ In **Groups**, **Create a group** and drag people onto it, or choose **Add peopl
 The menu of each group and of each set, in its card, changes or deletes it:
 
 - **Change the group** gives it another name, says what it is for, and decides **Who sees the group and its members**: everyone in the course, only its members, each member without the others, or only those who manage the groups. An activity can be done in groups only with those that everyone or their members see.
-- **Delete the group** asks first. Its members stay in the course, and so do their work and their grades. The exceptions they had through the group are deleted with it, and nobody will meet an [access condition](/teachers/activities/#restricting-access) that asks for that group: change those conditions first.
+- **Delete the group** asks first. Its members stay in the course, and so do their work and their grades. Its conversation, its events in the calendar, its joining key and its exceptions are deleted with it, and nobody will meet an [access condition](/teachers/activities/#restricting-access) that asks for that group: change those conditions first. A group whose members did work together cannot be deleted, so that nothing of it is lost.
 - **Delete the set** leaves its groups as they are.
 
 While people take part in a published course it cannot go back to draft.

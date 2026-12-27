@@ -74,7 +74,7 @@ En **Grupos**, elige **Crear un grupo** y arrastra personas sobre él, o elige *
 El menú de cada grupo y de cada conjunto, en su tarjeta, sirve para cambiarlo o eliminarlo:
 
 - **Cambiar el grupo** le da otro nombre, dice para qué es y decide **Quién ve el grupo y a sus miembros**: todas las personas del curso, solo sus miembros, cada miembro sin ver a los demás, o solo quienes gestionan los grupos. Una actividad solo se hace en grupos con los que ven todos o sus miembros.
-- **Eliminar el grupo** pregunta antes. Sus miembros siguen en el curso, con sus trabajos y sus calificaciones. Las excepciones que tenían por el grupo se eliminan con él, y nadie cumplirá una [condición de acceso](/es/teachers/activities/#restringir-el-acceso) que pida ese grupo: cambia antes esas condiciones.
+- **Eliminar el grupo** pregunta antes. Sus miembros siguen en el curso, con sus trabajos y sus calificaciones. Su conversación, sus eventos del calendario, su clave de acceso y sus excepciones se eliminan con él, y nadie cumplirá una [condición de acceso](/es/teachers/activities/#restringir-el-acceso) que pida ese grupo: cambia antes esas condiciones. Un grupo cuyos miembros hicieron trabajos juntos no se puede eliminar, para que nada de ello se pierda.
 - **Eliminar el conjunto** deja sus grupos como están.
 
 Mientras haya participantes en un curso publicado no puede volver a borrador.
