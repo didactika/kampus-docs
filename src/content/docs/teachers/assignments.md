@@ -31,7 +31,7 @@ To give one person or one group more time, use its [exceptions](/teachers/activi
 
 ## Who has handed in
 
-The page of the assignment tells you how many people handed in and how many wait to be graded. The **Submissions** tab has them all by name, with where the work of each stands. Search a name, or show only those who have not handed in, those waiting to be graded or those of a group.
+The page of the assignment tells you how many people handed in and how many wait to be graded. The **Submissions** tab has them all by name, with where the work of each stands. Search a name, or show only those who have not handed in, those who did it late, those waiting to be graded or those of a group. They can also go by when they handed in, the first first.
 
 ![The submissions of an assignment, with where the work of each person stands and its grade](../../../assets/guides/en/submissions.png)
 
@@ -51,6 +51,26 @@ The arrows at the top go to the one before or after, among those of the list you
 You may grade somebody who handed nothing in. Nobody grades their own work.
 
 If the gradebook has the grades hidden, people read neither the grade nor the comments until you show them. Hide them from the beginning if you want everybody to read them at the same time.
+
+## Grading many at once
+
+When you already know the grades, you do not have to open the work of each person.
+
+**In the list.** Press **Grade in the list** and a field appears beside each name. Write a grade and press `Enter` or the down arrow to go to the next one. You may search, filter and go to other pages while you write: **Save** keeps all of them together. If one cannot be saved, it stays written with the reason.
+
+![Grades being written in the list of submissions, with the bar that saves them](../../../assets/guides/en/grading-in-the-list.png)
+
+**In a spreadsheet.** They are in the menu beside **Grade**:
+
+1. **Download the grades (CSV)** gives you the people of the list with their grades.
+2. Write the grades in the column *grade* and save the file as CSV.
+3. **Upload grades (CSV)** reads it and shows you which grades would change and which lines are left out. Nothing changes until you save them.
+
+![A sheet of grades before it is saved: the grades that change, with the one there is and the one in the file](../../../assets/guides/en/grades-sheet.png)
+
+A line without a grade changes nothing, and the comments you had written stay.
+
+**Download the work (ZIP)**, in the same menu, takes the work of the list in one file, with a folder for each person. Drafts are not in it.
 
 ## Giving work back
 
