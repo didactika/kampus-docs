@@ -20,6 +20,8 @@ Lo que pide cada actividad está en [sus ajustes](/es/teachers/activities/#los-a
 
 En **Informe**, **Buscar a una persona** busca un nombre en todo el curso, **A quién mostrar** elige entre quienes **Participan**, quienes **Ya no participan** y **Todas las personas**, y **Mostrar** deja solo a quienes **Han completado el curso** o están **Aún en curso**. Un informe largo viene en páginas, y la dirección de la página conserva lo que elegiste.
 
+En un curso con grupos separados el informe tiene solo a las personas de tus grupos, y decides y apruebas solo por ellas, salvo que puedas ver todos los grupos.
+
 ## Qué pide una actividad
 
 Para cada módulo de curso eliges qué debe hacer el alumnado para que cuente como hecho, en cualquier combinación:

@@ -24,6 +24,8 @@ A learner who opens the same page sees only their own grades.
 
 ![The grader report of a course, with three people, an oral exam, the participation graded with words, an essay and the total of the course](../../../assets/guides/en/grader-report.png)
 
+In a course of separate groups you read, change and export only the grades of the people of your groups, unless you may see all the groups.
+
 ## The records of a course
 
 The records of a course form a tree. At the top is the course itself, with its total; inside it you add categories to group what is graded, and each category has a total of its own. A **grade record** is one graded thing: a manual item you define (an oral exam, participation) or one of the grades an activity gives, which Kampus creates when the activity declares it. In **Setup**, **Add a category** and **Add a grade record** create them. What a record grades with is its **Type of grade**:

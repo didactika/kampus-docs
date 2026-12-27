@@ -22,6 +22,8 @@ What each activity asks is in [its settings](/teachers/activities/#the-settings-
 
 In **Report**, **Find a person** looks for a name in the whole course, **Who to show** chooses between those **Taking part**, those **No longer taking part** and **Everyone**, and **Show** leaves only those who **Completed the course** or are **Still in progress**. A long report comes in pages, and the address of the page keeps what you chose.
 
+In a course of separate groups the report has only the people of your groups, and you decide and approve only for them, unless you may see all the groups.
+
 ## What an activity asks
 
 For each course module you choose what a learner must do for it to count as done, in any combination:
