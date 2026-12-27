@@ -45,3 +45,9 @@ Rejecting a request changes none of the data, and the person may ask again.
 ## How long kept data stays
 
 Grades, progress and the proof of acceptance are kept after an account is deleted. **Retention** lists each kind of data the campus must keep. With `privacy.retention.manage` you write for how many days and **Save**; left empty, the data is kept without limit. When the days after the deletion have passed, a daily job purges that data for good, unless a legal hold covers the account, in which case it waits for the hold to end. Each purge is audited and never repeats.
+
+## Who opened what, and for how long
+
+Kampus keeps when each person opened each course and activity, so that whoever teaches knows who needs help. It is one line for each day, with the first time, the last and how many, and nothing of what the person read or did there. It is seen only by those who have `activities.visits.view`, in their own courses.
+
+In **Administration › Courses › Activities**, **Keep visits for** says for how many days: a year from the start, and with 0 they are kept until the account is deleted. A daily job deletes the older ones; only the last time each person was in a course stays, while they still take part in it. Visits are in the copy of their data a person asks for, and deleting the account deletes them all at once. If your privacy policy tells what the campus keeps, say it there.

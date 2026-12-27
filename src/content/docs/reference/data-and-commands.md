@@ -229,6 +229,22 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 | --- | --- |
 | `calendar.entries` | Personal calendar entries and the feeds they are read from |
 
+## `reports`
+
+Reports: those the modules offer, read a page at a time and put in a file.
+
+### File areas
+
+| Area | What it holds | Largest file | Types | Permission to upload |
+| --- | --- | --- | --- | --- |
+| `reports.export` | A report taken to a file | 256 MB | `text/csv` | `reports.export` |
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `reports.exports` | The reports a person took to a file, for a week |
+
 ## `privacy`
 
 Privacy: exports of personal data answered by each module, and the policies of a campus.

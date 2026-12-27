@@ -747,6 +747,39 @@
         "Teacher"
       ],
       "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-100",
+      "name": "readReport",
+      "title": "Read a report",
+      "goal": "Know how the people of a course, or of the campus, are doing",
+      "actors": [
+        "Teacher",
+        "Manager"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-101",
+      "name": "exportReport",
+      "title": "Take a report to a file",
+      "goal": "Have a whole report in a spreadsheet",
+      "actors": [
+        "Teacher",
+        "Manager"
+      ],
+      "availableSince": "0.1.0"
+    },
+    {
+      "id": "UC-102",
+      "name": "writeToReport",
+      "title": "Write to the people of a report",
+      "goal": "Reach at once those who have not come in, or have not handed in their work",
+      "actors": [
+        "Teacher",
+        "Manager"
+      ],
+      "availableSince": "0.1.0"
     }
   ]
 }

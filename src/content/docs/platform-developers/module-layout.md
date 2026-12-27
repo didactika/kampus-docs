@@ -207,6 +207,52 @@ Read a value with `Settings::resolve(key, scope)`, or every setting of a module 
 
 A module never reads a setting it does not declare, and never keeps its own table of options: identity, for example, reads the policy of a campus (`identity.*`) through its `Policies` port from settings.
 
+## Reports
+
+A module whose data people ask about declares its **reports** in `src/settings/reports.rs` and exposes them through `reports` in its descriptor. You say what the report is made of and read one page. `kampus-reports` does the rest: who may read it, its page in the client, its file and writing to its people.
+
+```rust
+pub const REPORTS: &[ReportDeclaration] = &[ReportDeclaration {
+    code: "library.late",
+    summary: "The books that were not brought back in time",
+    icon: "menu_book",
+    place: ReportPlace::Course,
+    permission: LOANS_VIEW,
+    filters: &[ReportFilter::Days { min: 1, max: 365, default: 7 }, ReportFilter::Search, ReportFilter::Group],
+    columns: &[
+        ReportColumn::new("person", ReportHolds::Person),
+        ReportColumn::new("book", ReportHolds::Text),
+        ReportColumn::new("since", ReportHolds::Instant),
+    ],
+    writes_to: true,
+    read: late::report,
+}];
+```
+
+| Field | Meaning |
+| --- | --- |
+| `place` | `Campus`, in **Administration › Reports**, or `Course`, in **More › Reports** of each one |
+| `permission` | What its reader holds there |
+| `filters` | What it is narrowed by: `Search`, `Period`, `Days`, `Group`, `Activity` and `Show`. What you do not declare is refused, and what you do arrives checked |
+| `columns` | What each cell holds. A cell says that it is a person or an instant, never how it looks |
+| `writes_to` | Whether each row is of a person one may want to write to |
+| `read` | Reads one page from a `ReportAsk` |
+
+Your function receives in `ask` the choices, the page and `people`, whom its reader may be told of. Keep four promises, and write a test of each:
+
+- **Tell of nobody outside `ask.people`**, when there are some. Bind them in the query; taking people out afterwards leaves pages half empty and counts wrong.
+- **Name no activity its reader does not see.**
+- **Follow one order** that does not change between two pages, from the `Cursor` you gave.
+- **Do not make a query for each row.** The first page takes less than 200 milliseconds in a course of 20,000 people.
+
+A day begins when `ask.time_zone` says. For what nobody recorded answer `ReportCell::NoneSince` and not an empty cell, so nobody reads as a fact what is not known.
+
+Its texts are `<module>.report.<name>` in `web/strings`: `.about` for what it tells, `.<column>` for each title, `.<column>.<value>` for the values of a column and `.show.<value>` for the choices of `Show`. The build fails when a language lacks one.
+
+:::note[Not built]
+An [installable plugin](/plugin-developers/installable/) cannot declare a report, and nobody designs one in the browser: a report is code of the platform or of a plugin the campus is built with.
+:::
+
 ## Customisation
 
 What a campus changes without code beyond settings, a module offers in `src/settings/customise.rs` and exposes through `terms`, `flags`, `field_kinds`, `page_kinds`, `widgets`, `menu_kinds` and `rule_actions` in its descriptor; `kampus-customise` keeps it per scope and resolves it like settings, from the nearest scope up to the platform, sections included, unless a scope above **locks** its value. Every answer says where it came from (declared, or the scope that set it), every change is recorded with before and after and publishes `customise.changed`.
