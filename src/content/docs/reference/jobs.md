@@ -147,6 +147,14 @@ Plugins: packages installed on a running campus, what they were granted and how 
 | --- | --- | --- | --- |
 | `plugins.purge` | Forget the failures of plugins that are old | 3 | `20 3 * * *` UTC |
 
+## `activity_assignment`
+
+Work people hand in, to be read and graded.
+
+| Job | What it does | Attempts | Schedule |
+| --- | --- | --- | --- |
+| `activity_assignment.tell_due_soon` | Tell those who have not handed in an assignment that is due soon | 3 | `20 * * * *` UTC |
+
 ## `activity_survey`
 
 Questions to a group of people, with a name or without one.
