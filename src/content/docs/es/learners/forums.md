@@ -15,7 +15,7 @@ Algunos foros tienen solo avisos del profesorado, y otros son un único debate q
 
 ## Leer un debate
 
-Un debate se abre en el primer mensaje que no has leído, por largo que sea. **Mostrar respuestas anteriores** y **Mostrar más** traen el resto. Lo que has tenido en la pantalla cuenta como leído, y **Marcar todo como leído** deja al día todo el foro.
+Un debate se abre en el primer mensaje que no has leído, por largo que sea. **Mostrar respuestas anteriores** y **Mostrar más** traen el resto. Lo que permanece un momento en tu pantalla cuenta como leído, y **Marcar todo como leído** deja al día todo el foro.
 
 Cada respuesta tiene debajo las que le responden. Desde el menú de un mensaje puedes **copiar su enlace**, para llevar a alguien directamente a él.
 

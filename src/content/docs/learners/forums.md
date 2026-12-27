@@ -17,7 +17,7 @@ Some forums have only announcements from your teachers, and others are a single 
 
 ## Reading a discussion
 
-A discussion opens at the first message you have not read, however long it is. **Show earlier answers** and **Show more** bring the rest. What you have had on the screen counts as read, and **Mark all as read** clears the whole forum.
+A discussion opens at the first message you have not read, however long it is. **Show earlier answers** and **Show more** bring the rest. What stays on your screen for a moment counts as read, and **Mark all as read** clears the whole forum.
 
 Each answer has beneath it those that answer it. From the menu of a message you can **copy its link**, to send somebody straight to it.
 
