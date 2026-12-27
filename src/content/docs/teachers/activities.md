@@ -67,6 +67,8 @@ Deleting a course module sends it to the recycle bin of the course, in **More â€
 
 Some types, such as quizzes and assignments, let you give, in **More â€º Exceptions** of the activity, one person or one group a different opening or closing date, due date, cut-off date, time limit or number of attempts, without changing the activity for everyone else. Each person or group has at most one exception per course module; granting another replaces it, and you can add a reason. Kampus decides what applies to someone in this order, setting by setting: their own exception, then the most generous of the exceptions of the groups they belong to (the earliest opening, the latest closing, the largest limit), then the activity itself. A type that does not support exceptions, such as a page, refuses them.
 
+In an activity of separate groups you see, grant and remove only the exceptions of your groups and of the people in them, unless you may see all the groups.
+
 ## Restricting access
 
 You can say who may open a course module, or everything in a section, with **access conditions**. Each condition is one of these:

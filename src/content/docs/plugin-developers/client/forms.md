@@ -101,7 +101,7 @@ While the page is [seen as another role](/plugin-developers/quality/seen-as-anot
 
 To send one without the field, `uploadFile(file, { area, scope }, onProgress)` answers `{ done, abort }`.
 
-To show it, `<FileThumbnail file={id} name={name} />` draws its miniature, and `await signedUrl(id)` gives a link that reads it for a few minutes. Ask for it when the person opens the file, and never keep it.
+To show it, `<FileThumbnail file={file.id} type={file.media_type} name={file.name} />` draws the miniature of a picture, and the icon of a file for anything else, and `await signedUrl(id)` gives a link that reads it for a few minutes. Ask for it when the person opens the file, and never keep it.
 
 ## Changes that wait
 

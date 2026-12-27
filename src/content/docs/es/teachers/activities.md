@@ -65,6 +65,8 @@ Borrar un módulo de curso lo envía a la papelera del curso, en **Más › Pape
 
 Algunos tipos, como los cuestionarios y las tareas, permiten dar, en **Más › Excepciones** de la actividad, a una persona o a un grupo otra fecha de apertura o de cierre, de entrega o límite, otro tiempo máximo u otro número de intentos, sin cambiar la actividad para el resto. Cada persona o grupo tiene como mucho una excepción por módulo de curso; conceder otra la reemplaza, y puedes añadir un motivo. Kampus decide qué se aplica a alguien en este orden, ajuste por ajuste: su propia excepción, luego la más generosa de las excepciones de los grupos a los que pertenece (la apertura más temprana, el cierre más tardío, el límite mayor) y por último la propia actividad. Un tipo que no admite excepciones, como una página, las rechaza.
 
+En una actividad con grupos separados ves, concedes y quitas solo las excepciones de tus grupos y de las personas que están en ellos, salvo que puedas ver todos los grupos.
+
 ## Restringir el acceso
 
 Puedes decir quién puede abrir un módulo de curso, o todo lo que hay en una sección, con **condiciones de acceso**. Cada condición es una de estas:

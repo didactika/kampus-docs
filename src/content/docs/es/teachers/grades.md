@@ -22,6 +22,8 @@ Un estudiante que abre la misma página solo ve sus propias calificaciones.
 
 ![El calificador de un curso, con tres personas, un examen oral, la participación calificada con palabras, un ensayo y el total del curso](../../../../assets/guides/es/grader-report.png)
 
+En un curso con grupos separados lees, cambias y exportas solo las notas de las personas de tus grupos, salvo que puedas ver todos los grupos.
+
 ## Los registros de un curso
 
 Los registros de un curso forman un árbol. Arriba está el propio curso, con su total; dentro añades categorías para agrupar lo que se califica, y cada categoría tiene un total propio. Un **registro de calificación** es una cosa calificada: un elemento manual que defines (un examen oral, la participación) o una de las notas que da una actividad, que Kampus crea cuando la actividad la declara. En **Configuración**, **Añadir una categoría** y **Añadir un registro de calificación** los crean. Aquello con lo que califica un registro es su **Tipo de calificación**:
