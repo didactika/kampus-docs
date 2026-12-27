@@ -243,6 +243,20 @@ Files kept together in folders.
 | --- | --- | --- | --- | --- |
 | `activity_folder.files.manage` | write | `data_loss` | activity | `campus_administrator`, `course_creator`, `manager`, `platform_administrator`, `teacher` |
 
+## `activity_forum`
+
+Discussions of the people of a course.
+
+| Permission | Kind | Risks | Lowest scope | Granted by |
+| --- | --- | --- | --- | --- |
+| `activity_forum.discussion.start` | write | — | activity | `campus_administrator`, `course_creator`, `learner`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.discussion.lead` | write | — | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.message.answer` | write | — | activity | `campus_administrator`, `course_creator`, `learner`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.message.answer_privately` | write | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.message.manage` | write | `personal_data` | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.discussion.pin` | write | — | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+| `activity_forum.discussion.close` | write | — | activity | `campus_administrator`, `course_creator`, `manager`, `non_editing_teacher`, `platform_administrator`, `teacher` |
+
 ## `activity_link`
 
 A link to another site.

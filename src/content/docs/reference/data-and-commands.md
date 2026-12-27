@@ -308,6 +308,22 @@ Files kept together in folders.
 | --- | --- | --- | --- | --- |
 | `activity_folder.files` | The files of a folder | 100 MB | `*/*` | `activity_folder.files.manage` |
 
+## `activity_forum`
+
+Discussions of the people of a course.
+
+### File areas
+
+| Area | What it holds | Largest file | Types | Permission to upload |
+| --- | --- | --- | --- | --- |
+| `activity_forum.files` | The files of the messages of a forum | 500 MB | `*/*` | `activity_forum.message.answer` |
+
+### Personal data
+
+| Handler | What it keeps, and why |
+| --- | --- |
+| `activity_forum.messages` | What the person wrote in the forums of their courses, and what they have read there |
+
 ## `activity_survey`
 
 Questions to a group of people, with a name or without one.
