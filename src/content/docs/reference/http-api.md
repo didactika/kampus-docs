@@ -527,7 +527,7 @@ Calendar: entries of campuses, courses and people, and the dates of activities.
 
 ## `reports`
 
-Reports: those the modules offer, read a page at a time and put in a file.
+Reports: those the modules offer, read a page at a time, put in a file and sent by email.
 
 | Operation | Takes | Answers |
 | --- | --- | --- |
@@ -536,6 +536,11 @@ Reports: those the modules offer, read a page at a time and put in a file.
 | `GET /reports/scopes/{scope}/reports/{code}`<br/>A page of a report as the caller may read it (query `limit`, `after`, and what the report takes among `search`, `from`, `to`, `days`, `group`, `activity` and `show`) | — | 200 `ReportPage` |
 | `POST /reports/scopes/{scope}/reports/{code}/exports`<br/>Ask for a report in a file, written in the background with what the caller may read then | `JSON` | 202 `ReportExport` |
 | `POST /reports/scopes/{scope}/reports/{code}/messages`<br/>Write the same to everybody a report tells of now, each in their own conversation with the caller; whoever they may not write to is left out and counted | `JSON` | 200 `WrittenToMany` |
+| `GET /reports/scopes/{scope}/reports/{code}/readers`<br/>Those a report may be sent to, by name, twenty at most (query `search`) | — | 200 `ReportReader[]` |
+| `POST /reports/scopes/{scope}/reports/{code}/schedules`<br/>Have a report sent each week or each month to people who may read it, each with their own rights | `JSON` | 201 `ReportSchedule` |
+| `GET /reports/scopes/{scope}/schedules`<br/>The reports the caller has sent in a campus or a course, the next to be sent first | — | 200 `ReportSchedule[]` |
+| `DELETE /reports/scopes/{scope}/schedules/{schedule}`<br/>Stop sending a report | — | 204 — |
+| `PUT /reports/scopes/{scope}/schedules/{schedule}`<br/>Change how often a report is sent, to whom or what it is narrowed by | `JSON` | 200 `ReportSchedule` |
 
 ## `privacy`
 

@@ -43,6 +43,16 @@ Notifications: types declared by modules, the inbox of each person and their pre
 | --- | --- | --- | --- |
 | `notify.message_received` | You received a message | `inbox`, `push` | no |
 
+## `reports`
+
+Reports: those the modules offer, read a page at a time, put in a file and sent by email.
+
+| Type | What it tells | Channels | Required |
+| --- | --- | --- | --- |
+| `reports.sent` | A report that is sent to you is ready | `inbox`, `email` | no |
+| `reports.not_sent` | A report you have sent did not reach everybody | `inbox` | no |
+| `reports.stopped` | A report you had sent is no longer sent | `inbox` | no |
+
 ## `plugins`
 
 Plugins: packages installed on a running campus, what they were granted and how they do.
